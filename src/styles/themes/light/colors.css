@@ -1,0 +1,85 @@
+.light,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Base Colors */
+  --color-amber-vibrant: oklch(0.651 0.1356 78);
+  --color-black-vibrant: oklch(0.141 0.0044 285.8);
+  --color-blue-vibrant: oklch(0.599 0.1509 245);
+  --color-blue-grey-vibrant: oklch(0.58 0.0628 247.4);
+  --color-brown-vibrant: oklch(0.52 0.1001 53.3);
+  --color-cyan-vibrant: oklch(0.651 0.1108 201.8);
+  --color-dark-blue-vibrant: oklch(0.39 0.1996 264);
+  --color-dark-green-vibrant: oklch(0.47 0.1295 150);
+  --color-dark-grey-vibrant: oklch(0.343 0.0121 285.7);
+  --color-dark-purple-vibrant: oklch(0.47 0.1767 306);
+  --color-deep-orange-vibrant: oklch(0.54 0.1626 42.1);
+  --color-deep-purple-vibrant: oklch(0.55 0.1967 288);
+  --color-green-vibrant: oklch(0.601 0.1739 148);
+  --color-grey-vibrant: oklch(0.521 0.0156 285.8);
+  --color-indigo-vibrant: oklch(0.561 0.1852 272.9);
+  --color-light-blue-vibrant: oklch(0.66 0.1348 232.1);
+  --color-light-green-vibrant: oklch(0.67 0.1741 136.1);
+  --color-light-grey-vibrant: oklch(0.754 0.0128 286.1);
+  --color-lime-vibrant: oklch(0.701 0.1704 122.2);
+  --color-orange-vibrant: oklch(0.629 0.1506 57.9);
+  --color-pink-vibrant: oklch(0.609 0.1857 349.7);
+  --color-purple-vibrant: oklch(0.589 0.1891 310);
+  --color-red-vibrant: oklch(0.53 0.2152 26.1);
+  --color-teal-vibrant: oklch(0.6 0.1087 180.3);
+  --color-white-vibrant: oklch(1 0 0);
+  --color-yellow-vibrant: oklch(0.73 0.1502 96);
+  --color-coral-vibrant: oklch(0.61 0.183 29.9);
+  --color-crimson-vibrant: oklch(0.47 0.1877 14.1);
+  --color-emerald-vibrant: oklch(0.581 0.1365 157.8);
+  --color-gold-vibrant: oklch(0.639 0.1307 88);
+  --color-magenta-vibrant: oklch(0.579 0.1995 332);
+  --color-mint-vibrant: oklch(0.66 0.1367 166.2);
+  --color-navy-vibrant: oklch(0.361 0.1671 263.9);
+  --color-rose-vibrant: oklch(0.579 0.1866 357.8);
+  --color-silver-vibrant: oklch(0.68 0.0155 238.1);
+  --color-sky-vibrant: oklch(0.629 0.1149 220.5);
+  --color-slate-vibrant: oklch(0.541 0.0336 248.4);
+  --color-violet-vibrant: oklch(0.56 0.1931 293.9);
+
+  /* App Colors */
+  --color-eleuthia-vibrant: oklch(0.689 0.1488 70.4);
+  --color-borealis-vibrant: oklch(0.506 0.1924 277);
+  --color-akaromi-vibrant: oklch(0.512 0.2202 342.4);
+  --color-kiroshi-vibrant: oklch(0.635 0.1122 215.2);
+  --color-tesseract-vibrant: oklch(0.687 0.1872 130.8);
+  --color-apertune-vibrant: oklch(0.576 0.1986 354.5);
+  --color-reliquary-vibrant: oklch(0.478 0.2379 302.4);
+  --color-spica-vibrant: oklch(0.604 0.1334 237.7);
+  --color-astra-vibrant: oklch(0.626 0.1716 47.5);
+  --color-amadeus-vibrant: oklch(0.625 0.1117 182.3);
+  --color-vex-vibrant: oklch(0.557 0.195 25.5);
+  --color-nyxis-vibrant: oklch(0.615 0.1342 162.4);
+
+  /* Theme-Specific Meaning Colors */
+  --color-primary-vibrant: oklch(0.539 0.2686 312.9);
+  --color-secondary-vibrant: oklch(0.68 0.1157 201.4);
+  --color-dim-vibrant: oklch(0.896 0.0054 286.3);
+  --color-neutral-vibrant: var(--color-grey-vibrant);
+  --color-important-vibrant: var(--color-deep-orange-vibrant);
+  --color-positive-vibrant: var(--color-green-vibrant);
+  --color-warning-vibrant: var(--color-amber-vibrant);
+  --color-negative-vibrant: var(--color-red-vibrant);
+
+  /* State Colors */
+  --color-state-created-vibrant: var(--color-indigo-vibrant);
+  --color-state-initial-vibrant: var(--color-teal-vibrant);
+  --color-state-active-vibrant: var(--color-blue-vibrant);
+  --color-state-final-vibrant: var(--color-green-vibrant);
+  --color-state-alternative-vibrant: var(--color-purple-vibrant);
+  --color-state-problem-vibrant: var(--color-orange-vibrant);
+  --color-state-passive-vibrant: var(--color-blue-grey-vibrant);
+  --color-state-failed-vibrant: var(--color-red-vibrant);
+  --color-state-cancelled-vibrant: var(--color-grey-vibrant);
+
+  /* Priority Colors */
+  --color-priority-ultra-vibrant: var(--color-red-vibrant);
+  --color-priority-high-vibrant: var(--color-orange-vibrant);
+  --color-priority-medium-vibrant: var(--color-yellow-vibrant);
+  --color-priority-low-vibrant: var(--color-green-vibrant);
+}

@@ -1,0 +1,45 @@
+@import "./colors.css";
+
+.light,
+[data-theme="light"] {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.141 0.0044 285.8);
+  --surface: oklch(0.967 0.0013 286.4);
+  --surface-foreground: oklch(0.141 0.0044 285.8);
+  --accent: oklch(0.92 0.004 286.3);
+  --accent-foreground: oklch(0.141 0.0044 285.8);
+  --accent-color: oklch(0.451 0.2095 326.2);
+  --border: oklch(0.141 0.0044 285.8 / 0.1);
+
+  /* Effects: Frost / Glass */
+  --frost-bg: oklch(1 0 0 / 0.45);
+  --frost-border: oklch(0.141 0.0044 285.8 / 0.1);
+  --frost-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.75);
+  --alert-frost-tint: 20%;
+
+  /* Effects: Elevation Shadows */
+  --shadow-sm:
+    0 1px 3px 0 oklch(0.141 0.0044 285.8 / 0.12),
+    0 1px 2px -1px oklch(0.141 0.0044 285.8 / 0.08);
+  --shadow-md:
+    0 6px 16px -2px oklch(0.141 0.0044 285.8 / 0.16),
+    0 3px 6px -2px oklch(0.141 0.0044 285.8 / 0.1);
+  --shadow-lg:
+    0 16px 32px -4px oklch(0.141 0.0044 285.8 / 0.22),
+    0 6px 12px -2px oklch(0.141 0.0044 285.8 / 0.12);
+
+  /* Effects: Focus Ring */
+  --ring-color: var(--color-primary-vibrant);
+
+  /* Charts */
+  --chart-1: oklch(0.801 0.1196 313);
+  --chart-2: oklch(0.66 0.1997 313.1);
+  --chart-3: oklch(0.539 0.2686 312.9);
+  --chart-4: oklch(0.428 0.1982 312.7);
+  --chart-5: oklch(0.3 0.1097 312.6);
+
+  /* Scrollbar */
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: oklch(0.141 0.0044 285.8 / 0.2);
+  --scrollbar-thumb-hover: oklch(0.141 0.0044 285.8 / 0.38);
+}

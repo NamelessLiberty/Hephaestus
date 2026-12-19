@@ -1,0 +1,9 @@
+"use client";
+
+import { createHephaestusIcon } from "../create-icon";
+
+export const IconHeading = createHephaestusIcon("IconHeading", () => (
+  <>
+    <path d="M6 5v14M18 5v14M6 12h12" />
+  </>
+));

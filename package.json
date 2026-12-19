@@ -1,0 +1,51 @@
+{
+  "name": "@NamelessLiberty/hephaestus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NextJS UI library",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "bun lint",
+    "format": "bun fmt .",
+    "typecheck": "tsc --noEmit",
+    "bump": "bun scripts/bump.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles/index.css",
+    "./tailwind.css": "./src/styles/tailwind.css",
+    "./styles/*": "./src/styles/*.css",
+    "./fonts/*": "./src/fonts/*",
+    "./components/*/*": "./src/components/*/*.tsx",
+    "./icons": "./src/icons/index.ts",
+    "./icons/*": "./src/icons/*/index.ts",
+    "./icons/*/*": "./src/icons/*/*.tsx",
+    "./providers/*": "./src/providers/*.tsx",
+    "./hooks/*": "./src/hooks/*.ts",
+    "./lib/*": "./src/lib/*.ts"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react-markdown": "^10.1.0",
+    "react-resizable-panels": "^4.27.3",
+    "recharts": "3.11.3",
+    "remark-breaks": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.6.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "next": "^16.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "next": "^16.5.1",
+    "typescript": "^7.0.2"
+  }
+}
