@@ -18,7 +18,7 @@ export function PopoverTrigger({ onClick, ...props }: PopoverTriggerProps) {
   const { open, setOpen, triggerRef, contentId } = usePopover()
 
   return (
-    <span ref={triggerRef} className="inline-flex">
+    <span ref={triggerRef} className={props.className?.includes("w-full") ? "inline-flex w-full min-w-0" : "inline-flex"}>
       <Button
         data-slot="popover-trigger"
         aria-haspopup="dialog"

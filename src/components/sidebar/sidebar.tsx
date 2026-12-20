@@ -76,12 +76,26 @@ export function Sidebar({ className, position: propPosition, variant = "sidebar"
   }
 
   if (isHorizontal) {
+    const horizontalInsetClasses =
+      variant === "inset"
+        ? activePosition === "top"
+          ? "md:mx-2 md:mt-2 md:w-[calc(100%-1rem)] md:rounded-t-2xl md:border md:border-(--border)"
+          : "md:mx-2 md:mb-2 md:w-[calc(100%-1rem)] md:rounded-b-2xl md:border md:border-(--border)"
+        : ""
+
     return (
       <header
         data-slot="sidebar"
         data-position={activePosition}
         data-variant={variant}
-        className={cn(sidebarSurfaceVariants({ variant, effect }), "gap-3 px-4 py-2 z-30 w-full shrink-0 flex-row items-center", activePosition === "top" ? "border-b" : "order-last border-t", className)}
+        className={cn(
+          "peer/sidebar group/sidebar",
+          sidebarSurfaceVariants({ variant, effect }),
+          "sticky z-40 flex h-14 w-full shrink-0 flex-row items-center justify-between gap-3 border-(--border)/60 bg-(--background)/80 px-4 backdrop-blur-xl sm:px-6",
+          activePosition === "top" ? "top-0 border-b" : "bottom-0 order-last border-t",
+          horizontalInsetClasses,
+          className
+        )}
         {...props}
       >
         {children}

@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { cn } from "../lib/utils"
+
 /**
  * Placement of the {@link Sidebar} within the application shell.
  */
@@ -372,7 +374,11 @@ export function SidebarProvider({
         data-slot="sidebar-wrapper"
         data-state={state}
         data-position={position}
-        className={`group/sidebar-wrapper flex min-h-full w-full flex-1 ${position === "top" || position === "bottom" ? "flex-col" : "flex-row"} ${className ?? ""}`}
+        className={cn(
+          "group/sidebar-wrapper flex min-h-full w-full flex-1 has-[[data-variant=inset]]:bg-(--surface) has-[[data-variant=inset]]:text-(--foreground)",
+          position === "top" || position === "bottom" ? "flex-col" : "flex-row",
+          className
+        )}
         {...props}
       >
         {children}

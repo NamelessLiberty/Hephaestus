@@ -222,7 +222,7 @@ export function AppSidebarProvider({
 
   return (
     <AppSidebarNavigationContext.Provider value={value}>
-      <BaseSidebarProvider defaultOpen={defaultOpen} {...sidebarProps}>
+      <BaseSidebarProvider defaultOpen={defaultOpen} position={position} onPositionChange={setPosition} {...sidebarProps}>
         {children}
       </BaseSidebarProvider>
     </AppSidebarNavigationContext.Provider>

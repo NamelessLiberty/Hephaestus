@@ -7,7 +7,8 @@ import { Number as NumberUtils } from "../../lib/number"
 import { cn } from "../../lib/utils"
 import { AppSidebarNavigationContext } from "../../providers/app-sidebar-provider"
 import type { AppSidebarConfig, SidebarItemChild } from "../../providers/app-sidebar-provider"
-import type { SidebarPosition } from "../../providers/sidebar-provider"
+import type { SidebarPosition, SidebarVariant } from "../../providers/sidebar-provider"
+import { useSidebar } from "../../providers/sidebar-provider"
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
 import { Dropdown } from "../dropdown/dropdown"
@@ -150,17 +151,19 @@ export interface AppSidebarProps {
   header?: React.ReactNode
   footer?: React.ReactNode
   position?: SidebarPosition
+  variant?: SidebarVariant
   hiddenRoutes?: string[]
   className?: string
 }
 
-export function AppSidebar({ config: configProp, header, footer, position: positionProp, hiddenRoutes, className }: AppSidebarProps) {
+export function AppSidebar({ config: configProp, header, footer, position: positionProp, variant = "inset", hiddenRoutes, className }: AppSidebarProps) {
   const ctx = React.useContext(AppSidebarNavigationContext)
   const config = configProp ?? ctx?.sidebarConfig ?? []
   const position = positionProp ?? ctx?.position ?? "left"
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const router = useRouter()
+  const { isMobile } = useSidebar()
   const [openItems, setOpenItems] = React.useState<Record<string, boolean>>({})
 
   const toggleItem = React.useCallback((key: string) => {
@@ -181,43 +184,79 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
     return null
   }
 
-  if (position === "top" || position === "bottom") {
+  if ((position === "top" || position === "bottom") && !isMobile) {
+    const isBottom = position === "bottom"
     return (
-      <nav className={cn("flex w-full items-center gap-2 border-b bg-surface px-4 py-2", position === "bottom" && "border-t border-b-0", className)}>
-        {header}
-        <div className="flex flex-1 items-center gap-1 overflow-x-auto">
-          {config.flatMap((section, sIdx) =>
-            section.items.map((item, iIdx) => {
-              const isActive = item.isActive !== undefined ? item.isActive : isRouteActive(pathname, item.href, searchParams)
-              const hasChildren = Boolean(item.children?.length)
-              if (hasChildren && item.children) {
-                return (
-                  <Dropdown key={`${sIdx}-${iIdx}`}>
-                    <DropdownTrigger variant={isActive ? "secondary" : "ghost"} size="s">
+      <Sidebar position={position} variant={variant} className={cn("select-none", className)}>
+        {header ? <div className="w-[240px] shrink-0">{header}</div> : null}
+        <div className="relative flex min-w-0 flex-1 items-center overflow-hidden">
+          <nav className="no-scrollbar flex min-w-0 flex-1 items-center justify-start overflow-x-auto px-2 py-1 select-none">
+            <div className="mx-auto flex shrink-0 items-center gap-1 rounded-2xl border border-(--border)/60 bg-(--accent)/30 p-1 shadow-2xs backdrop-blur-md">
+              {config.flatMap((section, sIdx) =>
+                section.items.map((item, iIdx) => {
+                  if (item.component) {
+                    return (
+                      <div key={`${sIdx}-${iIdx}`} className="shrink-0">
+                        {item.component}
+                      </div>
+                    )
+                  }
+                  const isActive = item.isActive !== undefined ? item.isActive : isRouteActive(pathname, item.href, searchParams)
+                  const hasChildren = Boolean(item.children?.length)
+                  const isChildActive = hasChildren && hasActiveDescendant(item, pathname, searchParams)
+                  const isPillActive = isActive || isChildActive
+                  if (hasChildren && item.children) {
+                    return (
+                      <Dropdown key={`${sIdx}-${iIdx}`}>
+                        <DropdownTrigger
+                          variant="ghost"
+                          size="s"
+                          className={cn(
+                            "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200",
+                            isPillActive
+                              ? "border border-(--color-primary-vibrant)/40 bg-(--color-primary-vibrant)/15 font-bold text-(--color-primary-vibrant) shadow-xs ring-1 ring-(--color-primary-vibrant)/20"
+                              : "border border-transparent text-(--color-grey-vibrant) hover:bg-(--accent)/60 hover:text-(--foreground)"
+                          )}
+                        >
+                          {item.icon}
+                          <span>{item.label}</span>
+                          <IconChevronDown className="size-3.5 opacity-60" />
+                        </DropdownTrigger>
+                        <DropdownContent side={isBottom ? "top" : "bottom"} align="start" offset={8}>
+                          {renderHorizontalSubDropdowns(item.children, pathname, searchParams, (child) => child.href && router.push(child.href))}
+                        </DropdownContent>
+                      </Dropdown>
+                    )
+                  }
+                  return (
+                    <Button
+                      key={`${sIdx}-${iIdx}`}
+                      variant="ghost"
+                      size="s"
+                      className={cn(
+                        "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200",
+                        isPillActive
+                          ? "border border-(--color-primary-vibrant)/40 bg-(--color-primary-vibrant)/15 font-bold text-(--color-primary-vibrant) shadow-xs ring-1 ring-(--color-primary-vibrant)/20"
+                          : "border border-transparent text-(--color-grey-vibrant) hover:bg-(--accent)/60 hover:text-(--foreground)"
+                      )}
+                      onClick={(e) => handleNavClick(e, item)}
+                    >
                       {item.icon}
                       <span>{item.label}</span>
-                      <IconChevronDown className="size-3.5" />
-                    </DropdownTrigger>
-                    <DropdownContent>{renderHorizontalSubDropdowns(item.children, pathname, searchParams, (child) => child.href && router.push(child.href))}</DropdownContent>
-                  </Dropdown>
-                )
-              }
-              return (
-                <Button key={`${sIdx}-${iIdx}`} variant={isActive ? "secondary" : "ghost"} size="s" onClick={(e) => handleNavClick(e, item)}>
-                  {item.icon}
-                  <span>{item.label}</span>
-                </Button>
-              )
-            })
-          )}
+                    </Button>
+                  )
+                })
+              )}
+            </div>
+          </nav>
         </div>
-        {footer}
-      </nav>
+        {footer ? <div className="flex w-[240px] shrink-0 justify-end">{footer}</div> : null}
+      </Sidebar>
     )
   }
 
   return (
-    <Sidebar className={className}>
+    <Sidebar position={position} variant={variant} className={className}>
       {header ? <SidebarHeader>{header}</SidebarHeader> : null}
       <SidebarContent>
         {config.map((section, sIdx) => (
