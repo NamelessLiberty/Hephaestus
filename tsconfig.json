@@ -1,6 +1,17 @@
 {
-  "extends": "@workspace/typescript-config/react-library.json",
   "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
     "paths": {
       "@NamelessLiberty/hephaestus": ["./src/index.ts"],
       "@NamelessLiberty/hephaestus/*": ["./src/*"]

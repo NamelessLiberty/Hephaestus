@@ -1,4 +1,4 @@
-import type { UseTextToSpeechOptions } from "../types";
+import type { UseTextToSpeechOptions } from "../types"
 
 /**
  * Creates a configured `SpeechSynthesisUtterance` from `useTextToSpeech` options.
@@ -11,23 +11,18 @@ import type { UseTextToSpeechOptions } from "../types";
  * const utterance = createSpeechUtterance({ text: "Hello world", rate: 1 })
  * ```
  */
-export function createSpeechUtterance(
-  options: Pick<
-    UseTextToSpeechOptions,
-    "text" | "language" | "voice" | "pitch" | "rate" | "volume"
-  >,
-): SpeechSynthesisUtterance {
-  const utterance = new SpeechSynthesisUtterance(options.text);
+export function createSpeechUtterance(options: Pick<UseTextToSpeechOptions, "text" | "language" | "voice" | "pitch" | "rate" | "volume">): SpeechSynthesisUtterance {
+  const utterance = new SpeechSynthesisUtterance(options.text)
 
   if (options.language) {
-    utterance.lang = options.language;
+    utterance.lang = options.language
   }
   if (options.voice) {
-    utterance.voice = options.voice;
+    utterance.voice = options.voice
   }
-  utterance.pitch = options.pitch ?? 1;
-  utterance.rate = options.rate ?? 1;
-  utterance.volume = options.volume ?? 1;
+  utterance.pitch = options.pitch ?? 1
+  utterance.rate = options.rate ?? 1
+  utterance.volume = options.volume ?? 1
 
-  return utterance;
+  return utterance
 }

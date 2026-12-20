@@ -1,26 +1,26 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { DialogContext } from "./dialog-context";
-import type { DialogContextValue } from "./dialog-context";
+import { DialogContext } from "./dialog-context"
+import type { DialogContextValue } from "./dialog-context"
 
 /**
  * Props for {@link Dialog}.
  */
 export interface DialogProps {
   /** Controlled open state. Omit for uncontrolled state via `defaultOpen`. */
-  open?: boolean;
+  open?: boolean
   /** Initial open state when uncontrolled. Defaults to `false`. */
-  defaultOpen?: boolean;
+  defaultOpen?: boolean
   /** Callback fired whenever the open state changes. */
-  onOpenChange?: (open: boolean) => void;
+  onOpenChange?: (open: boolean) => void
   /** Closes the dialog when clicking the backdrop overlay. Defaults to `true`. */
-  closeOnBackdropClick?: boolean;
+  closeOnBackdropClick?: boolean
   /** Closes the dialog when pressing `Escape`. Defaults to `true`. */
-  closeOnEscape?: boolean;
+  closeOnEscape?: boolean
   /** Dialog subcomponents (`DialogTrigger`, `DialogContent`, etc.). */
-  children?: React.ReactNode;
+  children?: React.ReactNode
 }
 
 /**
@@ -44,30 +44,23 @@ export interface DialogProps {
  * </Dialog>
  * ```
  */
-export function Dialog({
-  open: openProp,
-  defaultOpen = false,
-  onOpenChange,
-  closeOnBackdropClick = true,
-  closeOnEscape = true,
-  children,
-}: DialogProps) {
-  const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
-  const isControlled = openProp !== undefined;
-  const open = isControlled ? openProp : internalOpen;
+export function Dialog({ open: openProp, defaultOpen = false, onOpenChange, closeOnBackdropClick = true, closeOnEscape = true, children }: DialogProps) {
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
+  const isControlled = openProp !== undefined
+  const open = isControlled ? openProp : internalOpen
 
-  const titleId = React.useId();
-  const descriptionId = React.useId();
+  const titleId = React.useId()
+  const descriptionId = React.useId()
 
   const setOpen = React.useCallback(
     (nextOpen: boolean) => {
       if (!isControlled) {
-        setInternalOpen(nextOpen);
+        setInternalOpen(nextOpen)
       }
-      onOpenChange?.(nextOpen);
+      onOpenChange?.(nextOpen)
     },
-    [isControlled, onOpenChange],
-  );
+    [isControlled, onOpenChange]
+  )
 
   const value = React.useMemo<DialogContextValue>(
     () => ({
@@ -78,17 +71,8 @@ export function Dialog({
       titleId,
       descriptionId,
     }),
-    [
-      open,
-      setOpen,
-      closeOnBackdropClick,
-      closeOnEscape,
-      titleId,
-      descriptionId,
-    ],
-  );
+    [open, setOpen, closeOnBackdropClick, closeOnEscape, titleId, descriptionId]
+  )
 
-  return (
-    <DialogContext.Provider value={value}>{children}</DialogContext.Provider>
-  );
+  return <DialogContext.Provider value={value}>{children}</DialogContext.Provider>
 }

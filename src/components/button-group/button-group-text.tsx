@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
-import { useButtonGroup } from "./button-group-context";
-import type { ButtonSize } from "./button-group-context";
+import { cn } from "../../lib/utils"
+import { useButtonGroup } from "./button-group-context"
+import type { ButtonSize } from "./button-group-context"
 
 /**
  * Class-variance-authority definition for {@link ButtonGroupText}.
@@ -26,20 +26,17 @@ export const buttonGroupTextVariants = cva(
     defaultVariants: {
       size: "m",
     },
-  },
-);
+  }
+)
 
 /**
  * Props for {@link ButtonGroupText}.
  */
-export interface ButtonGroupTextProps
-  extends
-    React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof buttonGroupTextVariants> {
+export interface ButtonGroupTextProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof buttonGroupTextVariants> {
   /** Size token matching sibling buttons (inherits from {@link ButtonGroup} by default). */
-  size?: ButtonSize;
+  size?: ButtonSize
   /** Ref forwarded to the `<div>` element. */
-  ref?: React.Ref<HTMLDivElement>;
+  ref?: React.Ref<HTMLDivElement>
 }
 
 /**
@@ -53,22 +50,9 @@ export interface ButtonGroupTextProps
  * </ButtonGroup>
  * ```
  */
-export function ButtonGroupText({
-  className,
-  size,
-  ref,
-  ...props
-}: ButtonGroupTextProps) {
-  const group = useButtonGroup();
-  const resolvedSize = size ?? group?.size ?? "m";
+export function ButtonGroupText({ className, size, ref, ...props }: ButtonGroupTextProps) {
+  const group = useButtonGroup()
+  const resolvedSize = size ?? group?.size ?? "m"
 
-  return (
-    <div
-      ref={ref}
-      data-slot="button-group-text"
-      data-size={resolvedSize}
-      className={cn(buttonGroupTextVariants({ size: resolvedSize }), className)}
-      {...props}
-    />
-  );
+  return <div ref={ref} data-slot="button-group-text" data-size={resolvedSize} className={cn(buttonGroupTextVariants({ size: resolvedSize }), className)} {...props} />
 }

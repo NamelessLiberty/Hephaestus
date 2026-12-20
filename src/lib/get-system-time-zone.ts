@@ -9,6 +9,6 @@
  * ```
  */
 export function getSystemTimeZone(): string {
-  if (typeof Intl === "undefined") return "UTC";
-  return new Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  if (typeof Intl === "undefined") return "UTC"
+  return new Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"
 }

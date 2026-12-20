@@ -1,21 +1,21 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Button } from "../button/button";
-import type { ButtonElementProps } from "../button/button";
-import { useSheet } from "./sheet-context";
+import { Button } from "../button/button"
+import type { ButtonElementProps } from "../button/button"
+import { useSheet } from "./sheet-context"
 
 /**
  * Props accepted by {@link SheetTrigger}.
  */
-export type SheetTriggerProps = ButtonElementProps;
+export type SheetTriggerProps = ButtonElementProps
 
 /**
  * Button trigger that opens the enclosing {@link Sheet}.
  */
 export function SheetTrigger({ onClick, ...props }: SheetTriggerProps) {
-  const { open, setOpen } = useSheet();
+  const { open, setOpen } = useSheet()
 
   return (
     <Button
@@ -23,12 +23,12 @@ export function SheetTrigger({ onClick, ...props }: SheetTriggerProps) {
       aria-haspopup="dialog"
       aria-expanded={open}
       onClick={(event) => {
-        onClick?.(event);
+        onClick?.(event)
         if (!event.defaultPrevented) {
-          setOpen(true);
+          setOpen(true)
         }
       }}
       {...props}
     />
-  );
+  )
 }

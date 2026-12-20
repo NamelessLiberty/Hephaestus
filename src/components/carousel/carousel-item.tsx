@@ -1,12 +1,11 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { cn } from "../../lib/utils";
-import { useCarousel } from "./carousel-context";
+import { cn } from "../../lib/utils"
+import { useCarousel } from "./carousel-context"
 
-export type CarouselItemBasis =
-  "full" | "1/2" | "1/3" | "1/4" | "1/5" | "1/6" | "1/8" | "auto";
+export type CarouselItemBasis = "full" | "1/2" | "1/3" | "1/4" | "1/5" | "1/6" | "1/8" | "auto"
 
 export const CAROUSEL_ITEM_BASIS_CLASSES: Record<CarouselItemBasis, string> = {
   full: "basis-full",
@@ -17,46 +16,24 @@ export const CAROUSEL_ITEM_BASIS_CLASSES: Record<CarouselItemBasis, string> = {
   "1/6": "basis-1/6",
   "1/8": "basis-1/8",
   auto: "basis-auto",
-};
+}
 
 /**
  * Props accepted by {@link CarouselItem}.
  */
 export interface CarouselItemProps extends React.ComponentPropsWithoutRef<"div"> {
   /** Slide width basis preset. Defaults to `"full"`. */
-  basis?: CarouselItemBasis;
+  basis?: CarouselItemBasis
 }
 
 /**
  * Individual slide container rendered inside {@link CarouselContent}.
  */
-export function CarouselItem({
-  basis = "full",
-  className,
-  ...props
-}: CarouselItemProps) {
-  const { opts } = useCarousel();
-  const align = opts?.align ?? "start";
+export function CarouselItem({ basis = "full", className, ...props }: CarouselItemProps) {
+  const { opts } = useCarousel()
+  const align = opts?.align ?? "start"
 
-  const snapAlignClass =
-    align === "center"
-      ? "snap-center"
-      : align === "end"
-        ? "snap-end"
-        : "snap-start";
+  const snapAlignClass = align === "center" ? "snap-center" : align === "end" ? "snap-end" : "snap-start"
 
-  return (
-    <div
-      role="group"
-      aria-roledescription="slide"
-      data-slot="carousel-item"
-      className={cn(
-        "min-w-0 shrink-0 grow-0",
-        CAROUSEL_ITEM_BASIS_CLASSES[basis] ?? "basis-full",
-        snapAlignClass,
-        className,
-      )}
-      {...props}
-    />
-  );
+  return <div role="group" aria-roledescription="slide" data-slot="carousel-item" className={cn("min-w-0 shrink-0 grow-0", CAROUSEL_ITEM_BASIS_CLASSES[basis] ?? "basis-full", snapAlignClass, className)} {...props} />
 }

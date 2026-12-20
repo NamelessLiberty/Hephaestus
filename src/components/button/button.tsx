@@ -1,19 +1,17 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import Link from "next/link";
-import { IconLoader2 } from "../../icons";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import Link from "next/link"
+import { IconLoader2 } from "../../icons"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
-import { renderIconProp } from "../../lib/render-icon-prop";
-import { useButtonGroup } from "../button-group/button-group-context";
-import type {
-  ButtonEffect,
-  ButtonSize,
-  ButtonVariant,
-} from "../button-group/button-group-context";
+import { cn } from "../../lib/utils"
+import { renderIconProp } from "../../lib/render-icon-prop"
+import { useButtonGroup } from "../button-group/button-group-context"
+import type { ButtonEffect, ButtonSize, ButtonVariant } from "../button-group/button-group-context"
+
+const BUTTON_ICON_SIZE = 16
 
 /**
  * Class-variance-authority definition for {@link Button} variants, sizes, and effects.
@@ -32,15 +30,12 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary:
-          "text-white bg-(--btn-bg) [--btn-bg:var(--color-primary-vibrant)] hover:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_88%,black)] data-[active=true]:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_80%,black)]",
+        primary: "text-white bg-(--btn-bg) [--btn-bg:var(--color-primary-vibrant)] hover:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_88%,black)] data-[active=true]:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_80%,black)]",
         secondary:
           "bg-(--btn-bg) text-[#09090b] [--btn-bg:var(--color-secondary-vibrant)] hover:bg-[color-mix(in_srgb,var(--color-secondary-vibrant)_88%,black)] data-[active=true]:bg-[color-mix(in_srgb,var(--color-secondary-vibrant)_80%,black)]",
-        outline:
-          "border-(--border) bg-(--btn-bg) text-(--foreground) [--btn-bg:transparent] hover:bg-(--accent) hover:text-(--accent-foreground) data-[active=true]:bg-(--accent) data-[active=true]:text-(--accent-foreground)",
+        outline: "border-(--border) bg-(--btn-bg) text-(--foreground) [--btn-bg:transparent] hover:bg-(--accent) hover:text-(--accent-foreground) data-[active=true]:bg-(--accent) data-[active=true]:text-(--accent-foreground)",
         dim: "bg-(--btn-bg) text-(--foreground) [--btn-bg:var(--color-dim-vibrant)] hover:bg-[color-mix(in_srgb,var(--color-dim-vibrant)_82%,var(--foreground)_18%)] data-[active=true]:bg-(--accent)",
-        ghost:
-          "bg-(--btn-bg) text-(--foreground) [--btn-bg:transparent] hover:bg-(--accent) hover:text-(--accent-foreground) data-[active=true]:bg-(--accent) data-[active=true]:text-(--accent-foreground)",
+        ghost: "bg-(--btn-bg) text-(--foreground) [--btn-bg:transparent] hover:bg-(--accent) hover:text-(--accent-foreground) data-[active=true]:bg-(--accent) data-[active=true]:text-(--accent-foreground)",
         link: "active:translate-y-0 bg-(--btn-bg) text-(--color-primary-vibrant) underline-offset-4 [--btn-bg:transparent] hover:underline",
         icon: "bg-(--btn-bg) text-(--foreground) [--btn-bg:transparent] hover:bg-(--accent) hover:text-(--accent-foreground) data-[active=true]:bg-(--accent) data-[active=true]:text-(--accent-foreground)",
         destructive:
@@ -83,39 +78,39 @@ export const buttonVariants = cva(
       iconOnly: false,
       fullWidth: false,
     },
-  },
-);
+  }
+)
 
 /**
  * Shared props supported by {@link Button} regardless of whether it renders a `<button>` or `<a>`.
  */
 export interface ButtonBaseProps extends VariantProps<typeof buttonVariants> {
   /** Visual style variant. Defaults to `"primary"` (or inherited {@link ButtonGroup} value). */
-  variant?: ButtonVariant;
+  variant?: ButtonVariant
   /** Control size. Defaults to `"m"` (or inherited {@link ButtonGroup} value). */
-  size?: ButtonSize;
+  size?: ButtonSize
   /** Surface or animation effect. Defaults to `"none"` (or inherited {@link ButtonGroup} value). */
-  effect?: ButtonEffect;
+  effect?: ButtonEffect
   /** Forces square icon-only dimensions. Automatically enabled when `variant="icon"`. */
-  iconOnly?: boolean;
+  iconOnly?: boolean
   /** Stretches the button to 100% of its container width. */
-  fullWidth?: boolean;
+  fullWidth?: boolean
   /** Displays a loading spinner, marks `aria-busy`, and disables interaction. */
-  loading?: boolean;
+  loading?: boolean
   /** Optional label shown instead of `children` while `loading` is `true` (ignored when `iconOnly`). */
-  loadingText?: React.ReactNode;
+  loadingText?: React.ReactNode
   /** Icon rendered before the button label. Replaced by the spinner while `loading` is `true`. */
-  startIcon?: React.ReactNode;
+  startIcon?: React.ReactNode
   /** Icon rendered after the button label. */
-  endIcon?: React.ReactNode;
+  endIcon?: React.ReactNode
   /** Marks the button as pressed/active via `aria-pressed` and `data-active`. */
-  active?: boolean;
+  active?: boolean
   /** Disables interaction on both `<button>` and `<a>` variants. */
-  disabled?: boolean;
+  disabled?: boolean
   /** Additional CSS classes merged via `cn`. */
-  className?: string;
+  className?: string
   /** Button content. */
-  children?: React.ReactNode;
+  children?: React.ReactNode
 }
 
 /**
@@ -124,10 +119,10 @@ export interface ButtonBaseProps extends VariantProps<typeof buttonVariants> {
 export type ButtonElementProps = ButtonBaseProps &
   Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, keyof ButtonBaseProps> & {
     /** Omit `href` to render a native `<button>`. */
-    href?: undefined;
+    href?: undefined
     /** Ref forwarded to the underlying `<button>` element. */
-    ref?: React.Ref<HTMLButtonElement>;
-  };
+    ref?: React.Ref<HTMLButtonElement>
+  }
 
 /**
  * Props for {@link Button} when rendered as a native `<a>` anchor element.
@@ -135,15 +130,15 @@ export type ButtonElementProps = ButtonBaseProps &
 export type ButtonAnchorProps = ButtonBaseProps &
   Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof ButtonBaseProps> & {
     /** Destination URL; when provided, renders an `<a>` styled as a button. */
-    href: string;
+    href: string
     /** Ref forwarded to the underlying `<a>` element. */
-    ref?: React.Ref<HTMLAnchorElement>;
-  };
+    ref?: React.Ref<HTMLAnchorElement>
+  }
 
 /**
  * Union of button and anchor props accepted by {@link Button}.
  */
-export type ButtonProps = ButtonElementProps | ButtonAnchorProps;
+export type ButtonProps = ButtonElementProps | ButtonAnchorProps
 
 function renderButtonContent({
   resolvedIconOnly,
@@ -154,26 +149,22 @@ function renderButtonContent({
   effect,
   children,
 }: {
-  resolvedIconOnly: boolean;
-  loading: boolean;
-  loadingText?: React.ReactNode;
-  startIcon?: React.ReactNode;
-  endIcon?: React.ReactNode;
-  effect: ButtonEffect;
-  children?: React.ReactNode;
+  resolvedIconOnly: boolean
+  loading: boolean
+  loadingText?: React.ReactNode
+  startIcon?: React.ReactNode
+  endIcon?: React.ReactNode
+  effect: ButtonEffect
+  children?: React.ReactNode
 }) {
-  const resolvedStartIcon = renderIconProp(startIcon, 16);
-  const resolvedEndIcon = renderIconProp(endIcon, 16);
+  const resolvedStartIcon = renderIconProp(startIcon, BUTTON_ICON_SIZE)
+  const resolvedEndIcon = renderIconProp(endIcon, BUTTON_ICON_SIZE)
 
   if (resolvedIconOnly) {
-    return loading ? (
-      <IconLoader2 className="animate-spin" aria-hidden="true" />
-    ) : (
-      (children ?? resolvedStartIcon ?? resolvedEndIcon)
-    );
+    return loading ? <IconLoader2 className="animate-spin" aria-hidden="true" /> : (children ?? resolvedStartIcon ?? resolvedEndIcon)
   }
 
-  const label = loading && loadingText !== undefined ? loadingText : children;
+  const label = loading && loadingText !== undefined ? loadingText : children
 
   return (
     <>
@@ -186,18 +177,14 @@ function renderButtonContent({
           {resolvedStartIcon}
         </span>
       ) : null}
-      {effect === "shimmer" ? (
-        <span className="shimmer-text">{label}</span>
-      ) : (
-        label
-      )}
+      {effect === "shimmer" ? <span className="shimmer-text">{label}</span> : label}
       {resolvedEndIcon ? (
         <span data-icon="inline-end" className="inline-flex shrink-0">
           {resolvedEndIcon}
         </span>
       ) : null}
     </>
-  );
+  )
 }
 
 /**
@@ -213,7 +200,7 @@ function renderButtonContent({
  * ```
  */
 export function Button(props: ButtonProps) {
-  const group = useButtonGroup();
+  const group = useButtonGroup()
 
   const {
     className,
@@ -230,10 +217,10 @@ export function Button(props: ButtonProps) {
     disabled = group?.disabled ?? false,
     children,
     ...rest
-  } = props;
+  } = props
 
-  const resolvedIconOnly = iconOnly ?? variant === "icon";
-  const isDisabled = Boolean(disabled || loading);
+  const resolvedIconOnly = iconOnly ?? variant === "icon"
+  const isDisabled = Boolean(disabled || loading)
   const classes = cn(
     buttonVariants({
       variant,
@@ -242,8 +229,8 @@ export function Button(props: ButtonProps) {
       iconOnly: resolvedIconOnly,
       fullWidth,
     }),
-    className,
-  );
+    className
+  )
   const content = renderButtonContent({
     resolvedIconOnly,
     loading,
@@ -252,11 +239,10 @@ export function Button(props: ButtonProps) {
     endIcon,
     effect,
     children,
-  });
+  })
 
   if ("href" in rest && rest.href !== undefined) {
-    const { href, onClick, tabIndex, ref, ...anchorProps } =
-      rest as ButtonAnchorProps;
+    const { href, onClick, tabIndex, ref, ...anchorProps } = rest as ButtonAnchorProps
     return (
       <Link
         ref={ref}
@@ -273,19 +259,19 @@ export function Button(props: ButtonProps) {
         className={classes}
         onClick={(event) => {
           if (isDisabled) {
-            event.preventDefault();
-            return;
+            event.preventDefault()
+            return
           }
-          onClick?.(event);
+          onClick?.(event)
         }}
         {...anchorProps}
       >
         {content}
       </Link>
-    );
+    )
   }
 
-  const { type = "button", ref, ...buttonProps } = rest as ButtonElementProps;
+  const { type = "button", ref, ...buttonProps } = rest as ButtonElementProps
   return (
     <button
       ref={ref}
@@ -303,5 +289,5 @@ export function Button(props: ButtonProps) {
     >
       {content}
     </button>
-  );
+  )
 }

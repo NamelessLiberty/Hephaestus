@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
-import { InputGroupContext } from "./input-group-context";
-import type { InputGroupEffect, InputGroupSize } from "./input-group-context";
+import { cn } from "../../lib/utils"
+import { InputGroupContext } from "./input-group-context"
+import type { InputGroupEffect, InputGroupSize } from "./input-group-context"
 
 /**
  * Class-variance-authority definition for {@link InputGroup}.
@@ -32,8 +32,7 @@ export const inputGroupVariants = cva(
       },
       effect: {
         none: "",
-        frost:
-          "border-0 bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+        frost: "border-0 bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
         blur: "bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
       },
     },
@@ -41,56 +40,35 @@ export const inputGroupVariants = cva(
       size: "m",
       effect: "none",
     },
-  },
-);
+  }
+)
 
 /**
  * Props accepted by {@link InputGroup}.
  */
-export interface InputGroupProps
-  extends
-    React.ComponentPropsWithoutRef<"div">,
-    VariantProps<typeof inputGroupVariants> {
+export interface InputGroupProps extends React.ComponentPropsWithoutRef<"div">, VariantProps<typeof inputGroupVariants> {
   /** Group size propagated to child controls. Defaults to `"m"`. */
-  size?: InputGroupSize;
+  size?: InputGroupSize
   /** Surface effect. Defaults to `"none"`. */
-  effect?: InputGroupEffect;
+  effect?: InputGroupEffect
   /** Disables the entire input group. */
-  disabled?: boolean;
+  disabled?: boolean
   /** Marks the entire input group as invalid. */
-  invalid?: boolean;
+  invalid?: boolean
 }
 
 /**
  * Composite container uniting an {@link InputGroupInput} or {@link InputGroupTextarea}
  * with inline or block {@link InputGroupAddon}s, {@link InputGroupText}, and {@link InputGroupButton}s.
  */
-export function InputGroup({
-  className,
-  size = "m",
-  effect = "none",
-  disabled = false,
-  invalid = false,
-  children,
-  ...props
-}: InputGroupProps) {
-  const contextValue = React.useMemo(
-    () => ({ size, disabled, invalid }),
-    [size, disabled, invalid],
-  );
+export function InputGroup({ className, size = "m", effect = "none", disabled = false, invalid = false, children, ...props }: InputGroupProps) {
+  const contextValue = React.useMemo(() => ({ size, disabled, invalid }), [size, disabled, invalid])
 
   return (
     <InputGroupContext.Provider value={contextValue}>
-      <div
-        role="group"
-        data-slot="input-group"
-        data-disabled={disabled ? "true" : undefined}
-        data-invalid={invalid ? "true" : undefined}
-        className={cn(inputGroupVariants({ size, effect }), className)}
-        {...props}
-      >
+      <div role="group" data-slot="input-group" data-disabled={disabled ? "true" : undefined} data-invalid={invalid ? "true" : undefined} className={cn(inputGroupVariants({ size, effect }), className)} {...props}>
         {children}
       </div>
     </InputGroupContext.Provider>
-  );
+  )
 }

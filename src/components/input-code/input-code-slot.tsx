@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
-import { useInputCode } from "./input-code-context";
+import { cn } from "../../lib/utils"
+import { useInputCode } from "./input-code-context"
 
 const codeSlotVariants = cva(
   [
@@ -26,30 +26,26 @@ const codeSlotVariants = cva(
     defaultVariants: {
       size: "m",
     },
-  },
-);
+  }
+)
 
 /**
  * Props accepted by {@link InputCodeSlot}.
  */
 export interface InputCodeSlotProps extends React.ComponentPropsWithoutRef<"div"> {
   /** Zero-based character index within the parent {@link InputCode}. */
-  index: number;
+  index: number
 }
 
 /**
  * Visual character cell inside an {@link InputCodeGroup}.
  */
-export function InputCodeSlot({
-  index,
-  className,
-  ...props
-}: InputCodeSlotProps) {
-  const { slots, size, invalid, isKeyboardFocused } = useInputCode();
-  const slot = slots[index];
-  const char = slot?.char ?? null;
-  const isActive = slot?.isActive ?? false;
-  const hasFakeCaret = slot?.hasFakeCaret ?? false;
+export function InputCodeSlot({ index, className, ...props }: InputCodeSlotProps) {
+  const { slots, size, invalid, isKeyboardFocused } = useInputCode()
+  const slot = slots[index]
+  const char = slot?.char ?? null
+  const isActive = slot?.isActive ?? false
+  const hasFakeCaret = slot?.hasFakeCaret ?? false
 
   return (
     <div
@@ -67,5 +63,5 @@ export function InputCodeSlot({
         </div>
       ) : null}
     </div>
-  );
+  )
 }

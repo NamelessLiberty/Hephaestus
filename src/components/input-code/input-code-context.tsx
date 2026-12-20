@@ -1,22 +1,22 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 /**
  * Supported sizes for {@link InputCode} slots.
  */
-export type InputCodeSize = "s" | "m" | "l";
+export type InputCodeSize = "s" | "m" | "l"
 
 /**
  * State for a single character slot in {@link InputCode}.
  */
 export interface InputCodeSlotState {
   /** Character currently displayed in this slot, if any. */
-  char: string | null;
+  char: string | null
   /** Whether this slot is currently focused/active. */
-  isActive: boolean;
+  isActive: boolean
   /** Whether this slot should render the blinking caret. */
-  hasFakeCaret: boolean;
+  hasFakeCaret: boolean
 }
 
 /**
@@ -24,32 +24,29 @@ export interface InputCodeSlotState {
  */
 export interface InputCodeContextValue {
   /** Per-index slot states. */
-  slots: InputCodeSlotState[];
+  slots: InputCodeSlotState[]
   /** Slot size token. */
-  size: InputCodeSize;
+  size: InputCodeSize
   /** Whether the code input is in an invalid state. */
-  invalid: boolean;
+  invalid: boolean
   /** Whether the code input is disabled. */
-  disabled: boolean;
+  disabled: boolean
   /** Whether the code input received focus via keyboard/Tab navigation. */
-  isKeyboardFocused: boolean;
+  isKeyboardFocused: boolean
 }
 
 /**
  * React context carrying {@link InputCode} slot states and styling metadata.
  */
-export const InputCodeContext =
-  React.createContext<InputCodeContextValue | null>(null);
+export const InputCodeContext = React.createContext<InputCodeContextValue | null>(null)
 
 /**
  * Reads the nearest {@link InputCodeContext}. Throws if used outside {@link InputCode}.
  */
 export function useInputCode(): InputCodeContextValue {
-  const ctx = React.useContext(InputCodeContext);
+  const ctx = React.useContext(InputCodeContext)
   if (!ctx) {
-    throw new Error(
-      "InputCode subcomponents must be rendered inside <InputCode>.",
-    );
+    throw new Error("InputCode subcomponents must be rendered inside <InputCode>.")
   }
-  return ctx;
+  return ctx
 }

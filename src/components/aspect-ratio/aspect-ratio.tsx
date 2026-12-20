@@ -1,18 +1,12 @@
-import * as React from "react";
+import * as React from "react"
 
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils"
 
 export interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
-  ratio?: number;
+  ratio?: number
 }
 
-export function AspectRatio({
-  ratio = 1,
-  className,
-  style,
-  children,
-  ...props
-}: AspectRatioProps) {
+export function AspectRatio({ ratio = 1, className, style, children, ...props }: AspectRatioProps) {
   return (
     <div
       data-slot="aspect-ratio"
@@ -25,5 +19,5 @@ export function AspectRatio({
     >
       {children}
     </div>
-  );
+  )
 }

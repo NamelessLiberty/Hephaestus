@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import { detectTouchSupport } from "../lib/detect-touch";
+import { useEffect, useState } from "react"
+import { detectTouchSupport } from "../lib/detect-touch"
 
 /**
  * Returns whether the user's device supports touch input.
@@ -14,11 +14,11 @@ import { detectTouchSupport } from "../lib/detect-touch";
  * ```
  */
 export function useTouch(): boolean {
-  const [isTouch, setIsTouch] = useState(false);
+  const [isTouch, setIsTouch] = useState(false)
 
   useEffect(() => {
-    setIsTouch(detectTouchSupport());
-  }, []);
+    setIsTouch(detectTouchSupport())
+  }, [])
 
-  return isTouch;
+  return isTouch
 }

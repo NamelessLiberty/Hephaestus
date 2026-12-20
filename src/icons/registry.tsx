@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import type { HephaestusIcon, HephaestusIconProps } from "./create-icon";
+import * as React from "react"
+import type { HephaestusIcon, HephaestusIconProps } from "./create-icon"
 
 export interface IconRegistryEntry {
-  name: string;
-  label: string;
-  category: string;
-  loader: () => Promise<HephaestusIcon>;
+  name: string
+  label: string
+  category: string
+  loader: () => Promise<HephaestusIcon>
 }
 
 export const ICON_REGISTRY: IconRegistryEntry[] = [
@@ -15,49 +15,37 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconAdjustmentsHorizontal",
     label: "Adjustments Horizontal",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-adjustments-horizontal").then(
-        (m) => m.IconAdjustmentsHorizontal,
-      ),
+    loader: () => import("./actions-ui/icon-adjustments-horizontal").then((m) => m.IconAdjustmentsHorizontal),
   },
   {
     name: "IconAdjustments",
     label: "Adjustments",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-adjustments").then((m) => m.IconAdjustments),
+    loader: () => import("./actions-ui/icon-adjustments").then((m) => m.IconAdjustments),
   },
   {
     name: "IconArchive",
     label: "Archive",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-archive").then((m) => m.IconArchive),
+    loader: () => import("./actions-ui/icon-archive").then((m) => m.IconArchive),
   },
   {
     name: "IconArrowDownLeft",
     label: "Arrow Down Left",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-arrow-down-left").then(
-        (m) => m.IconArrowDownLeft,
-      ),
+    loader: () => import("./actions-ui/icon-arrow-down-left").then((m) => m.IconArrowDownLeft),
   },
   {
     name: "IconArrowUpRight",
     label: "Arrow Up Right",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-arrow-up-right").then(
-        (m) => m.IconArrowUpRight,
-      ),
+    loader: () => import("./actions-ui/icon-arrow-up-right").then((m) => m.IconArrowUpRight),
   },
   {
     name: "IconArrowsSort",
     label: "Arrows Sort",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-arrows-sort").then((m) => m.IconArrowsSort),
+    loader: () => import("./actions-ui/icon-arrows-sort").then((m) => m.IconArrowsSort),
   },
   {
     name: "IconBan",
@@ -69,63 +57,49 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconBookmarkFilled",
     label: "Bookmark Filled",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-bookmark-filled").then(
-        (m) => m.IconBookmarkFilled,
-      ),
+    loader: () => import("./actions-ui/icon-bookmark-filled").then((m) => m.IconBookmarkFilled),
   },
   {
     name: "IconBookmarkOff",
     label: "Bookmark Off",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-bookmark-off").then((m) => m.IconBookmarkOff),
+    loader: () => import("./actions-ui/icon-bookmark-off").then((m) => m.IconBookmarkOff),
   },
   {
     name: "IconBookmark",
     label: "Bookmark",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-bookmark").then((m) => m.IconBookmark),
+    loader: () => import("./actions-ui/icon-bookmark").then((m) => m.IconBookmark),
   },
   {
     name: "IconBriefcase",
     label: "Briefcase",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-briefcase").then((m) => m.IconBriefcase),
+    loader: () => import("./actions-ui/icon-briefcase").then((m) => m.IconBriefcase),
   },
   {
     name: "IconBuildingSkyscraper",
     label: "Building Skyscraper",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-building-skyscraper").then(
-        (m) => m.IconBuildingSkyscraper,
-      ),
+    loader: () => import("./actions-ui/icon-building-skyscraper").then((m) => m.IconBuildingSkyscraper),
   },
   {
     name: "IconBuildingStore",
     label: "Building Store",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-building-store").then(
-        (m) => m.IconBuildingStore,
-      ),
+    loader: () => import("./actions-ui/icon-building-store").then((m) => m.IconBuildingStore),
   },
   {
     name: "IconBuilding",
     label: "Building",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-building").then((m) => m.IconBuilding),
+    loader: () => import("./actions-ui/icon-building").then((m) => m.IconBuilding),
   },
   {
     name: "IconCertificate",
     label: "Certificate",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-certificate").then((m) => m.IconCertificate),
+    loader: () => import("./actions-ui/icon-certificate").then((m) => m.IconCertificate),
   },
   {
     name: "IconCheck",
@@ -143,8 +117,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconCircleDot",
     label: "Circle Dot",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-circle-dot").then((m) => m.IconCircleDot),
+    loader: () => import("./actions-ui/icon-circle-dot").then((m) => m.IconCircleDot),
   },
   {
     name: "IconClick",
@@ -156,8 +129,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconClipboard",
     label: "Clipboard",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-clipboard").then((m) => m.IconClipboard),
+    loader: () => import("./actions-ui/icon-clipboard").then((m) => m.IconClipboard),
   },
   {
     name: "IconCopy",
@@ -169,17 +141,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconCornerDownRight",
     label: "Corner Down Right",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-corner-down-right").then(
-        (m) => m.IconCornerDownRight,
-      ),
+    loader: () => import("./actions-ui/icon-corner-down-right").then((m) => m.IconCornerDownRight),
   },
   {
     name: "IconDotsVertical",
     label: "Dots Vertical",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-dots-vertical").then((m) => m.IconDotsVertical),
+    loader: () => import("./actions-ui/icon-dots-vertical").then((m) => m.IconDotsVertical),
   },
   {
     name: "IconDots",
@@ -191,8 +159,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconDownload",
     label: "Download",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-download").then((m) => m.IconDownload),
+    loader: () => import("./actions-ui/icon-download").then((m) => m.IconDownload),
   },
   {
     name: "IconEdit",
@@ -204,8 +171,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconEyeCheck",
     label: "Eye Check",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-eye-check").then((m) => m.IconEyeCheck),
+    loader: () => import("./actions-ui/icon-eye-check").then((m) => m.IconEyeCheck),
   },
   {
     name: "IconEyeOff",
@@ -229,8 +195,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconFingerprint",
     label: "Fingerprint",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-fingerprint").then((m) => m.IconFingerprint),
+    loader: () => import("./actions-ui/icon-fingerprint").then((m) => m.IconFingerprint),
   },
   {
     name: "IconFlag",
@@ -242,15 +207,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconGripVertical",
     label: "Grip Vertical",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-grip-vertical").then((m) => m.IconGripVertical),
+    loader: () => import("./actions-ui/icon-grip-vertical").then((m) => m.IconGripVertical),
   },
   {
     name: "IconHandClick",
     label: "Hand Click",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-hand-click").then((m) => m.IconHandClick),
+    loader: () => import("./actions-ui/icon-hand-click").then((m) => m.IconHandClick),
   },
   {
     name: "IconHash",
@@ -262,29 +225,25 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconHeartFilled",
     label: "Heart Filled",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-heart-filled").then((m) => m.IconHeartFilled),
+    loader: () => import("./actions-ui/icon-heart-filled").then((m) => m.IconHeartFilled),
   },
   {
     name: "IconHelpCircle",
     label: "Help Circle",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-help-circle").then((m) => m.IconHelpCircle),
+    loader: () => import("./actions-ui/icon-help-circle").then((m) => m.IconHelpCircle),
   },
   {
     name: "IconHierarchy2",
     label: "Hierarchy2",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-hierarchy-2").then((m) => m.IconHierarchy2),
+    loader: () => import("./actions-ui/icon-hierarchy-2").then((m) => m.IconHierarchy2),
   },
   {
     name: "IconHistory",
     label: "History",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-history").then((m) => m.IconHistory),
+    loader: () => import("./actions-ui/icon-history").then((m) => m.IconHistory),
   },
   {
     name: "IconKey",
@@ -296,22 +255,19 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconLayoutCards",
     label: "Layout Cards",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-layout-cards").then((m) => m.IconLayoutCards),
+    loader: () => import("./actions-ui/icon-layout-cards").then((m) => m.IconLayoutCards),
   },
   {
     name: "IconListCheck",
     label: "List Check",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-list-check").then((m) => m.IconListCheck),
+    loader: () => import("./actions-ui/icon-list-check").then((m) => m.IconListCheck),
   },
   {
     name: "IconLockOpen",
     label: "Lock Open",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-lock-open").then((m) => m.IconLockOpen),
+    loader: () => import("./actions-ui/icon-lock-open").then((m) => m.IconLockOpen),
   },
   {
     name: "IconLock",
@@ -335,17 +291,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconMessageCircle",
     label: "Message Circle",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-message-circle").then(
-        (m) => m.IconMessageCircle,
-      ),
+    loader: () => import("./actions-ui/icon-message-circle").then((m) => m.IconMessageCircle),
   },
   {
     name: "IconMessages",
     label: "Messages",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-messages").then((m) => m.IconMessages),
+    loader: () => import("./actions-ui/icon-messages").then((m) => m.IconMessages),
   },
   {
     name: "IconMinus",
@@ -357,8 +309,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconPassword",
     label: "Password",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-password").then((m) => m.IconPassword),
+    loader: () => import("./actions-ui/icon-password").then((m) => m.IconPassword),
   },
   {
     name: "IconPencil",
@@ -370,8 +321,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconPinFilled",
     label: "Pin Filled",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-pin-filled").then((m) => m.IconPinFilled),
+    loader: () => import("./actions-ui/icon-pin-filled").then((m) => m.IconPinFilled),
   },
   {
     name: "IconPin",
@@ -401,15 +351,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconRestore",
     label: "Restore",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-restore").then((m) => m.IconRestore),
+    loader: () => import("./actions-ui/icon-restore").then((m) => m.IconRestore),
   },
   {
     name: "IconSearchOff",
     label: "Search Off",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-search-off").then((m) => m.IconSearchOff),
+    loader: () => import("./actions-ui/icon-search-off").then((m) => m.IconSearchOff),
   },
   {
     name: "IconSearch",
@@ -421,8 +369,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconSelector",
     label: "Selector",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-selector").then((m) => m.IconSelector),
+    loader: () => import("./actions-ui/icon-selector").then((m) => m.IconSelector),
   },
   {
     name: "IconSend",
@@ -434,8 +381,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconSettings",
     label: "Settings",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-settings").then((m) => m.IconSettings),
+    loader: () => import("./actions-ui/icon-settings").then((m) => m.IconSettings),
   },
   {
     name: "IconShare",
@@ -447,15 +393,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconShieldCode",
     label: "Shield Code",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-shield-code").then((m) => m.IconShieldCode),
+    loader: () => import("./actions-ui/icon-shield-code").then((m) => m.IconShieldCode),
   },
   {
     name: "IconShieldX",
     label: "Shield X",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-shield-x").then((m) => m.IconShieldX),
+    loader: () => import("./actions-ui/icon-shield-x").then((m) => m.IconShieldX),
   },
   {
     name: "IconShield",
@@ -467,26 +411,19 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconSortAscending",
     label: "Sort Ascending",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-sort-ascending").then(
-        (m) => m.IconSortAscending,
-      ),
+    loader: () => import("./actions-ui/icon-sort-ascending").then((m) => m.IconSortAscending),
   },
   {
     name: "IconSortDescending",
     label: "Sort Descending",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-sort-descending").then(
-        (m) => m.IconSortDescending,
-      ),
+    loader: () => import("./actions-ui/icon-sort-descending").then((m) => m.IconSortDescending),
   },
   {
     name: "IconStarFilled",
     label: "Star Filled",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-star-filled").then((m) => m.IconStarFilled),
+    loader: () => import("./actions-ui/icon-star-filled").then((m) => m.IconStarFilled),
   },
   {
     name: "IconTag",
@@ -516,8 +453,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconUsersGroup",
     label: "Users Group",
     category: "actions-ui",
-    loader: () =>
-      import("./actions-ui/icon-users-group").then((m) => m.IconUsersGroup),
+    loader: () => import("./actions-ui/icon-users-group").then((m) => m.IconUsersGroup),
   },
   {
     name: "IconWand",
@@ -535,28 +471,19 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconAlertCircle",
     label: "Alert Circle",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-alert-circle").then(
-        (m) => m.IconAlertCircle,
-      ),
+    loader: () => import("./alerts-status/icon-alert-circle").then((m) => m.IconAlertCircle),
   },
   {
     name: "IconAlertOctagon",
     label: "Alert Octagon",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-alert-octagon").then(
-        (m) => m.IconAlertOctagon,
-      ),
+    loader: () => import("./alerts-status/icon-alert-octagon").then((m) => m.IconAlertOctagon),
   },
   {
     name: "IconAlertTriangle",
     label: "Alert Triangle",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-alert-triangle").then(
-        (m) => m.IconAlertTriangle,
-      ),
+    loader: () => import("./alerts-status/icon-alert-triangle").then((m) => m.IconAlertTriangle),
   },
   {
     name: "IconBadge",
@@ -580,10 +507,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconCircleCheck",
     label: "Circle Check",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-circle-check").then(
-        (m) => m.IconCircleCheck,
-      ),
+    loader: () => import("./alerts-status/icon-circle-check").then((m) => m.IconCircleCheck),
   },
   {
     name: "IconFlame",
@@ -607,52 +531,43 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconInfoCircle",
     label: "Info Circle",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-info-circle").then((m) => m.IconInfoCircle),
+    loader: () => import("./alerts-status/icon-info-circle").then((m) => m.IconInfoCircle),
   },
   {
     name: "IconLoader2",
     label: "Loader2",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-loader-2").then((m) => m.IconLoader2),
+    loader: () => import("./alerts-status/icon-loader-2").then((m) => m.IconLoader2),
   },
   {
     name: "IconLoader",
     label: "Loader",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-loader").then((m) => m.IconLoader),
+    loader: () => import("./alerts-status/icon-loader").then((m) => m.IconLoader),
   },
   {
     name: "IconShieldCheck",
     label: "Shield Check",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-shield-check").then(
-        (m) => m.IconShieldCheck,
-      ),
+    loader: () => import("./alerts-status/icon-shield-check").then((m) => m.IconShieldCheck),
   },
   {
     name: "IconShieldLock",
     label: "Shield Lock",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-shield-lock").then((m) => m.IconShieldLock),
+    loader: () => import("./alerts-status/icon-shield-lock").then((m) => m.IconShieldLock),
   },
   {
     name: "IconSparkles",
     label: "Sparkles",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-sparkles").then((m) => m.IconSparkles),
+    loader: () => import("./alerts-status/icon-sparkles").then((m) => m.IconSparkles),
   },
   {
     name: "IconStarOff",
     label: "Star Off",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-star-off").then((m) => m.IconStarOff),
+    loader: () => import("./alerts-status/icon-star-off").then((m) => m.IconStarOff),
   },
   {
     name: "IconStar",
@@ -664,316 +579,235 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconTrophy",
     label: "Trophy",
     category: "alerts-status",
-    loader: () =>
-      import("./alerts-status/icon-trophy").then((m) => m.IconTrophy),
+    loader: () => import("./alerts-status/icon-trophy").then((m) => m.IconTrophy),
   },
   {
     name: "IconArrowBackUp",
     label: "Arrow Back Up",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-arrow-back-up").then(
-        (m) => m.IconArrowBackUp,
-      ),
+    loader: () => import("./arrows-navigation/icon-arrow-back-up").then((m) => m.IconArrowBackUp),
   },
   {
     name: "IconArrowDown",
     label: "Arrow Down",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-arrow-down").then(
-        (m) => m.IconArrowDown,
-      ),
+    loader: () => import("./arrows-navigation/icon-arrow-down").then((m) => m.IconArrowDown),
   },
   {
     name: "IconArrowForwardUp",
     label: "Arrow Forward Up",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-arrow-forward-up").then(
-        (m) => m.IconArrowForwardUp,
-      ),
+    loader: () => import("./arrows-navigation/icon-arrow-forward-up").then((m) => m.IconArrowForwardUp),
   },
   {
     name: "IconArrowLeft",
     label: "Arrow Left",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-arrow-left").then(
-        (m) => m.IconArrowLeft,
-      ),
+    loader: () => import("./arrows-navigation/icon-arrow-left").then((m) => m.IconArrowLeft),
   },
   {
     name: "IconArrowRight",
     label: "Arrow Right",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-arrow-right").then(
-        (m) => m.IconArrowRight,
-      ),
+    loader: () => import("./arrows-navigation/icon-arrow-right").then((m) => m.IconArrowRight),
   },
   {
     name: "IconArrowUp",
     label: "Arrow Up",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-arrow-up").then((m) => m.IconArrowUp),
+    loader: () => import("./arrows-navigation/icon-arrow-up").then((m) => m.IconArrowUp),
   },
   {
     name: "IconArrowsExchange",
     label: "Arrows Exchange",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-arrows-exchange").then(
-        (m) => m.IconArrowsExchange,
-      ),
+    loader: () => import("./arrows-navigation/icon-arrows-exchange").then((m) => m.IconArrowsExchange),
   },
   {
     name: "IconArrowsHorizontal",
     label: "Arrows Horizontal",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-arrows-horizontal").then(
-        (m) => m.IconArrowsHorizontal,
-      ),
+    loader: () => import("./arrows-navigation/icon-arrows-horizontal").then((m) => m.IconArrowsHorizontal),
   },
   {
     name: "IconArrowsMaximize",
     label: "Arrows Maximize",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-arrows-maximize").then(
-        (m) => m.IconArrowsMaximize,
-      ),
+    loader: () => import("./arrows-navigation/icon-arrows-maximize").then((m) => m.IconArrowsMaximize),
   },
   {
     name: "IconChevronDown",
     label: "Chevron Down",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-chevron-down").then(
-        (m) => m.IconChevronDown,
-      ),
+    loader: () => import("./arrows-navigation/icon-chevron-down").then((m) => m.IconChevronDown),
   },
   {
     name: "IconChevronLeft",
     label: "Chevron Left",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-chevron-left").then(
-        (m) => m.IconChevronLeft,
-      ),
+    loader: () => import("./arrows-navigation/icon-chevron-left").then((m) => m.IconChevronLeft),
   },
   {
     name: "IconChevronRight",
     label: "Chevron Right",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-chevron-right").then(
-        (m) => m.IconChevronRight,
-      ),
+    loader: () => import("./arrows-navigation/icon-chevron-right").then((m) => m.IconChevronRight),
   },
   {
     name: "IconChevronUp",
     label: "Chevron Up",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-chevron-up").then(
-        (m) => m.IconChevronUp,
-      ),
+    loader: () => import("./arrows-navigation/icon-chevron-up").then((m) => m.IconChevronUp),
   },
   {
     name: "IconChevronsDown",
     label: "Chevrons Down",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-chevrons-down").then(
-        (m) => m.IconChevronsDown,
-      ),
+    loader: () => import("./arrows-navigation/icon-chevrons-down").then((m) => m.IconChevronsDown),
   },
   {
     name: "IconCompass",
     label: "Compass",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-compass").then((m) => m.IconCompass),
+    loader: () => import("./arrows-navigation/icon-compass").then((m) => m.IconCompass),
   },
   {
     name: "IconCornerDownLeft",
     label: "Corner Down Left",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-corner-down-left").then(
-        (m) => m.IconCornerDownLeft,
-      ),
+    loader: () => import("./arrows-navigation/icon-corner-down-left").then((m) => m.IconCornerDownLeft),
   },
   {
     name: "IconCornerLeftUp",
     label: "Corner Left Up",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-corner-left-up").then(
-        (m) => m.IconCornerLeftUp,
-      ),
+    loader: () => import("./arrows-navigation/icon-corner-left-up").then((m) => m.IconCornerLeftUp),
   },
   {
     name: "IconExternalLink",
     label: "External Link",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-external-link").then(
-        (m) => m.IconExternalLink,
-      ),
+    loader: () => import("./arrows-navigation/icon-external-link").then((m) => m.IconExternalLink),
   },
   {
     name: "IconFlipHorizontal",
     label: "Flip Horizontal",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-flip-horizontal").then(
-        (m) => m.IconFlipHorizontal,
-      ),
+    loader: () => import("./arrows-navigation/icon-flip-horizontal").then((m) => m.IconFlipHorizontal),
   },
   {
     name: "IconFlipVertical",
     label: "Flip Vertical",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-flip-vertical").then(
-        (m) => m.IconFlipVertical,
-      ),
+    loader: () => import("./arrows-navigation/icon-flip-vertical").then((m) => m.IconFlipVertical),
   },
   {
     name: "IconHome",
     label: "Home",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-home").then((m) => m.IconHome),
+    loader: () => import("./arrows-navigation/icon-home").then((m) => m.IconHome),
   },
   {
     name: "IconLogin",
     label: "Login",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-login").then((m) => m.IconLogin),
+    loader: () => import("./arrows-navigation/icon-login").then((m) => m.IconLogin),
   },
   {
     name: "IconLogout",
     label: "Logout",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-logout").then((m) => m.IconLogout),
+    loader: () => import("./arrows-navigation/icon-logout").then((m) => m.IconLogout),
   },
   {
     name: "IconMapPin",
     label: "Map Pin",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-map-pin").then((m) => m.IconMapPin),
+    loader: () => import("./arrows-navigation/icon-map-pin").then((m) => m.IconMapPin),
   },
   {
     name: "IconRefresh",
     label: "Refresh",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-refresh").then((m) => m.IconRefresh),
+    loader: () => import("./arrows-navigation/icon-refresh").then((m) => m.IconRefresh),
   },
   {
     name: "IconRotate2",
     label: "Rotate2",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-rotate-2").then((m) => m.IconRotate2),
+    loader: () => import("./arrows-navigation/icon-rotate-2").then((m) => m.IconRotate2),
   },
   {
     name: "IconRotateClockwise",
     label: "Rotate Clockwise",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-rotate-clockwise").then(
-        (m) => m.IconRotateClockwise,
-      ),
+    loader: () => import("./arrows-navigation/icon-rotate-clockwise").then((m) => m.IconRotateClockwise),
   },
   {
     name: "IconRotate",
     label: "Rotate",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-rotate").then((m) => m.IconRotate),
+    loader: () => import("./arrows-navigation/icon-rotate").then((m) => m.IconRotate),
   },
   {
     name: "IconRoute",
     label: "Route",
     category: "arrows-navigation",
-    loader: () =>
-      import("./arrows-navigation/icon-route").then((m) => m.IconRoute),
+    loader: () => import("./arrows-navigation/icon-route").then((m) => m.IconRoute),
   },
   {
     name: "IconBrandDiscord",
     label: "Brand Discord",
     category: "brands",
-    loader: () =>
-      import("./brands/icon-brand-discord").then((m) => m.IconBrandDiscord),
+    loader: () => import("./brands/icon-brand-discord").then((m) => m.IconBrandDiscord),
   },
   {
     name: "IconBrandFacebook",
     label: "Brand Facebook",
     category: "brands",
-    loader: () =>
-      import("./brands/icon-brand-facebook").then((m) => m.IconBrandFacebook),
+    loader: () => import("./brands/icon-brand-facebook").then((m) => m.IconBrandFacebook),
   },
   {
     name: "IconBrandGithub",
     label: "Brand Github",
     category: "brands",
-    loader: () =>
-      import("./brands/icon-brand-github").then((m) => m.IconBrandGithub),
+    loader: () => import("./brands/icon-brand-github").then((m) => m.IconBrandGithub),
   },
   {
     name: "IconBrandGoogle",
     label: "Brand Google",
     category: "brands",
-    loader: () =>
-      import("./brands/icon-brand-google").then((m) => m.IconBrandGoogle),
+    loader: () => import("./brands/icon-brand-google").then((m) => m.IconBrandGoogle),
   },
   {
     name: "IconBrandJavascript",
     label: "Brand Javascript",
     category: "brands",
-    loader: () =>
-      import("./brands/icon-brand-javascript").then(
-        (m) => m.IconBrandJavascript,
-      ),
+    loader: () => import("./brands/icon-brand-javascript").then((m) => m.IconBrandJavascript),
   },
   {
     name: "IconBrandPython",
     label: "Brand Python",
     category: "brands",
-    loader: () =>
-      import("./brands/icon-brand-python").then((m) => m.IconBrandPython),
+    loader: () => import("./brands/icon-brand-python").then((m) => m.IconBrandPython),
   },
   {
     name: "IconBrandSlack",
     label: "Brand Slack",
     category: "brands",
-    loader: () =>
-      import("./brands/icon-brand-slack").then((m) => m.IconBrandSlack),
+    loader: () => import("./brands/icon-brand-slack").then((m) => m.IconBrandSlack),
   },
   {
     name: "IconBrandTelegram",
     label: "Brand Telegram",
     category: "brands",
-    loader: () =>
-      import("./brands/icon-brand-telegram").then((m) => m.IconBrandTelegram),
+    loader: () => import("./brands/icon-brand-telegram").then((m) => m.IconBrandTelegram),
   },
   {
     name: "IconBrandTypescript",
     label: "Brand Typescript",
     category: "brands",
-    loader: () =>
-      import("./brands/icon-brand-typescript").then(
-        (m) => m.IconBrandTypescript,
-      ),
+    loader: () => import("./brands/icon-brand-typescript").then((m) => m.IconBrandTypescript),
   },
   {
     name: "IconBrandX",
@@ -985,22 +819,19 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconAlignCenter",
     label: "Align Center",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-align-center").then((m) => m.IconAlignCenter),
+    loader: () => import("./editor-text/icon-align-center").then((m) => m.IconAlignCenter),
   },
   {
     name: "IconAlignLeft",
     label: "Align Left",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-align-left").then((m) => m.IconAlignLeft),
+    loader: () => import("./editor-text/icon-align-left").then((m) => m.IconAlignLeft),
   },
   {
     name: "IconAlignRight",
     label: "Align Right",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-align-right").then((m) => m.IconAlignRight),
+    loader: () => import("./editor-text/icon-align-right").then((m) => m.IconAlignRight),
   },
   {
     name: "IconBold",
@@ -1012,15 +843,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconCheckbox",
     label: "Checkbox",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-checkbox").then((m) => m.IconCheckbox),
+    loader: () => import("./editor-text/icon-checkbox").then((m) => m.IconCheckbox),
   },
   {
     name: "IconCursorText",
     label: "Cursor Text",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-cursor-text").then((m) => m.IconCursorText),
+    loader: () => import("./editor-text/icon-cursor-text").then((m) => m.IconCursorText),
   },
   {
     name: "IconForms",
@@ -1032,15 +861,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconHeading",
     label: "Heading",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-heading").then((m) => m.IconHeading),
+    loader: () => import("./editor-text/icon-heading").then((m) => m.IconHeading),
   },
   {
     name: "IconInputSearch",
     label: "Input Search",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-input-search").then((m) => m.IconInputSearch),
+    loader: () => import("./editor-text/icon-input-search").then((m) => m.IconInputSearch),
   },
   {
     name: "IconItalic",
@@ -1052,15 +879,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconListDetails",
     label: "List Details",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-list-details").then((m) => m.IconListDetails),
+    loader: () => import("./editor-text/icon-list-details").then((m) => m.IconListDetails),
   },
   {
     name: "IconListNumbers",
     label: "List Numbers",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-list-numbers").then((m) => m.IconListNumbers),
+    loader: () => import("./editor-text/icon-list-numbers").then((m) => m.IconListNumbers),
   },
   {
     name: "IconList",
@@ -1078,70 +903,55 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconScissors",
     label: "Scissors",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-scissors").then((m) => m.IconScissors),
+    loader: () => import("./editor-text/icon-scissors").then((m) => m.IconScissors),
   },
   {
     name: "IconSquareCheck",
     label: "Square Check",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-square-check").then((m) => m.IconSquareCheck),
+    loader: () => import("./editor-text/icon-square-check").then((m) => m.IconSquareCheck),
   },
   {
     name: "IconStrikethrough",
     label: "Strikethrough",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-strikethrough").then(
-        (m) => m.IconStrikethrough,
-      ),
+    loader: () => import("./editor-text/icon-strikethrough").then((m) => m.IconStrikethrough),
   },
   {
     name: "IconTextDirectionLtr",
     label: "Text Direction Ltr",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-text-direction-ltr").then(
-        (m) => m.IconTextDirectionLtr,
-      ),
+    loader: () => import("./editor-text/icon-text-direction-ltr").then((m) => m.IconTextDirectionLtr),
   },
   {
     name: "IconTextDirectionRtl",
     label: "Text Direction Rtl",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-text-direction-rtl").then(
-        (m) => m.IconTextDirectionRtl,
-      ),
+    loader: () => import("./editor-text/icon-text-direction-rtl").then((m) => m.IconTextDirectionRtl),
   },
   {
     name: "IconTextSize",
     label: "Text Size",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-text-size").then((m) => m.IconTextSize),
+    loader: () => import("./editor-text/icon-text-size").then((m) => m.IconTextSize),
   },
   {
     name: "IconTypography",
     label: "Typography",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-typography").then((m) => m.IconTypography),
+    loader: () => import("./editor-text/icon-typography").then((m) => m.IconTypography),
   },
   {
     name: "IconUnderline",
     label: "Underline",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-underline").then((m) => m.IconUnderline),
+    loader: () => import("./editor-text/icon-underline").then((m) => m.IconUnderline),
   },
   {
     name: "IconWriting",
     label: "Writing",
     category: "editor-text",
-    loader: () =>
-      import("./editor-text/icon-writing").then((m) => m.IconWriting),
+    loader: () => import("./editor-text/icon-writing").then((m) => m.IconWriting),
   },
   {
     name: "IconBook",
@@ -1183,45 +993,37 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconDatabase",
     label: "Database",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-database").then((m) => m.IconDatabase),
+    loader: () => import("./files-code/icon-database").then((m) => m.IconDatabase),
   },
   {
     name: "IconFileCode",
     label: "File Code",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-file-code").then((m) => m.IconFileCode),
+    loader: () => import("./files-code/icon-file-code").then((m) => m.IconFileCode),
   },
   {
     name: "IconFileDescription",
     label: "File Description",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-file-description").then(
-        (m) => m.IconFileDescription,
-      ),
+    loader: () => import("./files-code/icon-file-description").then((m) => m.IconFileDescription),
   },
   {
     name: "IconFileExport",
     label: "File Export",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-file-export").then((m) => m.IconFileExport),
+    loader: () => import("./files-code/icon-file-export").then((m) => m.IconFileExport),
   },
   {
     name: "IconFileImport",
     label: "File Import",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-file-import").then((m) => m.IconFileImport),
+    loader: () => import("./files-code/icon-file-import").then((m) => m.IconFileImport),
   },
   {
     name: "IconFileText",
     label: "File Text",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-file-text").then((m) => m.IconFileText),
+    loader: () => import("./files-code/icon-file-text").then((m) => m.IconFileText),
   },
   {
     name: "IconFile",
@@ -1233,8 +1035,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconFolderHeart",
     label: "Folder Heart",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-folder-heart").then((m) => m.IconFolderHeart),
+    loader: () => import("./files-code/icon-folder-heart").then((m) => m.IconFolderHeart),
   },
   {
     name: "IconFolder",
@@ -1246,36 +1047,31 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconFolders",
     label: "Folders",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-folders").then((m) => m.IconFolders),
+    loader: () => import("./files-code/icon-folders").then((m) => m.IconFolders),
   },
   {
     name: "IconFunction",
     label: "Function",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-function").then((m) => m.IconFunction),
+    loader: () => import("./files-code/icon-function").then((m) => m.IconFunction),
   },
   {
     name: "IconGitBranch",
     label: "Git Branch",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-git-branch").then((m) => m.IconGitBranch),
+    loader: () => import("./files-code/icon-git-branch").then((m) => m.IconGitBranch),
   },
   {
     name: "IconLayersLinked",
     label: "Layers Linked",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-layers-linked").then((m) => m.IconLayersLinked),
+    loader: () => import("./files-code/icon-layers-linked").then((m) => m.IconLayersLinked),
   },
   {
     name: "IconLibrary",
     label: "Library",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-library").then((m) => m.IconLibrary),
+    loader: () => import("./files-code/icon-library").then((m) => m.IconLibrary),
   },
   {
     name: "IconLink",
@@ -1287,8 +1083,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconNetwork",
     label: "Network",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-network").then((m) => m.IconNetwork),
+    loader: () => import("./files-code/icon-network").then((m) => m.IconNetwork),
   },
   {
     name: "IconNote",
@@ -1306,10 +1101,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconPlugConnected",
     label: "Plug Connected",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-plug-connected").then(
-        (m) => m.IconPlugConnected,
-      ),
+    loader: () => import("./files-code/icon-plug-connected").then((m) => m.IconPlugConnected),
   },
   {
     name: "IconSchool",
@@ -1327,22 +1119,19 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconTemplate",
     label: "Template",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-template").then((m) => m.IconTemplate),
+    loader: () => import("./files-code/icon-template").then((m) => m.IconTemplate),
   },
   {
     name: "IconTerminal2",
     label: "Terminal2",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-terminal-2").then((m) => m.IconTerminal2),
+    loader: () => import("./files-code/icon-terminal-2").then((m) => m.IconTerminal2),
   },
   {
     name: "IconTerminal",
     label: "Terminal",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-terminal").then((m) => m.IconTerminal),
+    loader: () => import("./files-code/icon-terminal").then((m) => m.IconTerminal),
   },
   {
     name: "IconUnlink",
@@ -1354,15 +1143,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconVariable",
     label: "Variable",
     category: "files-code",
-    loader: () =>
-      import("./files-code/icon-variable").then((m) => m.IconVariable),
+    loader: () => import("./files-code/icon-variable").then((m) => m.IconVariable),
   },
   {
     name: "IconAppWindow",
     label: "App Window",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-app-window").then((m) => m.IconAppWindow),
+    loader: () => import("./layout-panels/icon-app-window").then((m) => m.IconAppWindow),
   },
   {
     name: "IconApps",
@@ -1374,15 +1161,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconBorderAll",
     label: "Border All",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-border-all").then((m) => m.IconBorderAll),
+    loader: () => import("./layout-panels/icon-border-all").then((m) => m.IconBorderAll),
   },
   {
     name: "IconBoxPadding",
     label: "Box Padding",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-box-padding").then((m) => m.IconBoxPadding),
+    loader: () => import("./layout-panels/icon-box-padding").then((m) => m.IconBoxPadding),
   },
   {
     name: "IconBox",
@@ -1394,122 +1179,91 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconCarouselHorizontal",
     label: "Carousel Horizontal",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-carousel-horizontal").then(
-        (m) => m.IconCarouselHorizontal,
-      ),
+    loader: () => import("./layout-panels/icon-carousel-horizontal").then((m) => m.IconCarouselHorizontal),
   },
   {
     name: "IconCategory",
     label: "Category",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-category").then((m) => m.IconCategory),
+    loader: () => import("./layout-panels/icon-category").then((m) => m.IconCategory),
   },
   {
     name: "IconCircleFilled",
     label: "Circle Filled",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-circle-filled").then(
-        (m) => m.IconCircleFilled,
-      ),
+    loader: () => import("./layout-panels/icon-circle-filled").then((m) => m.IconCircleFilled),
   },
   {
     name: "IconCircle",
     label: "Circle",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-circle").then((m) => m.IconCircle),
+    loader: () => import("./layout-panels/icon-circle").then((m) => m.IconCircle),
   },
   {
     name: "IconColumns",
     label: "Columns",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-columns").then((m) => m.IconColumns),
+    loader: () => import("./layout-panels/icon-columns").then((m) => m.IconColumns),
   },
   {
     name: "IconLayoutBottombar",
     label: "Layout Bottombar",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-layout-bottombar").then(
-        (m) => m.IconLayoutBottombar,
-      ),
+    loader: () => import("./layout-panels/icon-layout-bottombar").then((m) => m.IconLayoutBottombar),
   },
   {
     name: "IconLayoutColumns",
     label: "Layout Columns",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-layout-columns").then(
-        (m) => m.IconLayoutColumns,
-      ),
+    loader: () => import("./layout-panels/icon-layout-columns").then((m) => m.IconLayoutColumns),
   },
   {
     name: "IconLayoutDashboard",
     label: "Layout Dashboard",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-layout-dashboard").then(
-        (m) => m.IconLayoutDashboard,
-      ),
+    loader: () => import("./layout-panels/icon-layout-dashboard").then((m) => m.IconLayoutDashboard),
   },
   {
     name: "IconLayoutGrid",
     label: "Layout Grid",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-layout-grid").then((m) => m.IconLayoutGrid),
+    loader: () => import("./layout-panels/icon-layout-grid").then((m) => m.IconLayoutGrid),
   },
   {
     name: "IconLayoutList",
     label: "Layout List",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-layout-list").then((m) => m.IconLayoutList),
+    loader: () => import("./layout-panels/icon-layout-list").then((m) => m.IconLayoutList),
   },
   {
     name: "IconLayoutNavbar",
     label: "Layout Navbar",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-layout-navbar").then(
-        (m) => m.IconLayoutNavbar,
-      ),
+    loader: () => import("./layout-panels/icon-layout-navbar").then((m) => m.IconLayoutNavbar),
   },
   {
     name: "IconLayoutSidebarRight",
     label: "Layout Sidebar Right",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-layout-sidebar-right").then(
-        (m) => m.IconLayoutSidebarRight,
-      ),
+    loader: () => import("./layout-panels/icon-layout-sidebar-right").then((m) => m.IconLayoutSidebarRight),
   },
   {
     name: "IconLayoutSidebar",
     label: "Layout Sidebar",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-layout-sidebar").then(
-        (m) => m.IconLayoutSidebar,
-      ),
+    loader: () => import("./layout-panels/icon-layout-sidebar").then((m) => m.IconLayoutSidebar),
   },
   {
     name: "IconMaximize",
     label: "Maximize",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-maximize").then((m) => m.IconMaximize),
+    loader: () => import("./layout-panels/icon-maximize").then((m) => m.IconMaximize),
   },
   {
     name: "IconMinimize",
     label: "Minimize",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-minimize").then((m) => m.IconMinimize),
+    loader: () => import("./layout-panels/icon-minimize").then((m) => m.IconMinimize),
   },
   {
     name: "IconPoint",
@@ -1521,70 +1275,55 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconProgress",
     label: "Progress",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-progress").then((m) => m.IconProgress),
+    loader: () => import("./layout-panels/icon-progress").then((m) => m.IconProgress),
   },
   {
     name: "IconRectangle",
     label: "Rectangle",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-rectangle").then((m) => m.IconRectangle),
+    loader: () => import("./layout-panels/icon-rectangle").then((m) => m.IconRectangle),
   },
   {
     name: "IconRowInsertBottom",
     label: "Row Insert Bottom",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-row-insert-bottom").then(
-        (m) => m.IconRowInsertBottom,
-      ),
+    loader: () => import("./layout-panels/icon-row-insert-bottom").then((m) => m.IconRowInsertBottom),
   },
   {
     name: "IconRowInsertTop",
     label: "Row Insert Top",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-row-insert-top").then(
-        (m) => m.IconRowInsertTop,
-      ),
+    loader: () => import("./layout-panels/icon-row-insert-top").then((m) => m.IconRowInsertTop),
   },
   {
     name: "IconSquare",
     label: "Square",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-square").then((m) => m.IconSquare),
+    loader: () => import("./layout-panels/icon-square").then((m) => m.IconSquare),
   },
   {
     name: "IconStack2",
     label: "Stack2",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-stack-2").then((m) => m.IconStack2),
+    loader: () => import("./layout-panels/icon-stack-2").then((m) => m.IconStack2),
   },
   {
     name: "IconToggleLeft",
     label: "Toggle Left",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-toggle-left").then((m) => m.IconToggleLeft),
+    loader: () => import("./layout-panels/icon-toggle-left").then((m) => m.IconToggleLeft),
   },
   {
     name: "IconToggleRight",
     label: "Toggle Right",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-toggle-right").then(
-        (m) => m.IconToggleRight,
-      ),
+    loader: () => import("./layout-panels/icon-toggle-right").then((m) => m.IconToggleRight),
   },
   {
     name: "IconTooltip",
     label: "Tooltip",
     category: "layout-panels",
-    loader: () =>
-      import("./layout-panels/icon-tooltip").then((m) => m.IconTooltip),
+    loader: () => import("./layout-panels/icon-tooltip").then((m) => m.IconTooltip),
   },
   {
     name: "IconAtom",
@@ -1596,120 +1335,91 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconBook2",
     label: "Book2",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-book-2").then((m) => m.IconBook2),
+    loader: () => import("./media-devices/icon-book-2").then((m) => m.IconBook2),
   },
   {
     name: "IconBrandSpeedtest",
     label: "Brand Speedtest",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-brand-speedtest").then(
-        (m) => m.IconBrandSpeedtest,
-      ),
+    loader: () => import("./media-devices/icon-brand-speedtest").then((m) => m.IconBrandSpeedtest),
   },
   {
     name: "IconBrandSteam",
     label: "Brand Steam",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-brand-steam").then((m) => m.IconBrandSteam),
+    loader: () => import("./media-devices/icon-brand-steam").then((m) => m.IconBrandSteam),
   },
   {
     name: "IconBrandYoutube",
     label: "Brand Youtube",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-brand-youtube").then(
-        (m) => m.IconBrandYoutube,
-      ),
+    loader: () => import("./media-devices/icon-brand-youtube").then((m) => m.IconBrandYoutube),
   },
   {
     name: "IconBroadcast",
     label: "Broadcast",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-broadcast").then((m) => m.IconBroadcast),
+    loader: () => import("./media-devices/icon-broadcast").then((m) => m.IconBroadcast),
   },
   {
     name: "IconBrowser",
     label: "Browser",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-browser").then((m) => m.IconBrowser),
+    loader: () => import("./media-devices/icon-browser").then((m) => m.IconBrowser),
   },
   {
     name: "IconCalendarEvent",
     label: "Calendar Event",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-calendar-event").then(
-        (m) => m.IconCalendarEvent,
-      ),
+    loader: () => import("./media-devices/icon-calendar-event").then((m) => m.IconCalendarEvent),
   },
   {
     name: "IconCalendarOff",
     label: "Calendar Off",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-calendar-off").then(
-        (m) => m.IconCalendarOff,
-      ),
+    loader: () => import("./media-devices/icon-calendar-off").then((m) => m.IconCalendarOff),
   },
   {
     name: "IconCalendarTime",
     label: "Calendar Time",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-calendar-time").then(
-        (m) => m.IconCalendarTime,
-      ),
+    loader: () => import("./media-devices/icon-calendar-time").then((m) => m.IconCalendarTime),
   },
   {
     name: "IconCalendar",
     label: "Calendar",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-calendar").then((m) => m.IconCalendar),
+    loader: () => import("./media-devices/icon-calendar").then((m) => m.IconCalendar),
   },
   {
     name: "IconCamera",
     label: "Camera",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-camera").then((m) => m.IconCamera),
+    loader: () => import("./media-devices/icon-camera").then((m) => m.IconCamera),
   },
   {
     name: "IconChartBarOff",
     label: "Chart Bar Off",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-chart-bar-off").then(
-        (m) => m.IconChartBarOff,
-      ),
+    loader: () => import("./media-devices/icon-chart-bar-off").then((m) => m.IconChartBarOff),
   },
   {
     name: "IconChartDots",
     label: "Chart Dots",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-chart-dots").then((m) => m.IconChartDots),
+    loader: () => import("./media-devices/icon-chart-dots").then((m) => m.IconChartDots),
   },
   {
     name: "IconClipboardText",
     label: "Clipboard Text",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-clipboard-text").then(
-        (m) => m.IconClipboardText,
-      ),
+    loader: () => import("./media-devices/icon-clipboard-text").then((m) => m.IconClipboardText),
   },
   {
     name: "IconClockHour4",
     label: "Clock Hour4",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-clock-hour-4").then((m) => m.IconClockHour4),
+    loader: () => import("./media-devices/icon-clock-hour-4").then((m) => m.IconClockHour4),
   },
   {
     name: "IconClock",
@@ -1721,105 +1431,73 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconCloudDownload",
     label: "Cloud Download",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-cloud-download").then(
-        (m) => m.IconCloudDownload,
-      ),
+    loader: () => import("./media-devices/icon-cloud-download").then((m) => m.IconCloudDownload),
   },
   {
     name: "IconColorPicker",
     label: "Color Picker",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-color-picker").then(
-        (m) => m.IconColorPicker,
-      ),
+    loader: () => import("./media-devices/icon-color-picker").then((m) => m.IconColorPicker),
   },
   {
     name: "IconColorSwatch",
     label: "Color Swatch",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-color-swatch").then(
-        (m) => m.IconColorSwatch,
-      ),
+    loader: () => import("./media-devices/icon-color-swatch").then((m) => m.IconColorSwatch),
   },
   {
     name: "IconDeviceDesktop",
     label: "Device Desktop",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-device-desktop").then(
-        (m) => m.IconDeviceDesktop,
-      ),
+    loader: () => import("./media-devices/icon-device-desktop").then((m) => m.IconDeviceDesktop),
   },
   {
     name: "IconDeviceFloppy",
     label: "Device Floppy",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-device-floppy").then(
-        (m) => m.IconDeviceFloppy,
-      ),
+    loader: () => import("./media-devices/icon-device-floppy").then((m) => m.IconDeviceFloppy),
   },
   {
     name: "IconDeviceGamepad2",
     label: "Device Gamepad2",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-device-gamepad-2").then(
-        (m) => m.IconDeviceGamepad2,
-      ),
+    loader: () => import("./media-devices/icon-device-gamepad-2").then((m) => m.IconDeviceGamepad2),
   },
   {
     name: "IconDeviceGamepad",
     label: "Device Gamepad",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-device-gamepad").then(
-        (m) => m.IconDeviceGamepad,
-      ),
+    loader: () => import("./media-devices/icon-device-gamepad").then((m) => m.IconDeviceGamepad),
   },
   {
     name: "IconDeviceMobile",
     label: "Device Mobile",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-device-mobile").then(
-        (m) => m.IconDeviceMobile,
-      ),
+    loader: () => import("./media-devices/icon-device-mobile").then((m) => m.IconDeviceMobile),
   },
   {
     name: "IconDeviceTablet",
     label: "Device Tablet",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-device-tablet").then(
-        (m) => m.IconDeviceTablet,
-      ),
+    loader: () => import("./media-devices/icon-device-tablet").then((m) => m.IconDeviceTablet),
   },
   {
     name: "IconDeviceTvOld",
     label: "Device Tv Old",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-device-tv-old").then(
-        (m) => m.IconDeviceTvOld,
-      ),
+    loader: () => import("./media-devices/icon-device-tv-old").then((m) => m.IconDeviceTvOld),
   },
   {
     name: "IconDeviceTv",
     label: "Device Tv",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-device-tv").then((m) => m.IconDeviceTv),
+    loader: () => import("./media-devices/icon-device-tv").then((m) => m.IconDeviceTv),
   },
   {
     name: "IconDevices",
     label: "Devices",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-devices").then((m) => m.IconDevices),
+    loader: () => import("./media-devices/icon-devices").then((m) => m.IconDevices),
   },
   {
     name: "IconDisc",
@@ -1831,40 +1509,31 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconFileCheck",
     label: "File Check",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-file-check").then((m) => m.IconFileCheck),
+    loader: () => import("./media-devices/icon-file-check").then((m) => m.IconFileCheck),
   },
   {
     name: "IconFilePencil",
     label: "File Pencil",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-file-pencil").then((m) => m.IconFilePencil),
+    loader: () => import("./media-devices/icon-file-pencil").then((m) => m.IconFilePencil),
   },
   {
     name: "IconFileTypeCsv",
     label: "File Type Csv",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-file-type-csv").then(
-        (m) => m.IconFileTypeCsv,
-      ),
+    loader: () => import("./media-devices/icon-file-type-csv").then((m) => m.IconFileTypeCsv),
   },
   {
     name: "IconFileTypeXml",
     label: "File Type Xml",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-file-type-xml").then(
-        (m) => m.IconFileTypeXml,
-      ),
+    loader: () => import("./media-devices/icon-file-type-xml").then((m) => m.IconFileTypeXml),
   },
   {
     name: "IconFileZip",
     label: "File Zip",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-file-zip").then((m) => m.IconFileZip),
+    loader: () => import("./media-devices/icon-file-zip").then((m) => m.IconFileZip),
   },
   {
     name: "IconFiles",
@@ -1876,43 +1545,37 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconFolderDown",
     label: "Folder Down",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-folder-down").then((m) => m.IconFolderDown),
+    loader: () => import("./media-devices/icon-folder-down").then((m) => m.IconFolderDown),
   },
   {
     name: "IconFolderOpen",
     label: "Folder Open",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-folder-open").then((m) => m.IconFolderOpen),
+    loader: () => import("./media-devices/icon-folder-open").then((m) => m.IconFolderOpen),
   },
   {
     name: "IconFolderPlus",
     label: "Folder Plus",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-folder-plus").then((m) => m.IconFolderPlus),
+    loader: () => import("./media-devices/icon-folder-plus").then((m) => m.IconFolderPlus),
   },
   {
     name: "IconHeadphones",
     label: "Headphones",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-headphones").then((m) => m.IconHeadphones),
+    loader: () => import("./media-devices/icon-headphones").then((m) => m.IconHeadphones),
   },
   {
     name: "IconMicrophone",
     label: "Microphone",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-microphone").then((m) => m.IconMicrophone),
+    loader: () => import("./media-devices/icon-microphone").then((m) => m.IconMicrophone),
   },
   {
     name: "IconMoonStars",
     label: "Moon Stars",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-moon-stars").then((m) => m.IconMoonStars),
+    loader: () => import("./media-devices/icon-moon-stars").then((m) => m.IconMoonStars),
   },
   {
     name: "IconMoon",
@@ -1942,15 +1605,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconPalette",
     label: "Palette",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-palette").then((m) => m.IconPalette),
+    loader: () => import("./media-devices/icon-palette").then((m) => m.IconPalette),
   },
   {
     name: "IconPhotoOff",
     label: "Photo Off",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-photo-off").then((m) => m.IconPhotoOff),
+    loader: () => import("./media-devices/icon-photo-off").then((m) => m.IconPhotoOff),
   },
   {
     name: "IconPhoto",
@@ -1962,38 +1623,31 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconPlayerPause",
     label: "Player Pause",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-player-pause").then(
-        (m) => m.IconPlayerPause,
-      ),
+    loader: () => import("./media-devices/icon-player-pause").then((m) => m.IconPlayerPause),
   },
   {
     name: "IconPlayerPlay",
     label: "Player Play",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-player-play").then((m) => m.IconPlayerPlay),
+    loader: () => import("./media-devices/icon-player-play").then((m) => m.IconPlayerPlay),
   },
   {
     name: "IconPlayerStop",
     label: "Player Stop",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-player-stop").then((m) => m.IconPlayerStop),
+    loader: () => import("./media-devices/icon-player-stop").then((m) => m.IconPlayerStop),
   },
   {
     name: "IconPlaylist",
     label: "Playlist",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-playlist").then((m) => m.IconPlaylist),
+    loader: () => import("./media-devices/icon-playlist").then((m) => m.IconPlaylist),
   },
   {
     name: "IconRepeat",
     label: "Repeat",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-repeat").then((m) => m.IconRepeat),
+    loader: () => import("./media-devices/icon-repeat").then((m) => m.IconRepeat),
   },
   {
     name: "IconRss",
@@ -2011,15 +1665,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconTheater",
     label: "Theater",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-theater").then((m) => m.IconTheater),
+    loader: () => import("./media-devices/icon-theater").then((m) => m.IconTheater),
   },
   {
     name: "IconTrendingUp",
     label: "Trending Up",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-trending-up").then((m) => m.IconTrendingUp),
+    loader: () => import("./media-devices/icon-trending-up").then((m) => m.IconTrendingUp),
   },
   {
     name: "IconVideo",
@@ -2031,38 +1683,31 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconVolumeOff",
     label: "Volume Off",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-volume-off").then((m) => m.IconVolumeOff),
+    loader: () => import("./media-devices/icon-volume-off").then((m) => m.IconVolumeOff),
   },
   {
     name: "IconVolume",
     label: "Volume",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-volume").then((m) => m.IconVolume),
+    loader: () => import("./media-devices/icon-volume").then((m) => m.IconVolume),
   },
   {
     name: "IconWorldDownload",
     label: "World Download",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-world-download").then(
-        (m) => m.IconWorldDownload,
-      ),
+    loader: () => import("./media-devices/icon-world-download").then((m) => m.IconWorldDownload),
   },
   {
     name: "IconZoomIn",
     label: "Zoom In",
     category: "media-devices",
-    loader: () =>
-      import("./media-devices/icon-zoom-in").then((m) => m.IconZoomIn),
+    loader: () => import("./media-devices/icon-zoom-in").then((m) => m.IconZoomIn),
   },
   {
     name: "IconActivity",
     label: "Activity",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-activity").then((m) => m.IconActivity),
+    loader: () => import("./users-social/icon-activity").then((m) => m.IconActivity),
   },
   {
     name: "IconAward",
@@ -2074,8 +1719,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconBellRinging",
     label: "Bell Ringing",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-bell-ringing").then((m) => m.IconBellRinging),
+    loader: () => import("./users-social/icon-bell-ringing").then((m) => m.IconBellRinging),
   },
   {
     name: "IconBell",
@@ -2087,10 +1731,7 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconBuildingCommunity",
     label: "Building Community",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-building-community").then(
-        (m) => m.IconBuildingCommunity,
-      ),
+    loader: () => import("./users-social/icon-building-community").then((m) => m.IconBuildingCommunity),
   },
   {
     name: "IconCake",
@@ -2102,15 +1743,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconChartBar",
     label: "Chart Bar",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-chart-bar").then((m) => m.IconChartBar),
+    loader: () => import("./users-social/icon-chart-bar").then((m) => m.IconChartBar),
   },
   {
     name: "IconCreditCard",
     label: "Credit Card",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-credit-card").then((m) => m.IconCreditCard),
+    loader: () => import("./users-social/icon-credit-card").then((m) => m.IconCreditCard),
   },
   {
     name: "IconCrown",
@@ -2134,15 +1773,13 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconLanguage",
     label: "Language",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-language").then((m) => m.IconLanguage),
+    loader: () => import("./users-social/icon-language").then((m) => m.IconLanguage),
   },
   {
     name: "IconMailCheck",
     label: "Mail Check",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-mail-check").then((m) => m.IconMailCheck),
+    loader: () => import("./users-social/icon-mail-check").then((m) => m.IconMailCheck),
   },
   {
     name: "IconMail",
@@ -2154,22 +1791,19 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconMessageDots",
     label: "Message Dots",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-message-dots").then((m) => m.IconMessageDots),
+    loader: () => import("./users-social/icon-message-dots").then((m) => m.IconMessageDots),
   },
   {
     name: "IconPuzzle",
     label: "Puzzle",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-puzzle").then((m) => m.IconPuzzle),
+    loader: () => import("./users-social/icon-puzzle").then((m) => m.IconPuzzle),
   },
   {
     name: "IconRocket",
     label: "Rocket",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-rocket").then((m) => m.IconRocket),
+    loader: () => import("./users-social/icon-rocket").then((m) => m.IconRocket),
   },
   {
     name: "IconSeo",
@@ -2187,29 +1821,25 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     name: "IconUserCheck",
     label: "User Check",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-user-check").then((m) => m.IconUserCheck),
+    loader: () => import("./users-social/icon-user-check").then((m) => m.IconUserCheck),
   },
   {
     name: "IconUserCircle",
     label: "User Circle",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-user-circle").then((m) => m.IconUserCircle),
+    loader: () => import("./users-social/icon-user-circle").then((m) => m.IconUserCircle),
   },
   {
     name: "IconUserHeart",
     label: "User Heart",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-user-heart").then((m) => m.IconUserHeart),
+    loader: () => import("./users-social/icon-user-heart").then((m) => m.IconUserHeart),
   },
   {
     name: "IconUserPlus",
     label: "User Plus",
     category: "users-social",
-    loader: () =>
-      import("./users-social/icon-user-plus").then((m) => m.IconUserPlus),
+    loader: () => import("./users-social/icon-user-plus").then((m) => m.IconUserPlus),
   },
   {
     name: "IconUserX",
@@ -2235,86 +1865,77 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     category: "users-social",
     loader: () => import("./users-social/icon-world").then((m) => m.IconWorld),
   },
-];
+]
 
-export const ICON_REGISTRY_MAP: Record<string, IconRegistryEntry> =
-  ICON_REGISTRY.reduce(
-    (acc, entry) => {
-      acc[entry.name] = entry;
-      return acc;
-    },
-    {} as Record<string, IconRegistryEntry>,
-  );
+export const ICON_REGISTRY_MAP: Record<string, IconRegistryEntry> = ICON_REGISTRY.reduce(
+  (acc, entry) => {
+    acc[entry.name] = entry
+    return acc
+  },
+  {} as Record<string, IconRegistryEntry>
+)
 
-const iconCache = new Map<string, HephaestusIcon>();
-const inFlightCache = new Map<string, Promise<HephaestusIcon | null>>();
+const iconCache = new Map<string, HephaestusIcon>()
+const inFlightCache = new Map<string, Promise<HephaestusIcon | null>>()
 
 /**
  * Lazily loads a Hephaestus icon component by its registry name (e.g. `"IconBookmark"`).
  */
-export async function loadHephaestusIcon(
-  name: string,
-): Promise<HephaestusIcon | null> {
-  const cached = iconCache.get(name);
-  if (cached) return cached;
+export async function loadHephaestusIcon(name: string): Promise<HephaestusIcon | null> {
+  const cached = iconCache.get(name)
+  if (cached) return cached
 
-  const entry = ICON_REGISTRY_MAP[name];
-  if (!entry) return null;
+  const entry = ICON_REGISTRY_MAP[name]
+  if (!entry) return null
 
-  const existing = inFlightCache.get(name);
-  if (existing) return existing;
+  const existing = inFlightCache.get(name)
+  if (existing) return existing
 
   const promise = entry
     .loader()
     .then((Comp) => {
-      if (Comp) iconCache.set(name, Comp);
-      return Comp ?? null;
+      if (Comp) iconCache.set(name, Comp)
+      return Comp ?? null
     })
     .catch(() => null)
     .finally(() => {
-      inFlightCache.delete(name);
-    });
+      inFlightCache.delete(name)
+    })
 
-  inFlightCache.set(name, promise);
-  return promise;
+  inFlightCache.set(name, promise)
+  return promise
 }
 
 export interface LazyIconProps extends HephaestusIconProps {
   /** Icon name in {@link ICON_REGISTRY} (e.g. `"IconBookmark"`). */
-  name: string;
+  name: string
   /** Optional fallback node rendered while the icon module loads. */
-  fallback?: React.ReactNode;
+  fallback?: React.ReactNode
 }
 
 /**
  * Renders any Hephaestus icon by name, dynamically importing its module on demand.
  */
-export function LazyIcon({
-  name,
-  fallback = null,
-  ...props
-}: LazyIconProps): React.ReactNode {
-  const [IconComp, setIconComp] = React.useState<HephaestusIcon | null>(
-    () => iconCache.get(name) ?? null,
-  );
+export function LazyIcon({ name, fallback = null, ...props }: LazyIconProps): React.ReactNode {
+  const [IconComp, setIconComp] = React.useState<HephaestusIcon | null>(() => iconCache.get(name) ?? null)
 
   React.useEffect(() => {
-    const cached = iconCache.get(name);
+    const cached = iconCache.get(name)
     if (cached) {
-      setIconComp(() => cached);
-      return;
+      setIconComp(() => cached)
+      return
     }
-    let active = true;
+    let active = true
     void loadHephaestusIcon(name).then((loaded) => {
       if (active && loaded) {
-        setIconComp(() => loaded);
+        setIconComp(() => loaded)
       }
-    });
+    })
     return () => {
-      active = false;
-    };
-  }, [name]);
+      active = false
+    }
+  }, [name])
 
-  if (!IconComp) return fallback;
-  return <IconComp {...props} />;
+  if (!IconComp) return fallback
+  return <IconComp {...props} />
 }

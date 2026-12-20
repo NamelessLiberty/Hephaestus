@@ -1,45 +1,36 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import type { PriorityColor } from "../../types";
+import type { PriorityColor } from "../../types"
 
 /**
  * Viewport or container anchor positions supported by {@link AlertBus}.
  */
-export type AlertBusPosition =
-  | "top-left"
-  | "top-center"
-  | "top-right"
-  | "middle-left"
-  | "middle-center"
-  | "middle-right"
-  | "bottom-left"
-  | "bottom-center"
-  | "bottom-right";
+export type AlertBusPosition = "top-left" | "top-center" | "top-right" | "middle-left" | "middle-center" | "middle-right" | "bottom-left" | "bottom-center" | "bottom-right"
 
 /**
  * Input payload accepted when pushing a new alert to {@link AlertBus}.
  */
 export interface AlertBusInput {
   /** Optional stable identifier; auto-generated when omitted. */
-  id?: string;
+  id?: string
   /** Priority severity used for styling and sorting (higher priority renders on top). Defaults to `"low"`. */
-  priority?: PriorityColor;
+  priority?: PriorityColor
   /** Auto-dismiss timeout in milliseconds. */
-  duration?: number;
+  duration?: number
   /** Whether the close icon button is shown. Defaults to `true`. */
-  closable?: boolean;
+  closable?: boolean
   /** Header text or component rendered inside {@link AlertHeader}. */
-  header?: React.ReactNode;
+  header?: React.ReactNode
   /** Body text or component rendered inside {@link AlertBody}. */
-  body?: React.ReactNode;
+  body?: React.ReactNode
   /** Custom icon node, `undefined` for default priority icon, or `false` to hide the icon. */
-  icon?: React.ReactNode | false;
+  icon?: React.ReactNode | false
   /** Action controls rendered inside {@link AlertControls} beneath the content. */
-  controls?: React.ReactNode;
+  controls?: React.ReactNode
   /** Callback invoked when the alert is dismissed. */
-  onClose?: () => void;
+  onClose?: () => void
 }
 
 /**
@@ -47,11 +38,11 @@ export interface AlertBusInput {
  */
 export interface AlertBusRecord extends AlertBusInput {
   /** Unique identifier for this alert entry. */
-  id: string;
+  id: string
   /** Resolved priority severity. */
-  priority: PriorityColor;
+  priority: PriorityColor
   /** Monotonic insertion sequence used to preserve FIFO order within the same priority. */
-  sequence: number;
+  sequence: number
 }
 
 /**
@@ -59,15 +50,15 @@ export interface AlertBusRecord extends AlertBusInput {
  */
 export interface AlertBusContextValue {
   /** Alerts sorted by priority descending, then insertion order ascending. */
-  alerts: AlertBusRecord[];
+  alerts: AlertBusRecord[]
   /** Adds a new alert (or replaces an existing one with the same `id`) and returns its `id`. */
-  addAlert: (alert: AlertBusInput) => string;
+  addAlert: (alert: AlertBusInput) => string
   /** Removes an alert by `id` without invoking its `onClose` callback. */
-  removeAlert: (id: string) => void;
+  removeAlert: (id: string) => void
   /** Updates fields on an existing alert by `id`. */
-  updateAlert: (id: string, patch: Partial<AlertBusInput>) => void;
+  updateAlert: (id: string, patch: Partial<AlertBusInput>) => void
   /** Removes all active alerts from the bus. */
-  clearAlerts: () => void;
+  clearAlerts: () => void
 }
 
 const PRIORITY_RANK: Record<PriorityColor, number> = {
@@ -75,7 +66,7 @@ const PRIORITY_RANK: Record<PriorityColor, number> = {
   high: 3,
   medium: 2,
   low: 1,
-};
+}
 
 /**
  * Sorts alerts by priority descending (higher on top) and insertion sequence ascending (FIFO).
@@ -85,31 +76,26 @@ const PRIORITY_RANK: Record<PriorityColor, number> = {
  */
 export function sortAlertBusItems(items: AlertBusRecord[]): AlertBusRecord[] {
   return [...items].sort((a, b) => {
-    const rankDiff = PRIORITY_RANK[b.priority] - PRIORITY_RANK[a.priority];
-    if (rankDiff !== 0) return rankDiff;
-    return a.sequence - b.sequence;
-  });
+    const rankDiff = PRIORITY_RANK[b.priority] - PRIORITY_RANK[a.priority]
+    if (rankDiff !== 0) return rankDiff
+    return a.sequence - b.sequence
+  })
 }
 
 /**
  * React context storing queued alerts and bus mutation methods.
  */
-export const AlertBusContext = React.createContext<AlertBusContextValue | null>(
-  null,
-);
+export const AlertBusContext = React.createContext<AlertBusContextValue | null>(null)
 
-export type AlertBusBridgeHandlers = Pick<
-  AlertBusContextValue,
-  "addAlert" | "removeAlert" | "updateAlert" | "clearAlerts"
->;
+export type AlertBusBridgeHandlers = Pick<AlertBusContextValue, "addAlert" | "removeAlert" | "updateAlert" | "clearAlerts">
 
-let activeBridgeHandlers: AlertBusBridgeHandlers | null = null;
+let activeBridgeHandlers: AlertBusBridgeHandlers | null = null
 
 /**
  * Returns the currently mounted {@link AlertBusProvider} handlers, if any.
  */
 export function getAlertBusBridgeHandlers(): AlertBusBridgeHandlers | null {
-  return activeBridgeHandlers;
+  return activeBridgeHandlers
 }
 
 /**
@@ -117,7 +103,7 @@ export function getAlertBusBridgeHandlers(): AlertBusBridgeHandlers | null {
  */
 export interface AlertBusProviderProps {
   /** Application subtree with access to {@link useAlertBus}. */
-  children: React.ReactNode;
+  children: React.ReactNode
 }
 
 /**
@@ -133,61 +119,56 @@ export interface AlertBusProviderProps {
  * ```
  */
 export function AlertBusProvider({ children }: AlertBusProviderProps) {
-  const [items, setItems] = React.useState<AlertBusRecord[]>([]);
-  const sequenceRef = React.useRef(0);
+  const [items, setItems] = React.useState<AlertBusRecord[]>([])
+  const sequenceRef = React.useRef(0)
 
   const addAlert = React.useCallback((input: AlertBusInput): string => {
-    const id = input.id ?? `alert-${++sequenceRef.current}`;
-    const sequence = ++sequenceRef.current;
+    const id = input.id ?? `alert-${++sequenceRef.current}`
+    const sequence = ++sequenceRef.current
     const record: AlertBusRecord = {
       ...input,
       id,
       priority: input.priority ?? "low",
       closable: input.closable ?? true,
       sequence,
-    };
+    }
 
     setItems((prev) => {
-      const existing = prev.find((item) => item.id === id);
+      const existing = prev.find((item) => item.id === id)
       if (existing) {
-        const next = prev.map((item) =>
-          item.id === id ? { ...record, sequence: existing.sequence } : item,
-        );
-        return sortAlertBusItems(next);
+        const next = prev.map((item) => (item.id === id ? { ...record, sequence: existing.sequence } : item))
+        return sortAlertBusItems(next)
       }
-      return sortAlertBusItems([...prev, record]);
-    });
+      return sortAlertBusItems([...prev, record])
+    })
 
-    return id;
-  }, []);
+    return id
+  }, [])
 
   const removeAlert = React.useCallback((id: string) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
-  }, []);
+    setItems((prev) => prev.filter((item) => item.id !== id))
+  }, [])
 
-  const updateAlert = React.useCallback(
-    (id: string, patch: Partial<AlertBusInput>) => {
-      setItems((prev) =>
-        sortAlertBusItems(
-          prev.map((item) =>
-            item.id === id
-              ? {
-                  ...item,
-                  ...patch,
-                  id,
-                  priority: patch.priority ?? item.priority,
-                }
-              : item,
-          ),
-        ),
-      );
-    },
-    [],
-  );
+  const updateAlert = React.useCallback((id: string, patch: Partial<AlertBusInput>) => {
+    setItems((prev) =>
+      sortAlertBusItems(
+        prev.map((item) =>
+          item.id === id
+            ? {
+                ...item,
+                ...patch,
+                id,
+                priority: patch.priority ?? item.priority,
+              }
+            : item
+        )
+      )
+    )
+  }, [])
 
   const clearAlerts = React.useCallback(() => {
-    setItems([]);
-  }, []);
+    setItems([])
+  }, [])
 
   React.useEffect(() => {
     const handlers: AlertBusBridgeHandlers = {
@@ -195,14 +176,14 @@ export function AlertBusProvider({ children }: AlertBusProviderProps) {
       removeAlert,
       updateAlert,
       clearAlerts,
-    };
-    activeBridgeHandlers = handlers;
+    }
+    activeBridgeHandlers = handlers
     return () => {
       if (activeBridgeHandlers === handlers) {
-        activeBridgeHandlers = null;
+        activeBridgeHandlers = null
       }
-    };
-  }, [addAlert, removeAlert, updateAlert, clearAlerts]);
+    }
+  }, [addAlert, removeAlert, updateAlert, clearAlerts])
 
   const value = React.useMemo<AlertBusContextValue>(
     () => ({
@@ -212,14 +193,10 @@ export function AlertBusProvider({ children }: AlertBusProviderProps) {
       updateAlert,
       clearAlerts,
     }),
-    [items, addAlert, removeAlert, updateAlert, clearAlerts],
-  );
+    [items, addAlert, removeAlert, updateAlert, clearAlerts]
+  )
 
-  return (
-    <AlertBusContext.Provider value={value}>
-      {children}
-    </AlertBusContext.Provider>
-  );
+  return <AlertBusContext.Provider value={value}>{children}</AlertBusContext.Provider>
 }
 
 /**
@@ -228,9 +205,9 @@ export function AlertBusProvider({ children }: AlertBusProviderProps) {
  * @throws If called outside an {@link AlertBusProvider}.
  */
 export function useAlertBus(): AlertBusContextValue {
-  const ctx = React.useContext(AlertBusContext);
+  const ctx = React.useContext(AlertBusContext)
   if (!ctx) {
-    throw new Error("useAlertBus must be used within an AlertBusProvider");
+    throw new Error("useAlertBus must be used within an AlertBusProvider")
   }
-  return ctx;
+  return ctx
 }

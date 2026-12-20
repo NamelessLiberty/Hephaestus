@@ -1,21 +1,21 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { IconCheck, IconMinus } from "../../icons";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { IconCheck, IconMinus } from "../../icons"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils"
 
 /**
  * Supported active color variants for {@link Checkbox}.
  */
-export type CheckboxVariant = "primary" | "secondary" | "dim";
+export type CheckboxVariant = "primary" | "secondary" | "dim"
 
 /**
  * Supported size presets for {@link Checkbox}.
  */
-export type CheckboxSize = "s" | "m" | "l";
+export type CheckboxSize = "s" | "m" | "l"
 
 /**
  * Class-variance-authority definition for {@link Checkbox}.
@@ -51,76 +51,54 @@ export const checkboxVariants = cva(
       variant: "primary",
       size: "m",
     },
-  },
-);
+  }
+)
 
 /**
  * Props accepted by {@link Checkbox}.
  */
-export type CheckboxProps = Omit<
-  React.ComponentPropsWithoutRef<"button">,
-  "onChange"
-> &
+export type CheckboxProps = Omit<React.ComponentPropsWithoutRef<"button">, "onChange"> &
   VariantProps<typeof checkboxVariants> & {
     /** Controlled checked state. */
-    checked?: boolean;
+    checked?: boolean
     /** Initial uncontrolled checked state. Defaults to `false`. */
-    defaultChecked?: boolean;
+    defaultChecked?: boolean
     /** Displays an indeterminate mixed dash instead of a check mark. */
-    indeterminate?: boolean;
+    indeterminate?: boolean
     /** Callback invoked when the checked state changes. */
-    onCheckedChange?: (checked: boolean) => void;
+    onCheckedChange?: (checked: boolean) => void
     /** Active color variant. Defaults to `"primary"`. */
-    variant?: CheckboxVariant;
+    variant?: CheckboxVariant
     /** Checkbox size preset. Defaults to `"m"`. */
-    size?: CheckboxSize;
+    size?: CheckboxSize
     /** Marks the checkbox as invalid. */
-    invalid?: boolean;
+    invalid?: boolean
     /** Optional form field name; renders a hidden input when provided. */
-    name?: string;
+    name?: string
     /** Optional value submitted with the hidden form input. Defaults to `"on"`. */
-    value?: string;
-  };
+    value?: string
+  }
 
 /**
  * Accessible checkbox control supporting controlled, uncontrolled, and indeterminate states.
  */
-export function Checkbox({
-  className,
-  variant = "primary",
-  size = "m",
-  checked,
-  defaultChecked = false,
-  indeterminate = false,
-  onCheckedChange,
-  disabled = false,
-  invalid = false,
-  name,
-  value = "on",
-  onClick,
-  ...props
-}: CheckboxProps) {
-  const [uncontrolledChecked, setUncontrolledChecked] =
-    React.useState(defaultChecked);
-  const isControlled = checked !== undefined;
-  const isChecked = isControlled ? checked : uncontrolledChecked;
-  const state = indeterminate
-    ? "indeterminate"
-    : isChecked
-      ? "checked"
-      : "unchecked";
+export function Checkbox({ className, variant = "primary", size = "m", checked, defaultChecked = false, indeterminate = false, onCheckedChange, disabled = false, invalid = false, name, value = "on", onClick, ...props }: CheckboxProps) {
+  const [uncontrolledChecked, setUncontrolledChecked] = React.useState(defaultChecked)
+  const isControlled = checked !== undefined
+  const isChecked = isControlled ? checked : uncontrolledChecked
+  const state = indeterminate ? "indeterminate" : isChecked ? "checked" : "unchecked"
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(event);
+    onClick?.(event)
     if (event.defaultPrevented || disabled) {
-      return;
+      return
     }
-    const next = indeterminate ? true : !isChecked;
+    const next = indeterminate ? true : !isChecked
     if (!isControlled) {
-      setUncontrolledChecked(next);
+      setUncontrolledChecked(next)
     }
-    onCheckedChange?.(next);
-  };
+    onCheckedChange?.(next)
+  }
 
   return (
     <>
@@ -138,30 +116,11 @@ export function Checkbox({
         onClick={handleClick}
         {...props}
       >
-        <span
-          data-slot="checkbox-indicator"
-          className="grid place-content-center text-current transition-none"
-        >
-          {indeterminate ? (
-            <IconMinus stroke={2.5} aria-hidden="true" />
-          ) : isChecked ? (
-            <IconCheck stroke={2.5} aria-hidden="true" />
-          ) : null}
+        <span data-slot="checkbox-indicator" className="grid place-content-center text-current transition-none">
+          {indeterminate ? <IconMinus stroke={2.5} aria-hidden="true" /> : isChecked ? <IconCheck stroke={2.5} aria-hidden="true" /> : null}
         </span>
       </button>
-      {name !== undefined ? (
-        <input
-          type="checkbox"
-          name={name}
-          value={value}
-          checked={isChecked}
-          disabled={disabled}
-          onChange={() => undefined}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="sr-only"
-        />
-      ) : null}
+      {name !== undefined ? <input type="checkbox" name={name} value={value} checked={isChecked} disabled={disabled} onChange={() => undefined} tabIndex={-1} aria-hidden="true" className="sr-only" /> : null}
     </>
-  );
+  )
 }

@@ -1,39 +1,31 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils"
+import type { HEADER_SIZES } from "./constants"
 
 /**
  * Supported heading levels (`1`–`6`) for {@link Header}.
  */
-export type HeaderSize = 1 | 2 | 3 | 4 | 5 | 6;
+export type HeaderSize = (typeof HEADER_SIZES)[number]
 
 /**
  * Supported semantic HTML heading elements rendered by {@link Header}.
  */
-export type HeaderElement = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+export type HeaderElement = "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
 
 /**
  * Supported color variants for {@link Header}.
  */
-export type HeaderVariant =
-  | "default"
-  | "muted"
-  | "dim"
-  | "primary"
-  | "secondary"
-  | "positive"
-  | "warning"
-  | "destructive"
-  | "info";
+export type HeaderVariant = "default" | "muted" | "dim" | "primary" | "secondary" | "positive" | "warning" | "destructive" | "info"
 
 /**
  * Supported logical text alignments for {@link Header}.
  */
-export type HeaderAlign = "start" | "center" | "end";
+export type HeaderAlign = "start" | "center" | "end"
 
 /**
  * Class-variance-authority definition for {@link Header}.
@@ -75,7 +67,7 @@ export const headerVariants = cva("transition-colors", {
     align: "start",
     truncate: false,
   },
-});
+})
 
 /**
  * Props accepted by {@link Header}.
@@ -83,45 +75,24 @@ export const headerVariants = cva("transition-colors", {
 export type HeaderProps = React.HTMLAttributes<HTMLHeadingElement> &
   VariantProps<typeof headerVariants> & {
     /** Heading level (`1`–`6`), controlling both typography scale and default semantic tag (`h1`–`h6`). Defaults to `1`. */
-    size?: HeaderSize;
+    size?: HeaderSize
     /** Optional semantic HTML heading tag override. Defaults to `h${size}`. */
-    as?: HeaderElement;
+    as?: HeaderElement
     /** Color tone. Defaults to `"default"`. */
-    variant?: HeaderVariant;
+    variant?: HeaderVariant
     /** Logical horizontal alignment. Defaults to `"start"`. */
-    align?: HeaderAlign;
+    align?: HeaderAlign
     /** Truncates overflowing single-line heading text with an ellipsis. Defaults to `false`. */
-    truncate?: boolean;
+    truncate?: boolean
     /** Ref forwarded to the heading element. */
-    ref?: React.Ref<HTMLHeadingElement>;
-  };
+    ref?: React.Ref<HTMLHeadingElement>
+  }
 
 /**
  * Theme-aware semantic heading primitive (`h1`–`h6`) with consistent typography and color tokens.
  */
-export function Header({
-  size = 1,
-  as,
-  variant = "default",
-  align = "start",
-  truncate = false,
-  className,
-  ref,
-  ...props
-}: HeaderProps) {
-  const Component: HeaderElement = as ?? (`h${size}` as HeaderElement);
+export function Header({ size = 1, as, variant = "default", align = "start", truncate = false, className, ref, ...props }: HeaderProps) {
+  const Component: HeaderElement = as ?? (`h${size}` as HeaderElement)
 
-  return (
-    <Component
-      ref={ref}
-      data-slot="header"
-      data-size={size}
-      data-variant={variant}
-      className={cn(
-        headerVariants({ size, variant, align, truncate }),
-        className,
-      )}
-      {...props}
-    />
-  );
+  return <Component ref={ref} data-slot="header" data-size={size} data-variant={variant} className={cn(headerVariants({ size, variant, align, truncate }), className)} {...props} />
 }

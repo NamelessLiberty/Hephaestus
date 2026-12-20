@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils"
 
 /**
  * Supported size presets for {@link Label}.
  */
-export type LabelSize = "s" | "m" | "l";
+export type LabelSize = "s" | "m" | "l"
 
 /**
  * Class-variance-authority definition for {@link Label}.
@@ -36,8 +36,8 @@ export const labelVariants = cva(
       size: "m",
       required: false,
     },
-  },
-);
+  }
+)
 
 /**
  * Props accepted by {@link Label}.
@@ -45,26 +45,14 @@ export const labelVariants = cva(
 export type LabelProps = React.ComponentPropsWithoutRef<"label"> &
   VariantProps<typeof labelVariants> & {
     /** Typography size preset. Defaults to `"m"`. */
-    size?: LabelSize;
+    size?: LabelSize
     /** Appends a semantic required asterisk (`*`). Defaults to `false`. */
-    required?: boolean;
-  };
+    required?: boolean
+  }
 
 /**
  * Accessible form `<label>` with size presets, disabled peer awareness, and optional required indicator.
  */
-export function Label({
-  className,
-  size = "m",
-  required = false,
-  ...props
-}: LabelProps) {
-  return (
-    <label
-      data-slot="label"
-      data-required={required ? "true" : undefined}
-      className={cn(labelVariants({ size, required }), className)}
-      {...props}
-    />
-  );
+export function Label({ className, size = "m", required = false, ...props }: LabelProps) {
+  return <label data-slot="label" data-required={required ? "true" : undefined} className={cn(labelVariants({ size, required }), className)} {...props} />
 }

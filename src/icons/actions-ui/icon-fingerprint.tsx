@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { createHephaestusIcon } from "../create-icon";
+import { createHephaestusIcon } from "../create-icon"
 
 export const IconFingerprint = createHephaestusIcon("IconFingerprint", () => (
   <>
@@ -9,4 +9,4 @@ export const IconFingerprint = createHephaestusIcon("IconFingerprint", () => (
     <path d="M10.5 18v-6.5l1.5-1.5 1.5 1.5v5.5" />
     <path d="M5 14v3l2 2" />
   </>
-));
+))

@@ -1,59 +1,48 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils"
 
 /**
  * Single validation error entry consumed by {@link FieldError}.
  */
 export type FieldErrorItem = {
   /** Human-readable error message. */
-  message?: string;
-};
+  message?: string
+}
 
 /**
  * Props accepted by {@link FieldError}.
  */
 export type FieldErrorProps = React.ComponentPropsWithoutRef<"div"> & {
   /** Array of validation error objects (duplicates with identical messages are collapsed). */
-  errors?: Array<FieldErrorItem | undefined>;
-};
+  errors?: Array<FieldErrorItem | undefined>
+}
 
-const SINGLE_ERROR_COUNT = 1;
+const SINGLE_ERROR_COUNT = 1
 
 /**
  * Accessible validation error message or deduplicated error list for a {@link Field}.
  */
-export function FieldError({
-  className,
-  children,
-  errors,
-  ...props
-}: FieldErrorProps) {
+export function FieldError({ className, children, errors, ...props }: FieldErrorProps) {
   const content = React.useMemo(() => {
     if (children !== undefined && children !== null) {
-      return children;
+      return children
     }
 
     if (!errors?.length) {
-      return null;
+      return null
     }
 
-    const uniqueMessages = Array.from(
-      new Set(
-        errors
-          .map((item) => item?.message)
-          .filter((msg): msg is string => Boolean(msg)),
-      ),
-    );
+    const uniqueMessages = Array.from(new Set(errors.map((item) => item?.message).filter((msg): msg is string => Boolean(msg))))
 
     if (uniqueMessages.length === 0) {
-      return null;
+      return null
     }
 
     if (uniqueMessages.length === SINGLE_ERROR_COUNT) {
-      return uniqueMessages[0];
+      return uniqueMessages[0]
     }
 
     return (
@@ -62,24 +51,16 @@ export function FieldError({
           <li key={msg}>{msg}</li>
         ))}
       </ul>
-    );
-  }, [children, errors]);
+    )
+  }, [children, errors])
 
   if (content === null) {
-    return null;
+    return null
   }
 
   return (
-    <div
-      role="alert"
-      data-slot="field-error"
-      className={cn(
-        "text-xs font-normal text-start text-(--color-negative-vibrant)",
-        className,
-      )}
-      {...props}
-    >
+    <div role="alert" data-slot="field-error" className={cn("text-xs font-normal text-start text-(--color-negative-vibrant)", className)} {...props}>
       {content}
     </div>
-  );
+  )
 }

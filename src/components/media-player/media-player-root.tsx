@@ -1,92 +1,80 @@
-"use client";
+"use client"
 
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import type {
-  PlayerAdapter,
-  PlayerAudioTrack,
-  PlayerChapter,
-  PlayerStateSnapshot,
-  PlayerSubtitleTrack,
-} from "./player-adapter";
-import { cn } from "../../lib/utils";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react"
+import type { PlayerAdapter, PlayerAudioTrack, PlayerChapter, PlayerStateSnapshot, PlayerSubtitleTrack } from "./player-adapter"
+import { CONTEXT_MENU_HEIGHT_PX, CONTEXT_MENU_MARGIN_PX, CONTEXT_MENU_WIDTH_PX, CONTROLS_AUTO_HIDE_MS, MAX_CONTEXT_DEVICES, SECONDS_PER_HOUR, SECONDS_PER_MINUTE, SKIP_STEP_SECONDS, VOLUME_STEP } from "./constants"
+import { cn } from "../../lib/utils"
 
 export function formatMediaTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-  const total = Math.floor(seconds);
-  const hrs = Math.floor(total / 3600);
-  const mins = Math.floor((total % 3600) / 60);
-  const secs = total % 60;
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00"
+  const total = Math.floor(seconds)
+  const hrs = Math.floor(total / SECONDS_PER_HOUR)
+  const mins = Math.floor((total % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE)
+  const secs = total % SECONDS_PER_MINUTE
   if (hrs > 0) {
-    return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
   }
-  return `${mins}:${String(secs).padStart(2, "0")}`;
+  return `${mins}:${String(secs).padStart(2, "0")}`
 }
 
 export interface MediaPlayerContextValue {
-  state: PlayerStateSnapshot;
-  durationOverride?: number;
-  chapters: PlayerChapter[];
-  audioTracks: PlayerAudioTrack[];
-  subtitleTracks: PlayerSubtitleTrack[];
-  activeAudioIndex: number;
-  activeSubtitleIndex: number | null;
-  controlsVisible: boolean;
-  isFullscreen: boolean;
-  togglePlay: () => void;
-  seekTo: (timeSec: number) => void;
-  skipBy: (deltaSec: number) => void;
-  setVolume: (vol: number) => void;
-  toggleMute: () => void;
-  setPlaybackRate: (rate: number) => void;
-  setAudioNormalization: (enabled: boolean) => void;
-  promptRemotePlayback: () => Promise<void>;
-  selectAudioTrack: (index: number) => void;
-  selectSubtitleTrack: (index: number | null) => void;
-  toggleFullscreen: () => void;
-  toggleBrowserPip: () => Promise<void>;
-  showControlsTemporarily: () => void;
+  state: PlayerStateSnapshot
+  durationOverride?: number
+  chapters: PlayerChapter[]
+  audioTracks: PlayerAudioTrack[]
+  subtitleTracks: PlayerSubtitleTrack[]
+  activeAudioIndex: number
+  activeSubtitleIndex: number | null
+  controlsVisible: boolean
+  isFullscreen: boolean
+  togglePlay: () => void
+  seekTo: (timeSec: number) => void
+  skipBy: (deltaSec: number) => void
+  setVolume: (vol: number) => void
+  toggleMute: () => void
+  setPlaybackRate: (rate: number) => void
+  setAudioNormalization: (enabled: boolean) => void
+  promptRemotePlayback: () => Promise<void>
+  selectAudioTrack: (index: number) => void
+  selectSubtitleTrack: (index: number | null) => void
+  toggleFullscreen: () => void
+  toggleBrowserPip: () => Promise<void>
+  showControlsTemporarily: () => void
 }
 
-const MediaPlayerContext = createContext<MediaPlayerContextValue | null>(null);
+const MediaPlayerContext = createContext<MediaPlayerContextValue | null>(null)
 
 export function useMediaPlayer(): MediaPlayerContextValue {
-  const ctx = useContext(MediaPlayerContext);
+  const ctx = useContext(MediaPlayerContext)
   if (!ctx) {
-    throw new Error("useMediaPlayer must be used within <MediaPlayerRoot>");
+    throw new Error("useMediaPlayer must be used within <MediaPlayerRoot>")
   }
-  return ctx;
+  return ctx
 }
 
 export interface MediaPlayerRootProps {
-  adapter: PlayerAdapter | null;
-  videoRef?: React.RefObject<HTMLVideoElement | null>;
-  durationOverride?: number;
-  chapters?: PlayerChapter[];
-  audioTracks?: PlayerAudioTrack[];
-  subtitleTracks?: PlayerSubtitleTrack[];
-  activeAudioIndex?: number;
-  activeSubtitleIndex?: number | null;
-  onSelectAudioTrack?: (index: number) => void;
-  onSelectSubtitleTrack?: (index: number | null) => void;
-  onSeekOverride?: (timeSec: number) => void;
-  onTogglePlaybackInfo?: () => void;
+  adapter: PlayerAdapter | null
+  videoRef?: React.RefObject<HTMLVideoElement | null>
+  durationOverride?: number
+  chapters?: PlayerChapter[]
+  audioTracks?: PlayerAudioTrack[]
+  subtitleTracks?: PlayerSubtitleTrack[]
+  activeAudioIndex?: number
+  activeSubtitleIndex?: number | null
+  onSelectAudioTrack?: (index: number) => void
+  onSelectSubtitleTrack?: (index: number | null) => void
+  onSeekOverride?: (timeSec: number) => void
+  onTogglePlaybackInfo?: () => void
   contextDevices?: Array<{
-    id: string;
-    deviceName: string;
-    clientType: string;
-  }>;
-  onContinueOnDevice?: (deviceId: string) => void;
-  onOpenContextMenu?: () => void;
-  enableKeyboardShortcuts?: boolean;
-  className?: string;
-  children: React.ReactNode;
+    id: string
+    deviceName: string
+    clientType: string
+  }>
+  onContinueOnDevice?: (deviceId: string) => void
+  onOpenContextMenu?: () => void
+  enableKeyboardShortcuts?: boolean
+  className?: string
+  children: React.ReactNode
 }
 
 const INITIAL_STATE: PlayerStateSnapshot = {
@@ -105,7 +93,7 @@ const INITIAL_STATE: PlayerStateSnapshot = {
   videoWidth: 0,
   videoHeight: 0,
   error: null,
-};
+}
 
 export function MediaPlayerRoot({
   adapter,
@@ -127,246 +115,226 @@ export function MediaPlayerRoot({
   className,
   children,
 }: MediaPlayerRootProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [state, setState] = useState<PlayerStateSnapshot>(
-    () => adapter?.getState() ?? INITIAL_STATE,
-  );
-  const [controlsVisible, setControlsVisible] = useState(true);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [ctxMenu, setCtxMenu] = useState<{ x: number; y: number } | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null)
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [state, setState] = useState<PlayerStateSnapshot>(() => adapter?.getState() ?? INITIAL_STATE)
+  const [controlsVisible, setControlsVisible] = useState(true)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const [ctxMenu, setCtxMenu] = useState<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
     if (!adapter) {
-      setState(INITIAL_STATE);
-      return;
+      setState(INITIAL_STATE)
+      return
     }
-    setState(adapter.getState());
-    return adapter.on("statechange", setState);
-  }, [adapter]);
+    setState(adapter.getState())
+    return adapter.on("statechange", setState)
+  }, [adapter])
 
   const showControlsTemporarily = useCallback(() => {
-    setControlsVisible(true);
-    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    setControlsVisible(true)
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current)
     hideTimerRef.current = setTimeout(() => {
       if (adapter?.getState().playing) {
-        setControlsVisible(false);
+        setControlsVisible(false)
       }
-    }, 3000);
-  }, [adapter]);
+    }, CONTROLS_AUTO_HIDE_MS)
+  }, [adapter])
 
   const togglePlay = useCallback(() => {
-    if (!adapter) return;
+    if (!adapter) return
     if (adapter.getState().playing) {
-      adapter.pause();
-      setControlsVisible(true);
+      adapter.pause()
+      setControlsVisible(true)
     } else {
-      void adapter.play().catch(() => {});
-      showControlsTemporarily();
+      void adapter.play().catch(() => undefined)
+      showControlsTemporarily()
     }
-  }, [adapter, showControlsTemporarily]);
+  }, [adapter, showControlsTemporarily])
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const onMove = () => showControlsTemporarily();
+    const el = containerRef.current
+    if (!el) return
+    const onMove = () => showControlsTemporarily()
     const onDomClick = (e: MouseEvent) => {
-      if ((e.target as HTMLElement | null)?.closest("[data-player-ui]")) return;
+      if ((e.target as HTMLElement | null)?.closest("[data-player-ui]")) return
       setCtxMenu((prev) => {
-        if (prev) return null;
-        togglePlay();
-        return null;
-      });
-    };
+        if (prev) return null
+        togglePlay()
+        return null
+      })
+    }
     const onDomContextMenu = (e: MouseEvent) => {
-      e.preventDefault();
-      onOpenContextMenu?.();
-      const rect = el.getBoundingClientRect();
+      e.preventDefault()
+      onOpenContextMenu?.()
+      const rect = el.getBoundingClientRect()
       setCtxMenu({
-        x: Math.min(e.clientX - rect.left, Math.max(8, rect.width - 230)),
-        y: Math.min(e.clientY - rect.top, Math.max(8, rect.height - 260)),
-      });
-      showControlsTemporarily();
-    };
-    el.addEventListener("mousemove", onMove, { passive: true });
-    el.addEventListener("pointermove", onMove, { passive: true });
-    el.addEventListener("touchstart", onMove, { passive: true });
-    el.addEventListener("click", onDomClick);
-    el.addEventListener("contextmenu", onDomContextMenu);
+        x: Math.min(e.clientX - rect.left, Math.max(CONTEXT_MENU_MARGIN_PX, rect.width - CONTEXT_MENU_WIDTH_PX)),
+        y: Math.min(e.clientY - rect.top, Math.max(CONTEXT_MENU_MARGIN_PX, rect.height - CONTEXT_MENU_HEIGHT_PX)),
+      })
+      showControlsTemporarily()
+    }
+    el.addEventListener("mousemove", onMove, { passive: true })
+    el.addEventListener("pointermove", onMove, { passive: true })
+    el.addEventListener("touchstart", onMove, { passive: true })
+    el.addEventListener("click", onDomClick)
+    el.addEventListener("contextmenu", onDomContextMenu)
     return () => {
-      el.removeEventListener("mousemove", onMove);
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("touchstart", onMove);
-      el.removeEventListener("click", onDomClick);
-      el.removeEventListener("contextmenu", onDomContextMenu);
-      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-    };
-  }, [showControlsTemporarily, togglePlay, onOpenContextMenu]);
+      el.removeEventListener("mousemove", onMove)
+      el.removeEventListener("pointermove", onMove)
+      el.removeEventListener("touchstart", onMove)
+      el.removeEventListener("click", onDomClick)
+      el.removeEventListener("contextmenu", onDomContextMenu)
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current)
+    }
+  }, [showControlsTemporarily, togglePlay, onOpenContextMenu])
 
   useEffect(() => {
     const onFsChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
-    };
-    document.addEventListener("fullscreenchange", onFsChange);
-    return () => document.removeEventListener("fullscreenchange", onFsChange);
-  }, []);
+      setIsFullscreen(Boolean(document.fullscreenElement))
+    }
+    document.addEventListener("fullscreenchange", onFsChange)
+    return () => document.removeEventListener("fullscreenchange", onFsChange)
+  }, [])
 
   const seekTo = useCallback(
     (timeSec: number) => {
       if (onSeekOverride) {
-        onSeekOverride(timeSec);
+        onSeekOverride(timeSec)
       } else {
-        adapter?.seek(timeSec);
+        adapter?.seek(timeSec)
       }
-      showControlsTemporarily();
+      showControlsTemporarily()
     },
-    [adapter, onSeekOverride, showControlsTemporarily],
-  );
+    [adapter, onSeekOverride, showControlsTemporarily]
+  )
 
   const skipBy = useCallback(
     (deltaSec: number) => {
-      const current = adapter?.getState().currentTime ?? 0;
-      seekTo(Math.max(0, current + deltaSec));
+      const current = adapter?.getState().currentTime ?? 0
+      seekTo(Math.max(0, current + deltaSec))
     },
-    [adapter, seekTo],
-  );
+    [adapter, seekTo]
+  )
 
   const setVolume = useCallback(
     (vol: number) => {
-      adapter?.setVolume(vol);
-      showControlsTemporarily();
+      adapter?.setVolume(vol)
+      showControlsTemporarily()
     },
-    [adapter, showControlsTemporarily],
-  );
+    [adapter, showControlsTemporarily]
+  )
 
   const toggleMute = useCallback(() => {
-    if (!adapter) return;
-    adapter.setMuted(!adapter.getState().muted);
-    showControlsTemporarily();
-  }, [adapter, showControlsTemporarily]);
+    if (!adapter) return
+    adapter.setMuted(!adapter.getState().muted)
+    showControlsTemporarily()
+  }, [adapter, showControlsTemporarily])
 
   const setPlaybackRate = useCallback(
     (rate: number) => {
-      adapter?.setPlaybackRate(rate);
-      showControlsTemporarily();
+      adapter?.setPlaybackRate(rate)
+      showControlsTemporarily()
     },
-    [adapter, showControlsTemporarily],
-  );
+    [adapter, showControlsTemporarily]
+  )
 
   const setAudioNormalization = useCallback(
     (enabled: boolean) => {
-      adapter?.setAudioNormalization?.(enabled);
-      showControlsTemporarily();
+      adapter?.setAudioNormalization?.(enabled)
+      showControlsTemporarily()
     },
-    [adapter, showControlsTemporarily],
-  );
+    [adapter, showControlsTemporarily]
+  )
 
   const promptRemotePlayback = useCallback(async () => {
     if (adapter?.promptRemotePlayback) {
-      await adapter.promptRemotePlayback();
+      await adapter.promptRemotePlayback()
     }
-  }, [adapter]);
+  }, [adapter])
 
   const toggleFullscreen = useCallback(() => {
-    const el = containerRef.current;
-    if (!el) return;
+    const el = containerRef.current
+    if (!el) return
     if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(() => {});
+      void document.exitFullscreen().catch(() => undefined)
     } else {
-      void el.requestFullscreen().catch(() => {});
+      void el.requestFullscreen().catch(() => undefined)
     }
-  }, []);
+  }, [])
 
   const toggleBrowserPip = useCallback(async () => {
-    const video = videoRef?.current;
-    if (!video || typeof document === "undefined") return;
+    const video = videoRef?.current
+    if (!video || typeof document === "undefined") return
     try {
       if (document.pictureInPictureElement) {
-        await document.exitPictureInPicture();
+        await document.exitPictureInPicture()
       } else if ("requestPictureInPicture" in video) {
-        await video.requestPictureInPicture();
+        await video.requestPictureInPicture()
       }
     } catch {
       /* ignored */
     }
-  }, [videoRef]);
+  }, [videoRef])
 
   useEffect(() => {
-    if (!enableKeyboardShortcuts) return;
+    if (!enableKeyboardShortcuts) return
     const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
-      ) {
-        return;
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+        return
       }
       switch (e.key.toLowerCase()) {
         case " ":
         case "k":
-          e.preventDefault();
-          togglePlay();
-          break;
+          e.preventDefault()
+          togglePlay()
+          break
         case "arrowleft":
-          e.preventDefault();
-          skipBy(-10);
-          break;
+          e.preventDefault()
+          skipBy(-SKIP_STEP_SECONDS)
+          break
         case "arrowright":
-          e.preventDefault();
-          skipBy(10);
-          break;
+          e.preventDefault()
+          skipBy(SKIP_STEP_SECONDS)
+          break
         case "j":
-          e.preventDefault();
-          skipBy(-10);
-          break;
+          e.preventDefault()
+          skipBy(-SKIP_STEP_SECONDS)
+          break
         case "l":
-          e.preventDefault();
-          skipBy(10);
-          break;
+          e.preventDefault()
+          skipBy(SKIP_STEP_SECONDS)
+          break
         case "arrowup":
-          e.preventDefault();
-          setVolume(Math.min(2, (adapter?.getState().volume ?? 1) + 0.05));
-          break;
+          e.preventDefault()
+          setVolume(Math.min(2, (adapter?.getState().volume ?? 1) + VOLUME_STEP))
+          break
         case "arrowdown":
-          e.preventDefault();
-          setVolume(Math.max(0, (adapter?.getState().volume ?? 1) - 0.05));
-          break;
+          e.preventDefault()
+          setVolume(Math.max(0, (adapter?.getState().volume ?? 1) - VOLUME_STEP))
+          break
         case "m":
-          e.preventDefault();
-          toggleMute();
-          break;
+          e.preventDefault()
+          toggleMute()
+          break
         case "f":
-          e.preventDefault();
-          toggleFullscreen();
-          break;
+          e.preventDefault()
+          toggleFullscreen()
+          break
         case "c":
           if (subtitleTracks.length > 0 && onSelectSubtitleTrack) {
-            e.preventDefault();
-            onSelectSubtitleTrack(
-              activeSubtitleIndex === null
-                ? (subtitleTracks[0]?.index ?? null)
-                : null,
-            );
+            e.preventDefault()
+            onSelectSubtitleTrack(activeSubtitleIndex === null ? (subtitleTracks[0]?.index ?? null) : null)
           }
-          break;
+          break
+        default:
+          break
       }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [
-    enableKeyboardShortcuts,
-    togglePlay,
-    skipBy,
-    setVolume,
-    adapter,
-    toggleMute,
-    toggleFullscreen,
-    subtitleTracks,
-    onSelectSubtitleTrack,
-    activeSubtitleIndex,
-  ]);
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [enableKeyboardShortcuts, togglePlay, skipBy, setVolume, adapter, toggleMute, toggleFullscreen, subtitleTracks, onSelectSubtitleTrack, activeSubtitleIndex])
 
   const value: MediaPlayerContextValue = {
     state,
@@ -391,20 +359,16 @@ export function MediaPlayerRoot({
     toggleFullscreen,
     toggleBrowserPip,
     showControlsTemporarily,
-  };
+  }
 
   return (
     <MediaPlayerContext.Provider value={value}>
       <div
         ref={containerRef}
         onMouseLeave={() => {
-          if (state.playing) setControlsVisible(false);
+          if (state.playing) setControlsVisible(false)
         }}
-        className={cn(
-          "bg-black text-white relative flex size-full items-center justify-center overflow-hidden select-none",
-          !controlsVisible && state.playing && "cursor-none",
-          className,
-        )}
+        className={cn("bg-black text-white relative flex size-full items-center justify-center overflow-hidden select-none", !controlsVisible && state.playing && "cursor-none", className)}
       >
         {children}
 
@@ -418,8 +382,8 @@ export function MediaPlayerRoot({
             <button
               type="button"
               onClick={() => {
-                togglePlay();
-                setCtxMenu(null);
+                togglePlay()
+                setCtxMenu(null)
               }}
               className="px-2.5 py-1.5 hover:bg-white/10 flex w-full items-center justify-between rounded-lg text-left"
             >
@@ -429,8 +393,8 @@ export function MediaPlayerRoot({
             <button
               type="button"
               onClick={() => {
-                toggleMute();
-                setCtxMenu(null);
+                toggleMute()
+                setCtxMenu(null)
               }}
               className="px-2.5 py-1.5 hover:bg-white/10 flex w-full items-center justify-between rounded-lg text-left"
             >
@@ -440,21 +404,19 @@ export function MediaPlayerRoot({
             <button
               type="button"
               onClick={() => {
-                setAudioNormalization(!state.audioNormalization);
-                setCtxMenu(null);
+                setAudioNormalization(!state.audioNormalization)
+                setCtxMenu(null)
               }}
               className="px-2.5 py-1.5 hover:bg-white/10 flex w-full items-center justify-between rounded-lg text-left"
             >
               <span>Audio Normalization</span>
-              <span className="text-primary text-[10px]">
-                {state.audioNormalization ? "On" : "Off"}
-              </span>
+              <span className="text-primary text-[10px]">{state.audioNormalization ? "On" : "Off"}</span>
             </button>
             <button
               type="button"
               onClick={() => {
-                toggleFullscreen();
-                setCtxMenu(null);
+                toggleFullscreen()
+                setCtxMenu(null)
               }}
               className="px-2.5 py-1.5 hover:bg-white/10 flex w-full items-center justify-between rounded-lg text-left"
             >
@@ -464,22 +426,18 @@ export function MediaPlayerRoot({
             {onContinueOnDevice && contextDevices.length > 0 && (
               <>
                 <div className="my-1 border-white/10 border-t" />
-                <div className="px-2.5 py-1 font-semibold tracking-wider text-white/45 text-[10px] uppercase">
-                  Continue on Device
-                </div>
-                {contextDevices.slice(0, 4).map((dev) => (
+                <div className="px-2.5 py-1 font-semibold tracking-wider text-white/45 text-[10px] uppercase">Continue on Device</div>
+                {contextDevices.slice(0, MAX_CONTEXT_DEVICES).map((dev) => (
                   <button
                     key={dev.id}
                     type="button"
                     onClick={() => {
-                      onContinueOnDevice(dev.id);
-                      setCtxMenu(null);
+                      onContinueOnDevice(dev.id)
+                      setCtxMenu(null)
                     }}
                     className="gap-2 px-2.5 py-1.5 hover:bg-white/10 flex w-full items-center justify-between rounded-lg text-left"
                   >
-                    <span className="truncate">
-                      Continue on {dev.deviceName}
-                    </span>
+                    <span className="truncate">Continue on {dev.deviceName}</span>
                   </button>
                 ))}
               </>
@@ -490,8 +448,8 @@ export function MediaPlayerRoot({
                 <button
                   type="button"
                   onClick={() => {
-                    onTogglePlaybackInfo();
-                    setCtxMenu(null);
+                    onTogglePlaybackInfo()
+                    setCtxMenu(null)
                   }}
                   className="px-2.5 py-1.5 hover:bg-white/10 flex w-full items-center justify-between rounded-lg text-left"
                 >
@@ -503,5 +461,5 @@ export function MediaPlayerRoot({
         )}
       </div>
     </MediaPlayerContext.Provider>
-  );
+  )
 }

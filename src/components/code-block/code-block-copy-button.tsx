@@ -1,62 +1,50 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { IconCheck, IconCopy } from "../../icons";
+import * as React from "react"
+import { IconCheck, IconCopy } from "../../icons"
 
-import { cn } from "../../lib/utils";
-import { Button } from "../button/button";
-import type { ButtonElementProps } from "../button/button";
+import { cn } from "../../lib/utils"
+import { Button } from "../button/button"
+import type { ButtonElementProps } from "../button/button"
 
-const DEFAULT_COPIED_DURATION_MS = 2000;
+const DEFAULT_COPIED_DURATION_MS = 2000
 
 /**
  * Props accepted by {@link CodeBlockCopyButton}.
  */
-export type CodeBlockCopyButtonProps = Omit<
-  ButtonElementProps,
-  "href" | "onClick"
-> & {
+export type CodeBlockCopyButtonProps = Omit<ButtonElementProps, "href" | "onClick"> & {
   /** Raw source text copied to the clipboard when clicked. */
-  value: string;
+  value: string
   /** Duration in milliseconds to display the copied state. Defaults to `2000`. */
-  copiedDuration?: number;
+  copiedDuration?: number
   /** Optional click callback invoked before writing to the clipboard. */
-  onClick?: React.MouseEventHandler<HTMLButtonElement>;
-};
+  onClick?: React.MouseEventHandler<HTMLButtonElement>
+}
 
 /**
  * Clipboard copy button for {@link CodeBlock} with transient check confirmation and live-region announcement.
  */
-export function CodeBlockCopyButton({
-  value,
-  copiedDuration = DEFAULT_COPIED_DURATION_MS,
-  variant = "ghost",
-  size = "xs",
-  iconOnly = true,
-  className,
-  onClick,
-  ...props
-}: CodeBlockCopyButtonProps) {
-  const [copied, setCopied] = React.useState(false);
+export function CodeBlockCopyButton({ value, copiedDuration = DEFAULT_COPIED_DURATION_MS, variant = "ghost", size = "xs", iconOnly = true, className, onClick, ...props }: CodeBlockCopyButtonProps) {
+  const [copied, setCopied] = React.useState(false)
 
   React.useEffect(() => {
     if (!copied) {
-      return;
+      return
     }
-    const timer = window.setTimeout(() => setCopied(false), copiedDuration);
-    return () => window.clearTimeout(timer);
-  }, [copied, copiedDuration]);
+    const timer = window.setTimeout(() => setCopied(false), copiedDuration)
+    return () => window.clearTimeout(timer)
+  }, [copied, copiedDuration])
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(event);
+    onClick?.(event)
     if (event.defaultPrevented) {
-      return;
+      return
     }
     navigator.clipboard
       .writeText(value)
       .then(() => setCopied(true))
-      .catch(() => undefined);
-  };
+      .catch(() => undefined)
+  }
 
   return (
     <>
@@ -67,24 +55,15 @@ export function CodeBlockCopyButton({
         size={size}
         iconOnly={iconOnly}
         aria-label={copied ? "Copied" : "Copy code"}
-        className={cn(
-          "text-(--color-grey-vibrant) hover:text-(--foreground)",
-          copied &&
-            "text-(--color-positive-vibrant) hover:text-(--color-positive-vibrant)",
-          className,
-        )}
+        className={cn("text-(--color-grey-vibrant) hover:text-(--foreground)", copied && "text-(--color-positive-vibrant) hover:text-(--color-positive-vibrant)", className)}
         onClick={handleClick}
         {...props}
       >
-        {copied ? (
-          <IconCheck aria-hidden="true" />
-        ) : (
-          <IconCopy aria-hidden="true" />
-        )}
+        {copied ? <IconCheck aria-hidden="true" /> : <IconCopy aria-hidden="true" />}
       </Button>
       <span aria-live="polite" className="sr-only">
         {copied ? "Copied to clipboard" : ""}
       </span>
     </>
-  );
+  )
 }

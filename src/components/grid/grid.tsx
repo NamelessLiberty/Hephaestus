@@ -1,24 +1,12 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
-import {
-  BREAKPOINT_COLUMN_CLASSES,
-  DEFAULT_MAX_COLUMN_WIDTH,
-  DEFAULT_MIN_COLUMN_WIDTH,
-  resolveResponsiveClasses,
-} from "./grid-types";
-import type {
-  GridAlign,
-  GridColumns,
-  GridElement,
-  GridFlow,
-  GridGap,
-  GridMode,
-} from "./grid-types";
+import { cn } from "../../lib/utils"
+import { BREAKPOINT_COLUMN_CLASSES, DEFAULT_MAX_COLUMN_WIDTH, DEFAULT_MIN_COLUMN_WIDTH, resolveResponsiveClasses } from "./grid-types"
+import type { GridAlign, GridColumns, GridElement, GridFlow, GridGap, GridMode } from "./grid-types"
 
 /**
  * Class-variance-authority definition for {@link Grid}.
@@ -90,58 +78,53 @@ export const gridVariants = cva("grid w-full", {
     equalHeight: false,
     padding: "none",
   },
-});
+})
 
 /**
  * Props accepted by {@link Grid}.
  */
-export interface GridProps
-  extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof gridVariants> {
+export interface GridProps extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof gridVariants> {
   /** Semantic container element rendered by the grid. Defaults to `"div"`. */
-  as?: GridElement;
+  as?: GridElement
   /**
    * Column sizing strategy.
    * Defaults to `"auto-fit"` when `minColumnWidth` is supplied without `columns`, otherwise `"fixed"`.
    */
-  mode?: GridMode;
+  mode?: GridMode
   /** Fixed column count (`1..12`) or breakpoint-responsive column map (`{ base, sm, md, lg, xl, 2xl }`). */
-  columns?: GridColumns;
+  columns?: GridColumns
   /** Minimum track width used when `mode` is `"auto-fit"` or `"auto-fill"`. Defaults to `"16rem"`. */
-  minColumnWidth?: string;
+  minColumnWidth?: string
   /** Maximum track width used when `mode` is `"auto-fit"` or `"auto-fill"`. Defaults to `"1fr"`. */
-  maxColumnWidth?: string;
+  maxColumnWidth?: string
   /** Uniform gap token between rows and columns. Defaults to `"m"`. */
-  gap?: GridGap;
+  gap?: GridGap
   /** Optional vertical row-gap token overriding `gap`. */
-  rowGap?: GridGap;
+  rowGap?: GridGap
   /** Optional horizontal column-gap token overriding `gap`. */
-  columnGap?: GridGap;
+  columnGap?: GridGap
   /** Block-axis item alignment inside each cell. Defaults to `"stretch"`. */
-  align?: GridAlign;
+  align?: GridAlign
   /** Inline-axis item alignment inside each cell. Defaults to `"stretch"`. */
-  justify?: GridAlign;
+  justify?: GridAlign
   /** Grid auto-placement flow algorithm. Defaults to `"row"`. */
-  flow?: GridFlow;
+  flow?: GridFlow
   /** Forces all implicit rows to share the height of the tallest row. Defaults to `false`. */
-  equalHeight?: boolean;
+  equalHeight?: boolean
   /** Inner container padding preset. Defaults to `"none"`. */
-  padding?: "none" | "xs" | "s" | "m" | "l" | "xl" | "page";
+  padding?: "none" | "xs" | "s" | "m" | "l" | "xl" | "page"
   /** Ref forwarded to the grid container element. */
-  ref?: React.Ref<HTMLElement>;
+  ref?: React.Ref<HTMLElement>
 }
 
-function resolveGridMode(
-  mode: GridMode | undefined,
-  columns: GridColumns | undefined,
-  minColumnWidth: string | undefined,
-): GridMode {
+function resolveGridMode(mode: GridMode | undefined, columns: GridColumns | undefined, minColumnWidth: string | undefined): GridMode {
   if (mode !== undefined) {
-    return mode;
+    return mode
   }
   if (minColumnWidth !== undefined && columns === undefined) {
-    return "auto-fit";
+    return "auto-fit"
   }
-  return "fixed";
+  return "fixed"
 }
 
 /**
@@ -181,20 +164,18 @@ export function Grid({
   ref,
   ...props
 }: GridProps) {
-  const resolvedMode = resolveGridMode(mode, columns, minColumnWidth);
-  const isFluid = resolvedMode === "auto-fit" || resolvedMode === "auto-fill";
+  const resolvedMode = resolveGridMode(mode, columns, minColumnWidth)
+  const isFluid = resolvedMode === "auto-fit" || resolvedMode === "auto-fill"
 
-  const columnClasses = isFluid
-    ? []
-    : resolveResponsiveClasses(columns ?? 1, BREAKPOINT_COLUMN_CLASSES);
+  const columnClasses = isFluid ? [] : resolveResponsiveClasses(columns ?? 1, BREAKPOINT_COLUMN_CLASSES)
 
   const fluidStyle: React.CSSProperties | undefined = isFluid
     ? {
         gridTemplateColumns: `repeat(${resolvedMode}, minmax(min(100%, ${minColumnWidth ?? DEFAULT_MIN_COLUMN_WIDTH}), ${maxColumnWidth}))`,
       }
-    : undefined;
+    : undefined
 
-  const Component = as as React.ElementType;
+  const Component = as as React.ElementType
 
   return (
     <Component
@@ -214,11 +195,11 @@ export function Grid({
           padding,
         }),
         columnClasses,
-        className,
+        className
       )}
       {...props}
     >
       {children}
     </Component>
-  );
+  )
 }

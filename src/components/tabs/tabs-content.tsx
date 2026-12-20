@@ -1,34 +1,29 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { cn } from "../../lib/utils";
-import { useTabs } from "./tabs-context";
+import { cn } from "../../lib/utils"
+import { useTabs } from "./tabs-context"
 
 /**
  * Props accepted by {@link TabsContent}.
  */
 export interface TabsContentProps extends React.ComponentPropsWithoutRef<"div"> {
   /** Tab identifier matching a {@link TabsTrigger} `value`. */
-  value: string;
+  value: string
   /** Keeps the panel mounted in the DOM when inactive (hidden via `hidden`). */
-  forceMount?: boolean;
+  forceMount?: boolean
 }
 
 /**
  * Content panel displayed when its matching {@link TabsTrigger} is active.
  */
-export function TabsContent({
-  className,
-  value,
-  forceMount = false,
-  ...props
-}: TabsContentProps) {
-  const { value: activeValue, baseId } = useTabs();
-  const isActive = activeValue === value;
+export function TabsContent({ className, value, forceMount = false, ...props }: TabsContentProps) {
+  const { value: activeValue, baseId } = useTabs()
+  const isActive = activeValue === value
 
   if (!isActive && !forceMount) {
-    return null;
+    return null
   }
 
   return (
@@ -43,5 +38,5 @@ export function TabsContent({
       className={cn("text-sm flex-1 outline-none", className)}
       {...props}
     />
-  );
+  )
 }

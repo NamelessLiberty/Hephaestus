@@ -1,35 +1,35 @@
-import type * as React from "react";
+import type * as React from "react"
 
 /**
  * Supported surface effects for {@link Dock}.
  */
-export type DockEffect = "none" | "frost" | "blur";
+export type DockEffect = "none" | "frost" | "blur"
 
 /**
  * Vertical edge placement for {@link Dock}.
  */
-export type DockPosition = "bottom" | "top";
+export type DockPosition = "bottom" | "top"
 
 /**
  * Single navigation item rendered inside {@link Dock}.
  */
 export type DockItemData = {
   /** Optional unique key. */
-  id?: string;
+  id?: string
   /** Short visible label rendered beneath the icon. */
-  label: string;
+  label: string
   /** Optional URL navigated to when clicked. */
-  href?: string;
+  href?: string
   /** Leading icon element. */
-  icon?: React.ReactNode;
+  icon?: React.ReactNode
   /** Optional count or status badge. */
-  badge?: string | number;
+  badge?: string | number
   /** Explicit active state override. */
-  isActive?: boolean;
+  isActive?: boolean
   /** Optional click callback. */
-  onClick?: () => void;
+  onClick?: () => void
   /** Nested sub-items revealed on long-press or secondary trigger. */
-  children?: DockItemData[];
+  children?: DockItemData[]
   /** Custom JSX element replacing the default pill. */
-  component?: React.ReactNode;
-};
+  component?: React.ReactNode
+}

@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import { EMPTY_DEVICE_INFO, getDeviceInfo } from "../lib/get-device-info";
-import type { DeviceInfo } from "../types";
+import { useEffect, useState } from "react"
+import { EMPTY_DEVICE_INFO, getDeviceInfo } from "../lib/get-device-info"
+import type { DeviceInfo } from "../types"
 
 /**
  * Returns the user's device type, operating system, and touch support.
@@ -16,21 +16,19 @@ import type { DeviceInfo } from "../types";
  * ```
  */
 export function useDevice(userAgent?: string): DeviceInfo {
-  const [info, setInfo] = useState<DeviceInfo>(() =>
-    userAgent ? getDeviceInfo(userAgent) : EMPTY_DEVICE_INFO,
-  );
+  const [info, setInfo] = useState<DeviceInfo>(() => (userAgent ? getDeviceInfo(userAgent) : EMPTY_DEVICE_INFO))
 
   useEffect(() => {
     const update = () => {
-      setInfo(getDeviceInfo(userAgent));
-    };
+      setInfo(getDeviceInfo(userAgent))
+    }
 
-    update();
-    window.addEventListener("resize", update);
+    update()
+    window.addEventListener("resize", update)
     return () => {
-      window.removeEventListener("resize", update);
-    };
-  }, [userAgent]);
+      window.removeEventListener("resize", update)
+    }
+  }, [userAgent])
 
-  return info;
+  return info
 }

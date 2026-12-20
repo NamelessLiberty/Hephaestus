@@ -1,66 +1,54 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import Link from "next/link";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import Link from "next/link"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
-import { useSidebar } from "../../providers/sidebar-provider";
-import { Tooltip } from "../tooltip/tooltip";
-import { TooltipContent } from "../tooltip/tooltip-content";
-import { TooltipTrigger } from "../tooltip/tooltip-trigger";
+import { cn } from "../../lib/utils"
+import { useSidebar } from "../../providers/sidebar-provider"
+import { Tooltip } from "../tooltip/tooltip"
+import { TooltipContent } from "../tooltip/tooltip-content"
+import { TooltipTrigger } from "../tooltip/tooltip-trigger"
 
 /**
  * Props accepted by {@link SidebarMenu}.
  */
 export type SidebarMenuProps = React.ComponentPropsWithoutRef<"ul"> & {
   /** Surface effect for the menu section container. Defaults to `"frost"`. */
-  effect?: "none" | "frost" | "blur";
-};
+  effect?: "none" | "frost" | "blur"
+}
 
 /**
  * Vertical list container for {@link SidebarMenuItem} entries.
  */
-export function SidebarMenu({
-  className,
-  effect = "frost",
-  ...props
-}: SidebarMenuProps) {
+export function SidebarMenu({ className, effect = "frost", ...props }: SidebarMenuProps) {
   return (
     <ul
       data-slot="sidebar-menu"
       className={cn(
         "min-w-0 gap-1 p-1.5 flex w-full flex-col rounded-(--radius-lg) border transition-colors",
-        effect === "frost" &&
-          "border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-        effect === "blur" &&
-          "border-(--border) bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+        effect === "frost" && "border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+        effect === "blur" && "border-(--border) bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
         effect === "none" && "border-(--border)/60 bg-(--background)/50",
         "group-data-[collapsible=icon]/sidebar:p-1 group-data-[collapsible=icon]/sidebar:items-center",
-        className,
+        className
       )}
       {...props}
     />
-  );
+  )
 }
 
 /**
  * Props accepted by {@link SidebarMenuItem}.
  */
-export type SidebarMenuItemProps = React.ComponentPropsWithoutRef<"li">;
+export type SidebarMenuItemProps = React.ComponentPropsWithoutRef<"li">
 
 /**
  * Individual list item wrapper inside {@link SidebarMenu}.
  */
 export function SidebarMenuItem({ className, ...props }: SidebarMenuItemProps) {
-  return (
-    <li
-      data-slot="sidebar-menu-item"
-      className={cn("group/menu-item relative w-full list-none", className)}
-      {...props}
-    />
-  );
+  return <li data-slot="sidebar-menu-item" className={cn("group/menu-item relative w-full list-none", className)} {...props} />
 }
 
 export const sidebarMenuButtonVariants = cva(
@@ -84,8 +72,8 @@ export const sidebarMenuButtonVariants = cva(
     defaultVariants: {
       size: "m",
     },
-  },
-);
+  }
+)
 
 /**
  * Props accepted by {@link SidebarMenuButton}.
@@ -93,57 +81,33 @@ export const sidebarMenuButtonVariants = cva(
 export type SidebarMenuButtonProps = React.ComponentPropsWithoutRef<"button"> &
   VariantProps<typeof sidebarMenuButtonVariants> & {
     /** Optional URL; renders an `<a>` element instead of `<button>` when provided. */
-    href?: string;
+    href?: string
     /** Marks the item as active. */
-    isActive?: boolean;
+    isActive?: boolean
     /** Optional tooltip text displayed when the sidebar is collapsed to icon mode. */
-    tooltip?: React.ReactNode;
-  };
+    tooltip?: React.ReactNode
+  }
 
 /**
  * Interactive navigation button or link inside {@link SidebarMenuItem}, with automatic collapsed tooltip support.
  */
-export function SidebarMenuButton({
-  className,
-  size = "m",
-  href,
-  isActive = false,
-  tooltip,
-  children,
-  ...props
-}: SidebarMenuButtonProps) {
-  const { state, isMobile } = useSidebar();
-  const showTooltip =
-    tooltip !== undefined && state === "collapsed" && !isMobile;
+export function SidebarMenuButton({ className, size = "m", href, isActive = false, tooltip, children, ...props }: SidebarMenuButtonProps) {
+  const { state, isMobile } = useSidebar()
+  const showTooltip = tooltip !== undefined && state === "collapsed" && !isMobile
 
   const control =
     href !== undefined ? (
-      <Link
-        href={href}
-        data-slot="sidebar-menu-button"
-        data-active={isActive ? "true" : undefined}
-        className={cn(sidebarMenuButtonVariants({ size }), className)}
-        {...(props as Omit<
-          React.ComponentPropsWithoutRef<typeof Link>,
-          "href"
-        >)}
-      >
+      <Link href={href} data-slot="sidebar-menu-button" data-active={isActive ? "true" : undefined} className={cn(sidebarMenuButtonVariants({ size }), className)} {...(props as Omit<React.ComponentPropsWithoutRef<typeof Link>, "href">)}>
         {children}
       </Link>
     ) : (
-      <button
-        type="button"
-        data-slot="sidebar-menu-button"
-        data-active={isActive ? "true" : undefined}
-        className={cn(sidebarMenuButtonVariants({ size }), className)}
-        {...props}
-      >
+      <button type="button" data-slot="sidebar-menu-button" data-active={isActive ? "true" : undefined} className={cn(sidebarMenuButtonVariants({ size }), className)} {...props}>
         {children}
       </button>
-    );
+    )
 
   if (!showTooltip) {
-    return control;
+    return control
   }
 
   return (
@@ -151,5 +115,5 @@ export function SidebarMenuButton({
       <TooltipTrigger className="w-full">{control}</TooltipTrigger>
       <TooltipContent side="right">{tooltip}</TooltipContent>
     </Tooltip>
-  );
+  )
 }

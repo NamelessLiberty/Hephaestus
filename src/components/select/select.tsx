@@ -1,35 +1,35 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { SelectContext } from "./select-context";
+import { SelectContext } from "./select-context"
 
 /**
  * Props accepted by {@link Select}.
  */
 export interface SelectProps<TMultiple extends boolean = false> {
   /** Enables selecting multiple options simultaneously. Defaults to `false`. */
-  multiple?: TMultiple;
+  multiple?: TMultiple
   /** Controlled selected value (`string` or `string[]` when `multiple` is true). */
-  value?: TMultiple extends true ? string[] : string;
+  value?: TMultiple extends true ? string[] : string
   /** Initial uncontrolled selected value. */
-  defaultValue?: TMultiple extends true ? string[] : string;
+  defaultValue?: TMultiple extends true ? string[] : string
   /** Callback fired when the selected value changes. */
-  onValueChange?: (value: TMultiple extends true ? string[] : string) => void;
+  onValueChange?: (value: TMultiple extends true ? string[] : string) => void
   /** Controlled open state. */
-  open?: boolean;
+  open?: boolean
   /** Initial uncontrolled open state. */
-  defaultOpen?: boolean;
+  defaultOpen?: boolean
   /** Callback fired when the open state changes. */
-  onOpenChange?: (open: boolean) => void;
+  onOpenChange?: (open: boolean) => void
   /** Disables user interaction. */
-  disabled?: boolean;
+  disabled?: boolean
   /** Marks the field as invalid. */
-  invalid?: boolean;
+  invalid?: boolean
   /** Optional form field name; renders a hidden input when provided. */
-  name?: string;
+  name?: string
   /** Trigger and content children. */
-  children: React.ReactNode;
+  children: React.ReactNode
 }
 
 /**
@@ -48,82 +48,67 @@ export function Select<TMultiple extends boolean = false>({
   name,
   children,
 }: SelectProps<TMultiple>) {
-  const isValueControlled = valueProp !== undefined;
-  const [internalValue, setInternalValue] = React.useState<
-    string | string[] | undefined
-  >(defaultValue ?? (multiple ? [] : undefined));
-  const value = isValueControlled ? valueProp : internalValue;
+  const isValueControlled = valueProp !== undefined
+  const [internalValue, setInternalValue] = React.useState<string | string[] | undefined>(defaultValue ?? (multiple ? [] : undefined))
+  const value = isValueControlled ? valueProp : internalValue
 
-  const isOpenControlled = openProp !== undefined;
-  const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
-  const open = isOpenControlled ? openProp : internalOpen;
+  const isOpenControlled = openProp !== undefined
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
+  const open = isOpenControlled ? openProp : internalOpen
 
-  const [labels, setLabels] = React.useState<Record<string, React.ReactNode>>(
-    {},
-  );
-  const triggerRef = React.useRef<HTMLButtonElement>(null);
-  const contentRef = React.useRef<HTMLDivElement>(null);
+  const [labels, setLabels] = React.useState<Record<string, React.ReactNode>>({})
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
+  const contentRef = React.useRef<HTMLDivElement>(null)
 
   const setOpen = React.useCallback(
     (next: boolean) => {
-      if (disabled && next) return;
-      if (!isOpenControlled) setInternalOpen(next);
-      onOpenChange?.(next);
+      if (disabled && next) return
+      if (!isOpenControlled) setInternalOpen(next)
+      onOpenChange?.(next)
     },
-    [disabled, isOpenControlled, onOpenChange],
-  );
+    [disabled, isOpenControlled, onOpenChange]
+  )
 
-  const registerLabel = React.useCallback(
-    (itemValue: string, label: React.ReactNode) => {
-      setLabels((prev) =>
-        prev[itemValue] === label ? prev : { ...prev, [itemValue]: label },
-      );
-    },
-    [],
-  );
+  const registerLabel = React.useCallback((itemValue: string, label: React.ReactNode) => {
+    setLabels((prev) => (prev[itemValue] === label ? prev : { ...prev, [itemValue]: label }))
+  }, [])
 
   const selectValue = React.useCallback(
     (next: string, label?: React.ReactNode) => {
-      if (label !== undefined) registerLabel(next, label);
+      if (label !== undefined) registerLabel(next, label)
       if (multiple) {
-        const currentList = Array.isArray(value) ? value : [];
-        const exists = currentList.includes(next);
-        const updated = exists
-          ? currentList.filter((v) => v !== next)
-          : [...currentList, next];
-        if (!isValueControlled) setInternalValue(updated);
-        (onValueChange as ((v: string[]) => void) | undefined)?.(updated);
-        return;
+        const currentList = Array.isArray(value) ? value : []
+        const exists = currentList.includes(next)
+        const updated = exists ? currentList.filter((v) => v !== next) : [...currentList, next]
+        if (!isValueControlled) setInternalValue(updated)
+        ;(onValueChange as ((v: string[]) => void) | undefined)?.(updated)
+        return
       }
-      if (!isValueControlled) setInternalValue(next);
-      (onValueChange as ((v: string) => void) | undefined)?.(next);
-      setOpen(false);
+      if (!isValueControlled) setInternalValue(next)
+      ;(onValueChange as ((v: string) => void) | undefined)?.(next)
+      setOpen(false)
     },
-    [multiple, value, isValueControlled, onValueChange, registerLabel, setOpen],
-  );
+    [multiple, value, isValueControlled, onValueChange, registerLabel, setOpen]
+  )
 
   React.useEffect(() => {
-    if (!open) return;
+    if (!open) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
+      if (e.key === "Escape") setOpen(false)
+    }
     const onPointerDown = (e: PointerEvent) => {
-      const target = e.target as Node | null;
-      if (!target) return;
-      if (
-        triggerRef.current?.contains(target) ||
-        contentRef.current?.contains(target)
-      )
-        return;
-      setOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("pointerdown", onPointerDown);
+      const target = e.target as Node | null
+      if (!target) return
+      if (triggerRef.current?.contains(target) || contentRef.current?.contains(target)) return
+      setOpen(false)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    window.addEventListener("pointerdown", onPointerDown)
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [open, setOpen]);
+      window.removeEventListener("keydown", onKeyDown)
+      window.removeEventListener("pointerdown", onPointerDown)
+    }
+  }, [open, setOpen])
 
   const contextValue = React.useMemo(
     () => ({
@@ -139,29 +124,13 @@ export function Select<TMultiple extends boolean = false>({
       triggerRef,
       contentRef,
     }),
-    [
-      multiple,
-      value,
-      selectValue,
-      registerLabel,
-      labels,
-      open,
-      setOpen,
-      disabled,
-      invalid,
-    ],
-  );
+    [multiple, value, selectValue, registerLabel, labels, open, setOpen, disabled, invalid]
+  )
 
   return (
     <SelectContext.Provider value={contextValue}>
       {children}
-      {name ? (
-        <input
-          type="hidden"
-          name={name}
-          value={Array.isArray(value) ? value.join(",") : (value ?? "")}
-        />
-      ) : null}
+      {name ? <input type="hidden" name={name} value={Array.isArray(value) ? value.join(",") : (value ?? "")} /> : null}
     </SelectContext.Provider>
-  );
+  )
 }

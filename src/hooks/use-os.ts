@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import { detectOS } from "../lib/detect-os";
-import { detectTouchSupport } from "../lib/detect-touch";
-import type { NavigatorWithUAData, OperatingSystem } from "../types";
+import { useEffect, useState } from "react"
+import { detectOS } from "../lib/detect-os"
+import { detectTouchSupport } from "../lib/detect-touch"
+import type { NavigatorWithUAData, OperatingSystem } from "../types"
 
 /**
  * Returns the user's operating system.
@@ -17,16 +17,14 @@ import type { NavigatorWithUAData, OperatingSystem } from "../types";
  * ```
  */
 export function useOs(userAgent?: string): OperatingSystem {
-  const [os, setOs] = useState<OperatingSystem>(() =>
-    userAgent ? detectOS(userAgent, "", false) : "unknown",
-  );
+  const [os, setOs] = useState<OperatingSystem>(() => (userAgent ? detectOS(userAgent, "", false) : "unknown"))
 
   useEffect(() => {
-    const nav = navigator as NavigatorWithUAData;
-    const ua = userAgent ?? nav.userAgent ?? "";
-    const platform = nav.userAgentData?.platform ?? nav.platform ?? "";
-    setOs(detectOS(ua, platform, detectTouchSupport()));
-  }, [userAgent]);
+    const nav = navigator as NavigatorWithUAData
+    const ua = userAgent ?? nav.userAgent ?? ""
+    const platform = nav.userAgentData?.platform ?? nav.platform ?? ""
+    setOs(detectOS(ua, platform, detectTouchSupport()))
+  }, [userAgent])
 
-  return os;
+  return os
 }

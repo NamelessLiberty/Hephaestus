@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { createHephaestusIcon } from "../create-icon";
+import { createHephaestusIcon } from "../create-icon"
 
 export const IconAtom = createHephaestusIcon("IconAtom", () => (
   <>
@@ -8,4 +8,4 @@ export const IconAtom = createHephaestusIcon("IconAtom", () => (
     <polygon points="4,8 20,16 16,20 4,12" strokeOpacity={0.75} />
     <polygon points="20,8 4,16 8,20 20,12" strokeOpacity={0.75} />
   </>
-));
+))

@@ -1,26 +1,25 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils"
 
 /**
  * Supported visual variants for {@link Toggle}.
  */
-export type ToggleVariant =
-  "default" | "outline" | "primary" | "secondary" | "dim" | "ghost";
+export type ToggleVariant = "default" | "outline" | "primary" | "secondary" | "dim" | "ghost"
 
 /**
  * Supported sizes for {@link Toggle}.
  */
-export type ToggleSize = "xs" | "s" | "m" | "l" | "xl";
+export type ToggleSize = "xs" | "s" | "m" | "l" | "xl"
 
 /**
  * Supported surface effects for {@link Toggle}.
  */
-export type ToggleEffect = "none" | "frost" | "blur";
+export type ToggleEffect = "none" | "frost" | "blur"
 
 /**
  * Class-variance-authority definition for {@link Toggle}.
@@ -38,8 +37,7 @@ export const toggleVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent) hover:text-(--foreground) data-[state=on]:bg-(--accent) data-[state=on]:text-(--foreground)",
+        default: "bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent) hover:text-(--foreground) data-[state=on]:bg-(--accent) data-[state=on]:text-(--foreground)",
         outline:
           "border-(--border) bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent) hover:text-(--foreground) data-[state=on]:border-(--color-primary-vibrant) data-[state=on]:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_14%,transparent)] data-[state=on]:text-(--foreground)",
         primary:
@@ -47,8 +45,7 @@ export const toggleVariants = cva(
         secondary:
           "bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent) hover:text-(--foreground) data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-[#09090b] data-[state=on]:[--toggle-bg:var(--color-secondary-vibrant)]",
         dim: "bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent) hover:text-(--foreground) data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-(--foreground) data-[state=on]:[--toggle-bg:var(--color-dim-vibrant)]",
-        ghost:
-          "bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent)/70 hover:text-(--foreground) data-[state=on]:bg-(--accent) data-[state=on]:text-(--foreground)",
+        ghost: "bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent)/70 hover:text-(--foreground) data-[state=on]:bg-(--accent) data-[state=on]:text-(--foreground)",
       },
       size: {
         xs: "h-6 min-w-6 gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
@@ -81,75 +78,48 @@ export const toggleVariants = cva(
       effect: "none",
       iconOnly: false,
     },
-  },
-);
+  }
+)
 
 /**
  * Props accepted by {@link Toggle}.
  */
-export interface ToggleProps
-  extends
-    React.ComponentPropsWithoutRef<"button">,
-    VariantProps<typeof toggleVariants> {
+export interface ToggleProps extends React.ComponentPropsWithoutRef<"button">, VariantProps<typeof toggleVariants> {
   /** Controlled pressed state. */
-  pressed?: boolean;
+  pressed?: boolean
   /** Initial uncontrolled pressed state. Defaults to `false`. */
-  defaultPressed?: boolean;
+  defaultPressed?: boolean
   /** Callback invoked when the pressed state changes. */
-  onPressedChange?: (pressed: boolean) => void;
+  onPressedChange?: (pressed: boolean) => void
   /** Visual variant. Defaults to `"default"`. */
-  variant?: ToggleVariant;
+  variant?: ToggleVariant
   /** Button size. Defaults to `"m"`. */
-  size?: ToggleSize;
+  size?: ToggleSize
   /** Surface effect. Defaults to `"none"`. */
-  effect?: ToggleEffect;
+  effect?: ToggleEffect
   /** Renders as a square icon-only toggle button. */
-  iconOnly?: boolean;
+  iconOnly?: boolean
 }
 
 /**
  * Two-state pressable toggle button with controlled and uncontrolled modes.
  */
-export function Toggle({
-  className,
-  variant = "default",
-  size = "m",
-  effect = "none",
-  iconOnly = false,
-  pressed,
-  defaultPressed = false,
-  onPressedChange,
-  onClick,
-  ...props
-}: ToggleProps) {
-  const isControlled = pressed !== undefined;
-  const [internalPressed, setInternalPressed] = React.useState(defaultPressed);
-  const isPressed = isControlled ? pressed : internalPressed;
+export function Toggle({ className, variant = "default", size = "m", effect = "none", iconOnly = false, pressed, defaultPressed = false, onPressedChange, onClick, ...props }: ToggleProps) {
+  const isControlled = pressed !== undefined
+  const [internalPressed, setInternalPressed] = React.useState(defaultPressed)
+  const isPressed = isControlled ? pressed : internalPressed
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(e);
+    onClick?.(e)
     if (e.defaultPrevented) {
-      return;
+      return
     }
-    const next = !isPressed;
+    const next = !isPressed
     if (!isControlled) {
-      setInternalPressed(next);
+      setInternalPressed(next)
     }
-    onPressedChange?.(next);
-  };
+    onPressedChange?.(next)
+  }
 
-  return (
-    <button
-      type="button"
-      data-slot="toggle"
-      aria-pressed={isPressed}
-      data-state={isPressed ? "on" : "off"}
-      onClick={handleClick}
-      className={cn(
-        toggleVariants({ variant, size, effect, iconOnly }),
-        className,
-      )}
-      {...props}
-    />
-  );
+  return <button type="button" data-slot="toggle" aria-pressed={isPressed} data-state={isPressed ? "on" : "off"} onClick={handleClick} className={cn(toggleVariants({ variant, size, effect, iconOnly }), className)} {...props} />
 }

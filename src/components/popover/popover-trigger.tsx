@@ -1,21 +1,21 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Button } from "../button/button";
-import type { ButtonElementProps } from "../button/button";
-import { usePopover } from "./popover-context";
+import { Button } from "../button/button"
+import type { ButtonElementProps } from "../button/button"
+import { usePopover } from "./popover-context"
 
 /**
  * Props accepted by {@link PopoverTrigger}.
  */
-export type PopoverTriggerProps = ButtonElementProps;
+export type PopoverTriggerProps = ButtonElementProps
 
 /**
  * Interactive button trigger that toggles its enclosing {@link Popover}.
  */
 export function PopoverTrigger({ onClick, ...props }: PopoverTriggerProps) {
-  const { open, setOpen, triggerRef, contentId } = usePopover();
+  const { open, setOpen, triggerRef, contentId } = usePopover()
 
   return (
     <span ref={triggerRef} className="inline-flex">
@@ -25,13 +25,13 @@ export function PopoverTrigger({ onClick, ...props }: PopoverTriggerProps) {
         aria-expanded={open}
         aria-controls={contentId}
         onClick={(event) => {
-          onClick?.(event);
+          onClick?.(event)
           if (!event.defaultPrevented) {
-            setOpen(!open);
+            setOpen(!open)
           }
         }}
         {...props}
       />
     </span>
-  );
+  )
 }

@@ -1,9 +1,9 @@
-const DEFAULT_ID_LENGTH = 32;
-const MIN_ID_LENGTH = 8;
-const HEX_RADIX = 16;
-const HEX_PAD_LENGTH = 2;
-const HEX_CHARS_PER_BYTE = 2;
-const BYTE_RANGE = 256;
+const DEFAULT_ID_LENGTH = 32
+const MIN_ID_LENGTH = 8
+const HEX_RADIX = 16
+const HEX_PAD_LENGTH = 2
+const HEX_CHARS_PER_BYTE = 2
+const BYTE_RANGE = 256
 
 /**
  * Utility class for string manipulation, formatting, and ID generation.
@@ -21,8 +21,8 @@ export class String {
    * ```
    */
   static capitalize(text: string): string {
-    if (!text) return text;
-    return text.charAt(0).toUpperCase() + text.slice(1);
+    if (!text) return text
+    return text.charAt(0).toUpperCase() + text.slice(1)
   }
 
   /**
@@ -40,42 +40,31 @@ export class String {
    * ```
    */
   static format(message: string, ...parameters: unknown[]): string {
-    if (parameters.length === 0) return message;
+    if (parameters.length === 0) return message
 
-    const first = parameters[0];
-    if (
-      /\$\{[^}]+\}/.test(message) &&
-      typeof first === "object" &&
-      first !== null &&
-      !Array.isArray(first)
-    ) {
-      const record = first as Record<string, unknown>;
-      return message.replace(/\$\{([^}]+)\}/g, (match, key: string) =>
-        key in record ? globalThis.String(record[key]) : match,
-      );
+    const first = parameters[0]
+    if (/\$\{[^}]+\}/.test(message) && typeof first === "object" && first !== null && !Array.isArray(first)) {
+      const record = first as Record<string, unknown>
+      return message.replace(/\$\{([^}]+)\}/g, (match, key: string) => (key in record ? globalThis.String(record[key]) : match))
     }
 
     if (/\{\d+\}/.test(message)) {
       return message.replace(/\{(\d+)\}/g, (match, indexStr: string) => {
-        const index = Number(indexStr);
-        return index < parameters.length
-          ? globalThis.String(parameters[index])
-          : match;
-      });
+        const index = Number(indexStr)
+        return index < parameters.length ? globalThis.String(parameters[index]) : match
+      })
     }
 
     if (/%[sd]/.test(message)) {
-      let index = 0;
+      let index = 0
       return message.replace(/%([sd])/g, (match, specifier: string) => {
-        if (index >= parameters.length) return match;
-        const value = parameters[index++];
-        return specifier === "d"
-          ? globalThis.String(Number(value))
-          : globalThis.String(value);
-      });
+        if (index >= parameters.length) return match
+        const value = parameters[index++]
+        return specifier === "d" ? globalThis.String(Number(value)) : globalThis.String(value)
+      })
     }
 
-    return message;
+    return message
   }
 
   /**
@@ -90,26 +79,23 @@ export class String {
    * ```
    */
   static generateId(length = DEFAULT_ID_LENGTH): string {
-    const targetLength = Math.max(MIN_ID_LENGTH, Math.floor(length));
-    const byteLength = Math.ceil(targetLength / HEX_CHARS_PER_BYTE);
-    const bytes = new Uint8Array(byteLength);
+    const targetLength = Math.max(MIN_ID_LENGTH, Math.floor(length))
+    const byteLength = Math.ceil(targetLength / HEX_CHARS_PER_BYTE)
+    const bytes = new Uint8Array(byteLength)
 
-    if (
-      typeof crypto !== "undefined" &&
-      typeof crypto.getRandomValues === "function"
-    ) {
-      crypto.getRandomValues(bytes);
+    if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+      crypto.getRandomValues(bytes)
     } else {
       for (let i = 0; i < byteLength; i++) {
-        bytes[i] = Math.floor(Math.random() * BYTE_RANGE);
+        bytes[i] = Math.floor(Math.random() * BYTE_RANGE)
       }
     }
 
-    let result = "";
+    let result = ""
     for (const byte of bytes) {
-      result += byte.toString(HEX_RADIX).padStart(HEX_PAD_LENGTH, "0");
+      result += byte.toString(HEX_RADIX).padStart(HEX_PAD_LENGTH, "0")
     }
-    return result.slice(0, targetLength);
+    return result.slice(0, targetLength)
   }
 
   /**
@@ -124,6 +110,6 @@ export class String {
    * ```
    */
   static stripAccents(text: string): string {
-    return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   }
 }

@@ -1,114 +1,88 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { useKeyboardFocus } from "../../hooks/use-keyboard-focus";
-import { cn } from "../../lib/utils";
-import { InputCodeContext } from "./input-code-context";
-import type { InputCodeSize, InputCodeSlotState } from "./input-code-context";
+import { useKeyboardFocus } from "../../hooks/use-keyboard-focus"
+import { cn } from "../../lib/utils"
+import { InputCodeContext } from "./input-code-context"
+import type { InputCodeSize, InputCodeSlotState } from "./input-code-context"
 
-const DEFAULT_MAX_LENGTH = 6;
+const DEFAULT_MAX_LENGTH = 6
 
 /**
  * Props accepted by {@link InputCode}.
  */
-export interface InputCodeProps extends Omit<
-  React.ComponentPropsWithoutRef<"input">,
-  "value" | "defaultValue" | "onChange" | "size" | "pattern"
-> {
+export interface InputCodeProps extends Omit<React.ComponentPropsWithoutRef<"input">, "value" | "defaultValue" | "onChange" | "size" | "pattern"> {
   /** Total number of character slots (supports 4, 6, 8, 12, or any length). Defaults to `6`. */
-  maxLength?: number;
+  maxLength?: number
   /** Controlled code string value. */
-  value?: string;
+  value?: string
   /** Initial uncontrolled code string value. */
-  defaultValue?: string;
+  defaultValue?: string
   /** Callback fired whenever the code value changes. */
-  onChange?: (value: string) => void;
+  onChange?: (value: string) => void
   /** Callback fired when `value.length` reaches `maxLength`. */
-  onComplete?: (value: string) => void;
+  onComplete?: (value: string) => void
   /** Optional character filter regex (tested per character). */
-  pattern?: RegExp | string;
+  pattern?: RegExp | string
   /** Automatically converts entered characters to uppercase. */
-  uppercase?: boolean;
+  uppercase?: boolean
   /** Size token propagated to child {@link InputCodeSlot}s. Defaults to `"m"`. */
-  size?: InputCodeSize;
+  size?: InputCodeSize
   /** Marks the code input as invalid. */
-  invalid?: boolean;
+  invalid?: boolean
   /** Additional classes applied to the outer wrapper container. */
-  containerClassName?: string;
+  containerClassName?: string
   /** Slot groups and separators rendered inside the code field. */
-  children: React.ReactNode;
+  children: React.ReactNode
 }
 
-function filterByPattern(
-  raw: string,
-  pattern: RegExp | string | undefined,
-): string {
+function filterByPattern(raw: string, pattern: RegExp | string | undefined): string {
   if (!pattern) {
-    return raw;
+    return raw
   }
-  const regex = typeof pattern === "string" ? new RegExp(pattern) : pattern;
+  const regex = typeof pattern === "string" ? new RegExp(pattern) : pattern
   return Array.from(raw)
     .filter((ch) => {
-      regex.lastIndex = 0;
-      return regex.test(ch);
+      regex.lastIndex = 0
+      return regex.test(ch)
     })
-    .join("");
+    .join("")
 }
 
-function buildCodeSlots(
-  maxLength: number,
-  currentValue: string,
-  isFocused: boolean,
-  caretIndex: number,
-): InputCodeSlotState[] {
-  const activeTarget = Math.min(
-    currentValue.length,
-    Math.max(0, maxLength - 1),
-  );
+function buildCodeSlots(maxLength: number, currentValue: string, isFocused: boolean, caretIndex: number): InputCodeSlotState[] {
+  const activeTarget = Math.min(currentValue.length, Math.max(0, maxLength - 1))
   return Array.from({ length: maxLength }, (_, index) => {
-    const char = currentValue[index] ?? null;
-    const isActive = isFocused && index === Math.min(caretIndex, activeTarget);
-    return { char, isActive, hasFakeCaret: isActive && char === null };
-  });
+    const char = currentValue[index] ?? null
+    const isActive = isFocused && index === Math.min(caretIndex, activeTarget)
+    return { char, isActive, hasFakeCaret: isActive && char === null }
+  })
 }
 
-function useInputCodeState(
-  maxLength: number,
-  value: string | undefined,
-  defaultValue: string,
-  pattern: RegExp | string | undefined,
-  uppercase: boolean,
-  onChange?: (value: string) => void,
-  onComplete?: (value: string) => void,
-) {
-  const isControlled = value !== undefined;
-  const [internalValue, setInternalValue] = React.useState(defaultValue);
-  const currentValue = (isControlled ? value : internalValue).slice(
-    0,
-    maxLength,
-  );
-  const [isFocused, setIsFocused] = React.useState(false);
-  const [caretIndex, setCaretIndex] = React.useState(0);
-  const inputRef = React.useRef<HTMLInputElement>(null);
+function useInputCodeState(maxLength: number, value: string | undefined, defaultValue: string, pattern: RegExp | string | undefined, uppercase: boolean, onChange?: (value: string) => void, onComplete?: (value: string) => void) {
+  const isControlled = value !== undefined
+  const [internalValue, setInternalValue] = React.useState(defaultValue)
+  const currentValue = (isControlled ? value : internalValue).slice(0, maxLength)
+  const [isFocused, setIsFocused] = React.useState(false)
+  const [caretIndex, setCaretIndex] = React.useState(0)
+  const inputRef = React.useRef<HTMLInputElement>(null)
 
   const syncCaret = React.useCallback(() => {
-    const el = inputRef.current;
+    const el = inputRef.current
     if (el) {
-      const pos = el.selectionStart ?? currentValue.length;
-      setCaretIndex(Math.min(pos, Math.max(0, maxLength - 1)));
+      const pos = el.selectionStart ?? currentValue.length
+      setCaretIndex(Math.min(pos, Math.max(0, maxLength - 1)))
     }
-  }, [currentValue.length, maxLength]);
+  }, [currentValue.length, maxLength])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = uppercase ? e.target.value.toUpperCase() : e.target.value;
-    const filtered = filterByPattern(raw, pattern).slice(0, maxLength);
-    if (!isControlled) setInternalValue(filtered);
-    onChange?.(filtered);
-    if (filtered.length === maxLength && filtered !== currentValue)
-      onComplete?.(filtered);
-    setCaretIndex(Math.min(filtered.length, Math.max(0, maxLength - 1)));
-  };
+    const raw = uppercase ? e.target.value.toUpperCase() : e.target.value
+    const filtered = filterByPattern(raw, pattern).slice(0, maxLength)
+    if (!isControlled) setInternalValue(filtered)
+    onChange?.(filtered)
+    if (filtered.length === maxLength && filtered !== currentValue) onComplete?.(filtered)
+    setCaretIndex(Math.min(filtered.length, Math.max(0, maxLength - 1)))
+  }
 
   return {
     currentValue,
@@ -118,7 +92,7 @@ function useInputCodeState(
     inputRef,
     syncCaret,
     handleChange,
-  };
+  }
 }
 
 /**
@@ -145,30 +119,10 @@ export function InputCode({
   onBlur,
   ...props
 }: InputCodeProps) {
-  const {
-    currentValue,
-    isFocused,
-    setIsFocused,
-    caretIndex,
-    inputRef,
-    syncCaret,
-    handleChange,
-  } = useInputCodeState(
-    maxLength,
-    value,
-    defaultValue,
-    pattern,
-    uppercase,
-    onChange,
-    onComplete,
-  );
-  const { keyboardFocus, keyboardFocusProps } =
-    useKeyboardFocus<HTMLInputElement>();
+  const { currentValue, isFocused, setIsFocused, caretIndex, inputRef, syncCaret, handleChange } = useInputCodeState(maxLength, value, defaultValue, pattern, uppercase, onChange, onComplete)
+  const { keyboardFocus, keyboardFocusProps } = useKeyboardFocus<HTMLInputElement>()
 
-  const slots = React.useMemo(
-    () => buildCodeSlots(maxLength, currentValue, isFocused, caretIndex),
-    [maxLength, currentValue, isFocused, caretIndex],
-  );
+  const slots = React.useMemo(() => buildCodeSlots(maxLength, currentValue, isFocused, caretIndex), [maxLength, currentValue, isFocused, caretIndex])
 
   const contextValue = React.useMemo(
     () => ({
@@ -178,20 +132,12 @@ export function InputCode({
       disabled,
       isKeyboardFocused: keyboardFocus,
     }),
-    [slots, size, invalid, disabled, keyboardFocus],
-  );
+    [slots, size, invalid, disabled, keyboardFocus]
+  )
 
   return (
     <InputCodeContext.Provider value={contextValue}>
-      <div
-        data-slot="input-code"
-        data-disabled={disabled ? "true" : undefined}
-        className={cn(
-          "gap-2 relative inline-flex flex-wrap items-center select-none",
-          disabled && "pointer-events-none opacity-50",
-          containerClassName,
-        )}
-      >
+      <div data-slot="input-code" data-disabled={disabled ? "true" : undefined} className={cn("gap-2 relative inline-flex flex-wrap items-center select-none", disabled && "pointer-events-none opacity-50", containerClassName)}>
         {children}
         <input
           ref={inputRef}
@@ -208,27 +154,24 @@ export function InputCode({
           onKeyUp={syncCaret}
           onClick={syncCaret}
           onPointerDown={(e) => {
-            keyboardFocusProps.onPointerDown(e);
-            onPointerDown?.(e);
+            keyboardFocusProps.onPointerDown(e)
+            onPointerDown?.(e)
           }}
           onFocus={(e) => {
-            keyboardFocusProps.onFocus(e);
-            setIsFocused(true);
-            syncCaret();
-            onFocus?.(e);
+            keyboardFocusProps.onFocus(e)
+            setIsFocused(true)
+            syncCaret()
+            onFocus?.(e)
           }}
           onBlur={(e) => {
-            keyboardFocusProps.onBlur(e);
-            setIsFocused(false);
-            onBlur?.(e);
+            keyboardFocusProps.onBlur(e)
+            setIsFocused(false)
+            onBlur?.(e)
           }}
-          className={cn(
-            "inset-0 absolute h-full w-full cursor-text opacity-0 disabled:cursor-not-allowed",
-            className,
-          )}
+          className={cn("inset-0 absolute h-full w-full cursor-text opacity-0 disabled:cursor-not-allowed", className)}
           {...props}
         />
       </div>
     </InputCodeContext.Provider>
-  );
+  )
 }

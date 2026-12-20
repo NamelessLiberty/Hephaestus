@@ -1,142 +1,132 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 /**
  * Placement of the {@link Sidebar} within the application shell.
  */
-export type SidebarPosition = "left" | "right" | "top" | "bottom";
+export type SidebarPosition = "left" | "right" | "top" | "bottom"
 
 /**
  * Visual container style for {@link Sidebar}.
  */
-export type SidebarVariant = "sidebar" | "floating" | "inset";
+export type SidebarVariant = "sidebar" | "floating" | "inset"
 
 /**
  * Collapse behavior for {@link Sidebar} on desktop viewports.
  */
-export type SidebarCollapsible = "offcanvas" | "icon" | "none";
+export type SidebarCollapsible = "offcanvas" | "icon" | "none"
 
 /**
  * Badge value displayed next to a sidebar item or section.
  */
-export type SidebarBadge = string | number;
+export type SidebarBadge = string | number
 
 /**
  * Navigation item entry consumed by {@link SidebarProvider} and {@link SidebarNav}.
  */
 export type SidebarNavItem = {
   /** Optional unique identifier. */
-  id?: string;
+  id?: string
   /** Visible item label. */
-  label: string;
+  label: string
   /** Target URL navigated to when clicked. */
-  href?: string;
+  href?: string
   /** Optional leading icon element. */
-  icon?: React.ReactNode;
+  icon?: React.ReactNode
   /** Optional trailing badge text or count. */
-  badge?: SidebarBadge;
+  badge?: SidebarBadge
   /** Explicit active override. */
-  isActive?: boolean;
+  isActive?: boolean
   /** Disables interaction when true. */
-  disabled?: boolean;
+  disabled?: boolean
   /** Optional click handler invoked on selection. */
-  onClick?: () => void;
+  onClick?: () => void
   /** Nested child navigation items. */
-  children?: SidebarNavItem[];
+  children?: SidebarNavItem[]
   /** Custom JSX element replacing the default item button. */
-  component?: React.ReactNode;
-};
+  component?: React.ReactNode
+}
 
 /**
  * Section grouping multiple {@link SidebarNavItem} entries.
  */
 export type SidebarSection = {
   /** Optional unique section key. */
-  id?: string;
+  id?: string
   /** Optional section heading label. */
-  label?: string;
+  label?: string
   /** Optional badge rendered beside the section heading. */
-  badge?: SidebarBadge;
+  badge?: SidebarBadge
   /** Optional trailing action nodes rendered in the section header. */
-  actions?: React.ReactNode;
+  actions?: React.ReactNode
   /** Initial expanded state. Defaults to `true`. */
-  defaultExpanded?: boolean;
+  defaultExpanded?: boolean
   /** Ordered items within the section. */
-  items: SidebarNavItem[];
-};
+  items: SidebarNavItem[]
+}
 
 /**
  * Complete sidebar navigation tree.
  */
-export type SidebarConfig = SidebarSection[];
+export type SidebarConfig = SidebarSection[]
 
 /**
  * Context value exposed by {@link SidebarProvider}.
  */
 export type SidebarContextValue = {
   /** Expanded/collapsed visual state on desktop. */
-  state: "expanded" | "collapsed";
+  state: "expanded" | "collapsed"
   /** Whether the desktop sidebar is expanded. */
-  open: boolean;
+  open: boolean
   /** Updates the desktop open state. */
-  setOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
+  setOpen: (open: boolean | ((prev: boolean) => boolean)) => void
   /** Whether the mobile sheet drawer is open. */
-  openMobile: boolean;
+  openMobile: boolean
   /** Updates the mobile sheet drawer open state. */
-  setOpenMobile: (open: boolean) => void;
+  setOpenMobile: (open: boolean) => void
   /** Whether the current viewport is below the mobile breakpoint. */
-  isMobile: boolean;
+  isMobile: boolean
   /** Toggles mobile drawer on small viewports or desktop open state on larger viewports. */
-  toggleSidebar: () => void;
+  toggleSidebar: () => void
   /** Active edge placement (`left`, `right`, `top`, `bottom`). */
-  position: SidebarPosition;
+  position: SidebarPosition
   /** Updates the sidebar placement and persists it when `storageKey` is set. */
-  setPosition: (position: SidebarPosition) => void;
+  setPosition: (position: SidebarPosition) => void
   /** Current programmatic navigation config. */
-  sidebarConfig: SidebarConfig;
+  sidebarConfig: SidebarConfig
   /** Replaces or updates the programmatic navigation config. */
-  setSidebarConfig: React.Dispatch<React.SetStateAction<SidebarConfig>>;
+  setSidebarConfig: React.Dispatch<React.SetStateAction<SidebarConfig>>
   /** Finds a section by `id` or `label`. */
-  getSection: (sectionKey: string) => SidebarSection | undefined;
+  getSection: (sectionKey: string) => SidebarSection | undefined
   /** Finds an item within a section by `id` or `label`. */
-  getItem: (sectionKey: string, itemKey: string) => SidebarNavItem | undefined;
+  getItem: (sectionKey: string, itemKey: string) => SidebarNavItem | undefined
   /** Inserts a section at an optional index. */
-  insertSection: (section: SidebarSection, index?: number) => void;
+  insertSection: (section: SidebarSection, index?: number) => void
   /** Inserts an item into a section at an optional index. */
-  insertItem: (
-    sectionKey: string,
-    item: SidebarNavItem,
-    index?: number,
-  ) => void;
+  insertItem: (sectionKey: string, item: SidebarNavItem, index?: number) => void
   /** Removes a section by `id` or `label`. */
-  removeSection: (sectionKey: string) => void;
+  removeSection: (sectionKey: string) => void
   /** Removes an item from a section by `id` or `label`. */
-  removeItem: (sectionKey: string, itemKey: string) => void;
+  removeItem: (sectionKey: string, itemKey: string) => void
   /** Updates an item's badge in place. */
-  updateBadge: (
-    sectionKey: string,
-    itemKey: string,
-    badge: SidebarBadge | undefined,
-  ) => void;
-};
+  updateBadge: (sectionKey: string, itemKey: string, badge: SidebarBadge | undefined) => void
+}
 
-const DEFAULT_MOBILE_BREAKPOINT = 768;
-const VALID_POSITIONS: SidebarPosition[] = ["left", "right", "top", "bottom"];
+const DEFAULT_MOBILE_BREAKPOINT = 768
+const VALID_POSITIONS: SidebarPosition[] = ["left", "right", "top", "bottom"]
 
-export const SidebarContext = React.createContext<SidebarContextValue | null>(
-  null,
-);
+export const SidebarContext = React.createContext<SidebarContextValue | null>(null)
 
 /**
  * Returns the nearest {@link SidebarContextValue}, throwing if called outside a {@link SidebarProvider}.
  */
 export function useSidebar(): SidebarContextValue {
-  const ctx = React.useContext(SidebarContext);
+  const ctx = React.useContext(SidebarContext)
   if (ctx === null) {
-    throw new Error("useSidebar must be used within a <SidebarProvider />");
+    throw new Error("useSidebar must be used within a <SidebarProvider />")
   }
-  return ctx;
+  return ctx
 }
 
 /**
@@ -144,116 +134,89 @@ export function useSidebar(): SidebarContextValue {
  */
 export type SidebarProviderProps = React.ComponentPropsWithoutRef<"div"> & {
   /** Controlled desktop expanded state. */
-  open?: boolean;
+  open?: boolean
   /** Initial uncontrolled desktop expanded state. Defaults to `true`. */
-  defaultOpen?: boolean;
+  defaultOpen?: boolean
   /** Callback invoked when desktop expanded state changes. */
-  onOpenChange?: (open: boolean) => void;
+  onOpenChange?: (open: boolean) => void
   /** Controlled placement edge. */
-  position?: SidebarPosition;
+  position?: SidebarPosition
   /** Initial uncontrolled placement edge. Defaults to `"left"`. */
-  defaultPosition?: SidebarPosition;
+  defaultPosition?: SidebarPosition
   /** Callback invoked when placement edge changes. */
-  onPositionChange?: (position: SidebarPosition) => void;
+  onPositionChange?: (position: SidebarPosition) => void
   /** Optional `localStorage` key for persisting sidebar placement. */
-  storageKey?: string;
+  storageKey?: string
   /** Initial navigation sections managed via context helpers. */
-  initialConfig?: SidebarConfig;
+  initialConfig?: SidebarConfig
   /** Viewport width threshold (px) below which mobile drawer mode activates. Defaults to `768`. */
-  mobileBreakpoint?: number;
+  mobileBreakpoint?: number
   /** Keyboard shortcut letter paired with Ctrl/Cmd to toggle the sidebar. Defaults to `"b"`. */
-  keyboardShortcut?: string;
-};
-
-function useSidebarViewport(mobileBreakpoint: number) {
-  const [isMobile, setIsMobile] = React.useState(false);
-
-  React.useEffect(() => {
-    const query = `(max-width: ${mobileBreakpoint - 1}px)`;
-    const mql = window.matchMedia(query);
-    const update = () => setIsMobile(mql.matches);
-    update();
-    mql.addEventListener("change", update);
-    return () => mql.removeEventListener("change", update);
-  }, [mobileBreakpoint]);
-
-  return isMobile;
+  keyboardShortcut?: string
 }
 
-function useSidebarConfigActions(
-  sidebarConfig: SidebarConfig,
-  setSidebarConfig: React.Dispatch<React.SetStateAction<SidebarConfig>>,
-) {
-  const matchesSection = React.useCallback(
-    (s: SidebarSection, key: string) => s.id === key || s.label === key,
-    [],
-  );
-  const matchesItem = React.useCallback(
-    (i: SidebarNavItem, key: string) => i.id === key || i.label === key,
-    [],
-  );
+function useSidebarViewport(mobileBreakpoint: number) {
+  const [isMobile, setIsMobile] = React.useState(false)
 
-  const getSection = React.useCallback(
-    (key: string) => sidebarConfig.find((s) => matchesSection(s, key)),
-    [sidebarConfig, matchesSection],
-  );
+  React.useEffect(() => {
+    const query = `(max-width: ${mobileBreakpoint - 1}px)`
+    const mql = window.matchMedia(query)
+    const update = () => setIsMobile(mql.matches)
+    update()
+    mql.addEventListener("change", update)
+    return () => mql.removeEventListener("change", update)
+  }, [mobileBreakpoint])
 
-  const getItem = React.useCallback(
-    (sectionKey: string, itemKey: string) =>
-      getSection(sectionKey)?.items.find((i) => matchesItem(i, itemKey)),
-    [getSection, matchesItem],
-  );
+  return isMobile
+}
+
+function useSidebarConfigActions(sidebarConfig: SidebarConfig, setSidebarConfig: React.Dispatch<React.SetStateAction<SidebarConfig>>) {
+  const matchesSection = React.useCallback((s: SidebarSection, key: string) => s.id === key || s.label === key, [])
+  const matchesItem = React.useCallback((i: SidebarNavItem, key: string) => i.id === key || i.label === key, [])
+
+  const getSection = React.useCallback((key: string) => sidebarConfig.find((s) => matchesSection(s, key)), [sidebarConfig, matchesSection])
+
+  const getItem = React.useCallback((sectionKey: string, itemKey: string) => getSection(sectionKey)?.items.find((i) => matchesItem(i, itemKey)), [getSection, matchesItem])
 
   const insertSection = React.useCallback(
     (section: SidebarSection, index?: number) => {
       setSidebarConfig((prev) => {
-        const next = [...prev];
+        const next = [...prev]
         if (index !== undefined && index >= 0 && index <= next.length) {
-          next.splice(index, 0, section);
+          next.splice(index, 0, section)
         } else {
-          next.push(section);
+          next.push(section)
         }
-        return next;
-      });
+        return next
+      })
     },
-    [setSidebarConfig],
-  );
+    [setSidebarConfig]
+  )
 
   const insertItem = React.useCallback(
     (sectionKey: string, item: SidebarNavItem, index?: number) => {
       setSidebarConfig((prev) =>
         prev.map((sec) => {
-          if (!matchesSection(sec, sectionKey)) return sec;
-          const items = [...sec.items];
+          if (!matchesSection(sec, sectionKey)) return sec
+          const items = [...sec.items]
           if (index !== undefined && index >= 0 && index <= items.length) {
-            items.splice(index, 0, item);
+            items.splice(index, 0, item)
           } else {
-            items.push(item);
+            items.push(item)
           }
-          return { ...sec, items };
-        }),
-      );
+          return { ...sec, items }
+        })
+      )
     },
-    [setSidebarConfig, matchesSection],
-  );
+    [setSidebarConfig, matchesSection]
+  )
 
-  const removeSection = React.useCallback(
-    (key: string) =>
-      setSidebarConfig((prev) => prev.filter((s) => !matchesSection(s, key))),
-    [setSidebarConfig, matchesSection],
-  );
+  const removeSection = React.useCallback((key: string) => setSidebarConfig((prev) => prev.filter((s) => !matchesSection(s, key))), [setSidebarConfig, matchesSection])
 
   const removeItem = React.useCallback(
-    (sectionKey: string, itemKey: string) =>
-      setSidebarConfig((prev) =>
-        prev.map((s) =>
-          matchesSection(s, sectionKey)
-            ? { ...s, items: s.items.filter((i) => !matchesItem(i, itemKey)) }
-            : s,
-        ),
-      ),
-    [setSidebarConfig, matchesSection, matchesItem],
-  );
+    (sectionKey: string, itemKey: string) => setSidebarConfig((prev) => prev.map((s) => (matchesSection(s, sectionKey) ? { ...s, items: s.items.filter((i) => !matchesItem(i, itemKey)) } : s))),
+    [setSidebarConfig, matchesSection, matchesItem]
+  )
 
   const updateBadge = React.useCallback(
     (sectionKey: string, itemKey: string, badge: SidebarBadge | undefined) =>
@@ -262,15 +225,13 @@ function useSidebarConfigActions(
           matchesSection(s, sectionKey)
             ? {
                 ...s,
-                items: s.items.map((i) =>
-                  matchesItem(i, itemKey) ? { ...i, badge } : i,
-                ),
+                items: s.items.map((i) => (matchesItem(i, itemKey) ? { ...i, badge } : i)),
               }
-            : s,
-        ),
+            : s
+        )
       ),
-    [setSidebarConfig, matchesSection, matchesItem],
-  );
+    [setSidebarConfig, matchesSection, matchesItem]
+  )
 
   return {
     getSection,
@@ -280,78 +241,61 @@ function useSidebarConfigActions(
     removeSection,
     removeItem,
     updateBadge,
-  };
+  }
 }
 
-function useSidebarShortcut(
-  keyboardShortcut: string,
-  toggleSidebar: () => void,
-) {
+function useSidebarShortcut(keyboardShortcut: string, toggleSidebar: () => void) {
   React.useEffect(() => {
     if (keyboardShortcut === "") {
-      return;
+      return
     }
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.key.toLowerCase() === keyboardShortcut.toLowerCase() &&
-        (event.metaKey || event.ctrlKey)
-      ) {
-        event.preventDefault();
-        toggleSidebar();
+      if (event.key.toLowerCase() === keyboardShortcut.toLowerCase() && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault()
+        toggleSidebar()
       }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [keyboardShortcut, toggleSidebar]);
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [keyboardShortcut, toggleSidebar])
 }
 
-function useSidebarPositionState(
-  controlledPosition: SidebarPosition | undefined,
-  defaultPosition: SidebarPosition,
-  storageKey: string | undefined,
-  onPositionChange: ((position: SidebarPosition) => void) | undefined,
-) {
-  const [uncontrolledPosition, setUncontrolledPosition] =
-    React.useState<SidebarPosition>(defaultPosition);
-  const position =
-    controlledPosition !== undefined
-      ? controlledPosition
-      : uncontrolledPosition;
+function useSidebarPositionState(controlledPosition: SidebarPosition | undefined, defaultPosition: SidebarPosition, storageKey: string | undefined, onPositionChange: ((position: SidebarPosition) => void) | undefined) {
+  const [uncontrolledPosition, setUncontrolledPosition] = React.useState<SidebarPosition>(defaultPosition)
+  const position = controlledPosition !== undefined ? controlledPosition : uncontrolledPosition
 
   React.useEffect(() => {
     if (storageKey === undefined || controlledPosition !== undefined) {
-      return;
+      return
     }
     try {
-      const saved = window.localStorage.getItem(
-        storageKey,
-      ) as SidebarPosition | null;
+      const saved = window.localStorage.getItem(storageKey) as SidebarPosition | null
       if (saved !== null && VALID_POSITIONS.includes(saved)) {
-        setUncontrolledPosition(saved);
+        setUncontrolledPosition(saved)
       }
     } catch {
       // Ignore storage access restrictions.
     }
-  }, [storageKey, controlledPosition]);
+  }, [storageKey, controlledPosition])
 
   const setPosition = React.useCallback(
     (next: SidebarPosition) => {
       if (controlledPosition === undefined) {
-        setUncontrolledPosition(next);
+        setUncontrolledPosition(next)
       }
       if (storageKey !== undefined) {
         try {
-          window.localStorage.setItem(storageKey, next);
+          window.localStorage.setItem(storageKey, next)
         } catch {
           // Ignore storage errors.
         }
       }
-      onPositionChange?.(next);
+      onPositionChange?.(next)
     },
-    [controlledPosition, storageKey, onPositionChange],
-  );
+    [controlledPosition, storageKey, onPositionChange]
+  )
 
-  return { position, setPosition };
+  return { position, setPosition }
 }
 
 /**
@@ -372,46 +316,37 @@ export function SidebarProvider({
   keyboardShortcut = "b",
   ...props
 }: SidebarProviderProps) {
-  const isMobile = useSidebarViewport(mobileBreakpoint);
-  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
-  const [openMobile, setOpenMobile] = React.useState(false);
-  const [sidebarConfig, setSidebarConfig] =
-    React.useState<SidebarConfig>(initialConfig);
+  const isMobile = useSidebarViewport(mobileBreakpoint)
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
+  const [openMobile, setOpenMobile] = React.useState(false)
+  const [sidebarConfig, setSidebarConfig] = React.useState<SidebarConfig>(initialConfig)
 
-  const open = controlledOpen !== undefined ? controlledOpen : uncontrolledOpen;
-  const { position, setPosition } = useSidebarPositionState(
-    controlledPosition,
-    defaultPosition,
-    storageKey,
-    onPositionChange,
-  );
+  const open = controlledOpen !== undefined ? controlledOpen : uncontrolledOpen
+  const { position, setPosition } = useSidebarPositionState(controlledPosition, defaultPosition, storageKey, onPositionChange)
 
   const setOpen = React.useCallback(
     (value: boolean | ((prev: boolean) => boolean)) => {
-      const next = typeof value === "function" ? value(open) : value;
+      const next = typeof value === "function" ? value(open) : value
       if (controlledOpen === undefined) {
-        setUncontrolledOpen(next);
+        setUncontrolledOpen(next)
       }
-      onOpenChange?.(next);
+      onOpenChange?.(next)
     },
-    [open, controlledOpen, onOpenChange],
-  );
+    [open, controlledOpen, onOpenChange]
+  )
 
   const toggleSidebar = React.useCallback(() => {
     if (isMobile) {
-      setOpenMobile((prev) => !prev);
-      return;
+      setOpenMobile((prev) => !prev)
+      return
     }
-    setOpen((prev) => !prev);
-  }, [isMobile, setOpen]);
+    setOpen((prev) => !prev)
+  }, [isMobile, setOpen])
 
-  useSidebarShortcut(keyboardShortcut, toggleSidebar);
+  useSidebarShortcut(keyboardShortcut, toggleSidebar)
 
-  const configActions = useSidebarConfigActions(
-    sidebarConfig,
-    setSidebarConfig,
-  );
-  const state: "expanded" | "collapsed" = open ? "expanded" : "collapsed";
+  const configActions = useSidebarConfigActions(sidebarConfig, setSidebarConfig)
+  const state: "expanded" | "collapsed" = open ? "expanded" : "collapsed"
 
   const value = React.useMemo<SidebarContextValue>(
     () => ({
@@ -428,19 +363,8 @@ export function SidebarProvider({
       setSidebarConfig,
       ...configActions,
     }),
-    [
-      state,
-      open,
-      setOpen,
-      openMobile,
-      isMobile,
-      toggleSidebar,
-      position,
-      setPosition,
-      sidebarConfig,
-      configActions,
-    ],
-  );
+    [state, open, setOpen, openMobile, isMobile, toggleSidebar, position, setPosition, sidebarConfig, configActions]
+  )
 
   return (
     <SidebarContext.Provider value={value}>
@@ -454,5 +378,5 @@ export function SidebarProvider({
         {children}
       </div>
     </SidebarContext.Provider>
-  );
+  )
 }

@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
-import { Button } from "../button/button";
-import type { ButtonElementProps } from "../button/button";
-import { useInputGroup } from "./input-group-context";
+import { cn } from "../../lib/utils"
+import { Button } from "../button/button"
+import type { ButtonElementProps } from "../button/button"
+import { useInputGroup } from "./input-group-context"
 
 /**
  * Supported compact sizes for {@link InputGroupButton}.
  */
-export type InputGroupButtonSize = "xs" | "s" | "icon-xs" | "icon-s";
+export type InputGroupButtonSize = "xs" | "s" | "icon-xs" | "icon-s"
 
 /**
  * Class-variance-authority definition for {@link InputGroupButton}.
@@ -29,34 +29,24 @@ export const inputGroupButtonVariants = cva("shadow-none", {
   defaultVariants: {
     size: "xs",
   },
-});
+})
 
 /**
  * Props accepted by {@link InputGroupButton}.
  */
-export interface InputGroupButtonProps
-  extends
-    Omit<ButtonElementProps, "size" | "type">,
-    VariantProps<typeof inputGroupButtonVariants> {
+export interface InputGroupButtonProps extends Omit<ButtonElementProps, "size" | "type">, VariantProps<typeof inputGroupButtonVariants> {
   /** Compact button size tailored for {@link InputGroupAddon}. Defaults to `"xs"`. */
-  size?: InputGroupButtonSize;
+  size?: InputGroupButtonSize
   /** HTML button type. Defaults to `"button"`. */
-  type?: "button" | "submit" | "reset";
+  type?: "button" | "submit" | "reset"
 }
 
 /**
  * Compact {@link Button} tailored for placement inside an {@link InputGroupAddon}.
  */
-export function InputGroupButton({
-  className,
-  type = "button",
-  variant = "ghost",
-  size = "xs",
-  disabled,
-  ...props
-}: InputGroupButtonProps) {
-  const group = useInputGroup();
-  const isIconOnly = size === "icon-xs" || size === "icon-s";
+export function InputGroupButton({ className, type = "button", variant = "ghost", size = "xs", disabled, ...props }: InputGroupButtonProps) {
+  const group = useInputGroup()
+  const isIconOnly = size === "icon-xs" || size === "icon-s"
 
   return (
     <Button
@@ -70,5 +60,5 @@ export function InputGroupButton({
       className={cn(inputGroupButtonVariants({ size }), className)}
       {...props}
     />
-  );
+  )
 }

@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Button } from "../button/button";
-import type { ButtonElementProps } from "../button/button";
-import { useDialog } from "./dialog-context";
+import { Button } from "../button/button"
+import type { ButtonElementProps } from "../button/button"
+import { useDialog } from "./dialog-context"
 
 /**
  * Props for {@link DialogTrigger}.
  */
-export type DialogTriggerProps = ButtonElementProps;
+export type DialogTriggerProps = ButtonElementProps
 
 /**
  * Button trigger that opens the enclosing {@link Dialog} on click.
@@ -20,7 +20,7 @@ export type DialogTriggerProps = ButtonElementProps;
  * ```
  */
 export function DialogTrigger({ onClick, ...props }: DialogTriggerProps) {
-  const { open, setOpen } = useDialog();
+  const { open, setOpen } = useDialog()
 
   return (
     <Button
@@ -28,12 +28,12 @@ export function DialogTrigger({ onClick, ...props }: DialogTriggerProps) {
       aria-haspopup="dialog"
       aria-expanded={open}
       onClick={(event) => {
-        onClick?.(event);
+        onClick?.(event)
         if (!event.defaultPrevented) {
-          setOpen(true);
+          setOpen(true)
         }
       }}
       {...props}
     />
-  );
+  )
 }

@@ -1,29 +1,20 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { cn } from "../../lib/utils";
-import { useTooltip } from "./tooltip-context";
+import { cn } from "../../lib/utils"
+import { useTooltip } from "./tooltip-context"
 
 /**
  * Props accepted by {@link TooltipTrigger}.
  */
-export type TooltipTriggerProps = React.ComponentPropsWithoutRef<"span">;
+export type TooltipTriggerProps = React.ComponentPropsWithoutRef<"span">
 
 /**
  * Interactive hover/focus wrapper that anchors and triggers {@link TooltipContent}.
  */
-export function TooltipTrigger({
-  className,
-  onMouseEnter,
-  onMouseLeave,
-  onFocus,
-  onBlur,
-  children,
-  ...props
-}: TooltipTriggerProps) {
-  const { open, scheduleOpen, closeImmediate, triggerRef, tooltipId } =
-    useTooltip();
+export function TooltipTrigger({ className, onMouseEnter, onMouseLeave, onFocus, onBlur, children, ...props }: TooltipTriggerProps) {
+  const { open, scheduleOpen, closeImmediate, triggerRef, tooltipId } = useTooltip()
 
   return (
     <span
@@ -32,24 +23,24 @@ export function TooltipTrigger({
       aria-describedby={open ? tooltipId : undefined}
       className={cn("inline-flex", className)}
       onMouseEnter={(event) => {
-        onMouseEnter?.(event);
-        scheduleOpen();
+        onMouseEnter?.(event)
+        scheduleOpen()
       }}
       onMouseLeave={(event) => {
-        onMouseLeave?.(event);
-        closeImmediate();
+        onMouseLeave?.(event)
+        closeImmediate()
       }}
       onFocus={(event) => {
-        onFocus?.(event);
-        scheduleOpen();
+        onFocus?.(event)
+        scheduleOpen()
       }}
       onBlur={(event) => {
-        onBlur?.(event);
-        closeImmediate();
+        onBlur?.(event)
+        closeImmediate()
       }}
       {...props}
     >
       {children}
     </span>
-  );
+  )
 }

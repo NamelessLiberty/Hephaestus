@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import { getSystemTimeZone } from "../lib/get-system-time-zone";
-import type { UseTimeZoneOptions, UseTimeZoneReturn } from "../types";
+import { useEffect, useState } from "react"
+import { getSystemTimeZone } from "../lib/get-system-time-zone"
+import type { UseTimeZoneOptions, UseTimeZoneReturn } from "../types"
 
 /**
  * Returns the active IANA time zone and a setter to update it.
@@ -15,16 +15,14 @@ import type { UseTimeZoneOptions, UseTimeZoneReturn } from "../types";
  * const { timeZone, setTimeZone } = useTimeZone()
  * ```
  */
-export function useTimeZone(
-  params: UseTimeZoneOptions = {},
-): UseTimeZoneReturn {
-  const { defaultTimeZone } = params;
-  const [timeZone, setTimeZone] = useState<string>(defaultTimeZone ?? "UTC");
+export function useTimeZone(params: UseTimeZoneOptions = {}): UseTimeZoneReturn {
+  const { defaultTimeZone } = params
+  const [timeZone, setTimeZone] = useState<string>(defaultTimeZone ?? "UTC")
 
   useEffect(() => {
-    if (defaultTimeZone) return;
-    setTimeZone(getSystemTimeZone());
-  }, [defaultTimeZone]);
+    if (defaultTimeZone) return
+    setTimeZone(getSystemTimeZone())
+  }, [defaultTimeZone])
 
-  return { timeZone, setTimeZone };
+  return { timeZone, setTimeZone }
 }

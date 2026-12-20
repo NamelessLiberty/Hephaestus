@@ -1,7 +1,7 @@
 export interface ColorRegistryEntry {
-  id: string;
-  name: string;
-  token: string;
+  id: string
+  name: string
+  token: string
 }
 
 /**
@@ -62,26 +62,23 @@ export const COLOR_REGISTRY: ColorRegistryEntry[] = [
   { id: "sky", name: "Sky", token: "--color-sky-vibrant" },
   { id: "slate", name: "Slate", token: "--color-slate-vibrant" },
   { id: "violet", name: "Violet", token: "--color-violet-vibrant" },
-];
+]
 
-export const COLOR_REGISTRY_MAP: Record<string, ColorRegistryEntry> =
-  COLOR_REGISTRY.reduce(
-    (acc, entry) => {
-      acc[entry.id] = entry;
-      return acc;
-    },
-    {} as Record<string, ColorRegistryEntry>,
-  );
+export const COLOR_REGISTRY_MAP: Record<string, ColorRegistryEntry> = COLOR_REGISTRY.reduce(
+  (acc, entry) => {
+    acc[entry.id] = entry
+    return acc
+  },
+  {} as Record<string, ColorRegistryEntry>
+)
 
 /**
  * Resolves a color registry ID, CSS token name, or raw CSS color string to a usable CSS color value.
  */
-export function resolveColorValue(
-  idOrValue?: string | null,
-): string | undefined {
-  if (!idOrValue) return undefined;
-  const byId = COLOR_REGISTRY_MAP[idOrValue];
-  if (byId) return `var(${byId.token})`;
-  if (idOrValue.startsWith("--")) return `var(${idOrValue})`;
-  return idOrValue;
+export function resolveColorValue(idOrValue?: string | null): string | undefined {
+  if (!idOrValue) return undefined
+  const byId = COLOR_REGISTRY_MAP[idOrValue]
+  if (byId) return `var(${byId.token})`
+  if (idOrValue.startsWith("--")) return `var(${idOrValue})`
+  return idOrValue
 }

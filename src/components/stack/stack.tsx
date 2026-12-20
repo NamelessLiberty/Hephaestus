@@ -1,9 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils"
 
 /**
  * Class-variance-authority definition for {@link Stack}.
@@ -63,51 +64,37 @@ export const stackVariants = cva("min-w-0 flex", {
     fullWidth: true,
     padding: "none",
   },
-});
+})
 
-export type StackDirection = "column" | "row";
-export type StackGap = "none" | "xs" | "s" | "m" | "l" | "xl";
-export type StackAlign = "start" | "center" | "end" | "stretch" | "baseline";
-export type StackJustify = "start" | "center" | "end" | "between" | "around";
+export type StackDirection = "column" | "row"
+export type StackGap = "none" | "xs" | "s" | "m" | "l" | "xl"
+export type StackAlign = "start" | "center" | "end" | "stretch" | "baseline"
+export type StackJustify = "start" | "center" | "end" | "between" | "around"
 
 /**
  * Props accepted by {@link Stack}.
  */
-export interface StackProps
-  extends
-    React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof stackVariants> {
+export interface StackProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof stackVariants> {
   /** Flex axis direction. Defaults to `"column"`. */
-  direction?: StackDirection;
+  direction?: StackDirection
   /** Spacing between children. Defaults to `"m"`. */
-  gap?: StackGap;
+  gap?: StackGap
   /** Cross-axis alignment. Defaults to `"stretch"`. */
-  align?: StackAlign;
+  align?: StackAlign
   /** Main-axis distribution. Defaults to `"start"`. */
-  justify?: StackJustify;
+  justify?: StackJustify
   /** Whether children wrap onto multiple lines. Defaults to `false`. */
-  wrap?: boolean;
+  wrap?: boolean
   /** Whether the stack stretches to full container width. Defaults to `true`. */
-  fullWidth?: boolean;
+  fullWidth?: boolean
   /** Inner container padding preset. Defaults to `"none"`. */
-  padding?: "none" | "xs" | "s" | "m" | "l" | "xl" | "page";
+  padding?: "none" | "xs" | "s" | "m" | "l" | "xl" | "page"
 }
 
 /**
  * Generic flex layout container for vertical stacks, horizontal rows, and wrapping badge/action groups.
  */
-export function Stack({
-  direction = "column",
-  gap = "m",
-  align = "stretch",
-  justify = "start",
-  wrap = false,
-  fullWidth = true,
-  padding = "none",
-  className,
-  children,
-  ...props
-}: StackProps) {
+export function Stack({ direction = "column", gap = "m", align = "stretch", justify = "start", wrap = false, fullWidth = true, padding = "none", className, children, ...props }: StackProps) {
   return (
     <div
       data-slot="stack"
@@ -121,11 +108,11 @@ export function Stack({
           fullWidth,
           padding,
         }),
-        className,
+        className
       )}
       {...props}
     >
       {children}
     </div>
-  );
+  )
 }

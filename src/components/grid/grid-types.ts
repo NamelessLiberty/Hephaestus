@@ -1,26 +1,26 @@
-import type * as React from "react";
+import type * as React from "react"
+import type { GRID_COLUMN_COUNTS, GRID_ROW_SPANS } from "./constants"
 
 /**
  * Responsive breakpoint keys supported by {@link Grid} and {@link GridItem}.
  */
-export type GridBreakpoint = "base" | "sm" | "md" | "lg" | "xl" | "2xl";
+export type GridBreakpoint = "base" | "sm" | "md" | "lg" | "xl" | "2xl"
 
 /**
  * Supported column counts for fixed or breakpoint-based {@link Grid} layouts.
  */
-export type GridColumnCount = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+export type GridColumnCount = (typeof GRID_COLUMN_COUNTS)[number]
 
 /**
  * Responsive value map keyed by Tailwind breakpoint.
  */
-export type ResponsiveGridValue<T> = Partial<Record<GridBreakpoint, T>>;
+export type ResponsiveGridValue<T> = Partial<Record<GridBreakpoint, T>>
 
 /**
  * Column specification for {@link Grid}: either a fixed column count or a
  * per-breakpoint responsive map.
  */
-export type GridColumns =
-  GridColumnCount | ResponsiveGridValue<GridColumnCount>;
+export type GridColumns = GridColumnCount | ResponsiveGridValue<GridColumnCount>
 
 /**
  * Sizing strategy used by {@link Grid}.
@@ -28,62 +28,57 @@ export type GridColumns =
  * - `"auto-fit"`: fluid CSS `repeat(auto-fit, minmax(...))` collapsing empty tracks
  * - `"auto-fill"`: fluid CSS `repeat(auto-fill, minmax(...))` preserving empty tracks
  */
-export type GridMode = "fixed" | "auto-fit" | "auto-fill";
+export type GridMode = "fixed" | "auto-fit" | "auto-fill"
 
 /**
  * Spacing tokens for {@link Grid} gaps.
  */
-export type GridGap = "none" | "xs" | "s" | "m" | "l" | "xl";
+export type GridGap = "none" | "xs" | "s" | "m" | "l" | "xl"
 
 /**
  * Alignment options for {@link Grid} items along the block and inline axes.
  */
-export type GridAlign = "start" | "center" | "end" | "stretch";
+export type GridAlign = "start" | "center" | "end" | "stretch"
 
 /**
  * Self-alignment options for individual {@link GridItem} cells.
  */
-export type GridSelfAlign = "auto" | "start" | "center" | "end" | "stretch";
+export type GridSelfAlign = "auto" | "start" | "center" | "end" | "stretch"
 
 /**
  * Auto-placement flow direction for {@link Grid}.
  */
-export type GridFlow =
-  "row" | "column" | "dense" | "row-dense" | "column-dense";
+export type GridFlow = "row" | "column" | "dense" | "row-dense" | "column-dense"
 
 /**
  * Column span values supported by {@link GridItem}.
  */
-export type GridSpan = GridColumnCount | "full";
+export type GridSpan = GridColumnCount | "full"
 
 /**
  * Row span values supported by {@link GridItem}.
  */
-export type GridRowSpan = 1 | 2 | 3 | 4 | 5 | 6 | "full";
+export type GridRowSpan = (typeof GRID_ROW_SPANS)[number] | "full"
 
 /**
  * Explicit column start line values supported by {@link GridItem}.
  */
-export type GridTrack =
-  "auto" | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+export type GridTrack = "auto" | GridColumnCount
 
 /**
  * Semantic container tag rendered by {@link Grid}.
  */
-export type GridElement = "div" | "section" | "ul" | "ol" | "nav";
+export type GridElement = "div" | "section" | "ul" | "ol" | "nav"
 
 /**
  * Semantic element tag rendered by {@link GridItem}.
  */
-export type GridItemElement = "div" | "li" | "article" | "section";
+export type GridItemElement = "div" | "li" | "article" | "section"
 
-export const DEFAULT_MIN_COLUMN_WIDTH = "16rem";
-export const DEFAULT_MAX_COLUMN_WIDTH = "1fr";
+export const DEFAULT_MIN_COLUMN_WIDTH = "16rem"
+export const DEFAULT_MAX_COLUMN_WIDTH = "1fr"
 
-export const BREAKPOINT_COLUMN_CLASSES: Record<
-  GridBreakpoint,
-  Record<GridColumnCount, string>
-> = {
+export const BREAKPOINT_COLUMN_CLASSES: Record<GridBreakpoint, Record<GridColumnCount, string>> = {
   base: {
     1: "grid-cols-1",
     2: "grid-cols-2",
@@ -168,12 +163,9 @@ export const BREAKPOINT_COLUMN_CLASSES: Record<
     11: "2xl:grid-cols-11",
     12: "2xl:grid-cols-12",
   },
-};
+}
 
-export const BREAKPOINT_COL_SPAN_CLASSES: Record<
-  GridBreakpoint,
-  Record<GridSpan, string>
-> = {
+export const BREAKPOINT_COL_SPAN_CLASSES: Record<GridBreakpoint, Record<GridSpan, string>> = {
   base: {
     1: "col-span-1",
     2: "col-span-2",
@@ -264,12 +256,9 @@ export const BREAKPOINT_COL_SPAN_CLASSES: Record<
     12: "2xl:col-span-12",
     full: "2xl:col-span-full",
   },
-};
+}
 
-export const BREAKPOINT_ROW_SPAN_CLASSES: Record<
-  GridBreakpoint,
-  Record<GridRowSpan, string>
-> = {
+export const BREAKPOINT_ROW_SPAN_CLASSES: Record<GridBreakpoint, Record<GridRowSpan, string>> = {
   base: {
     1: "row-span-1",
     2: "row-span-2",
@@ -324,12 +313,9 @@ export const BREAKPOINT_ROW_SPAN_CLASSES: Record<
     6: "2xl:row-span-6",
     full: "2xl:row-span-full",
   },
-};
+}
 
-export const BREAKPOINT_COL_START_CLASSES: Record<
-  GridBreakpoint,
-  Record<GridTrack, string>
-> = {
+export const BREAKPOINT_COL_START_CLASSES: Record<GridBreakpoint, Record<GridTrack, string>> = {
   base: {
     auto: "col-start-auto",
     1: "col-start-1",
@@ -420,29 +406,24 @@ export const BREAKPOINT_COL_START_CLASSES: Record<
     11: "2xl:col-start-11",
     12: "2xl:col-start-12",
   },
-};
-
-export function resolveResponsiveClasses<T extends string | number>(
-  value: T | ResponsiveGridValue<T> | undefined,
-  classMap: Record<GridBreakpoint, Record<T, string>>,
-): string[] {
-  if (value === undefined) {
-    return [];
-  }
-  if (typeof value === "number" || typeof value === "string") {
-    return [classMap.base[value]];
-  }
-  const classes: string[] = [];
-  const breakpoints: GridBreakpoint[] = ["base", "sm", "md", "lg", "xl", "2xl"];
-  for (const bp of breakpoints) {
-    const bpValue = value[bp];
-    if (bpValue !== undefined) {
-      classes.push(classMap[bp][bpValue]);
-    }
-  }
-  return classes;
 }
 
-export type GridRef<E extends GridElement = "div"> = React.Ref<
-  HTMLElementTagNameMap[E]
->;
+export function resolveResponsiveClasses<T extends string | number>(value: T | ResponsiveGridValue<T> | undefined, classMap: Record<GridBreakpoint, Record<T, string>>): string[] {
+  if (value === undefined) {
+    return []
+  }
+  if (typeof value === "number" || typeof value === "string") {
+    return [classMap.base[value]]
+  }
+  const classes: string[] = []
+  const breakpoints: GridBreakpoint[] = ["base", "sm", "md", "lg", "xl", "2xl"]
+  for (const bp of breakpoints) {
+    const bpValue = value[bp]
+    if (bpValue !== undefined) {
+      classes.push(classMap[bp][bpValue])
+    }
+  }
+  return classes
+}
+
+export type GridRef<E extends GridElement = "div"> = React.Ref<HTMLElementTagNameMap[E]>

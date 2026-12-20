@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { createHephaestusIcon } from "../create-icon";
+import { createHephaestusIcon } from "../create-icon"
 
 export const IconFlipVertical = createHephaestusIcon("IconFlipVertical", () => (
   <>
@@ -8,4 +8,4 @@ export const IconFlipVertical = createHephaestusIcon("IconFlipVertical", () => (
     <polygon points="7,8 17,3.5 17,8" fill="currentColor" fillOpacity={0.14} />
     <polygon points="7,16 17,20.5 17,16" />
   </>
-));
+))

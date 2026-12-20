@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Button } from "../button/button";
-import type { ButtonElementProps } from "../button/button";
-import { useDialog } from "./dialog-context";
+import { Button } from "../button/button"
+import type { ButtonElementProps } from "../button/button"
+import { useDialog } from "./dialog-context"
 
 /**
  * Props for {@link DialogCancel}.
  */
-export type DialogCancelProps = ButtonElementProps;
+export type DialogCancelProps = ButtonElementProps
 
 /**
  * Secondary dismiss button for {@link DialogFooter}. Defaults to `variant="outline"`
@@ -20,24 +20,20 @@ export type DialogCancelProps = ButtonElementProps;
  * <DialogCancel>Cancel</DialogCancel>
  * ```
  */
-export function DialogCancel({
-  variant = "outline",
-  onClick,
-  ...props
-}: DialogCancelProps) {
-  const { setOpen } = useDialog();
+export function DialogCancel({ variant = "outline", onClick, ...props }: DialogCancelProps) {
+  const { setOpen } = useDialog()
 
   return (
     <Button
       data-slot="dialog-cancel"
       variant={variant}
       onClick={(event) => {
-        onClick?.(event);
+        onClick?.(event)
         if (!event.defaultPrevented) {
-          setOpen(false);
+          setOpen(false)
         }
       }}
       {...props}
     />
-  );
+  )
 }

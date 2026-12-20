@@ -1,96 +1,85 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-const TOP_SCROLL_THRESHOLD_PX = 60;
-const TOP_PERCENTAGE_THRESHOLD = 10;
-const PERCENTAGE_MULTIPLIER = 100;
+const TOP_SCROLL_THRESHOLD_PX = 60
+const TOP_PERCENTAGE_THRESHOLD = 10
+const PERCENTAGE_MULTIPLIER = 100
 
 /**
  * Tracks scroll position on `main` / `window` and returns `true` when near the top of the page.
  */
-export function useDockScrollVisibility(
-  enabled: boolean,
-  resetKey?: string,
-): boolean {
-  const [visible, setVisible] = React.useState(true);
-  const visibleRef = React.useRef(true);
+export function useDockScrollVisibility(enabled: boolean, resetKey?: string): boolean {
+  const [visible, setVisible] = React.useState(true)
+  const visibleRef = React.useRef(true)
 
   React.useEffect(() => {
     if (!enabled) {
-      setVisible(true);
-      visibleRef.current = true;
-      return;
+      setVisible(true)
+      visibleRef.current = true
+      return
     }
 
-    setVisible(true);
-    visibleRef.current = true;
-    let lastScrollTop = 0;
-    let rafId: number | null = null;
+    setVisible(true)
+    visibleRef.current = true
+    let lastScrollTop = 0
+    let rafId: number | null = null
 
     const computeNextVisibility = (event?: Event) => {
-      let scrollTop: number;
-      let maxScroll: number;
-      const target = event?.target;
+      let scrollTop: number
+      let maxScroll: number
+      const target = event?.target
 
-      if (
-        target instanceof HTMLElement &&
-        target !== document.documentElement &&
-        target !== document.body
-      ) {
-        const isMain =
-          target.tagName === "MAIN" ||
-          target.getAttribute("data-slot") === "sidebar-inset";
+      if (target instanceof HTMLElement && target !== document.documentElement && target !== document.body) {
+        const isMain = target.tagName === "MAIN" || target.getAttribute("data-slot") === "sidebar-inset"
         if (!isMain && target.scrollHeight <= window.innerHeight) {
-          return;
+          return
         }
-        scrollTop = target.scrollTop;
-        maxScroll = target.scrollHeight - target.clientHeight;
+        scrollTop = target.scrollTop
+        maxScroll = target.scrollHeight - target.clientHeight
       } else {
-        const doc = document.documentElement;
-        scrollTop = window.scrollY || doc.scrollTop || 0;
-        maxScroll =
-          Math.max(doc.scrollHeight, document.body.scrollHeight) -
-          (window.innerHeight || doc.clientHeight);
+        const doc = document.documentElement
+        scrollTop = window.scrollY || doc.scrollTop || 0
+        maxScroll = Math.max(doc.scrollHeight, document.body.scrollHeight) - (window.innerHeight || doc.clientHeight)
       }
 
-      let nextVisible = visibleRef.current;
+      let nextVisible = visibleRef.current
       if (maxScroll <= 0 || scrollTop <= TOP_SCROLL_THRESHOLD_PX) {
-        nextVisible = true;
+        nextVisible = true
       } else {
-        const pct = (scrollTop / maxScroll) * PERCENTAGE_MULTIPLIER;
+        const pct = (scrollTop / maxScroll) * PERCENTAGE_MULTIPLIER
         if (pct <= TOP_PERCENTAGE_THRESHOLD || scrollTop < lastScrollTop) {
-          nextVisible = true;
+          nextVisible = true
         } else if (scrollTop > lastScrollTop) {
-          nextVisible = false;
+          nextVisible = false
         }
       }
-      lastScrollTop = scrollTop;
+      lastScrollTop = scrollTop
 
       if (visibleRef.current !== nextVisible) {
-        visibleRef.current = nextVisible;
-        setVisible(nextVisible);
+        visibleRef.current = nextVisible
+        setVisible(nextVisible)
       }
-    };
+    }
 
     const handleScroll = (event: Event) => {
       if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
+        window.cancelAnimationFrame(rafId)
       }
-      rafId = window.requestAnimationFrame(() => computeNextVisibility(event));
-    };
+      rafId = window.requestAnimationFrame(() => computeNextVisibility(event))
+    }
 
     window.addEventListener("scroll", handleScroll, {
       passive: true,
       capture: true,
-    });
+    })
     return () => {
-      window.removeEventListener("scroll", handleScroll, { capture: true });
+      window.removeEventListener("scroll", handleScroll, { capture: true })
       if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
+        window.cancelAnimationFrame(rafId)
       }
-    };
-  }, [enabled, resetKey]);
+    }
+  }, [enabled, resetKey])
 
-  return visible;
+  return visible
 }

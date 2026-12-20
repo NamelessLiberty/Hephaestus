@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Button } from "../button/button";
-import type { ButtonElementProps } from "../button/button";
-import { useDialog } from "./dialog-context";
+import { Button } from "../button/button"
+import type { ButtonElementProps } from "../button/button"
+import { useDialog } from "./dialog-context"
 
 /**
  * Props for {@link DialogAction}.
@@ -14,7 +14,7 @@ export interface DialogActionProps extends ButtonElementProps {
    * Automatically closes the dialog after `onClick` completes (unless `event.defaultPrevented`).
    * Defaults to `true`.
    */
-  closeOnClick?: boolean;
+  closeOnClick?: boolean
 }
 
 /**
@@ -28,25 +28,20 @@ export interface DialogActionProps extends ButtonElementProps {
  * </DialogAction>
  * ```
  */
-export function DialogAction({
-  variant = "primary",
-  closeOnClick = true,
-  onClick,
-  ...props
-}: DialogActionProps) {
-  const { setOpen } = useDialog();
+export function DialogAction({ variant = "primary", closeOnClick = true, onClick, ...props }: DialogActionProps) {
+  const { setOpen } = useDialog()
 
   return (
     <Button
       data-slot="dialog-action"
       variant={variant}
       onClick={(event) => {
-        onClick?.(event);
+        onClick?.(event)
         if (closeOnClick && !event.defaultPrevented) {
-          setOpen(false);
+          setOpen(false)
         }
       }}
       {...props}
     />
-  );
+  )
 }

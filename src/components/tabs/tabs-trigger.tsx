@@ -1,11 +1,13 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
-import { renderIconProp } from "../../lib/render-icon-prop";
-import { useTabs, useTabsList } from "./tabs-context";
+import { cn } from "../../lib/utils"
+import { renderIconProp } from "../../lib/render-icon-prop"
+import { useTabs, useTabsList } from "./tabs-context"
+
+const TAB_ICON_SIZE = 14
 
 const tabsTriggerVariants = cva(
   [
@@ -20,8 +22,7 @@ const tabsTriggerVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "rounded-(--radius-sm) data-[state=active]:bg-(--accent) data-[state=active]:text-(--foreground) data-[state=active]:shadow-(--shadow-sm)",
+        default: "rounded-(--radius-sm) data-[state=active]:bg-(--accent) data-[state=active]:text-(--foreground) data-[state=active]:shadow-(--shadow-sm)",
         line: "pb-2 group-data-[orientation=horizontal]/tabs:after:inset-x-1 group-data-[orientation=horizontal]/tabs:after:bottom-0 group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-1 group-data-[orientation=vertical]/tabs:after:end-0 group-data-[orientation=vertical]/tabs:after:w-0.5 rounded-(--radius-sm) after:absolute after:bg-(--color-primary-vibrant) after:opacity-0 after:transition-opacity data-[state=active]:text-(--foreground) data-[state=active]:after:opacity-100",
         pill: "data-[state=active]:text-white rounded-full data-[state=active]:bg-(--color-primary-vibrant)",
       },
@@ -35,36 +36,28 @@ const tabsTriggerVariants = cva(
       variant: "default",
       size: "m",
     },
-  },
-);
+  }
+)
 
 /**
  * Props accepted by {@link TabsTrigger}.
  */
 export interface TabsTriggerProps extends React.ComponentPropsWithoutRef<"button"> {
   /** Unique tab identifier matching a {@link TabsContent} `value`. */
-  value: string;
+  value: string
   /** Optional leading icon. */
-  startIcon?: React.ReactNode;
+  startIcon?: React.ReactNode
   /** Optional trailing icon. */
-  endIcon?: React.ReactNode;
+  endIcon?: React.ReactNode
 }
 
 /**
  * Interactive tab button rendered inside {@link TabsList}.
  */
-export function TabsTrigger({
-  className,
-  value,
-  startIcon,
-  endIcon,
-  onClick,
-  children,
-  ...props
-}: TabsTriggerProps) {
-  const { value: activeValue, setValue, baseId } = useTabs();
-  const { variant, size } = useTabsList();
-  const isActive = activeValue === value;
+export function TabsTrigger({ className, value, startIcon, endIcon, onClick, children, ...props }: TabsTriggerProps) {
+  const { value: activeValue, setValue, baseId } = useTabs()
+  const { variant, size } = useTabsList()
+  const isActive = activeValue === value
 
   return (
     <button
@@ -77,31 +70,25 @@ export function TabsTrigger({
       data-slot="tabs-trigger"
       data-state={isActive ? "active" : "inactive"}
       onClick={(e) => {
-        onClick?.(e);
+        onClick?.(e)
         if (!e.defaultPrevented) {
-          setValue(value);
+          setValue(value)
         }
       }}
       className={cn(tabsTriggerVariants({ variant, size }), className)}
       {...props}
     >
       {startIcon ? (
-        <span
-          data-icon="inline-start"
-          className="inline-flex shrink-0 items-center"
-        >
-          {renderIconProp(startIcon, 14)}
+        <span data-icon="inline-start" className="inline-flex shrink-0 items-center">
+          {renderIconProp(startIcon, TAB_ICON_SIZE)}
         </span>
       ) : null}
       {children}
       {endIcon ? (
-        <span
-          data-icon="inline-end"
-          className="inline-flex shrink-0 items-center"
-        >
-          {renderIconProp(endIcon, 14)}
+        <span data-icon="inline-end" className="inline-flex shrink-0 items-center">
+          {renderIconProp(endIcon, TAB_ICON_SIZE)}
         </span>
       ) : null}
     </button>
-  );
+  )
 }

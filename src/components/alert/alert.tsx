@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { IconX } from "../../icons";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { IconX } from "../../icons"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
-import type { PriorityColor } from "../../types";
-import { AlertContext } from "./alert-context";
-import type { AlertContextValue } from "./alert-context";
-import { Button } from "../button/button";
+import { cn } from "../../lib/utils"
+import type { PriorityColor } from "../../types"
+import { AlertContext } from "./alert-context"
+import type { AlertContextValue } from "./alert-context"
+import { Button } from "../button/button"
 
 /**
  * Class-variance-authority definition for {@link Alert}.
@@ -20,102 +20,75 @@ export const alertVariants = cva(
     variants: {
       priority: {
         low: "border-(--alert-accent) [--alert-accent:var(--color-priority-low-vibrant)]",
-        medium:
-          "border-(--alert-accent) [--alert-accent:var(--color-priority-medium-vibrant)]",
+        medium: "border-(--alert-accent) [--alert-accent:var(--color-priority-medium-vibrant)]",
         high: "border-(--alert-accent) [--alert-accent:var(--color-priority-high-vibrant)]",
-        ultra:
-          "border-(--alert-accent) [--alert-accent:var(--color-priority-ultra-vibrant)]",
+        ultra: "border-(--alert-accent) [--alert-accent:var(--color-priority-ultra-vibrant)]",
       },
     },
     defaultVariants: {
       priority: "low",
     },
-  },
-);
+  }
+)
 
 /**
  * Props for {@link Alert}.
  */
-export interface AlertProps
-  extends
-    React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof alertVariants> {
+export interface AlertProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof alertVariants> {
   /** Priority severity controlling vibrant color tokens, ARIA role, and default icon. Defaults to `"low"`. */
-  priority?: PriorityColor;
+  priority?: PriorityColor
   /** Auto-dismiss timeout in milliseconds. Omit or pass `<= 0` for persistent alerts. */
-  duration?: number;
+  duration?: number
   /** Callback invoked when the alert is dismissed manually or after `duration` elapses. */
-  onClose?: () => void;
+  onClose?: () => void
   /** Shows the default icon close button. Defaults to `true` when `onClose` is provided. */
-  closable?: boolean;
+  closable?: boolean
   /** Accessible label for the close button. Defaults to `"Close alert"`. */
-  closeLabel?: string;
+  closeLabel?: string
   /** Controlled visibility state. When omitted, visibility is managed internally. */
-  open?: boolean;
+  open?: boolean
   /** Initial visibility state for uncontrolled usage. Defaults to `true`. */
-  defaultOpen?: boolean;
+  defaultOpen?: boolean
   /** Pauses the `duration` countdown while hovering or focusing the alert. Defaults to `true`. */
-  pauseOnHover?: boolean;
+  pauseOnHover?: boolean
   /** Displays a bottom countdown bar when `duration` is active. Defaults to `true`. */
-  showProgress?: boolean;
+  showProgress?: boolean
   /** Ref forwarded to the root `<div>` element. */
-  ref?: React.Ref<HTMLDivElement>;
+  ref?: React.Ref<HTMLDivElement>
 }
 
-function useAlertCountdown({
-  isOpen,
-  duration,
-  isPaused,
-  dismiss,
-}: {
-  isOpen: boolean;
-  duration?: number;
-  isPaused: boolean;
-  dismiss: () => void;
-}) {
-  const remainingRef = React.useRef<number>(duration ?? 0);
-  const startedAtRef = React.useRef<number>(0);
+function useAlertCountdown({ isOpen, duration, isPaused, dismiss }: { isOpen: boolean; duration?: number; isPaused: boolean; dismiss: () => void }) {
+  const remainingRef = React.useRef<number>(duration ?? 0)
+  const startedAtRef = React.useRef<number>(0)
 
   React.useEffect(() => {
-    remainingRef.current = duration ?? 0;
-  }, [duration, isOpen]);
+    remainingRef.current = duration ?? 0
+  }, [duration, isOpen])
 
   React.useEffect(() => {
     if (!isOpen || !duration || duration <= 0 || isPaused) {
-      return undefined;
+      return undefined
     }
 
-    startedAtRef.current = Date.now();
+    startedAtRef.current = Date.now()
     const timeout = window.setTimeout(() => {
-      dismiss();
-    }, remainingRef.current);
+      dismiss()
+    }, remainingRef.current)
 
     return () => {
-      window.clearTimeout(timeout);
-      const elapsed = Date.now() - startedAtRef.current;
-      remainingRef.current = Math.max(0, remainingRef.current - elapsed);
-    };
-  }, [isOpen, duration, isPaused, dismiss]);
+      window.clearTimeout(timeout)
+      const elapsed = Date.now() - startedAtRef.current
+      remainingRef.current = Math.max(0, remainingRef.current - elapsed)
+    }
+  }, [isOpen, duration, isPaused, dismiss])
 }
 
-function AlertCloseButton({
-  closeLabel,
-  onDismiss,
-}: {
-  closeLabel: string;
-  onDismiss: () => void;
-}) {
+function AlertCloseButton({ closeLabel, onDismiss }: { closeLabel: string; onDismiss: () => void }) {
   return (
-    <Button
-      variant="icon"
-      size="xs"
-      aria-label={closeLabel}
-      onClick={onDismiss}
-      className="relative ms-auto shrink-0 text-current hover:bg-foreground/10 hover:text-current"
-    >
+    <Button variant="icon" size="xs" aria-label={closeLabel} onClick={onDismiss} className="relative ms-auto shrink-0 text-current hover:bg-foreground/10 hover:text-current">
       <IconX />
     </Button>
-  );
+  )
 }
 
 /**
@@ -156,24 +129,24 @@ export function Alert({
   ref,
   ...props
 }: AlertProps) {
-  const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
-  const [isPaused, setIsPaused] = React.useState(false);
-  const [hasControls, setHasControls] = React.useState(false);
-  const isControlled = open !== undefined;
-  const isOpen = isControlled ? open : internalOpen;
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
+  const [isPaused, setIsPaused] = React.useState(false)
+  const [hasControls, setHasControls] = React.useState(false)
+  const isControlled = open !== undefined
+  const isOpen = isControlled ? open : internalOpen
 
-  const effectiveDuration = hasControls ? undefined : duration;
+  const effectiveDuration = hasControls ? undefined : duration
 
   const dismiss = React.useCallback(() => {
     if (!isControlled) {
-      setInternalOpen(false);
+      setInternalOpen(false)
     }
-    onClose?.();
-  }, [isControlled, onClose]);
+    onClose?.()
+  }, [isControlled, onClose])
 
-  useAlertCountdown({ isOpen, duration: effectiveDuration, isPaused, dismiss });
+  useAlertCountdown({ isOpen, duration: effectiveDuration, isPaused, dismiss })
 
-  const showCloseButton = closable ?? Boolean(onClose);
+  const showCloseButton = closable ?? Boolean(onClose)
 
   const contextValue = React.useMemo<AlertContextValue>(
     () => ({
@@ -184,27 +157,18 @@ export function Alert({
       canDismiss: showCloseButton || !isControlled,
       setHasControls,
     }),
-    [
-      priority,
-      effectiveDuration,
-      isPaused,
-      dismiss,
-      showCloseButton,
-      isControlled,
-    ],
-  );
+    [priority, effectiveDuration, isPaused, dismiss, showCloseButton, isControlled]
+  )
 
   if (!isOpen) {
-    return null;
+    return null
   }
 
-  const ariaRole =
-    priority === "high" || priority === "ultra" ? "alert" : "status";
+  const ariaRole = priority === "high" || priority === "ultra" ? "alert" : "status"
 
   const setPausedIfTimed = (paused: boolean) => {
-    if (pauseOnHover && effectiveDuration && effectiveDuration > 0)
-      setIsPaused(paused);
-  };
+    if (pauseOnHover && effectiveDuration && effectiveDuration > 0) setIsPaused(paused)
+  }
 
   return (
     <AlertContext.Provider value={contextValue}>
@@ -215,36 +179,29 @@ export function Alert({
         data-priority={priority}
         className={cn(alertVariants({ priority }), className)}
         onMouseEnter={(e) => {
-          setPausedIfTimed(true);
-          onMouseEnter?.(e);
+          setPausedIfTimed(true)
+          onMouseEnter?.(e)
         }}
         onMouseLeave={(e) => {
-          setPausedIfTimed(false);
-          onMouseLeave?.(e);
+          setPausedIfTimed(false)
+          onMouseLeave?.(e)
         }}
         onFocus={(e) => {
-          setPausedIfTimed(true);
-          onFocus?.(e);
+          setPausedIfTimed(true)
+          onFocus?.(e)
         }}
         onBlur={(e) => {
-          setPausedIfTimed(false);
-          onBlur?.(e);
+          setPausedIfTimed(false)
+          onBlur?.(e)
         }}
         {...props}
       >
         {children}
 
-        {showCloseButton ? (
-          <AlertCloseButton closeLabel={closeLabel} onDismiss={dismiss} />
-        ) : null}
+        {showCloseButton ? <AlertCloseButton closeLabel={closeLabel} onDismiss={dismiss} /> : null}
 
         {showProgress && effectiveDuration && effectiveDuration > 0 ? (
-          <div
-            key={effectiveDuration}
-            aria-hidden="true"
-            data-slot="alert-progress"
-            className="inset-x-0 bottom-0 pointer-events-none absolute h-[3px] bg-foreground/10"
-          >
+          <div key={effectiveDuration} aria-hidden="true" data-slot="alert-progress" className="inset-x-0 bottom-0 pointer-events-none absolute h-[3px] bg-foreground/10">
             <div
               className="alert-countdown-bar h-full w-full origin-left bg-(--alert-accent) rtl:origin-right"
               style={{
@@ -256,5 +213,5 @@ export function Alert({
         ) : null}
       </div>
     </AlertContext.Provider>
-  );
+  )
 }

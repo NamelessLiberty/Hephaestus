@@ -1,50 +1,37 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { IconChevronLeft } from "../../icons";
+import * as React from "react"
+import { IconChevronLeft } from "../../icons"
 
-import { cn } from "../../lib/utils";
-import { Button } from "../button/button";
-import type { ButtonElementProps } from "../button/button";
-import { useCarousel } from "./carousel-context";
+import { cn } from "../../lib/utils"
+import { Button } from "../button/button"
+import type { ButtonElementProps } from "../button/button"
+import { useCarousel } from "./carousel-context"
 
-export type CarouselControlPlacement = "outside" | "inside";
+export type CarouselControlPlacement = "outside" | "inside"
 
 /**
  * Props accepted by {@link CarouselPrevious}.
  */
-export type CarouselPreviousProps = Omit<
-  ButtonElementProps,
-  "href" | "onClick"
-> & {
+export type CarouselPreviousProps = Omit<ButtonElementProps, "href" | "onClick"> & {
   /** Optional click handler invoked before scrolling backward. */
-  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>
   /** Button placement relative to the carousel viewport. Defaults to `"outside"`. */
-  placement?: CarouselControlPlacement;
-};
+  placement?: CarouselControlPlacement
+}
 
 /**
  * Navigation button that scrolls its parent {@link Carousel} to the previous slide.
  */
-export function CarouselPrevious({
-  className,
-  variant = "outline",
-  size = "s",
-  iconOnly = true,
-  placement = "outside",
-  disabled,
-  onClick,
-  children,
-  ...props
-}: CarouselPreviousProps) {
-  const { orientation, scrollPrev, canScrollPrev } = useCarousel();
+export function CarouselPrevious({ className, variant = "outline", size = "s", iconOnly = true, placement = "outside", disabled, onClick, children, ...props }: CarouselPreviousProps) {
+  const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(event);
+    onClick?.(event)
     if (!event.defaultPrevented) {
-      scrollPrev();
+      scrollPrev()
     }
-  };
+  }
 
   return (
     <Button
@@ -57,15 +44,9 @@ export function CarouselPrevious({
       className={cn(
         "absolute z-10 touch-manipulation rounded-full",
         orientation === "horizontal"
-          ? cn(
-              "top-1/2 -translate-y-1/2 active:-translate-y-[calc(50%-1px)]",
-              placement === "inside" ? "start-2" : "-start-11",
-            )
-          : cn(
-              "start-1/2 -translate-x-1/2 rotate-90 rtl:translate-x-1/2",
-              placement === "inside" ? "top-2" : "-top-11",
-            ),
-        className,
+          ? cn("top-1/2 -translate-y-1/2 active:-translate-y-[calc(50%-1px)]", placement === "inside" ? "start-2" : "-start-11")
+          : cn("start-1/2 -translate-x-1/2 rotate-90 rtl:translate-x-1/2", placement === "inside" ? "top-2" : "-top-11"),
+        className
       )}
       {...props}
     >
@@ -76,5 +57,5 @@ export function CarouselPrevious({
         </>
       )}
     </Button>
-  );
+  )
 }

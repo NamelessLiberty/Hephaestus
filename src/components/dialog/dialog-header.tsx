@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils"
 
 /**
  * Props for {@link DialogHeader}.
  */
 export interface DialogHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Header content, typically {@link DialogTitle} and {@link DialogDescription}. */
-  children?: React.ReactNode;
+  children?: React.ReactNode
   /** Ref forwarded to the `<div>` element. */
-  ref?: React.Ref<HTMLDivElement>;
+  ref?: React.Ref<HTMLDivElement>
 }
 
 /**
@@ -25,20 +25,10 @@ export interface DialogHeaderProps extends React.HTMLAttributes<HTMLDivElement> 
  * </DialogHeader>
  * ```
  */
-export function DialogHeader({
-  className,
-  children,
-  ref,
-  ...props
-}: DialogHeaderProps) {
+export function DialogHeader({ className, children, ref, ...props }: DialogHeaderProps) {
   return (
-    <div
-      ref={ref}
-      data-slot="dialog-header"
-      className={cn("gap-1.5 flex flex-col text-start", className)}
-      {...props}
-    >
+    <div ref={ref} data-slot="dialog-header" className={cn("gap-1.5 flex flex-col text-start", className)} {...props}>
       {children}
     </div>
-  );
+  )
 }

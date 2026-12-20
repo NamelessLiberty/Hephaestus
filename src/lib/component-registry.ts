@@ -1,79 +1,53 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "../components/accordion/accordion";
-import { Alert } from "../components/alert/alert";
-import { AlertBody } from "../components/alert/alert-body";
-import { AlertControls } from "../components/alert/alert-controls";
-import { AlertHeader } from "../components/alert/alert-header";
-import { AlertIcon } from "../components/alert/alert-icon";
-import { AspectRatio } from "../components/aspect-ratio/aspect-ratio";
-import {
-  Attachment,
-  AttachmentAction,
-  AttachmentActions,
-  AttachmentContent,
-  AttachmentDescription,
-  AttachmentGroup,
-  AttachmentMedia,
-  AttachmentTitle,
-  AttachmentTrigger,
-} from "../components/attachment/attachment";
-import { Avatar } from "../components/avatar/avatar";
-import { AvatarBadge } from "../components/avatar/avatar-badge";
-import { AvatarFallback } from "../components/avatar/avatar-fallback";
-import { AvatarFrame } from "../components/avatar/avatar-frame";
-import { AvatarGroup } from "../components/avatar/avatar-group";
-import { AvatarGroupCount } from "../components/avatar/avatar-group-count";
-import { AvatarImage } from "../components/avatar/avatar-image";
-import { AvatarOverlay } from "../components/avatar/avatar-overlay";
-import { Badge } from "../components/badge/badge";
-import {
-  Breadcrumb,
-  BreadcrumbEllipsis,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "../components/breadcrumb/breadcrumb";
-import {
-  Bubble,
-  BubbleContent,
-  BubbleGroup,
-  BubbleReactions,
-} from "../components/bubble/bubble";
-import { Button } from "../components/button/button";
-import { ButtonGroup } from "../components/button-group/button-group";
-import { ButtonGroupSeparator } from "../components/button-group/button-group-separator";
-import { ButtonGroupText } from "../components/button-group/button-group-text";
-import { Card } from "../components/card/card";
-import { CardAction } from "../components/card/card-action";
-import { CardContent } from "../components/card/card-content";
-import { CardDescription } from "../components/card/card-description";
-import { CardFooter } from "../components/card/card-footer";
-import { CardHeader } from "../components/card/card-header";
-import { CardTitle } from "../components/card/card-title";
-import { CardGroup } from "../components/card-group/card-group";
-import { Checkbox } from "../components/checkbox/checkbox";
-import { CodeBlock } from "../components/code-block/code-block";
-import { CodeBlockActions } from "../components/code-block/code-block-actions";
-import { CodeBlockContent } from "../components/code-block/code-block-content";
-import { CodeBlockCopyButton } from "../components/code-block/code-block-copy-button";
-import { CodeBlockFooter } from "../components/code-block/code-block-footer";
-import { CodeBlockHeader } from "../components/code-block/code-block-header";
-import { CodeBlockLine } from "../components/code-block/code-block-line";
-import { CodeBlockTitle } from "../components/code-block/code-block-title";
-import { Collapsible } from "../components/collapsible/collapsible";
-import { CollapsibleContent } from "../components/collapsible/collapsible-content";
-import { CollapsibleTrigger } from "../components/collapsible/collapsible-trigger";
-import { ColorSelector } from "../components/color-selector/color-selector";
+import { HEADER_SIZES } from "../components/header/constants"
+
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/accordion/accordion"
+import { Alert } from "../components/alert/alert"
+import { AlertBody } from "../components/alert/alert-body"
+import { AlertControls } from "../components/alert/alert-controls"
+import { AlertHeader } from "../components/alert/alert-header"
+import { AlertIcon } from "../components/alert/alert-icon"
+import { AspectRatio } from "../components/aspect-ratio/aspect-ratio"
+import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle, AttachmentTrigger } from "../components/attachment/attachment"
+import { Avatar } from "../components/avatar/avatar"
+import { AvatarBadge } from "../components/avatar/avatar-badge"
+import { AvatarFallback } from "../components/avatar/avatar-fallback"
+import { AvatarFrame } from "../components/avatar/avatar-frame"
+import { AvatarGroup } from "../components/avatar/avatar-group"
+import { AvatarGroupCount } from "../components/avatar/avatar-group-count"
+import { AvatarImage } from "../components/avatar/avatar-image"
+import { AvatarOverlay } from "../components/avatar/avatar-overlay"
+import { Badge } from "../components/badge/badge"
+import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "../components/breadcrumb/breadcrumb"
+import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "../components/bubble/bubble"
+import { Button } from "../components/button/button"
+import { ButtonGroup } from "../components/button-group/button-group"
+import { ButtonGroupSeparator } from "../components/button-group/button-group-separator"
+import { ButtonGroupText } from "../components/button-group/button-group-text"
+import { Card } from "../components/card/card"
+import { CardAction } from "../components/card/card-action"
+import { CardContent } from "../components/card/card-content"
+import { CardDescription } from "../components/card/card-description"
+import { CardFooter } from "../components/card/card-footer"
+import { CardHeader } from "../components/card/card-header"
+import { CardTitle } from "../components/card/card-title"
+import { CardGroup } from "../components/card-group/card-group"
+import { Checkbox } from "../components/checkbox/checkbox"
+import { CodeBlock } from "../components/code-block/code-block"
+import { CodeBlockActions } from "../components/code-block/code-block-actions"
+import { CodeBlockContent } from "../components/code-block/code-block-content"
+import { CodeBlockCopyButton } from "../components/code-block/code-block-copy-button"
+import { CodeBlockFooter } from "../components/code-block/code-block-footer"
+import { CodeBlockHeader } from "../components/code-block/code-block-header"
+import { CodeBlockLine } from "../components/code-block/code-block-line"
+import { CodeBlockTitle } from "../components/code-block/code-block-title"
+import { Collapsible } from "../components/collapsible/collapsible"
+import { CollapsibleContent } from "../components/collapsible/collapsible-content"
+import { CollapsibleTrigger } from "../components/collapsible/collapsible-trigger"
+import { ColorSelector } from "../components/color-selector/color-selector"
 import {
   Combobox,
   ComboboxChip,
@@ -91,7 +65,7 @@ import {
   ComboboxSeparator,
   ComboboxTrigger,
   ComboboxValue,
-} from "../components/combobox/combobox";
+} from "../components/combobox/combobox"
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -105,144 +79,93 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from "../components/context-menu/context-menu";
-import { CopyButton } from "../components/copy-button/copy-button";
-import { Dialog } from "../components/dialog/dialog";
-import { DialogAction } from "../components/dialog/dialog-action";
-import { DialogCancel } from "../components/dialog/dialog-cancel";
-import { DialogContent } from "../components/dialog/dialog-content";
-import { DialogDescription } from "../components/dialog/dialog-description";
-import { DialogFooter } from "../components/dialog/dialog-footer";
-import { DialogHeader } from "../components/dialog/dialog-header";
-import { DialogTitle } from "../components/dialog/dialog-title";
-import { DialogTrigger } from "../components/dialog/dialog-trigger";
-import { Dock } from "../components/dock/dock";
-import { DockItem } from "../components/dock/dock-item";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "../components/drawer/drawer";
-import { Dropdown } from "../components/dropdown/dropdown";
-import { DropdownCheckboxItem } from "../components/dropdown/dropdown-checkbox-item";
-import { DropdownContent } from "../components/dropdown/dropdown-content";
-import { DropdownGroup } from "../components/dropdown/dropdown-group";
-import { DropdownItem } from "../components/dropdown/dropdown-item";
-import { DropdownLabel } from "../components/dropdown/dropdown-label";
-import { DropdownRadioGroup } from "../components/dropdown/dropdown-radio-group";
-import { DropdownRadioItem } from "../components/dropdown/dropdown-radio-item";
-import { DropdownSeparator } from "../components/dropdown/dropdown-separator";
-import { DropdownShortcut } from "../components/dropdown/dropdown-shortcut";
-import { DropdownSub } from "../components/dropdown/dropdown-sub";
-import { DropdownSubContent } from "../components/dropdown/dropdown-sub-content";
-import { DropdownSubTrigger } from "../components/dropdown/dropdown-sub-trigger";
-import { DropdownTrigger } from "../components/dropdown/dropdown-trigger";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "../components/empty/empty";
-import { Field } from "../components/field/field";
-import { FieldContent } from "../components/field/field-content";
-import { FieldDescription } from "../components/field/field-description";
-import { FieldError } from "../components/field/field-error";
-import { FieldGroup } from "../components/field/field-group";
-import { FieldLabel } from "../components/field/field-label";
-import { FieldLegend } from "../components/field/field-legend";
-import { FieldSeparator } from "../components/field/field-separator";
-import { FieldSet } from "../components/field/field-set";
-import { FieldTitle } from "../components/field/field-title";
-import { Grid } from "../components/grid/grid";
-import { GridItem } from "../components/grid/grid-item";
-import { Header } from "../components/header/header";
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "../components/hover-card/hover-card";
-import { IconSelector } from "../components/icon-selector/icon-selector";
-import { Image } from "../components/image/image";
-import { Input } from "../components/input/input";
-import { InputCode } from "../components/input-code/input-code";
-import { InputCodeGroup } from "../components/input-code/input-code-group";
-import { InputCodeSeparator } from "../components/input-code/input-code-separator";
-import { InputCodeSlot } from "../components/input-code/input-code-slot";
-import { InputGroup } from "../components/input-group/input-group";
-import { InputGroupAddon } from "../components/input-group/input-group-addon";
-import { InputGroupButton } from "../components/input-group/input-group-button";
-import { InputGroupInput } from "../components/input-group/input-group-input";
-import { InputGroupText } from "../components/input-group/input-group-text";
-import { InputGroupTextarea } from "../components/input-group/input-group-textarea";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemFooter,
-  ItemGroup,
-  ItemHeader,
-  ItemMedia,
-  ItemSeparator,
-  ItemTitle,
-} from "../components/item/item";
-import { Kbd, KbdGroup } from "../components/kbd/kbd";
-import { Label } from "../components/label/label";
-import { Markdown } from "../components/markdown/markdown";
-import { Marker, MarkerContent, MarkerIcon } from "../components/marker/marker";
-import {
-  Message,
-  MessageAvatar,
-  MessageContent,
-  MessageFooter,
-  MessageGroup,
-  MessageHeader,
-} from "../components/message/message";
-import {
-  MessageScroller,
-  MessageScrollerButton,
-  MessageScrollerContent,
-  MessageScrollerItem,
-  MessageScrollerViewport,
-} from "../components/message-scroller/message-scroller";
-import {
-  NativeSelect,
-  NativeSelectOptGroup,
-  NativeSelectOption,
-} from "../components/native-select/native-select";
-import { Pagination } from "../components/pagination/pagination";
-import { PaginationContent } from "../components/pagination/pagination-content";
-import { PaginationEllipsis } from "../components/pagination/pagination-ellipsis";
-import { PaginationItem } from "../components/pagination/pagination-item";
-import { PaginationLink } from "../components/pagination/pagination-link";
-import { PaginationNext } from "../components/pagination/pagination-next";
-import { PaginationPrevious } from "../components/pagination/pagination-previous";
-import { PasswordInput } from "../components/password-input/password-input";
-import { PasswordStrength } from "../components/password-strength/password-strength";
-import { Popover } from "../components/popover/popover";
-import { PopoverClose } from "../components/popover/popover-close";
-import { PopoverContent } from "../components/popover/popover-content";
-import { PopoverDescription } from "../components/popover/popover-description";
-import { PopoverHeader } from "../components/popover/popover-header";
-import { PopoverTitle } from "../components/popover/popover-title";
-import { PopoverTrigger } from "../components/popover/popover-trigger";
-import {
-  BannerImage,
-  ProfileBanner,
-} from "../components/profile-banner/profile-banner";
-import { Progress } from "../components/progress/progress";
-import { ProgressIndicator } from "../components/progress/progress-indicator";
-import { ProgressLabel } from "../components/progress/progress-label";
-import { ProgressRing } from "../components/progress/progress-ring";
-import { ProgressTrack } from "../components/progress/progress-track";
-import { ProgressValue } from "../components/progress/progress-value";
+} from "../components/context-menu/context-menu"
+import { CopyButton } from "../components/copy-button/copy-button"
+import { Dialog } from "../components/dialog/dialog"
+import { DialogAction } from "../components/dialog/dialog-action"
+import { DialogCancel } from "../components/dialog/dialog-cancel"
+import { DialogContent } from "../components/dialog/dialog-content"
+import { DialogDescription } from "../components/dialog/dialog-description"
+import { DialogFooter } from "../components/dialog/dialog-footer"
+import { DialogHeader } from "../components/dialog/dialog-header"
+import { DialogTitle } from "../components/dialog/dialog-title"
+import { DialogTrigger } from "../components/dialog/dialog-trigger"
+import { Dock } from "../components/dock/dock"
+import { DockItem } from "../components/dock/dock-item"
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "../components/drawer/drawer"
+import { Dropdown } from "../components/dropdown/dropdown"
+import { DropdownCheckboxItem } from "../components/dropdown/dropdown-checkbox-item"
+import { DropdownContent } from "../components/dropdown/dropdown-content"
+import { DropdownGroup } from "../components/dropdown/dropdown-group"
+import { DropdownItem } from "../components/dropdown/dropdown-item"
+import { DropdownLabel } from "../components/dropdown/dropdown-label"
+import { DropdownRadioGroup } from "../components/dropdown/dropdown-radio-group"
+import { DropdownRadioItem } from "../components/dropdown/dropdown-radio-item"
+import { DropdownSeparator } from "../components/dropdown/dropdown-separator"
+import { DropdownShortcut } from "../components/dropdown/dropdown-shortcut"
+import { DropdownSub } from "../components/dropdown/dropdown-sub"
+import { DropdownSubContent } from "../components/dropdown/dropdown-sub-content"
+import { DropdownSubTrigger } from "../components/dropdown/dropdown-sub-trigger"
+import { DropdownTrigger } from "../components/dropdown/dropdown-trigger"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../components/empty/empty"
+import { Field } from "../components/field/field"
+import { FieldContent } from "../components/field/field-content"
+import { FieldDescription } from "../components/field/field-description"
+import { FieldError } from "../components/field/field-error"
+import { FieldGroup } from "../components/field/field-group"
+import { FieldLabel } from "../components/field/field-label"
+import { FieldLegend } from "../components/field/field-legend"
+import { FieldSeparator } from "../components/field/field-separator"
+import { FieldSet } from "../components/field/field-set"
+import { FieldTitle } from "../components/field/field-title"
+import { Grid } from "../components/grid/grid"
+import { GridItem } from "../components/grid/grid-item"
+import { Header } from "../components/header/header"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "../components/hover-card/hover-card"
+import { IconSelector } from "../components/icon-selector/icon-selector"
+import { Image } from "../components/image/image"
+import { Input } from "../components/input/input"
+import { InputCode } from "../components/input-code/input-code"
+import { InputCodeGroup } from "../components/input-code/input-code-group"
+import { InputCodeSeparator } from "../components/input-code/input-code-separator"
+import { InputCodeSlot } from "../components/input-code/input-code-slot"
+import { InputGroup } from "../components/input-group/input-group"
+import { InputGroupAddon } from "../components/input-group/input-group-addon"
+import { InputGroupButton } from "../components/input-group/input-group-button"
+import { InputGroupInput } from "../components/input-group/input-group-input"
+import { InputGroupText } from "../components/input-group/input-group-text"
+import { InputGroupTextarea } from "../components/input-group/input-group-textarea"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader, ItemMedia, ItemSeparator, ItemTitle } from "../components/item/item"
+import { Kbd, KbdGroup } from "../components/kbd/kbd"
+import { Label } from "../components/label/label"
+import { Markdown } from "../components/markdown/markdown"
+import { Marker, MarkerContent, MarkerIcon } from "../components/marker/marker"
+import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "../components/message/message"
+import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerViewport } from "../components/message-scroller/message-scroller"
+import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "../components/native-select/native-select"
+import { Pagination } from "../components/pagination/pagination"
+import { PaginationContent } from "../components/pagination/pagination-content"
+import { PaginationEllipsis } from "../components/pagination/pagination-ellipsis"
+import { PaginationItem } from "../components/pagination/pagination-item"
+import { PaginationLink } from "../components/pagination/pagination-link"
+import { PaginationNext } from "../components/pagination/pagination-next"
+import { PaginationPrevious } from "../components/pagination/pagination-previous"
+import { PasswordInput } from "../components/password-input/password-input"
+import { PasswordStrength } from "../components/password-strength/password-strength"
+import { Popover } from "../components/popover/popover"
+import { PopoverClose } from "../components/popover/popover-close"
+import { PopoverContent } from "../components/popover/popover-content"
+import { PopoverDescription } from "../components/popover/popover-description"
+import { PopoverHeader } from "../components/popover/popover-header"
+import { PopoverTitle } from "../components/popover/popover-title"
+import { PopoverTrigger } from "../components/popover/popover-trigger"
+import { BannerImage, ProfileBanner } from "../components/profile-banner/profile-banner"
+import { Progress } from "../components/progress/progress"
+import { ProgressIndicator } from "../components/progress/progress-indicator"
+import { ProgressLabel } from "../components/progress/progress-label"
+import { ProgressRing } from "../components/progress/progress-ring"
+import { ProgressTrack } from "../components/progress/progress-track"
+import { ProgressValue } from "../components/progress/progress-value"
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -259,246 +182,216 @@ import {
   QuestionnaireSkip,
   QuestionnaireSubmit,
   QuestionnaireTitle,
-} from "../components/questionnaire/questionnaire";
-import { RadialMenu } from "../components/radial-menu/radial-menu";
-import {
-  RadioGroup,
-  RadioGroupItem,
-} from "../components/radio-group/radio-group";
-import { RichLink } from "../components/rich-link/rich-link";
-import { ScrollContainer } from "../components/scroll-container/scroll-container";
-import { Select } from "../components/select/select";
-import { SelectContent } from "../components/select/select-content";
-import { SelectGroup } from "../components/select/select-group";
-import { SelectItem } from "../components/select/select-item";
-import { SelectLabel } from "../components/select/select-label";
-import { SelectSeparator } from "../components/select/select-separator";
-import { SelectTrigger } from "../components/select/select-trigger";
-import { SelectValue } from "../components/select/select-value";
-import { Separator } from "../components/separator/separator";
-import { Sheet } from "../components/sheet/sheet";
-import { SheetClose } from "../components/sheet/sheet-close";
-import { SheetContent } from "../components/sheet/sheet-content";
-import { SheetDescription } from "../components/sheet/sheet-description";
-import { SheetFooter } from "../components/sheet/sheet-footer";
-import { SheetHeader } from "../components/sheet/sheet-header";
-import { SheetTitle } from "../components/sheet/sheet-title";
-import { SheetTrigger } from "../components/sheet/sheet-trigger";
-import { Sidebar } from "../components/sidebar/sidebar";
-import { SidebarContent } from "../components/sidebar/sidebar-content";
-import { SidebarFooter } from "../components/sidebar/sidebar-footer";
-import {
-  SidebarGroup,
-  SidebarGroupLabel,
-} from "../components/sidebar/sidebar-group";
-import { SidebarHeader } from "../components/sidebar/sidebar-header";
-import { SidebarInset } from "../components/sidebar/sidebar-inset";
-import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "../components/sidebar/sidebar-menu";
-import { SidebarNav } from "../components/sidebar/sidebar-nav";
-import { SidebarRail } from "../components/sidebar/sidebar-rail";
-import { SidebarTrigger } from "../components/sidebar/sidebar-trigger";
-import { Skeleton } from "../components/skeleton/skeleton";
-import { Slider } from "../components/slider/slider";
-import { Spinner } from "../components/spinner/spinner";
-import { Stack } from "../components/stack/stack";
-import { Switch } from "../components/switch/switch";
-import { Tabs } from "../components/tabs/tabs";
-import { TabsContent } from "../components/tabs/tabs-content";
-import { TabsList } from "../components/tabs/tabs-list";
-import { TabsTrigger } from "../components/tabs/tabs-trigger";
-import { Text } from "../components/text/text";
-import { Textarea } from "../components/textarea/textarea";
-import { Toggle } from "../components/toggle/toggle";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "../components/toggle-group/toggle-group";
-import { Tooltip } from "../components/tooltip/tooltip";
-import { TooltipContent } from "../components/tooltip/tooltip-content";
-import { TooltipTrigger } from "../components/tooltip/tooltip-trigger";
-import { LazyIcon } from "../icons/registry";
+} from "../components/questionnaire/questionnaire"
+import { RadialMenu } from "../components/radial-menu/radial-menu"
+import { RadioGroup, RadioGroupItem } from "../components/radio-group/radio-group"
+import { RichLink } from "../components/rich-link/rich-link"
+import { ScrollContainer } from "../components/scroll-container/scroll-container"
+import { Select } from "../components/select/select"
+import { SelectContent } from "../components/select/select-content"
+import { SelectGroup } from "../components/select/select-group"
+import { SelectItem } from "../components/select/select-item"
+import { SelectLabel } from "../components/select/select-label"
+import { SelectSeparator } from "../components/select/select-separator"
+import { SelectTrigger } from "../components/select/select-trigger"
+import { SelectValue } from "../components/select/select-value"
+import { Separator } from "../components/separator/separator"
+import { Sheet } from "../components/sheet/sheet"
+import { SheetClose } from "../components/sheet/sheet-close"
+import { SheetContent } from "../components/sheet/sheet-content"
+import { SheetDescription } from "../components/sheet/sheet-description"
+import { SheetFooter } from "../components/sheet/sheet-footer"
+import { SheetHeader } from "../components/sheet/sheet-header"
+import { SheetTitle } from "../components/sheet/sheet-title"
+import { SheetTrigger } from "../components/sheet/sheet-trigger"
+import { Sidebar } from "../components/sidebar/sidebar"
+import { SidebarContent } from "../components/sidebar/sidebar-content"
+import { SidebarFooter } from "../components/sidebar/sidebar-footer"
+import { SidebarGroup, SidebarGroupLabel } from "../components/sidebar/sidebar-group"
+import { SidebarHeader } from "../components/sidebar/sidebar-header"
+import { SidebarInset } from "../components/sidebar/sidebar-inset"
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "../components/sidebar/sidebar-menu"
+import { SidebarNav } from "../components/sidebar/sidebar-nav"
+import { SidebarRail } from "../components/sidebar/sidebar-rail"
+import { SidebarTrigger } from "../components/sidebar/sidebar-trigger"
+import { Skeleton } from "../components/skeleton/skeleton"
+import { Slider } from "../components/slider/slider"
+import { Spinner } from "../components/spinner/spinner"
+import { Stack } from "../components/stack/stack"
+import { Switch } from "../components/switch/switch"
+import { Tabs } from "../components/tabs/tabs"
+import { TabsContent } from "../components/tabs/tabs-content"
+import { TabsList } from "../components/tabs/tabs-list"
+import { TabsTrigger } from "../components/tabs/tabs-trigger"
+import { Text } from "../components/text/text"
+import { Textarea } from "../components/textarea/textarea"
+import { Toggle } from "../components/toggle/toggle"
+import { ToggleGroup, ToggleGroupItem } from "../components/toggle-group/toggle-group"
+import { Tooltip } from "../components/tooltip/tooltip"
+import { TooltipContent } from "../components/tooltip/tooltip-content"
+import { TooltipTrigger } from "../components/tooltip/tooltip-trigger"
+import { LazyIcon } from "../icons/registry"
 
 // Heavy / browser-only components loaded lazily
 const Calendar = React.lazy(() =>
   import("../components/calendar/calendar").then((m) => ({
     default: m.Calendar,
-  })),
-);
+  }))
+)
 const Carousel = React.lazy(() =>
   import("../components/carousel/carousel").then((m) => ({
     default: m.Carousel,
-  })),
-);
+  }))
+)
 const CarouselContent = React.lazy(() =>
   import("../components/carousel/carousel-content").then((m) => ({
     default: m.CarouselContent,
-  })),
-);
+  }))
+)
 const CarouselItem = React.lazy(() =>
   import("../components/carousel/carousel-item").then((m) => ({
     default: m.CarouselItem,
-  })),
-);
+  }))
+)
 const CarouselPrevious = React.lazy(() =>
   import("../components/carousel/carousel-previous").then((m) => ({
     default: m.CarouselPrevious,
-  })),
-);
+  }))
+)
 const CarouselNext = React.lazy(() =>
   import("../components/carousel/carousel-next").then((m) => ({
     default: m.CarouselNext,
-  })),
-);
+  }))
+)
 const CarouselDots = React.lazy(() =>
   import("../components/carousel/carousel-dots").then((m) => ({
     default: m.CarouselDots,
-  })),
-);
+  }))
+)
 const ChartContainer = React.lazy(() =>
   import("../components/chart/chart").then((m) => ({
     default: m.ChartContainer,
-  })),
-);
+  }))
+)
 const ChartTooltip = React.lazy(() =>
   import("../components/chart/chart").then((m) => ({
     default: m.ChartTooltip,
-  })),
-);
+  }))
+)
 const ChartTooltipContent = React.lazy(() =>
   import("../components/chart/chart").then((m) => ({
     default: m.ChartTooltipContent,
-  })),
-);
-const ChartLegend = React.lazy(() =>
-  import("../components/chart/chart").then((m) => ({ default: m.ChartLegend })),
-);
+  }))
+)
+const ChartLegend = React.lazy(() => import("../components/chart/chart").then((m) => ({ default: m.ChartLegend })))
 const ChartLegendContent = React.lazy(() =>
   import("../components/chart/chart").then((m) => ({
     default: m.ChartLegendContent,
-  })),
-);
-const ChartStyle = React.lazy(() =>
-  import("../components/chart/chart").then((m) => ({ default: m.ChartStyle })),
-);
-const Command = React.lazy(() =>
-  import("../components/command/command").then((m) => ({ default: m.Command })),
-);
+  }))
+)
+const ChartStyle = React.lazy(() => import("../components/chart/chart").then((m) => ({ default: m.ChartStyle })))
+const Command = React.lazy(() => import("../components/command/command").then((m) => ({ default: m.Command })))
 const CommandDialog = React.lazy(() =>
   import("../components/command/command").then((m) => ({
     default: m.CommandDialog,
-  })),
-);
+  }))
+)
 const CommandInput = React.lazy(() =>
   import("../components/command/command").then((m) => ({
     default: m.CommandInput,
-  })),
-);
+  }))
+)
 const CommandList = React.lazy(() =>
   import("../components/command/command").then((m) => ({
     default: m.CommandList,
-  })),
-);
+  }))
+)
 const CommandEmpty = React.lazy(() =>
   import("../components/command/command").then((m) => ({
     default: m.CommandEmpty,
-  })),
-);
+  }))
+)
 const CommandGroup = React.lazy(() =>
   import("../components/command/command").then((m) => ({
     default: m.CommandGroup,
-  })),
-);
+  }))
+)
 const CommandItem = React.lazy(() =>
   import("../components/command/command").then((m) => ({
     default: m.CommandItem,
-  })),
-);
+  }))
+)
 const CommandShortcut = React.lazy(() =>
   import("../components/command/command").then((m) => ({
     default: m.CommandShortcut,
-  })),
-);
+  }))
+)
 const CommandSeparator = React.lazy(() =>
   import("../components/command/command").then((m) => ({
     default: m.CommandSeparator,
-  })),
-);
+  }))
+)
 const ImageCropper = React.lazy(() =>
   import("../components/image-cropper/image-cropper").then((m) => ({
     default: m.ImageCropper,
-  })),
-);
+  }))
+)
 const ResizablePanelGroup = React.lazy(() =>
   import("../components/resizable/resizable").then((m) => ({
     default: m.ResizablePanelGroup,
-  })),
-);
+  }))
+)
 const ResizablePanel = React.lazy(() =>
   import("../components/resizable/resizable").then((m) => ({
     default: m.ResizablePanel,
-  })),
-);
+  }))
+)
 const ResizableHandle = React.lazy(() =>
   import("../components/resizable/resizable").then((m) => ({
     default: m.ResizableHandle,
-  })),
-);
+  }))
+)
 
-export type ComponentCategory =
-  | "layout"
-  | "typography"
-  | "display"
-  | "feedback"
-  | "navigation"
-  | "inputs"
-  | "overlays"
-  | "media"
-  | "data"
-  | "messaging";
+export type ComponentCategory = "layout" | "typography" | "display" | "feedback" | "navigation" | "inputs" | "overlays" | "media" | "data" | "messaging"
 
-export type ComponentPropKind =
-  "string" | "number" | "boolean" | "enum" | "color" | "icon" | "slot" | "json";
+export type ComponentPropKind = "string" | "number" | "boolean" | "enum" | "color" | "icon" | "slot" | "json"
 
 export interface ComponentPropSchema {
-  name: string;
-  label: string;
-  kind: ComponentPropKind;
-  options?: readonly (string | number)[];
-  defaultValue?: unknown;
-  description?: string;
+  name: string
+  label: string
+  kind: ComponentPropKind
+  options?: readonly (string | number)[]
+  defaultValue?: unknown
+  description?: string
 }
 
 export interface ComponentRegistryDefaultChild {
-  type: string;
-  props?: Record<string, unknown>;
-  children?: Array<string | ComponentRegistryDefaultChild>;
+  type: string
+  props?: Record<string, unknown>
+  children?: Array<string | ComponentRegistryDefaultChild>
 }
 
 export interface ComponentRegistryEntry {
-  name: string;
-  label: string;
-  category: ComponentCategory;
-  description: string;
-  icon: string;
-  component: React.ComponentType<any>;
-  lazy?: boolean;
-  acceptsChildren: boolean;
-  textContent?: boolean;
-  compoundParent?: string;
-  subcomponents?: readonly string[];
-  props: readonly ComponentPropSchema[];
-  defaultProps?: Record<string, unknown>;
-  defaultChildren?: Array<string | ComponentRegistryDefaultChild>;
+  name: string
+  label: string
+  category: ComponentCategory
+  description: string
+  icon: string
+  component: React.ComponentType<never>
+  lazy?: boolean
+  acceptsChildren: boolean
+  textContent?: boolean
+  compoundParent?: string
+  subcomponents?: readonly string[]
+  props: readonly ComponentPropSchema[]
+  defaultProps?: Record<string, unknown>
+  defaultChildren?: Array<string | ComponentRegistryDefaultChild>
 }
 
 export const COMPONENT_CATEGORIES: ReadonlyArray<{
-  id: ComponentCategory;
-  label: string;
-  icon: string;
+  id: ComponentCategory
+  label: string
+  icon: string
 }> = [
   { id: "layout", label: "Layout", icon: "IconLayoutGrid" },
   { id: "typography", label: "Typography", icon: "IconTypography" },
@@ -510,63 +403,38 @@ export const COMPONENT_CATEGORIES: ReadonlyArray<{
   { id: "media", label: "Media", icon: "IconPhoto" },
   { id: "data", label: "Data", icon: "IconChartBar" },
   { id: "messaging", label: "Messaging", icon: "IconMessages" },
-];
+]
 
-const TEXT_VARIANTS = [
-  "default",
-  "muted",
-  "dim",
-  "primary",
-  "secondary",
-  "positive",
-  "warning",
-  "destructive",
-  "info",
-] as const;
-const TEXT_ALIGNS = ["start", "center", "end"] as const;
-const SURFACE_VARIANTS = ["default", "outline", "filled", "ghost"] as const;
-const EFFECTS = ["none", "frost", "blur"] as const;
-const SIZES_SML = ["s", "m", "l"] as const;
-const SIZES_XS_XL = ["xs", "s", "m", "l", "xl"] as const;
-const BUTTON_VARIANTS = [
-  "primary",
-  "secondary",
-  "outline",
-  "dim",
-  "ghost",
-  "link",
-  "icon",
-  "destructive",
-] as const;
-const BADGE_VARIANTS = [
-  "primary",
-  "secondary",
-  "outline",
-  "dim",
-  "ghost",
-  "destructive",
-  "positive",
-  "warning",
-  "info",
-] as const;
-const PRIORITIES = ["low", "medium", "high", "ultra"] as const;
+const TEXT_VARIANTS = ["default", "muted", "dim", "primary", "secondary", "positive", "warning", "destructive", "info"] as const
+const TEXT_ALIGNS = ["start", "center", "end"] as const
+const SURFACE_VARIANTS = ["default", "outline", "filled", "ghost"] as const
+const EFFECTS = ["none", "frost", "blur"] as const
+const SIZES_SML = ["s", "m", "l"] as const
+const SIZES_XS_XL = ["xs", "s", "m", "l", "xl"] as const
+const BUTTON_VARIANTS = ["primary", "secondary", "outline", "dim", "ghost", "link", "icon", "destructive"] as const
+const BADGE_VARIANTS = ["primary", "secondary", "outline", "dim", "ghost", "destructive", "positive", "warning", "info"] as const
+const WIDESCREEN_RATIO_WIDTH = 16
+const WIDESCREEN_RATIO_HEIGHT = 9
+const DEFAULT_ASPECT_RATIO = WIDESCREEN_RATIO_WIDTH / WIDESCREEN_RATIO_HEIGHT
+
+const PRIORITIES = ["low", "medium", "high", "ultra"] as const
 
 function simpleSubcomponent(
   name: string,
   label: string,
   category: ComponentCategory,
   compoundParent: string,
-  component: React.ComponentType<any>,
+  component: React.ComponentType<never>,
   opts?: {
-    description?: string;
-    icon?: string;
-    acceptsChildren?: boolean;
-    textContent?: boolean;
-    lazy?: boolean;
-    props?: readonly ComponentPropSchema[];
-    defaultProps?: Record<string, unknown>;
-    defaultChildren?: Array<string | ComponentRegistryDefaultChild>;
-  },
+    description?: string
+    icon?: string
+    acceptsChildren?: boolean
+    textContent?: boolean
+    lazy?: boolean
+    props?: readonly ComponentPropSchema[]
+    defaultProps?: Record<string, unknown>
+    defaultChildren?: Array<string | ComponentRegistryDefaultChild>
+  }
 ): ComponentRegistryEntry {
   return {
     name,
@@ -582,7 +450,7 @@ function simpleSubcomponent(
     props: opts?.props ?? [],
     defaultProps: opts?.defaultProps,
     defaultChildren: opts?.defaultChildren,
-  };
+  }
 }
 
 export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
@@ -665,8 +533,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     name: "Stack",
     label: "Stack",
     category: "layout",
-    description:
-      "Flexible row or column layout container with alignment and wrapping",
+    description: "Flexible row or column layout container with alignment and wrapping",
     icon: "IconLayoutRows",
     component: Stack,
     acceptsChildren: true,
@@ -727,19 +594,11 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     name: "Card",
     label: "Card",
     category: "layout",
-    description:
-      "Structured surface container with header, content, and footer",
+    description: "Structured surface container with header, content, and footer",
     icon: "IconLayoutCards",
     component: Card,
     acceptsChildren: true,
-    subcomponents: [
-      "CardHeader",
-      "CardTitle",
-      "CardDescription",
-      "CardAction",
-      "CardContent",
-      "CardFooter",
-    ],
+    subcomponents: ["CardHeader", "CardTitle", "CardDescription", "CardAction", "CardContent", "CardFooter"],
     props: [
       {
         name: "variant",
@@ -779,33 +638,19 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     textContent: true,
     defaultChildren: ["Title"],
   }),
-  simpleSubcomponent(
-    "CardDescription",
-    "Card Description",
-    "layout",
-    "Card",
-    CardDescription,
-    { textContent: true, defaultChildren: ["Description"] },
-  ),
+  simpleSubcomponent("CardDescription", "Card Description", "layout", "Card", CardDescription, { textContent: true, defaultChildren: ["Description"] }),
   simpleSubcomponent("CardAction", "Card Action", "layout", "Card", CardAction),
-  simpleSubcomponent(
-    "CardContent",
-    "Card Content",
-    "layout",
-    "Card",
-    CardContent,
-    {
-      props: [
-        {
-          name: "padding",
-          label: "Padding",
-          kind: "enum",
-          options: ["default", "none", "s", "m", "l"],
-          defaultValue: "default",
-        },
-      ],
-    },
-  ),
+  simpleSubcomponent("CardContent", "Card Content", "layout", "Card", CardContent, {
+    props: [
+      {
+        name: "padding",
+        label: "Padding",
+        kind: "enum",
+        options: ["default", "none", "s", "m", "l"],
+        defaultValue: "default",
+      },
+    ],
+  }),
   simpleSubcomponent("CardFooter", "Card Footer", "layout", "Card", CardFooter),
   {
     name: "CardGroup",
@@ -894,9 +739,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconMaximize",
     component: AspectRatio,
     acceptsChildren: true,
-    props: [
-      { name: "ratio", label: "Ratio", kind: "number", defaultValue: 16 / 9 },
-    ],
+    props: [{ name: "ratio", label: "Ratio", kind: "number", defaultValue: DEFAULT_ASPECT_RATIO }],
   },
   {
     name: "Accordion",
@@ -937,39 +780,19 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "AccordionItem",
-    "Accordion Item",
-    "layout",
-    "Accordion",
-    AccordionItem,
-    {
-      props: [
-        {
-          name: "value",
-          label: "Value",
-          kind: "string",
-          defaultValue: "item-1",
-        },
-      ],
-      defaultProps: { value: "item-1" },
-    },
-  ),
-  simpleSubcomponent(
-    "AccordionTrigger",
-    "Accordion Trigger",
-    "layout",
-    "Accordion",
-    AccordionTrigger,
-    { textContent: true, defaultChildren: ["Toggle"] },
-  ),
-  simpleSubcomponent(
-    "AccordionContent",
-    "Accordion Content",
-    "layout",
-    "Accordion",
-    AccordionContent,
-  ),
+  simpleSubcomponent("AccordionItem", "Accordion Item", "layout", "Accordion", AccordionItem, {
+    props: [
+      {
+        name: "value",
+        label: "Value",
+        kind: "string",
+        defaultValue: "item-1",
+      },
+    ],
+    defaultProps: { value: "item-1" },
+  }),
+  simpleSubcomponent("AccordionTrigger", "Accordion Trigger", "layout", "Accordion", AccordionTrigger, { textContent: true, defaultChildren: ["Toggle"] }),
+  simpleSubcomponent("AccordionContent", "Accordion Content", "layout", "Accordion", AccordionContent),
   {
     name: "Collapsible",
     label: "Collapsible",
@@ -1002,21 +825,8 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "CollapsibleTrigger",
-    "Collapsible Trigger",
-    "layout",
-    "Collapsible",
-    CollapsibleTrigger,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "CollapsibleContent",
-    "Collapsible Content",
-    "layout",
-    "Collapsible",
-    CollapsibleContent,
-  ),
+  simpleSubcomponent("CollapsibleTrigger", "Collapsible Trigger", "layout", "Collapsible", CollapsibleTrigger, { textContent: true }),
+  simpleSubcomponent("CollapsibleContent", "Collapsible Content", "layout", "Collapsible", CollapsibleContent),
   {
     name: "Tabs",
     label: "Tabs",
@@ -1088,45 +898,31 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   }),
-  simpleSubcomponent(
-    "TabsTrigger",
-    "Tabs Trigger",
-    "layout",
-    "Tabs",
-    TabsTrigger,
-    {
-      textContent: true,
-      props: [
-        {
-          name: "value",
-          label: "Value",
-          kind: "string",
-          defaultValue: "tab-1",
-        },
-        { name: "startIcon", label: "Start Icon", kind: "icon" },
-      ],
-      defaultProps: { value: "tab-1" },
-      defaultChildren: ["Tab"],
-    },
-  ),
-  simpleSubcomponent(
-    "TabsContent",
-    "Tabs Content",
-    "layout",
-    "Tabs",
-    TabsContent,
-    {
-      props: [
-        {
-          name: "value",
-          label: "Value",
-          kind: "string",
-          defaultValue: "tab-1",
-        },
-      ],
-      defaultProps: { value: "tab-1" },
-    },
-  ),
+  simpleSubcomponent("TabsTrigger", "Tabs Trigger", "layout", "Tabs", TabsTrigger, {
+    textContent: true,
+    props: [
+      {
+        name: "value",
+        label: "Value",
+        kind: "string",
+        defaultValue: "tab-1",
+      },
+      { name: "startIcon", label: "Start Icon", kind: "icon" },
+    ],
+    defaultProps: { value: "tab-1" },
+    defaultChildren: ["Tab"],
+  }),
+  simpleSubcomponent("TabsContent", "Tabs Content", "layout", "Tabs", TabsContent, {
+    props: [
+      {
+        name: "value",
+        label: "Value",
+        kind: "string",
+        defaultValue: "tab-1",
+      },
+    ],
+    defaultProps: { value: "tab-1" },
+  }),
   {
     name: "ResizablePanelGroup",
     label: "Resizable Panels",
@@ -1161,43 +957,29 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "ResizablePanel",
-    "Resizable Panel",
-    "layout",
-    "ResizablePanelGroup",
-    ResizablePanel,
-    {
-      lazy: true,
-      props: [
-        {
-          name: "defaultSize",
-          label: "Default Size (%)",
-          kind: "number",
-          defaultValue: 50,
-        },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "ResizableHandle",
-    "Resizable Handle",
-    "layout",
-    "ResizablePanelGroup",
-    ResizableHandle,
-    {
-      lazy: true,
-      acceptsChildren: false,
-      props: [
-        {
-          name: "withHandle",
-          label: "Show Handle",
-          kind: "boolean",
-          defaultValue: true,
-        },
-      ],
-    },
-  ),
+  simpleSubcomponent("ResizablePanel", "Resizable Panel", "layout", "ResizablePanelGroup", ResizablePanel, {
+    lazy: true,
+    props: [
+      {
+        name: "defaultSize",
+        label: "Default Size (%)",
+        kind: "number",
+        defaultValue: 50,
+      },
+    ],
+  }),
+  simpleSubcomponent("ResizableHandle", "Resizable Handle", "layout", "ResizablePanelGroup", ResizableHandle, {
+    lazy: true,
+    acceptsChildren: false,
+    props: [
+      {
+        name: "withHandle",
+        label: "Show Handle",
+        kind: "boolean",
+        defaultValue: true,
+      },
+    ],
+  }),
 
   // =========================================================================
   // Typography
@@ -1216,7 +998,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
         name: "size",
         label: "Size (h1–h6)",
         kind: "enum",
-        options: [1, 2, 3, 4, 5, 6],
+        options: HEADER_SIZES,
         defaultValue: 1,
       },
       {
@@ -1257,17 +1039,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
         name: "as",
         label: "Element",
         kind: "enum",
-        options: [
-          "p",
-          "span",
-          "div",
-          "label",
-          "strong",
-          "em",
-          "small",
-          "code",
-          "blockquote",
-        ],
+        options: ["p", "span", "div", "label", "strong", "em", "small", "code", "blockquote"],
         defaultValue: "p",
       },
       {
@@ -1347,15 +1119,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconCode",
     component: CodeBlock,
     acceptsChildren: true,
-    subcomponents: [
-      "CodeBlockHeader",
-      "CodeBlockTitle",
-      "CodeBlockActions",
-      "CodeBlockCopyButton",
-      "CodeBlockContent",
-      "CodeBlockLine",
-      "CodeBlockFooter",
-    ],
+    subcomponents: ["CodeBlockHeader", "CodeBlockTitle", "CodeBlockActions", "CodeBlockCopyButton", "CodeBlockContent", "CodeBlockLine", "CodeBlockFooter"],
     props: [
       {
         name: "variant",
@@ -1404,85 +1168,39 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "CodeBlockHeader",
-    "CodeBlock Header",
-    "typography",
-    "CodeBlock",
-    CodeBlockHeader,
-  ),
-  simpleSubcomponent(
-    "CodeBlockTitle",
-    "CodeBlock Title",
-    "typography",
-    "CodeBlock",
-    CodeBlockTitle,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "CodeBlockActions",
-    "CodeBlock Actions",
-    "typography",
-    "CodeBlock",
-    CodeBlockActions,
-  ),
-  simpleSubcomponent(
-    "CodeBlockCopyButton",
-    "CodeBlock Copy Button",
-    "typography",
-    "CodeBlock",
-    CodeBlockCopyButton,
-    {
-      acceptsChildren: false,
-      props: [{ name: "value", label: "Copy Value", kind: "string" }],
-    },
-  ),
-  simpleSubcomponent(
-    "CodeBlockContent",
-    "CodeBlock Content",
-    "typography",
-    "CodeBlock",
-    CodeBlockContent,
-    {
-      acceptsChildren: false,
-      props: [
-        { name: "code", label: "Code", kind: "string" },
-        {
-          name: "language",
-          label: "Language",
-          kind: "string",
-          defaultValue: "typescript",
-        },
-        {
-          name: "lineNumbers",
-          label: "Line Numbers",
-          kind: "boolean",
-          defaultValue: false,
-        },
-        {
-          name: "wrap",
-          label: "Wrap Lines",
-          kind: "boolean",
-          defaultValue: false,
-        },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "CodeBlockLine",
-    "CodeBlock Line",
-    "typography",
-    "CodeBlock",
-    CodeBlockLine,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "CodeBlockFooter",
-    "CodeBlock Footer",
-    "typography",
-    "CodeBlock",
-    CodeBlockFooter,
-  ),
+  simpleSubcomponent("CodeBlockHeader", "CodeBlock Header", "typography", "CodeBlock", CodeBlockHeader),
+  simpleSubcomponent("CodeBlockTitle", "CodeBlock Title", "typography", "CodeBlock", CodeBlockTitle, { textContent: true }),
+  simpleSubcomponent("CodeBlockActions", "CodeBlock Actions", "typography", "CodeBlock", CodeBlockActions),
+  simpleSubcomponent("CodeBlockCopyButton", "CodeBlock Copy Button", "typography", "CodeBlock", CodeBlockCopyButton, {
+    acceptsChildren: false,
+    props: [{ name: "value", label: "Copy Value", kind: "string" }],
+  }),
+  simpleSubcomponent("CodeBlockContent", "CodeBlock Content", "typography", "CodeBlock", CodeBlockContent, {
+    acceptsChildren: false,
+    props: [
+      { name: "code", label: "Code", kind: "string" },
+      {
+        name: "language",
+        label: "Language",
+        kind: "string",
+        defaultValue: "typescript",
+      },
+      {
+        name: "lineNumbers",
+        label: "Line Numbers",
+        kind: "boolean",
+        defaultValue: false,
+      },
+      {
+        name: "wrap",
+        label: "Wrap Lines",
+        kind: "boolean",
+        defaultValue: false,
+      },
+    ],
+  }),
+  simpleSubcomponent("CodeBlockLine", "CodeBlock Line", "typography", "CodeBlock", CodeBlockLine, { textContent: true }),
+  simpleSubcomponent("CodeBlockFooter", "CodeBlock Footer", "typography", "CodeBlock", CodeBlockFooter),
   {
     name: "Kbd",
     label: "Kbd",
@@ -1585,15 +1303,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconUserCheck",
     component: Avatar,
     acceptsChildren: true,
-    subcomponents: [
-      "AvatarImage",
-      "AvatarFallback",
-      "AvatarBadge",
-      "AvatarFrame",
-      "AvatarOverlay",
-      "AvatarGroup",
-      "AvatarGroupCount",
-    ],
+    subcomponents: ["AvatarImage", "AvatarFallback", "AvatarBadge", "AvatarFrame", "AvatarOverlay", "AvatarGroup", "AvatarGroupCount"],
     props: [
       {
         name: "size",
@@ -1605,65 +1315,19 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     ],
     defaultChildren: [{ type: "AvatarFallback", children: ["IR"] }],
   },
-  simpleSubcomponent(
-    "AvatarImage",
-    "Avatar Image",
-    "display",
-    "Avatar",
-    AvatarImage,
-    {
-      acceptsChildren: false,
-      props: [
-        { name: "src", label: "Image URL", kind: "string" },
-        { name: "alt", label: "Alt Text", kind: "string" },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "AvatarFallback",
-    "Avatar Fallback",
-    "display",
-    "Avatar",
-    AvatarFallback,
-    { textContent: true, defaultChildren: ["IR"] },
-  ),
-  simpleSubcomponent(
-    "AvatarBadge",
-    "Avatar Badge",
-    "display",
-    "Avatar",
-    AvatarBadge,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "AvatarFrame",
-    "Avatar Frame",
-    "display",
-    "Avatar",
-    AvatarFrame,
-  ),
-  simpleSubcomponent(
-    "AvatarOverlay",
-    "Avatar Overlay",
-    "display",
-    "Avatar",
-    AvatarOverlay,
-  ),
-  simpleSubcomponent(
-    "AvatarGroup",
-    "Avatar Group",
-    "display",
-    "Avatar",
-    AvatarGroup,
-  ),
-  simpleSubcomponent(
-    "AvatarGroupCount",
-    "Avatar Group Count",
-    "display",
-    "Avatar",
-    AvatarGroupCount,
-    { textContent: true },
-  ),
+  simpleSubcomponent("AvatarImage", "Avatar Image", "display", "Avatar", AvatarImage, {
+    acceptsChildren: false,
+    props: [
+      { name: "src", label: "Image URL", kind: "string" },
+      { name: "alt", label: "Alt Text", kind: "string" },
+    ],
+  }),
+  simpleSubcomponent("AvatarFallback", "Avatar Fallback", "display", "Avatar", AvatarFallback, { textContent: true, defaultChildren: ["IR"] }),
+  simpleSubcomponent("AvatarBadge", "Avatar Badge", "display", "Avatar", AvatarBadge, { acceptsChildren: false }),
+  simpleSubcomponent("AvatarFrame", "Avatar Frame", "display", "Avatar", AvatarFrame),
+  simpleSubcomponent("AvatarOverlay", "Avatar Overlay", "display", "Avatar", AvatarOverlay),
+  simpleSubcomponent("AvatarGroup", "Avatar Group", "display", "Avatar", AvatarGroup),
+  simpleSubcomponent("AvatarGroupCount", "Avatar Group Count", "display", "Avatar", AvatarGroupCount, { textContent: true }),
   {
     name: "Marker",
     label: "Marker",
@@ -1682,21 +1346,8 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       { type: "MarkerContent", children: ["Step completed"] },
     ],
   },
-  simpleSubcomponent(
-    "MarkerIcon",
-    "Marker Icon",
-    "display",
-    "Marker",
-    MarkerIcon,
-  ),
-  simpleSubcomponent(
-    "MarkerContent",
-    "Marker Content",
-    "display",
-    "Marker",
-    MarkerContent,
-    { textContent: true },
-  ),
+  simpleSubcomponent("MarkerIcon", "Marker Icon", "display", "Marker", MarkerIcon),
+  simpleSubcomponent("MarkerContent", "Marker Content", "display", "Marker", MarkerContent, { textContent: true }),
   {
     name: "Item",
     label: "Item",
@@ -1705,17 +1356,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconList",
     component: Item,
     acceptsChildren: true,
-    subcomponents: [
-      "ItemGroup",
-      "ItemSeparator",
-      "ItemMedia",
-      "ItemContent",
-      "ItemTitle",
-      "ItemDescription",
-      "ItemActions",
-      "ItemHeader",
-      "ItemFooter",
-    ],
+    subcomponents: ["ItemGroup", "ItemSeparator", "ItemMedia", "ItemContent", "ItemTitle", "ItemDescription", "ItemActions", "ItemHeader", "ItemFooter"],
     props: [
       {
         name: "variant",
@@ -1736,54 +1377,16 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     ],
   },
   simpleSubcomponent("ItemGroup", "Item Group", "display", "Item", ItemGroup),
-  simpleSubcomponent(
-    "ItemSeparator",
-    "Item Separator",
-    "display",
-    "Item",
-    ItemSeparator,
-    { acceptsChildren: false },
-  ),
+  simpleSubcomponent("ItemSeparator", "Item Separator", "display", "Item", ItemSeparator, { acceptsChildren: false }),
   simpleSubcomponent("ItemMedia", "Item Media", "display", "Item", ItemMedia),
-  simpleSubcomponent(
-    "ItemContent",
-    "Item Content",
-    "display",
-    "Item",
-    ItemContent,
-  ),
+  simpleSubcomponent("ItemContent", "Item Content", "display", "Item", ItemContent),
   simpleSubcomponent("ItemTitle", "Item Title", "display", "Item", ItemTitle, {
     textContent: true,
   }),
-  simpleSubcomponent(
-    "ItemDescription",
-    "Item Description",
-    "display",
-    "Item",
-    ItemDescription,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ItemActions",
-    "Item Actions",
-    "display",
-    "Item",
-    ItemActions,
-  ),
-  simpleSubcomponent(
-    "ItemHeader",
-    "Item Header",
-    "display",
-    "Item",
-    ItemHeader,
-  ),
-  simpleSubcomponent(
-    "ItemFooter",
-    "Item Footer",
-    "display",
-    "Item",
-    ItemFooter,
-  ),
+  simpleSubcomponent("ItemDescription", "Item Description", "display", "Item", ItemDescription, { textContent: true }),
+  simpleSubcomponent("ItemActions", "Item Actions", "display", "Item", ItemActions),
+  simpleSubcomponent("ItemHeader", "Item Header", "display", "Item", ItemHeader),
+  simpleSubcomponent("ItemFooter", "Item Footer", "display", "Item", ItemFooter),
   {
     name: "RichLink",
     label: "Rich Link",
@@ -1824,13 +1427,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconInbox",
     component: Empty,
     acceptsChildren: true,
-    subcomponents: [
-      "EmptyHeader",
-      "EmptyMedia",
-      "EmptyTitle",
-      "EmptyDescription",
-      "EmptyContent",
-    ],
+    subcomponents: ["EmptyHeader", "EmptyMedia", "EmptyTitle", "EmptyDescription", "EmptyContent"],
     props: [],
     defaultChildren: [
       {
@@ -1845,49 +1442,16 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "EmptyHeader",
-    "Empty Header",
-    "display",
-    "Empty",
-    EmptyHeader,
-  ),
-  simpleSubcomponent(
-    "EmptyMedia",
-    "Empty Media",
-    "display",
-    "Empty",
-    EmptyMedia,
-  ),
-  simpleSubcomponent(
-    "EmptyTitle",
-    "Empty Title",
-    "display",
-    "Empty",
-    EmptyTitle,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "EmptyDescription",
-    "Empty Description",
-    "display",
-    "Empty",
-    EmptyDescription,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "EmptyContent",
-    "Empty Content",
-    "display",
-    "Empty",
-    EmptyContent,
-  ),
+  simpleSubcomponent("EmptyHeader", "Empty Header", "display", "Empty", EmptyHeader),
+  simpleSubcomponent("EmptyMedia", "Empty Media", "display", "Empty", EmptyMedia),
+  simpleSubcomponent("EmptyTitle", "Empty Title", "display", "Empty", EmptyTitle, { textContent: true }),
+  simpleSubcomponent("EmptyDescription", "Empty Description", "display", "Empty", EmptyDescription, { textContent: true }),
+  simpleSubcomponent("EmptyContent", "Empty Content", "display", "Empty", EmptyContent),
   {
     name: "Image",
     label: "Image",
     category: "display",
-    description:
-      "Responsive image with aspect ratio presets and placeholder fallback",
+    description: "Responsive image with aspect ratio presets and placeholder fallback",
     icon: "IconPhoto",
     component: Image,
     acceptsChildren: false,
@@ -1937,8 +1501,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     name: "ProfileBanner",
     label: "Profile Banner",
     category: "display",
-    description:
-      "Hero banner with overlapping avatar or poster cover and title",
+    description: "Hero banner with overlapping avatar or poster cover and title",
     icon: "IconPhoto",
     component: ProfileBanner,
     acceptsChildren: true,
@@ -1964,20 +1527,13 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "BannerImage",
-    "Banner Image",
-    "display",
-    "ProfileBanner",
-    BannerImage,
-    {
-      acceptsChildren: false,
-      props: [
-        { name: "src", label: "Image URL", kind: "string" },
-        { name: "alt", label: "Alt", kind: "string" },
-      ],
-    },
-  ),
+  simpleSubcomponent("BannerImage", "Banner Image", "display", "ProfileBanner", BannerImage, {
+    acceptsChildren: false,
+    props: [
+      { name: "src", label: "Image URL", kind: "string" },
+      { name: "alt", label: "Alt", kind: "string" },
+    ],
+  }),
   {
     name: "Skeleton",
     label: "Skeleton",
@@ -2030,30 +1586,10 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       { type: "AlertBody", children: ["Important information for readers."] },
     ],
   },
-  simpleSubcomponent(
-    "AlertHeader",
-    "Alert Header",
-    "feedback",
-    "Alert",
-    AlertHeader,
-    { textContent: true, defaultChildren: ["Note"] },
-  ),
-  simpleSubcomponent(
-    "AlertBody",
-    "Alert Body",
-    "feedback",
-    "Alert",
-    AlertBody,
-    { textContent: true, defaultChildren: ["Details here."] },
-  ),
+  simpleSubcomponent("AlertHeader", "Alert Header", "feedback", "Alert", AlertHeader, { textContent: true, defaultChildren: ["Note"] }),
+  simpleSubcomponent("AlertBody", "Alert Body", "feedback", "Alert", AlertBody, { textContent: true, defaultChildren: ["Details here."] }),
   simpleSubcomponent("AlertIcon", "Alert Icon", "feedback", "Alert", AlertIcon),
-  simpleSubcomponent(
-    "AlertControls",
-    "Alert Controls",
-    "feedback",
-    "Alert",
-    AlertControls,
-  ),
+  simpleSubcomponent("AlertControls", "Alert Controls", "feedback", "Alert", AlertControls),
   {
     name: "Progress",
     label: "Progress",
@@ -2062,13 +1598,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconClock",
     component: Progress,
     acceptsChildren: true,
-    subcomponents: [
-      "ProgressTrack",
-      "ProgressIndicator",
-      "ProgressLabel",
-      "ProgressValue",
-      "ProgressRing",
-    ],
+    subcomponents: ["ProgressTrack", "ProgressIndicator", "ProgressLabel", "ProgressValue", "ProgressRing"],
     props: [
       { name: "value", label: "Value", kind: "number", defaultValue: 60 },
       { name: "max", label: "Max", kind: "number", defaultValue: 100 },
@@ -2088,56 +1618,20 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
     defaultProps: { value: 60, max: 100 },
-    defaultChildren: [
-      { type: "ProgressTrack", children: [{ type: "ProgressIndicator" }] },
-    ],
+    defaultChildren: [{ type: "ProgressTrack", children: [{ type: "ProgressIndicator" }] }],
   },
-  simpleSubcomponent(
-    "ProgressTrack",
-    "Progress Track",
-    "feedback",
-    "Progress",
-    ProgressTrack,
-  ),
-  simpleSubcomponent(
-    "ProgressIndicator",
-    "Progress Indicator",
-    "feedback",
-    "Progress",
-    ProgressIndicator,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "ProgressLabel",
-    "Progress Label",
-    "feedback",
-    "Progress",
-    ProgressLabel,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ProgressValue",
-    "Progress Value",
-    "feedback",
-    "Progress",
-    ProgressValue,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "ProgressRing",
-    "Progress Ring",
-    "feedback",
-    "Progress",
-    ProgressRing,
-    {
-      acceptsChildren: false,
-      props: [
-        { name: "value", label: "Value", kind: "number", defaultValue: 60 },
-        { name: "max", label: "Max", kind: "number", defaultValue: 100 },
-      ],
-      defaultProps: { value: 60, max: 100 },
-    },
-  ),
+  simpleSubcomponent("ProgressTrack", "Progress Track", "feedback", "Progress", ProgressTrack),
+  simpleSubcomponent("ProgressIndicator", "Progress Indicator", "feedback", "Progress", ProgressIndicator, { acceptsChildren: false }),
+  simpleSubcomponent("ProgressLabel", "Progress Label", "feedback", "Progress", ProgressLabel, { textContent: true }),
+  simpleSubcomponent("ProgressValue", "Progress Value", "feedback", "Progress", ProgressValue, { acceptsChildren: false }),
+  simpleSubcomponent("ProgressRing", "Progress Ring", "feedback", "Progress", ProgressRing, {
+    acceptsChildren: false,
+    props: [
+      { name: "value", label: "Value", kind: "number", defaultValue: 60 },
+      { name: "max", label: "Max", kind: "number", defaultValue: 100 },
+    ],
+    defaultProps: { value: 60, max: 100 },
+  }),
   {
     name: "Spinner",
     label: "Spinner",
@@ -2212,40 +1706,19 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     defaultProps: { variant: "primary" },
     defaultChildren: ["Button"],
   },
-  simpleSubcomponent(
-    "ButtonGroup",
-    "Button Group",
-    "inputs",
-    "Button",
-    ButtonGroup,
-    {
-      props: [
-        {
-          name: "orientation",
-          label: "Orientation",
-          kind: "enum",
-          options: ["horizontal", "vertical"],
-          defaultValue: "horizontal",
-        },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "ButtonGroupText",
-    "ButtonGroup Text",
-    "inputs",
-    "Button",
-    ButtonGroupText,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ButtonGroupSeparator",
-    "ButtonGroup Separator",
-    "inputs",
-    "Button",
-    ButtonGroupSeparator,
-    { acceptsChildren: false },
-  ),
+  simpleSubcomponent("ButtonGroup", "Button Group", "inputs", "Button", ButtonGroup, {
+    props: [
+      {
+        name: "orientation",
+        label: "Orientation",
+        kind: "enum",
+        options: ["horizontal", "vertical"],
+        defaultValue: "horizontal",
+      },
+    ],
+  }),
+  simpleSubcomponent("ButtonGroupText", "ButtonGroup Text", "inputs", "Button", ButtonGroupText, { textContent: true }),
+  simpleSubcomponent("ButtonGroupSeparator", "ButtonGroup Separator", "inputs", "Button", ButtonGroupSeparator, { acceptsChildren: false }),
   {
     name: "CopyButton",
     label: "Copy Button",
@@ -2302,52 +1775,12 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     ],
     defaultProps: { placeholder: "Enter text..." },
   },
-  simpleSubcomponent(
-    "InputGroup",
-    "Input Group",
-    "inputs",
-    "Input",
-    InputGroup,
-  ),
-  simpleSubcomponent(
-    "InputGroupAddon",
-    "InputGroup Addon",
-    "inputs",
-    "Input",
-    InputGroupAddon,
-  ),
-  simpleSubcomponent(
-    "InputGroupButton",
-    "InputGroup Button",
-    "inputs",
-    "Input",
-    InputGroupButton,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "InputGroupInput",
-    "InputGroup Input",
-    "inputs",
-    "Input",
-    InputGroupInput,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "InputGroupText",
-    "InputGroup Text",
-    "inputs",
-    "Input",
-    InputGroupText,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "InputGroupTextarea",
-    "InputGroup Textarea",
-    "inputs",
-    "Input",
-    InputGroupTextarea,
-    { acceptsChildren: false },
-  ),
+  simpleSubcomponent("InputGroup", "Input Group", "inputs", "Input", InputGroup),
+  simpleSubcomponent("InputGroupAddon", "InputGroup Addon", "inputs", "Input", InputGroupAddon),
+  simpleSubcomponent("InputGroupButton", "InputGroup Button", "inputs", "Input", InputGroupButton, { textContent: true }),
+  simpleSubcomponent("InputGroupInput", "InputGroup Input", "inputs", "Input", InputGroupInput, { acceptsChildren: false }),
+  simpleSubcomponent("InputGroupText", "InputGroup Text", "inputs", "Input", InputGroupText, { textContent: true }),
+  simpleSubcomponent("InputGroupTextarea", "InputGroup Textarea", "inputs", "Input", InputGroupTextarea, { acceptsChildren: false }),
   {
     name: "InputCode",
     label: "Input Code (OTP)",
@@ -2357,9 +1790,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     component: InputCode,
     acceptsChildren: true,
     subcomponents: ["InputCodeGroup", "InputCodeSlot", "InputCodeSeparator"],
-    props: [
-      { name: "maxLength", label: "Length", kind: "number", defaultValue: 6 },
-    ],
+    props: [{ name: "maxLength", label: "Length", kind: "number", defaultValue: 6 }],
     defaultProps: { maxLength: 6 },
     defaultChildren: [
       {
@@ -2376,34 +1807,12 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "InputCodeGroup",
-    "InputCode Group",
-    "inputs",
-    "InputCode",
-    InputCodeGroup,
-  ),
-  simpleSubcomponent(
-    "InputCodeSlot",
-    "InputCode Slot",
-    "inputs",
-    "InputCode",
-    InputCodeSlot,
-    {
-      acceptsChildren: false,
-      props: [
-        { name: "index", label: "Index", kind: "number", defaultValue: 0 },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "InputCodeSeparator",
-    "InputCode Separator",
-    "inputs",
-    "InputCode",
-    InputCodeSeparator,
-    { acceptsChildren: false },
-  ),
+  simpleSubcomponent("InputCodeGroup", "InputCode Group", "inputs", "InputCode", InputCodeGroup),
+  simpleSubcomponent("InputCodeSlot", "InputCode Slot", "inputs", "InputCode", InputCodeSlot, {
+    acceptsChildren: false,
+    props: [{ name: "index", label: "Index", kind: "number", defaultValue: 0 }],
+  }),
+  simpleSubcomponent("InputCodeSeparator", "InputCode Separator", "inputs", "InputCode", InputCodeSeparator, { acceptsChildren: false }),
   {
     name: "PasswordInput",
     label: "Password Input",
@@ -2429,9 +1838,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconShieldCheck",
     component: PasswordStrength,
     acceptsChildren: false,
-    props: [
-      { name: "value", label: "Value", kind: "string", defaultValue: "" },
-    ],
+    props: [{ name: "value", label: "Value", kind: "string", defaultValue: "" }],
   },
   {
     name: "Textarea",
@@ -2546,24 +1953,17 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       { type: "RadioGroupItem", props: { value: "opt-2" } },
     ],
   },
-  simpleSubcomponent(
-    "RadioGroupItem",
-    "Radio Group Item",
-    "inputs",
-    "RadioGroup",
-    RadioGroupItem,
-    {
-      acceptsChildren: false,
-      props: [
-        {
-          name: "value",
-          label: "Value",
-          kind: "string",
-          defaultValue: "opt-1",
-        },
-      ],
-    },
-  ),
+  simpleSubcomponent("RadioGroupItem", "Radio Group Item", "inputs", "RadioGroup", RadioGroupItem, {
+    acceptsChildren: false,
+    props: [
+      {
+        name: "value",
+        label: "Value",
+        kind: "string",
+        defaultValue: "opt-1",
+      },
+    ],
+  }),
   {
     name: "Select",
     label: "Select",
@@ -2572,15 +1972,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconList",
     component: Select,
     acceptsChildren: true,
-    subcomponents: [
-      "SelectTrigger",
-      "SelectValue",
-      "SelectContent",
-      "SelectItem",
-      "SelectGroup",
-      "SelectLabel",
-      "SelectSeparator",
-    ],
+    subcomponents: ["SelectTrigger", "SelectValue", "SelectContent", "SelectItem", "SelectGroup", "SelectLabel", "SelectSeparator"],
     props: [
       {
         name: "defaultValue",
@@ -2592,9 +1984,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     defaultChildren: [
       {
         type: "SelectTrigger",
-        children: [
-          { type: "SelectValue", props: { placeholder: "Choose..." } },
-        ],
+        children: [{ type: "SelectValue", props: { placeholder: "Choose..." } }],
       },
       {
         type: "SelectContent",
@@ -2613,72 +2003,26 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "SelectTrigger",
-    "Select Trigger",
-    "inputs",
-    "Select",
-    SelectTrigger,
-  ),
-  simpleSubcomponent(
-    "SelectValue",
-    "Select Value",
-    "inputs",
-    "Select",
-    SelectValue,
-    {
-      acceptsChildren: false,
-      props: [{ name: "placeholder", label: "Placeholder", kind: "string" }],
-    },
-  ),
-  simpleSubcomponent(
-    "SelectContent",
-    "Select Content",
-    "inputs",
-    "Select",
-    SelectContent,
-  ),
-  simpleSubcomponent(
-    "SelectItem",
-    "Select Item",
-    "inputs",
-    "Select",
-    SelectItem,
-    {
-      textContent: true,
-      props: [
-        {
-          name: "value",
-          label: "Value",
-          kind: "string",
-          defaultValue: "option-1",
-        },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "SelectGroup",
-    "Select Group",
-    "inputs",
-    "Select",
-    SelectGroup,
-  ),
-  simpleSubcomponent(
-    "SelectLabel",
-    "Select Label",
-    "inputs",
-    "Select",
-    SelectLabel,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "SelectSeparator",
-    "Select Separator",
-    "inputs",
-    "Select",
-    SelectSeparator,
-    { acceptsChildren: false },
-  ),
+  simpleSubcomponent("SelectTrigger", "Select Trigger", "inputs", "Select", SelectTrigger),
+  simpleSubcomponent("SelectValue", "Select Value", "inputs", "Select", SelectValue, {
+    acceptsChildren: false,
+    props: [{ name: "placeholder", label: "Placeholder", kind: "string" }],
+  }),
+  simpleSubcomponent("SelectContent", "Select Content", "inputs", "Select", SelectContent),
+  simpleSubcomponent("SelectItem", "Select Item", "inputs", "Select", SelectItem, {
+    textContent: true,
+    props: [
+      {
+        name: "value",
+        label: "Value",
+        kind: "string",
+        defaultValue: "option-1",
+      },
+    ],
+  }),
+  simpleSubcomponent("SelectGroup", "Select Group", "inputs", "Select", SelectGroup),
+  simpleSubcomponent("SelectLabel", "Select Label", "inputs", "Select", SelectLabel, { textContent: true }),
+  simpleSubcomponent("SelectSeparator", "Select Separator", "inputs", "Select", SelectSeparator, { acceptsChildren: false }),
   {
     name: "NativeSelect",
     label: "Native Select",
@@ -2709,27 +2053,13 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "NativeSelectOption",
-    "NativeSelect Option",
-    "inputs",
-    "NativeSelect",
-    NativeSelectOption,
-    {
-      textContent: true,
-      props: [{ name: "value", label: "Value", kind: "string" }],
-    },
-  ),
-  simpleSubcomponent(
-    "NativeSelectOptGroup",
-    "NativeSelect OptGroup",
-    "inputs",
-    "NativeSelect",
-    NativeSelectOptGroup,
-    {
-      props: [{ name: "label", label: "Label", kind: "string" }],
-    },
-  ),
+  simpleSubcomponent("NativeSelectOption", "NativeSelect Option", "inputs", "NativeSelect", NativeSelectOption, {
+    textContent: true,
+    props: [{ name: "value", label: "Value", kind: "string" }],
+  }),
+  simpleSubcomponent("NativeSelectOptGroup", "NativeSelect OptGroup", "inputs", "NativeSelect", NativeSelectOptGroup, {
+    props: [{ name: "label", label: "Label", kind: "string" }],
+  }),
   {
     name: "Combobox",
     label: "Combobox",
@@ -2757,119 +2087,21 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     ],
     props: [],
   },
-  simpleSubcomponent(
-    "ComboboxInput",
-    "Combobox Input",
-    "inputs",
-    "Combobox",
-    ComboboxInput,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "ComboboxContent",
-    "Combobox Content",
-    "inputs",
-    "Combobox",
-    ComboboxContent,
-  ),
-  simpleSubcomponent(
-    "ComboboxList",
-    "Combobox List",
-    "inputs",
-    "Combobox",
-    ComboboxList,
-  ),
-  simpleSubcomponent(
-    "ComboboxItem",
-    "Combobox Item",
-    "inputs",
-    "Combobox",
-    ComboboxItem,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ComboboxGroup",
-    "Combobox Group",
-    "inputs",
-    "Combobox",
-    ComboboxGroup,
-  ),
-  simpleSubcomponent(
-    "ComboboxLabel",
-    "Combobox Label",
-    "inputs",
-    "Combobox",
-    ComboboxLabel,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ComboboxCollection",
-    "Combobox Collection",
-    "inputs",
-    "Combobox",
-    ComboboxCollection,
-  ),
-  simpleSubcomponent(
-    "ComboboxEmpty",
-    "Combobox Empty",
-    "inputs",
-    "Combobox",
-    ComboboxEmpty,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ComboboxSeparator",
-    "Combobox Separator",
-    "inputs",
-    "Combobox",
-    ComboboxSeparator,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "ComboboxChips",
-    "Combobox Chips",
-    "inputs",
-    "Combobox",
-    ComboboxChips,
-  ),
-  simpleSubcomponent(
-    "ComboboxChip",
-    "Combobox Chip",
-    "inputs",
-    "Combobox",
-    ComboboxChip,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ComboboxChipList",
-    "Combobox Chip List",
-    "inputs",
-    "Combobox",
-    ComboboxChipList,
-  ),
-  simpleSubcomponent(
-    "ComboboxChipsInput",
-    "Combobox Chips Input",
-    "inputs",
-    "Combobox",
-    ComboboxChipsInput,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "ComboboxTrigger",
-    "Combobox Trigger",
-    "inputs",
-    "Combobox",
-    ComboboxTrigger,
-  ),
-  simpleSubcomponent(
-    "ComboboxValue",
-    "Combobox Value",
-    "inputs",
-    "Combobox",
-    ComboboxValue,
-    { acceptsChildren: false },
-  ),
+  simpleSubcomponent("ComboboxInput", "Combobox Input", "inputs", "Combobox", ComboboxInput, { acceptsChildren: false }),
+  simpleSubcomponent("ComboboxContent", "Combobox Content", "inputs", "Combobox", ComboboxContent),
+  simpleSubcomponent("ComboboxList", "Combobox List", "inputs", "Combobox", ComboboxList),
+  simpleSubcomponent("ComboboxItem", "Combobox Item", "inputs", "Combobox", ComboboxItem, { textContent: true }),
+  simpleSubcomponent("ComboboxGroup", "Combobox Group", "inputs", "Combobox", ComboboxGroup),
+  simpleSubcomponent("ComboboxLabel", "Combobox Label", "inputs", "Combobox", ComboboxLabel, { textContent: true }),
+  simpleSubcomponent("ComboboxCollection", "Combobox Collection", "inputs", "Combobox", ComboboxCollection),
+  simpleSubcomponent("ComboboxEmpty", "Combobox Empty", "inputs", "Combobox", ComboboxEmpty, { textContent: true }),
+  simpleSubcomponent("ComboboxSeparator", "Combobox Separator", "inputs", "Combobox", ComboboxSeparator, { acceptsChildren: false }),
+  simpleSubcomponent("ComboboxChips", "Combobox Chips", "inputs", "Combobox", ComboboxChips),
+  simpleSubcomponent("ComboboxChip", "Combobox Chip", "inputs", "Combobox", ComboboxChip, { textContent: true }),
+  simpleSubcomponent("ComboboxChipList", "Combobox Chip List", "inputs", "Combobox", ComboboxChipList),
+  simpleSubcomponent("ComboboxChipsInput", "Combobox Chips Input", "inputs", "Combobox", ComboboxChipsInput, { acceptsChildren: false }),
+  simpleSubcomponent("ComboboxTrigger", "Combobox Trigger", "inputs", "Combobox", ComboboxTrigger),
+  simpleSubcomponent("ComboboxValue", "Combobox Value", "inputs", "Combobox", ComboboxValue, { acceptsChildren: false }),
   {
     name: "Toggle",
     label: "Toggle",
@@ -2898,37 +2130,21 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     ],
     defaultChildren: ["Toggle"],
   },
-  simpleSubcomponent(
-    "ToggleGroup",
-    "Toggle Group",
-    "inputs",
-    "Toggle",
-    ToggleGroup,
-    {
-      props: [
-        {
-          name: "type",
-          label: "Type",
-          kind: "enum",
-          options: ["single", "multiple"],
-          defaultValue: "single",
-        },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "ToggleGroupItem",
-    "Toggle Group Item",
-    "inputs",
-    "Toggle",
-    ToggleGroupItem,
-    {
-      textContent: true,
-      props: [
-        { name: "value", label: "Value", kind: "string", defaultValue: "a" },
-      ],
-    },
-  ),
+  simpleSubcomponent("ToggleGroup", "Toggle Group", "inputs", "Toggle", ToggleGroup, {
+    props: [
+      {
+        name: "type",
+        label: "Type",
+        kind: "enum",
+        options: ["single", "multiple"],
+        defaultValue: "single",
+      },
+    ],
+  }),
+  simpleSubcomponent("ToggleGroupItem", "Toggle Group Item", "inputs", "Toggle", ToggleGroupItem, {
+    textContent: true,
+    props: [{ name: "value", label: "Value", kind: "string", defaultValue: "a" }],
+  }),
   {
     name: "Field",
     label: "Field",
@@ -2937,17 +2153,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconForms",
     component: Field,
     acceptsChildren: true,
-    subcomponents: [
-      "FieldSet",
-      "FieldLegend",
-      "FieldGroup",
-      "FieldContent",
-      "FieldLabel",
-      "FieldTitle",
-      "FieldDescription",
-      "FieldSeparator",
-      "FieldError",
-    ],
+    subcomponents: ["FieldSet", "FieldLegend", "FieldGroup", "FieldContent", "FieldLabel", "FieldTitle", "FieldDescription", "FieldSeparator", "FieldError"],
     props: [
       {
         name: "orientation",
@@ -2964,68 +2170,14 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     ],
   },
   simpleSubcomponent("FieldSet", "Field Set", "inputs", "Field", FieldSet),
-  simpleSubcomponent(
-    "FieldLegend",
-    "Field Legend",
-    "inputs",
-    "Field",
-    FieldLegend,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "FieldGroup",
-    "Field Group",
-    "inputs",
-    "Field",
-    FieldGroup,
-  ),
-  simpleSubcomponent(
-    "FieldContent",
-    "Field Content",
-    "inputs",
-    "Field",
-    FieldContent,
-  ),
-  simpleSubcomponent(
-    "FieldLabel",
-    "Field Label",
-    "inputs",
-    "Field",
-    FieldLabel,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "FieldTitle",
-    "Field Title",
-    "inputs",
-    "Field",
-    FieldTitle,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "FieldDescription",
-    "Field Description",
-    "inputs",
-    "Field",
-    FieldDescription,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "FieldSeparator",
-    "Field Separator",
-    "inputs",
-    "Field",
-    FieldSeparator,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "FieldError",
-    "Field Error",
-    "inputs",
-    "Field",
-    FieldError,
-    { textContent: true },
-  ),
+  simpleSubcomponent("FieldLegend", "Field Legend", "inputs", "Field", FieldLegend, { textContent: true }),
+  simpleSubcomponent("FieldGroup", "Field Group", "inputs", "Field", FieldGroup),
+  simpleSubcomponent("FieldContent", "Field Content", "inputs", "Field", FieldContent),
+  simpleSubcomponent("FieldLabel", "Field Label", "inputs", "Field", FieldLabel, { textContent: true }),
+  simpleSubcomponent("FieldTitle", "Field Title", "inputs", "Field", FieldTitle, { textContent: true }),
+  simpleSubcomponent("FieldDescription", "Field Description", "inputs", "Field", FieldDescription, { textContent: true }),
+  simpleSubcomponent("FieldSeparator", "Field Separator", "inputs", "Field", FieldSeparator, { acceptsChildren: false }),
+  simpleSubcomponent("FieldError", "Field Error", "inputs", "Field", FieldError, { textContent: true }),
   {
     name: "ColorSelector",
     label: "Color Selector",
@@ -3091,115 +2243,20 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     ],
     props: [],
   },
-  simpleSubcomponent(
-    "QuestionnaireItem",
-    "Questionnaire Item",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireItem,
-  ),
-  simpleSubcomponent(
-    "QuestionnaireTitle",
-    "Questionnaire Title",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireTitle,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "QuestionnaireDescription",
-    "Questionnaire Description",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireDescription,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "QuestionnaireChoices",
-    "Questionnaire Choices",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireChoices,
-  ),
-  simpleSubcomponent(
-    "QuestionnaireChoice",
-    "Questionnaire Choice",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireChoice,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "QuestionnaireChoiceDescription",
-    "Questionnaire Choice Description",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireChoiceDescription,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "QuestionnaireInput",
-    "Questionnaire Input",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireInput,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "QuestionnaireError",
-    "Questionnaire Error",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireError,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "QuestionnaireProgress",
-    "Questionnaire Progress",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireProgress,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "QuestionnaireActions",
-    "Questionnaire Actions",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireActions,
-  ),
-  simpleSubcomponent(
-    "QuestionnairePrevious",
-    "Questionnaire Previous",
-    "inputs",
-    "Questionnaire",
-    QuestionnairePrevious,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "QuestionnaireNext",
-    "Questionnaire Next",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireNext,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "QuestionnaireSkip",
-    "Questionnaire Skip",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireSkip,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "QuestionnaireSubmit",
-    "Questionnaire Submit",
-    "inputs",
-    "Questionnaire",
-    QuestionnaireSubmit,
-    { textContent: true },
-  ),
+  simpleSubcomponent("QuestionnaireItem", "Questionnaire Item", "inputs", "Questionnaire", QuestionnaireItem),
+  simpleSubcomponent("QuestionnaireTitle", "Questionnaire Title", "inputs", "Questionnaire", QuestionnaireTitle, { textContent: true }),
+  simpleSubcomponent("QuestionnaireDescription", "Questionnaire Description", "inputs", "Questionnaire", QuestionnaireDescription, { textContent: true }),
+  simpleSubcomponent("QuestionnaireChoices", "Questionnaire Choices", "inputs", "Questionnaire", QuestionnaireChoices),
+  simpleSubcomponent("QuestionnaireChoice", "Questionnaire Choice", "inputs", "Questionnaire", QuestionnaireChoice, { textContent: true }),
+  simpleSubcomponent("QuestionnaireChoiceDescription", "Questionnaire Choice Description", "inputs", "Questionnaire", QuestionnaireChoiceDescription, { textContent: true }),
+  simpleSubcomponent("QuestionnaireInput", "Questionnaire Input", "inputs", "Questionnaire", QuestionnaireInput, { acceptsChildren: false }),
+  simpleSubcomponent("QuestionnaireError", "Questionnaire Error", "inputs", "Questionnaire", QuestionnaireError, { textContent: true }),
+  simpleSubcomponent("QuestionnaireProgress", "Questionnaire Progress", "inputs", "Questionnaire", QuestionnaireProgress, { acceptsChildren: false }),
+  simpleSubcomponent("QuestionnaireActions", "Questionnaire Actions", "inputs", "Questionnaire", QuestionnaireActions),
+  simpleSubcomponent("QuestionnairePrevious", "Questionnaire Previous", "inputs", "Questionnaire", QuestionnairePrevious, { textContent: true }),
+  simpleSubcomponent("QuestionnaireNext", "Questionnaire Next", "inputs", "Questionnaire", QuestionnaireNext, { textContent: true }),
+  simpleSubcomponent("QuestionnaireSkip", "Questionnaire Skip", "inputs", "Questionnaire", QuestionnaireSkip, { textContent: true }),
+  simpleSubcomponent("QuestionnaireSubmit", "Questionnaire Submit", "inputs", "Questionnaire", QuestionnaireSubmit, { textContent: true }),
 
   // =========================================================================
   // Overlays
@@ -3212,16 +2269,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconLayersLinked",
     component: Dialog,
     acceptsChildren: true,
-    subcomponents: [
-      "DialogTrigger",
-      "DialogContent",
-      "DialogHeader",
-      "DialogTitle",
-      "DialogDescription",
-      "DialogFooter",
-      "DialogAction",
-      "DialogCancel",
-    ],
+    subcomponents: ["DialogTrigger", "DialogContent", "DialogHeader", "DialogTitle", "DialogDescription", "DialogFooter", "DialogAction", "DialogCancel"],
     props: [
       {
         name: "defaultOpen",
@@ -3249,66 +2297,14 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "DialogTrigger",
-    "Dialog Trigger",
-    "overlays",
-    "Dialog",
-    DialogTrigger,
-  ),
-  simpleSubcomponent(
-    "DialogContent",
-    "Dialog Content",
-    "overlays",
-    "Dialog",
-    DialogContent,
-  ),
-  simpleSubcomponent(
-    "DialogHeader",
-    "Dialog Header",
-    "overlays",
-    "Dialog",
-    DialogHeader,
-  ),
-  simpleSubcomponent(
-    "DialogTitle",
-    "Dialog Title",
-    "overlays",
-    "Dialog",
-    DialogTitle,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DialogDescription",
-    "Dialog Description",
-    "overlays",
-    "Dialog",
-    DialogDescription,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DialogFooter",
-    "Dialog Footer",
-    "overlays",
-    "Dialog",
-    DialogFooter,
-  ),
-  simpleSubcomponent(
-    "DialogAction",
-    "Dialog Action",
-    "overlays",
-    "Dialog",
-    DialogAction,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DialogCancel",
-    "Dialog Cancel",
-    "overlays",
-    "Dialog",
-    DialogCancel,
-    { textContent: true },
-  ),
+  simpleSubcomponent("DialogTrigger", "Dialog Trigger", "overlays", "Dialog", DialogTrigger),
+  simpleSubcomponent("DialogContent", "Dialog Content", "overlays", "Dialog", DialogContent),
+  simpleSubcomponent("DialogHeader", "Dialog Header", "overlays", "Dialog", DialogHeader),
+  simpleSubcomponent("DialogTitle", "Dialog Title", "overlays", "Dialog", DialogTitle, { textContent: true }),
+  simpleSubcomponent("DialogDescription", "Dialog Description", "overlays", "Dialog", DialogDescription, { textContent: true }),
+  simpleSubcomponent("DialogFooter", "Dialog Footer", "overlays", "Dialog", DialogFooter),
+  simpleSubcomponent("DialogAction", "Dialog Action", "overlays", "Dialog", DialogAction, { textContent: true }),
+  simpleSubcomponent("DialogCancel", "Dialog Cancel", "overlays", "Dialog", DialogCancel, { textContent: true }),
   {
     name: "Drawer",
     label: "Drawer",
@@ -3317,69 +2313,16 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconLayoutBottombar",
     component: Drawer,
     acceptsChildren: true,
-    subcomponents: [
-      "DrawerTrigger",
-      "DrawerContent",
-      "DrawerHeader",
-      "DrawerTitle",
-      "DrawerDescription",
-      "DrawerFooter",
-      "DrawerClose",
-    ],
+    subcomponents: ["DrawerTrigger", "DrawerContent", "DrawerHeader", "DrawerTitle", "DrawerDescription", "DrawerFooter", "DrawerClose"],
     props: [],
   },
-  simpleSubcomponent(
-    "DrawerTrigger",
-    "Drawer Trigger",
-    "overlays",
-    "Drawer",
-    DrawerTrigger,
-  ),
-  simpleSubcomponent(
-    "DrawerContent",
-    "Drawer Content",
-    "overlays",
-    "Drawer",
-    DrawerContent,
-  ),
-  simpleSubcomponent(
-    "DrawerHeader",
-    "Drawer Header",
-    "overlays",
-    "Drawer",
-    DrawerHeader,
-  ),
-  simpleSubcomponent(
-    "DrawerTitle",
-    "Drawer Title",
-    "overlays",
-    "Drawer",
-    DrawerTitle,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DrawerDescription",
-    "Drawer Description",
-    "overlays",
-    "Drawer",
-    DrawerDescription,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DrawerFooter",
-    "Drawer Footer",
-    "overlays",
-    "Drawer",
-    DrawerFooter,
-  ),
-  simpleSubcomponent(
-    "DrawerClose",
-    "Drawer Close",
-    "overlays",
-    "Drawer",
-    DrawerClose,
-    { textContent: true },
-  ),
+  simpleSubcomponent("DrawerTrigger", "Drawer Trigger", "overlays", "Drawer", DrawerTrigger),
+  simpleSubcomponent("DrawerContent", "Drawer Content", "overlays", "Drawer", DrawerContent),
+  simpleSubcomponent("DrawerHeader", "Drawer Header", "overlays", "Drawer", DrawerHeader),
+  simpleSubcomponent("DrawerTitle", "Drawer Title", "overlays", "Drawer", DrawerTitle, { textContent: true }),
+  simpleSubcomponent("DrawerDescription", "Drawer Description", "overlays", "Drawer", DrawerDescription, { textContent: true }),
+  simpleSubcomponent("DrawerFooter", "Drawer Footer", "overlays", "Drawer", DrawerFooter),
+  simpleSubcomponent("DrawerClose", "Drawer Close", "overlays", "Drawer", DrawerClose, { textContent: true }),
   {
     name: "Sheet",
     label: "Sheet",
@@ -3388,80 +2331,26 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconLayoutSidebarRight",
     component: Sheet,
     acceptsChildren: true,
-    subcomponents: [
-      "SheetTrigger",
-      "SheetContent",
-      "SheetHeader",
-      "SheetTitle",
-      "SheetDescription",
-      "SheetFooter",
-      "SheetClose",
-    ],
+    subcomponents: ["SheetTrigger", "SheetContent", "SheetHeader", "SheetTitle", "SheetDescription", "SheetFooter", "SheetClose"],
     props: [],
   },
-  simpleSubcomponent(
-    "SheetTrigger",
-    "Sheet Trigger",
-    "overlays",
-    "Sheet",
-    SheetTrigger,
-  ),
-  simpleSubcomponent(
-    "SheetContent",
-    "Sheet Content",
-    "overlays",
-    "Sheet",
-    SheetContent,
-    {
-      props: [
-        {
-          name: "side",
-          label: "Side",
-          kind: "enum",
-          options: ["top", "right", "bottom", "left"],
-          defaultValue: "right",
-        },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "SheetHeader",
-    "Sheet Header",
-    "overlays",
-    "Sheet",
-    SheetHeader,
-  ),
-  simpleSubcomponent(
-    "SheetTitle",
-    "Sheet Title",
-    "overlays",
-    "Sheet",
-    SheetTitle,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "SheetDescription",
-    "Sheet Description",
-    "overlays",
-    "Sheet",
-    SheetDescription,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "SheetFooter",
-    "Sheet Footer",
-    "overlays",
-    "Sheet",
-    SheetFooter,
-  ),
-  simpleSubcomponent(
-    "SheetClose",
-    "Sheet Close",
-    "overlays",
-    "Sheet",
-    SheetClose,
-    { textContent: true },
-  ),
+  simpleSubcomponent("SheetTrigger", "Sheet Trigger", "overlays", "Sheet", SheetTrigger),
+  simpleSubcomponent("SheetContent", "Sheet Content", "overlays", "Sheet", SheetContent, {
+    props: [
+      {
+        name: "side",
+        label: "Side",
+        kind: "enum",
+        options: ["top", "right", "bottom", "left"],
+        defaultValue: "right",
+      },
+    ],
+  }),
+  simpleSubcomponent("SheetHeader", "Sheet Header", "overlays", "Sheet", SheetHeader),
+  simpleSubcomponent("SheetTitle", "Sheet Title", "overlays", "Sheet", SheetTitle, { textContent: true }),
+  simpleSubcomponent("SheetDescription", "Sheet Description", "overlays", "Sheet", SheetDescription, { textContent: true }),
+  simpleSubcomponent("SheetFooter", "Sheet Footer", "overlays", "Sheet", SheetFooter),
+  simpleSubcomponent("SheetClose", "Sheet Close", "overlays", "Sheet", SheetClose, { textContent: true }),
   {
     name: "Popover",
     label: "Popover",
@@ -3470,60 +2359,15 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconMessageCircle",
     component: Popover,
     acceptsChildren: true,
-    subcomponents: [
-      "PopoverTrigger",
-      "PopoverContent",
-      "PopoverHeader",
-      "PopoverTitle",
-      "PopoverDescription",
-      "PopoverClose",
-    ],
+    subcomponents: ["PopoverTrigger", "PopoverContent", "PopoverHeader", "PopoverTitle", "PopoverDescription", "PopoverClose"],
     props: [],
   },
-  simpleSubcomponent(
-    "PopoverTrigger",
-    "Popover Trigger",
-    "overlays",
-    "Popover",
-    PopoverTrigger,
-  ),
-  simpleSubcomponent(
-    "PopoverContent",
-    "Popover Content",
-    "overlays",
-    "Popover",
-    PopoverContent,
-  ),
-  simpleSubcomponent(
-    "PopoverHeader",
-    "Popover Header",
-    "overlays",
-    "Popover",
-    PopoverHeader,
-  ),
-  simpleSubcomponent(
-    "PopoverTitle",
-    "Popover Title",
-    "overlays",
-    "Popover",
-    PopoverTitle,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "PopoverDescription",
-    "Popover Description",
-    "overlays",
-    "Popover",
-    PopoverDescription,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "PopoverClose",
-    "Popover Close",
-    "overlays",
-    "Popover",
-    PopoverClose,
-  ),
+  simpleSubcomponent("PopoverTrigger", "Popover Trigger", "overlays", "Popover", PopoverTrigger),
+  simpleSubcomponent("PopoverContent", "Popover Content", "overlays", "Popover", PopoverContent),
+  simpleSubcomponent("PopoverHeader", "Popover Header", "overlays", "Popover", PopoverHeader),
+  simpleSubcomponent("PopoverTitle", "Popover Title", "overlays", "Popover", PopoverTitle, { textContent: true }),
+  simpleSubcomponent("PopoverDescription", "Popover Description", "overlays", "Popover", PopoverDescription, { textContent: true }),
+  simpleSubcomponent("PopoverClose", "Popover Close", "overlays", "Popover", PopoverClose),
   {
     name: "HoverCard",
     label: "Hover Card",
@@ -3535,20 +2379,8 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     subcomponents: ["HoverCardTrigger", "HoverCardContent"],
     props: [],
   },
-  simpleSubcomponent(
-    "HoverCardTrigger",
-    "HoverCard Trigger",
-    "overlays",
-    "HoverCard",
-    HoverCardTrigger,
-  ),
-  simpleSubcomponent(
-    "HoverCardContent",
-    "HoverCard Content",
-    "overlays",
-    "HoverCard",
-    HoverCardContent,
-  ),
+  simpleSubcomponent("HoverCardTrigger", "HoverCard Trigger", "overlays", "HoverCard", HoverCardTrigger),
+  simpleSubcomponent("HoverCardContent", "HoverCard Content", "overlays", "HoverCard", HoverCardContent),
   {
     name: "Tooltip",
     label: "Tooltip",
@@ -3560,21 +2392,8 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     subcomponents: ["TooltipTrigger", "TooltipContent"],
     props: [],
   },
-  simpleSubcomponent(
-    "TooltipTrigger",
-    "Tooltip Trigger",
-    "overlays",
-    "Tooltip",
-    TooltipTrigger,
-  ),
-  simpleSubcomponent(
-    "TooltipContent",
-    "Tooltip Content",
-    "overlays",
-    "Tooltip",
-    TooltipContent,
-    { textContent: true },
-  ),
+  simpleSubcomponent("TooltipTrigger", "Tooltip Trigger", "overlays", "Tooltip", TooltipTrigger),
+  simpleSubcomponent("TooltipContent", "Tooltip Content", "overlays", "Tooltip", TooltipContent, { textContent: true }),
   {
     name: "Dropdown",
     label: "Dropdown",
@@ -3600,104 +2419,19 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     ],
     props: [],
   },
-  simpleSubcomponent(
-    "DropdownTrigger",
-    "Dropdown Trigger",
-    "overlays",
-    "Dropdown",
-    DropdownTrigger,
-  ),
-  simpleSubcomponent(
-    "DropdownContent",
-    "Dropdown Content",
-    "overlays",
-    "Dropdown",
-    DropdownContent,
-  ),
-  simpleSubcomponent(
-    "DropdownGroup",
-    "Dropdown Group",
-    "overlays",
-    "Dropdown",
-    DropdownGroup,
-  ),
-  simpleSubcomponent(
-    "DropdownLabel",
-    "Dropdown Label",
-    "overlays",
-    "Dropdown",
-    DropdownLabel,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DropdownItem",
-    "Dropdown Item",
-    "overlays",
-    "Dropdown",
-    DropdownItem,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DropdownCheckboxItem",
-    "Dropdown Checkbox Item",
-    "overlays",
-    "Dropdown",
-    DropdownCheckboxItem,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DropdownRadioGroup",
-    "Dropdown Radio Group",
-    "overlays",
-    "Dropdown",
-    DropdownRadioGroup,
-  ),
-  simpleSubcomponent(
-    "DropdownRadioItem",
-    "Dropdown Radio Item",
-    "overlays",
-    "Dropdown",
-    DropdownRadioItem,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DropdownSeparator",
-    "Dropdown Separator",
-    "overlays",
-    "Dropdown",
-    DropdownSeparator,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "DropdownShortcut",
-    "Dropdown Shortcut",
-    "overlays",
-    "Dropdown",
-    DropdownShortcut,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DropdownSub",
-    "Dropdown Sub",
-    "overlays",
-    "Dropdown",
-    DropdownSub,
-  ),
-  simpleSubcomponent(
-    "DropdownSubTrigger",
-    "Dropdown Sub Trigger",
-    "overlays",
-    "Dropdown",
-    DropdownSubTrigger,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "DropdownSubContent",
-    "Dropdown Sub Content",
-    "overlays",
-    "Dropdown",
-    DropdownSubContent,
-  ),
+  simpleSubcomponent("DropdownTrigger", "Dropdown Trigger", "overlays", "Dropdown", DropdownTrigger),
+  simpleSubcomponent("DropdownContent", "Dropdown Content", "overlays", "Dropdown", DropdownContent),
+  simpleSubcomponent("DropdownGroup", "Dropdown Group", "overlays", "Dropdown", DropdownGroup),
+  simpleSubcomponent("DropdownLabel", "Dropdown Label", "overlays", "Dropdown", DropdownLabel, { textContent: true }),
+  simpleSubcomponent("DropdownItem", "Dropdown Item", "overlays", "Dropdown", DropdownItem, { textContent: true }),
+  simpleSubcomponent("DropdownCheckboxItem", "Dropdown Checkbox Item", "overlays", "Dropdown", DropdownCheckboxItem, { textContent: true }),
+  simpleSubcomponent("DropdownRadioGroup", "Dropdown Radio Group", "overlays", "Dropdown", DropdownRadioGroup),
+  simpleSubcomponent("DropdownRadioItem", "Dropdown Radio Item", "overlays", "Dropdown", DropdownRadioItem, { textContent: true }),
+  simpleSubcomponent("DropdownSeparator", "Dropdown Separator", "overlays", "Dropdown", DropdownSeparator, { acceptsChildren: false }),
+  simpleSubcomponent("DropdownShortcut", "Dropdown Shortcut", "overlays", "Dropdown", DropdownShortcut, { textContent: true }),
+  simpleSubcomponent("DropdownSub", "Dropdown Sub", "overlays", "Dropdown", DropdownSub),
+  simpleSubcomponent("DropdownSubTrigger", "Dropdown Sub Trigger", "overlays", "Dropdown", DropdownSubTrigger, { textContent: true }),
+  simpleSubcomponent("DropdownSubContent", "Dropdown Sub Content", "overlays", "Dropdown", DropdownSubContent),
   {
     name: "ContextMenu",
     label: "Context Menu",
@@ -3721,89 +2455,17 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     ],
     props: [],
   },
-  simpleSubcomponent(
-    "ContextMenuTrigger",
-    "ContextMenu Trigger",
-    "overlays",
-    "ContextMenu",
-    ContextMenuTrigger,
-  ),
-  simpleSubcomponent(
-    "ContextMenuContent",
-    "ContextMenu Content",
-    "overlays",
-    "ContextMenu",
-    ContextMenuContent,
-  ),
-  simpleSubcomponent(
-    "ContextMenuItem",
-    "ContextMenu Item",
-    "overlays",
-    "ContextMenu",
-    ContextMenuItem,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ContextMenuGroup",
-    "ContextMenu Group",
-    "overlays",
-    "ContextMenu",
-    ContextMenuGroup,
-  ),
-  simpleSubcomponent(
-    "ContextMenuLabel",
-    "ContextMenu Label",
-    "overlays",
-    "ContextMenu",
-    ContextMenuLabel,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ContextMenuSeparator",
-    "ContextMenu Separator",
-    "overlays",
-    "ContextMenu",
-    ContextMenuSeparator,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "ContextMenuShortcut",
-    "ContextMenu Shortcut",
-    "overlays",
-    "ContextMenu",
-    ContextMenuShortcut,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ContextMenuSub",
-    "ContextMenu Sub",
-    "overlays",
-    "ContextMenu",
-    ContextMenuSub,
-  ),
-  simpleSubcomponent(
-    "ContextMenuSubTrigger",
-    "ContextMenu Sub Trigger",
-    "overlays",
-    "ContextMenu",
-    ContextMenuSubTrigger,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "ContextMenuSubContent",
-    "ContextMenu Sub Content",
-    "overlays",
-    "ContextMenu",
-    ContextMenuSubContent,
-  ),
-  simpleSubcomponent(
-    "ContextMenuCheckboxItem",
-    "ContextMenu Checkbox Item",
-    "overlays",
-    "ContextMenu",
-    ContextMenuCheckboxItem,
-    { textContent: true },
-  ),
+  simpleSubcomponent("ContextMenuTrigger", "ContextMenu Trigger", "overlays", "ContextMenu", ContextMenuTrigger),
+  simpleSubcomponent("ContextMenuContent", "ContextMenu Content", "overlays", "ContextMenu", ContextMenuContent),
+  simpleSubcomponent("ContextMenuItem", "ContextMenu Item", "overlays", "ContextMenu", ContextMenuItem, { textContent: true }),
+  simpleSubcomponent("ContextMenuGroup", "ContextMenu Group", "overlays", "ContextMenu", ContextMenuGroup),
+  simpleSubcomponent("ContextMenuLabel", "ContextMenu Label", "overlays", "ContextMenu", ContextMenuLabel, { textContent: true }),
+  simpleSubcomponent("ContextMenuSeparator", "ContextMenu Separator", "overlays", "ContextMenu", ContextMenuSeparator, { acceptsChildren: false }),
+  simpleSubcomponent("ContextMenuShortcut", "ContextMenu Shortcut", "overlays", "ContextMenu", ContextMenuShortcut, { textContent: true }),
+  simpleSubcomponent("ContextMenuSub", "ContextMenu Sub", "overlays", "ContextMenu", ContextMenuSub),
+  simpleSubcomponent("ContextMenuSubTrigger", "ContextMenu Sub Trigger", "overlays", "ContextMenu", ContextMenuSubTrigger, { textContent: true }),
+  simpleSubcomponent("ContextMenuSubContent", "ContextMenu Sub Content", "overlays", "ContextMenu", ContextMenuSubContent),
+  simpleSubcomponent("ContextMenuCheckboxItem", "ContextMenu Checkbox Item", "overlays", "ContextMenu", ContextMenuCheckboxItem, { textContent: true }),
   {
     name: "Command",
     label: "Command Palette",
@@ -3813,82 +2475,17 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     component: Command,
     lazy: true,
     acceptsChildren: true,
-    subcomponents: [
-      "CommandDialog",
-      "CommandInput",
-      "CommandList",
-      "CommandEmpty",
-      "CommandGroup",
-      "CommandItem",
-      "CommandShortcut",
-      "CommandSeparator",
-    ],
+    subcomponents: ["CommandDialog", "CommandInput", "CommandList", "CommandEmpty", "CommandGroup", "CommandItem", "CommandShortcut", "CommandSeparator"],
     props: [],
   },
-  simpleSubcomponent(
-    "CommandDialog",
-    "Command Dialog",
-    "overlays",
-    "Command",
-    CommandDialog,
-    { lazy: true },
-  ),
-  simpleSubcomponent(
-    "CommandInput",
-    "Command Input",
-    "overlays",
-    "Command",
-    CommandInput,
-    { lazy: true, acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "CommandList",
-    "Command List",
-    "overlays",
-    "Command",
-    CommandList,
-    { lazy: true },
-  ),
-  simpleSubcomponent(
-    "CommandEmpty",
-    "Command Empty",
-    "overlays",
-    "Command",
-    CommandEmpty,
-    { lazy: true, textContent: true },
-  ),
-  simpleSubcomponent(
-    "CommandGroup",
-    "Command Group",
-    "overlays",
-    "Command",
-    CommandGroup,
-    { lazy: true },
-  ),
-  simpleSubcomponent(
-    "CommandItem",
-    "Command Item",
-    "overlays",
-    "Command",
-    CommandItem,
-    { lazy: true, textContent: true },
-  ),
-  simpleSubcomponent(
-    "CommandShortcut",
-    "Command Shortcut",
-    "overlays",
-    "Command",
-    CommandShortcut,
-    { lazy: true, textContent: true },
-  ),
-  simpleSubcomponent(
-    "CommandSeparator",
-    "Command Separator",
-    "overlays",
-    "Command",
-    CommandSeparator,
-    { lazy: true, acceptsChildren: false },
-  ),
+  simpleSubcomponent("CommandDialog", "Command Dialog", "overlays", "Command", CommandDialog, { lazy: true }),
+  simpleSubcomponent("CommandInput", "Command Input", "overlays", "Command", CommandInput, { lazy: true, acceptsChildren: false }),
+  simpleSubcomponent("CommandList", "Command List", "overlays", "Command", CommandList, { lazy: true }),
+  simpleSubcomponent("CommandEmpty", "Command Empty", "overlays", "Command", CommandEmpty, { lazy: true, textContent: true }),
+  simpleSubcomponent("CommandGroup", "Command Group", "overlays", "Command", CommandGroup, { lazy: true }),
+  simpleSubcomponent("CommandItem", "Command Item", "overlays", "Command", CommandItem, { lazy: true, textContent: true }),
+  simpleSubcomponent("CommandShortcut", "Command Shortcut", "overlays", "Command", CommandShortcut, { lazy: true, textContent: true }),
+  simpleSubcomponent("CommandSeparator", "Command Separator", "overlays", "Command", CommandSeparator, { lazy: true, acceptsChildren: false }),
   {
     name: "RadialMenu",
     label: "Radial Menu",
@@ -3911,14 +2508,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconArrowRight",
     component: Breadcrumb,
     acceptsChildren: true,
-    subcomponents: [
-      "BreadcrumbList",
-      "BreadcrumbItem",
-      "BreadcrumbLink",
-      "BreadcrumbPage",
-      "BreadcrumbSeparator",
-      "BreadcrumbEllipsis",
-    ],
+    subcomponents: ["BreadcrumbList", "BreadcrumbItem", "BreadcrumbLink", "BreadcrumbPage", "BreadcrumbSeparator", "BreadcrumbEllipsis"],
     props: [],
     defaultChildren: [
       {
@@ -3943,57 +2533,15 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "BreadcrumbList",
-    "Breadcrumb List",
-    "navigation",
-    "Breadcrumb",
-    BreadcrumbList,
-  ),
-  simpleSubcomponent(
-    "BreadcrumbItem",
-    "Breadcrumb Item",
-    "navigation",
-    "Breadcrumb",
-    BreadcrumbItem,
-  ),
-  simpleSubcomponent(
-    "BreadcrumbLink",
-    "Breadcrumb Link",
-    "navigation",
-    "Breadcrumb",
-    BreadcrumbLink,
-    {
-      textContent: true,
-      props: [
-        { name: "href", label: "Href", kind: "string", defaultValue: "/" },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "BreadcrumbPage",
-    "Breadcrumb Page",
-    "navigation",
-    "Breadcrumb",
-    BreadcrumbPage,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "BreadcrumbSeparator",
-    "Breadcrumb Separator",
-    "navigation",
-    "Breadcrumb",
-    BreadcrumbSeparator,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "BreadcrumbEllipsis",
-    "Breadcrumb Ellipsis",
-    "navigation",
-    "Breadcrumb",
-    BreadcrumbEllipsis,
-    { acceptsChildren: false },
-  ),
+  simpleSubcomponent("BreadcrumbList", "Breadcrumb List", "navigation", "Breadcrumb", BreadcrumbList),
+  simpleSubcomponent("BreadcrumbItem", "Breadcrumb Item", "navigation", "Breadcrumb", BreadcrumbItem),
+  simpleSubcomponent("BreadcrumbLink", "Breadcrumb Link", "navigation", "Breadcrumb", BreadcrumbLink, {
+    textContent: true,
+    props: [{ name: "href", label: "Href", kind: "string", defaultValue: "/" }],
+  }),
+  simpleSubcomponent("BreadcrumbPage", "Breadcrumb Page", "navigation", "Breadcrumb", BreadcrumbPage, { textContent: true }),
+  simpleSubcomponent("BreadcrumbSeparator", "Breadcrumb Separator", "navigation", "Breadcrumb", BreadcrumbSeparator, { acceptsChildren: false }),
+  simpleSubcomponent("BreadcrumbEllipsis", "Breadcrumb Ellipsis", "navigation", "Breadcrumb", BreadcrumbEllipsis, { acceptsChildren: false }),
   {
     name: "Pagination",
     label: "Pagination",
@@ -4002,60 +2550,15 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconListNumbers",
     component: Pagination,
     acceptsChildren: true,
-    subcomponents: [
-      "PaginationContent",
-      "PaginationItem",
-      "PaginationLink",
-      "PaginationPrevious",
-      "PaginationNext",
-      "PaginationEllipsis",
-    ],
+    subcomponents: ["PaginationContent", "PaginationItem", "PaginationLink", "PaginationPrevious", "PaginationNext", "PaginationEllipsis"],
     props: [],
   },
-  simpleSubcomponent(
-    "PaginationContent",
-    "Pagination Content",
-    "navigation",
-    "Pagination",
-    PaginationContent,
-  ),
-  simpleSubcomponent(
-    "PaginationItem",
-    "Pagination Item",
-    "navigation",
-    "Pagination",
-    PaginationItem,
-  ),
-  simpleSubcomponent(
-    "PaginationLink",
-    "Pagination Link",
-    "navigation",
-    "Pagination",
-    PaginationLink,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "PaginationPrevious",
-    "Pagination Previous",
-    "navigation",
-    "Pagination",
-    PaginationPrevious,
-  ),
-  simpleSubcomponent(
-    "PaginationNext",
-    "Pagination Next",
-    "navigation",
-    "Pagination",
-    PaginationNext,
-  ),
-  simpleSubcomponent(
-    "PaginationEllipsis",
-    "Pagination Ellipsis",
-    "navigation",
-    "Pagination",
-    PaginationEllipsis,
-    { acceptsChildren: false },
-  ),
+  simpleSubcomponent("PaginationContent", "Pagination Content", "navigation", "Pagination", PaginationContent),
+  simpleSubcomponent("PaginationItem", "Pagination Item", "navigation", "Pagination", PaginationItem),
+  simpleSubcomponent("PaginationLink", "Pagination Link", "navigation", "Pagination", PaginationLink, { textContent: true }),
+  simpleSubcomponent("PaginationPrevious", "Pagination Previous", "navigation", "Pagination", PaginationPrevious),
+  simpleSubcomponent("PaginationNext", "Pagination Next", "navigation", "Pagination", PaginationNext),
+  simpleSubcomponent("PaginationEllipsis", "Pagination Ellipsis", "navigation", "Pagination", PaginationEllipsis, { acceptsChildren: false }),
   {
     name: "Dock",
     label: "Dock",
@@ -4084,110 +2587,21 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconLayoutSidebar",
     component: Sidebar,
     acceptsChildren: true,
-    subcomponents: [
-      "SidebarHeader",
-      "SidebarContent",
-      "SidebarFooter",
-      "SidebarInset",
-      "SidebarTrigger",
-      "SidebarRail",
-      "SidebarGroup",
-      "SidebarGroupLabel",
-      "SidebarMenu",
-      "SidebarMenuItem",
-      "SidebarMenuButton",
-      "SidebarNav",
-    ],
+    subcomponents: ["SidebarHeader", "SidebarContent", "SidebarFooter", "SidebarInset", "SidebarTrigger", "SidebarRail", "SidebarGroup", "SidebarGroupLabel", "SidebarMenu", "SidebarMenuItem", "SidebarMenuButton", "SidebarNav"],
     props: [],
   },
-  simpleSubcomponent(
-    "SidebarHeader",
-    "Sidebar Header",
-    "navigation",
-    "Sidebar",
-    SidebarHeader,
-  ),
-  simpleSubcomponent(
-    "SidebarContent",
-    "Sidebar Content",
-    "navigation",
-    "Sidebar",
-    SidebarContent,
-  ),
-  simpleSubcomponent(
-    "SidebarFooter",
-    "Sidebar Footer",
-    "navigation",
-    "Sidebar",
-    SidebarFooter,
-  ),
-  simpleSubcomponent(
-    "SidebarInset",
-    "Sidebar Inset",
-    "navigation",
-    "Sidebar",
-    SidebarInset,
-  ),
-  simpleSubcomponent(
-    "SidebarTrigger",
-    "Sidebar Trigger",
-    "navigation",
-    "Sidebar",
-    SidebarTrigger,
-  ),
-  simpleSubcomponent(
-    "SidebarRail",
-    "Sidebar Rail",
-    "navigation",
-    "Sidebar",
-    SidebarRail,
-    { acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "SidebarGroup",
-    "Sidebar Group",
-    "navigation",
-    "Sidebar",
-    SidebarGroup,
-  ),
-  simpleSubcomponent(
-    "SidebarGroupLabel",
-    "Sidebar Group Label",
-    "navigation",
-    "Sidebar",
-    SidebarGroupLabel,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "SidebarMenu",
-    "Sidebar Menu",
-    "navigation",
-    "Sidebar",
-    SidebarMenu,
-  ),
-  simpleSubcomponent(
-    "SidebarMenuItem",
-    "Sidebar Menu Item",
-    "navigation",
-    "Sidebar",
-    SidebarMenuItem,
-  ),
-  simpleSubcomponent(
-    "SidebarMenuButton",
-    "Sidebar Menu Button",
-    "navigation",
-    "Sidebar",
-    SidebarMenuButton,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "SidebarNav",
-    "Sidebar Nav",
-    "navigation",
-    "Sidebar",
-    SidebarNav,
-    { acceptsChildren: false },
-  ),
+  simpleSubcomponent("SidebarHeader", "Sidebar Header", "navigation", "Sidebar", SidebarHeader),
+  simpleSubcomponent("SidebarContent", "Sidebar Content", "navigation", "Sidebar", SidebarContent),
+  simpleSubcomponent("SidebarFooter", "Sidebar Footer", "navigation", "Sidebar", SidebarFooter),
+  simpleSubcomponent("SidebarInset", "Sidebar Inset", "navigation", "Sidebar", SidebarInset),
+  simpleSubcomponent("SidebarTrigger", "Sidebar Trigger", "navigation", "Sidebar", SidebarTrigger),
+  simpleSubcomponent("SidebarRail", "Sidebar Rail", "navigation", "Sidebar", SidebarRail, { acceptsChildren: false }),
+  simpleSubcomponent("SidebarGroup", "Sidebar Group", "navigation", "Sidebar", SidebarGroup),
+  simpleSubcomponent("SidebarGroupLabel", "Sidebar Group Label", "navigation", "Sidebar", SidebarGroupLabel, { textContent: true }),
+  simpleSubcomponent("SidebarMenu", "Sidebar Menu", "navigation", "Sidebar", SidebarMenu),
+  simpleSubcomponent("SidebarMenuItem", "Sidebar Menu Item", "navigation", "Sidebar", SidebarMenuItem),
+  simpleSubcomponent("SidebarMenuButton", "Sidebar Menu Button", "navigation", "Sidebar", SidebarMenuButton, { textContent: true }),
+  simpleSubcomponent("SidebarNav", "Sidebar Nav", "navigation", "Sidebar", SidebarNav, { acceptsChildren: false }),
 
   // =========================================================================
   // Media
@@ -4201,13 +2615,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     component: Carousel,
     lazy: true,
     acceptsChildren: true,
-    subcomponents: [
-      "CarouselContent",
-      "CarouselItem",
-      "CarouselPrevious",
-      "CarouselNext",
-      "CarouselDots",
-    ],
+    subcomponents: ["CarouselContent", "CarouselItem", "CarouselPrevious", "CarouselNext", "CarouselDots"],
     props: [
       {
         name: "orientation",
@@ -4255,81 +2663,46 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       { type: "CarouselNext" },
     ],
   },
-  simpleSubcomponent(
-    "CarouselContent",
-    "Carousel Content",
-    "media",
-    "Carousel",
-    CarouselContent,
-    { lazy: true },
-  ),
-  simpleSubcomponent(
-    "CarouselItem",
-    "Carousel Item",
-    "media",
-    "Carousel",
-    CarouselItem,
-    {
-      lazy: true,
-      props: [
-        {
-          name: "basis",
-          label: "Slide Width",
-          kind: "enum",
-          options: ["full", "1/2", "1/3", "1/4", "1/5", "1/6", "1/8", "auto"],
-          defaultValue: "full",
-        },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "CarouselPrevious",
-    "Carousel Previous",
-    "media",
-    "Carousel",
-    CarouselPrevious,
-    {
-      lazy: true,
-      acceptsChildren: false,
-      props: [
-        {
-          name: "placement",
-          label: "Placement",
-          kind: "enum",
-          options: ["outside", "inside"],
-          defaultValue: "outside",
-        },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "CarouselNext",
-    "Carousel Next",
-    "media",
-    "Carousel",
-    CarouselNext,
-    {
-      lazy: true,
-      acceptsChildren: false,
-      props: [
-        {
-          name: "placement",
-          label: "Placement",
-          kind: "enum",
-          options: ["outside", "inside"],
-          defaultValue: "outside",
-        },
-      ],
-    },
-  ),
-  simpleSubcomponent(
-    "CarouselDots",
-    "Carousel Dots",
-    "media",
-    "Carousel",
-    CarouselDots,
-    { lazy: true, acceptsChildren: false },
-  ),
+  simpleSubcomponent("CarouselContent", "Carousel Content", "media", "Carousel", CarouselContent, { lazy: true }),
+  simpleSubcomponent("CarouselItem", "Carousel Item", "media", "Carousel", CarouselItem, {
+    lazy: true,
+    props: [
+      {
+        name: "basis",
+        label: "Slide Width",
+        kind: "enum",
+        options: ["full", "1/2", "1/3", "1/4", "1/5", "1/6", "1/8", "auto"],
+        defaultValue: "full",
+      },
+    ],
+  }),
+  simpleSubcomponent("CarouselPrevious", "Carousel Previous", "media", "Carousel", CarouselPrevious, {
+    lazy: true,
+    acceptsChildren: false,
+    props: [
+      {
+        name: "placement",
+        label: "Placement",
+        kind: "enum",
+        options: ["outside", "inside"],
+        defaultValue: "outside",
+      },
+    ],
+  }),
+  simpleSubcomponent("CarouselNext", "Carousel Next", "media", "Carousel", CarouselNext, {
+    lazy: true,
+    acceptsChildren: false,
+    props: [
+      {
+        name: "placement",
+        label: "Placement",
+        kind: "enum",
+        options: ["outside", "inside"],
+        defaultValue: "outside",
+      },
+    ],
+  }),
+  simpleSubcomponent("CarouselDots", "Carousel Dots", "media", "Carousel", CarouselDots, { lazy: true, acceptsChildren: false }),
   {
     name: "Attachment",
     label: "Attachment",
@@ -4338,16 +2711,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconFile",
     component: Attachment,
     acceptsChildren: true,
-    subcomponents: [
-      "AttachmentGroup",
-      "AttachmentMedia",
-      "AttachmentContent",
-      "AttachmentTitle",
-      "AttachmentDescription",
-      "AttachmentActions",
-      "AttachmentAction",
-      "AttachmentTrigger",
-    ],
+    subcomponents: ["AttachmentGroup", "AttachmentMedia", "AttachmentContent", "AttachmentTitle", "AttachmentDescription", "AttachmentActions", "AttachmentAction", "AttachmentTrigger"],
     props: [],
     defaultChildren: [
       {
@@ -4359,64 +2723,14 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
       },
     ],
   },
-  simpleSubcomponent(
-    "AttachmentGroup",
-    "Attachment Group",
-    "media",
-    "Attachment",
-    AttachmentGroup,
-  ),
-  simpleSubcomponent(
-    "AttachmentMedia",
-    "Attachment Media",
-    "media",
-    "Attachment",
-    AttachmentMedia,
-  ),
-  simpleSubcomponent(
-    "AttachmentContent",
-    "Attachment Content",
-    "media",
-    "Attachment",
-    AttachmentContent,
-  ),
-  simpleSubcomponent(
-    "AttachmentTitle",
-    "Attachment Title",
-    "media",
-    "Attachment",
-    AttachmentTitle,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "AttachmentDescription",
-    "Attachment Description",
-    "media",
-    "Attachment",
-    AttachmentDescription,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "AttachmentActions",
-    "Attachment Actions",
-    "media",
-    "Attachment",
-    AttachmentActions,
-  ),
-  simpleSubcomponent(
-    "AttachmentAction",
-    "Attachment Action",
-    "media",
-    "Attachment",
-    AttachmentAction,
-  ),
-  simpleSubcomponent(
-    "AttachmentTrigger",
-    "Attachment Trigger",
-    "media",
-    "Attachment",
-    AttachmentTrigger,
-  ),
+  simpleSubcomponent("AttachmentGroup", "Attachment Group", "media", "Attachment", AttachmentGroup),
+  simpleSubcomponent("AttachmentMedia", "Attachment Media", "media", "Attachment", AttachmentMedia),
+  simpleSubcomponent("AttachmentContent", "Attachment Content", "media", "Attachment", AttachmentContent),
+  simpleSubcomponent("AttachmentTitle", "Attachment Title", "media", "Attachment", AttachmentTitle, { textContent: true }),
+  simpleSubcomponent("AttachmentDescription", "Attachment Description", "media", "Attachment", AttachmentDescription, { textContent: true }),
+  simpleSubcomponent("AttachmentActions", "Attachment Actions", "media", "Attachment", AttachmentActions),
+  simpleSubcomponent("AttachmentAction", "Attachment Action", "media", "Attachment", AttachmentAction),
+  simpleSubcomponent("AttachmentTrigger", "Attachment Trigger", "media", "Attachment", AttachmentTrigger),
   {
     name: "ImageCropper",
     label: "Image Cropper",
@@ -4441,55 +2755,14 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     component: ChartContainer,
     lazy: true,
     acceptsChildren: true,
-    subcomponents: [
-      "ChartTooltip",
-      "ChartTooltipContent",
-      "ChartLegend",
-      "ChartLegendContent",
-      "ChartStyle",
-    ],
+    subcomponents: ["ChartTooltip", "ChartTooltipContent", "ChartLegend", "ChartLegendContent", "ChartStyle"],
     props: [{ name: "config", label: "Chart Config (JSON)", kind: "json" }],
   },
-  simpleSubcomponent(
-    "ChartTooltip",
-    "Chart Tooltip",
-    "data",
-    "ChartContainer",
-    ChartTooltip,
-    { lazy: true },
-  ),
-  simpleSubcomponent(
-    "ChartTooltipContent",
-    "Chart Tooltip Content",
-    "data",
-    "ChartContainer",
-    ChartTooltipContent,
-    { lazy: true, acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "ChartLegend",
-    "Chart Legend",
-    "data",
-    "ChartContainer",
-    ChartLegend,
-    { lazy: true },
-  ),
-  simpleSubcomponent(
-    "ChartLegendContent",
-    "Chart Legend Content",
-    "data",
-    "ChartContainer",
-    ChartLegendContent,
-    { lazy: true, acceptsChildren: false },
-  ),
-  simpleSubcomponent(
-    "ChartStyle",
-    "Chart Style",
-    "data",
-    "ChartContainer",
-    ChartStyle,
-    { lazy: true, acceptsChildren: false },
-  ),
+  simpleSubcomponent("ChartTooltip", "Chart Tooltip", "data", "ChartContainer", ChartTooltip, { lazy: true }),
+  simpleSubcomponent("ChartTooltipContent", "Chart Tooltip Content", "data", "ChartContainer", ChartTooltipContent, { lazy: true, acceptsChildren: false }),
+  simpleSubcomponent("ChartLegend", "Chart Legend", "data", "ChartContainer", ChartLegend, { lazy: true }),
+  simpleSubcomponent("ChartLegendContent", "Chart Legend Content", "data", "ChartContainer", ChartLegendContent, { lazy: true, acceptsChildren: false }),
+  simpleSubcomponent("ChartStyle", "Chart Style", "data", "ChartContainer", ChartStyle, { lazy: true, acceptsChildren: false }),
 
   // =========================================================================
   // Messaging
@@ -4514,28 +2787,9 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     ],
     defaultChildren: [{ type: "BubbleContent", children: ["Hello!"] }],
   },
-  simpleSubcomponent(
-    "BubbleGroup",
-    "Bubble Group",
-    "messaging",
-    "Bubble",
-    BubbleGroup,
-  ),
-  simpleSubcomponent(
-    "BubbleContent",
-    "Bubble Content",
-    "messaging",
-    "Bubble",
-    BubbleContent,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "BubbleReactions",
-    "Bubble Reactions",
-    "messaging",
-    "Bubble",
-    BubbleReactions,
-  ),
+  simpleSubcomponent("BubbleGroup", "Bubble Group", "messaging", "Bubble", BubbleGroup),
+  simpleSubcomponent("BubbleContent", "Bubble Content", "messaging", "Bubble", BubbleContent, { textContent: true }),
+  simpleSubcomponent("BubbleReactions", "Bubble Reactions", "messaging", "Bubble", BubbleReactions),
   {
     name: "Message",
     label: "Message",
@@ -4544,52 +2798,15 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconMessages",
     component: Message,
     acceptsChildren: true,
-    subcomponents: [
-      "MessageGroup",
-      "MessageAvatar",
-      "MessageContent",
-      "MessageHeader",
-      "MessageFooter",
-    ],
+    subcomponents: ["MessageGroup", "MessageAvatar", "MessageContent", "MessageHeader", "MessageFooter"],
     props: [],
     defaultChildren: [{ type: "MessageContent", children: ["Message body"] }],
   },
-  simpleSubcomponent(
-    "MessageGroup",
-    "Message Group",
-    "messaging",
-    "Message",
-    MessageGroup,
-  ),
-  simpleSubcomponent(
-    "MessageAvatar",
-    "Message Avatar",
-    "messaging",
-    "Message",
-    MessageAvatar,
-  ),
-  simpleSubcomponent(
-    "MessageContent",
-    "Message Content",
-    "messaging",
-    "Message",
-    MessageContent,
-    { textContent: true },
-  ),
-  simpleSubcomponent(
-    "MessageHeader",
-    "Message Header",
-    "messaging",
-    "Message",
-    MessageHeader,
-  ),
-  simpleSubcomponent(
-    "MessageFooter",
-    "Message Footer",
-    "messaging",
-    "Message",
-    MessageFooter,
-  ),
+  simpleSubcomponent("MessageGroup", "Message Group", "messaging", "Message", MessageGroup),
+  simpleSubcomponent("MessageAvatar", "Message Avatar", "messaging", "Message", MessageAvatar),
+  simpleSubcomponent("MessageContent", "Message Content", "messaging", "Message", MessageContent, { textContent: true }),
+  simpleSubcomponent("MessageHeader", "Message Header", "messaging", "Message", MessageHeader),
+  simpleSubcomponent("MessageFooter", "Message Footer", "messaging", "Message", MessageFooter),
   {
     name: "MessageScroller",
     label: "Message Scroller",
@@ -4598,55 +2815,21 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
     icon: "IconPlaylist",
     component: MessageScroller,
     acceptsChildren: true,
-    subcomponents: [
-      "MessageScrollerViewport",
-      "MessageScrollerContent",
-      "MessageScrollerItem",
-      "MessageScrollerButton",
-    ],
+    subcomponents: ["MessageScrollerViewport", "MessageScrollerContent", "MessageScrollerItem", "MessageScrollerButton"],
     props: [],
   },
-  simpleSubcomponent(
-    "MessageScrollerViewport",
-    "MessageScroller Viewport",
-    "messaging",
-    "MessageScroller",
-    MessageScrollerViewport,
-  ),
-  simpleSubcomponent(
-    "MessageScrollerContent",
-    "MessageScroller Content",
-    "messaging",
-    "MessageScroller",
-    MessageScrollerContent,
-  ),
-  simpleSubcomponent(
-    "MessageScrollerItem",
-    "MessageScroller Item",
-    "messaging",
-    "MessageScroller",
-    MessageScrollerItem,
-  ),
-  simpleSubcomponent(
-    "MessageScrollerButton",
-    "MessageScroller Button",
-    "messaging",
-    "MessageScroller",
-    MessageScrollerButton,
-  ),
-];
+  simpleSubcomponent("MessageScrollerViewport", "MessageScroller Viewport", "messaging", "MessageScroller", MessageScrollerViewport),
+  simpleSubcomponent("MessageScrollerContent", "MessageScroller Content", "messaging", "MessageScroller", MessageScrollerContent),
+  simpleSubcomponent("MessageScrollerItem", "MessageScroller Item", "messaging", "MessageScroller", MessageScrollerItem),
+  simpleSubcomponent("MessageScrollerButton", "MessageScroller Button", "messaging", "MessageScroller", MessageScrollerButton),
+]
 
-export const COMPONENT_REGISTRY_MAP: Record<string, ComponentRegistryEntry> =
-  Object.fromEntries(COMPONENT_REGISTRY.map((entry) => [entry.name, entry]));
+export const COMPONENT_REGISTRY_MAP: Record<string, ComponentRegistryEntry> = Object.fromEntries(COMPONENT_REGISTRY.map((entry) => [entry.name, entry]))
 
-export function getComponentEntry(
-  name: string,
-): ComponentRegistryEntry | undefined {
-  return COMPONENT_REGISTRY_MAP[name];
+export function getComponentEntry(name: string): ComponentRegistryEntry | undefined {
+  return COMPONENT_REGISTRY_MAP[name]
 }
 
-export function resolveHephaestusComponent(
-  name: string,
-): React.ComponentType<any> | undefined {
-  return COMPONENT_REGISTRY_MAP[name]?.component;
+export function resolveHephaestusComponent(name: string): React.ComponentType<never> | undefined {
+  return COMPONENT_REGISTRY_MAP[name]?.component
 }

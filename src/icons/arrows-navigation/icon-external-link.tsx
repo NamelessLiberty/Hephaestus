@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { createHephaestusIcon } from "../create-icon";
+import { createHephaestusIcon } from "../create-icon"
 
 export const IconExternalLink = createHephaestusIcon("IconExternalLink", () => (
   <>
@@ -8,4 +8,4 @@ export const IconExternalLink = createHephaestusIcon("IconExternalLink", () => (
     <path d="M14 4h6v6" />
     <path d="M11 13L20 4" />
   </>
-));
+))

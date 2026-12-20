@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { IconSelector } from "../../icons";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { IconSelector } from "../../icons"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { cn } from "../../lib/utils";
-import { useSelect } from "./select-context";
-import type { SelectSize } from "./select-context";
+import { cn } from "../../lib/utils"
+import { useSelect } from "./select-context"
+import type { SelectSize } from "./select-context"
 
 /**
  * Class-variance-authority definition for {@link SelectTrigger}.
@@ -32,42 +32,25 @@ export const selectTriggerVariants = cva(
     defaultVariants: {
       size: "m",
     },
-  },
-);
+  }
+)
 
 /**
  * Props accepted by {@link SelectTrigger}.
  */
-export interface SelectTriggerProps
-  extends
-    React.ComponentPropsWithoutRef<"button">,
-    VariantProps<typeof selectTriggerVariants> {
+export interface SelectTriggerProps extends React.ComponentPropsWithoutRef<"button">, VariantProps<typeof selectTriggerVariants> {
   /** Trigger height and typography size. Defaults to `"m"`. */
-  size?: SelectSize;
+  size?: SelectSize
   /** Whether to render the trailing selector icon. Defaults to `true`. */
-  showIcon?: boolean;
+  showIcon?: boolean
 }
 
 /**
  * Combobox button that opens or closes {@link SelectContent}.
  */
-export function SelectTrigger({
-  className,
-  size = "m",
-  showIcon = true,
-  disabled,
-  onClick,
-  children,
-  ...props
-}: SelectTriggerProps) {
-  const {
-    open,
-    setOpen,
-    disabled: selectDisabled,
-    invalid,
-    triggerRef,
-  } = useSelect();
-  const isDisabled = disabled ?? selectDisabled;
+export function SelectTrigger({ className, size = "m", showIcon = true, disabled, onClick, children, ...props }: SelectTriggerProps) {
+  const { open, setOpen, disabled: selectDisabled, invalid, triggerRef } = useSelect()
+  const isDisabled = disabled ?? selectDisabled
 
   return (
     <button
@@ -81,18 +64,16 @@ export function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       onClick={(e) => {
-        onClick?.(e);
+        onClick?.(e)
         if (!e.defaultPrevented) {
-          setOpen(!open);
+          setOpen(!open)
         }
       }}
       className={cn(selectTriggerVariants({ size }), className)}
       {...props}
     >
       {children}
-      {showIcon ? (
-        <IconSelector className="size-4 pointer-events-none shrink-0 text-(--color-grey-vibrant)" />
-      ) : null}
+      {showIcon ? <IconSelector className="size-4 pointer-events-none shrink-0 text-(--color-grey-vibrant)" /> : null}
     </button>
-  );
+  )
 }

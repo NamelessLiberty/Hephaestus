@@ -1,31 +1,31 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import type { VariantProps } from "class-variance-authority"
 
-import { useKeyboardFocus } from "../../hooks/use-keyboard-focus";
-import { cn } from "../../lib/utils";
+import { useKeyboardFocus } from "../../hooks/use-keyboard-focus"
+import { cn } from "../../lib/utils"
 
 /**
  * Supported visual variants for {@link Textarea}.
  */
-export type TextareaVariant = "default" | "outline" | "filled" | "ghost";
+export type TextareaVariant = "default" | "outline" | "filled" | "ghost"
 
 /**
  * Supported size presets for {@link Textarea}.
  */
-export type TextareaSize = "s" | "m" | "l";
+export type TextareaSize = "s" | "m" | "l"
 
 /**
  * Supported surface effects for {@link Textarea}.
  */
-export type TextareaEffect = "none" | "frost" | "blur";
+export type TextareaEffect = "none" | "frost" | "blur"
 
 /**
  * Supported resize behaviors for {@link Textarea}.
  */
-export type TextareaResize = "none" | "vertical" | "horizontal" | "both";
+export type TextareaResize = "none" | "vertical" | "horizontal" | "both"
 
 /**
  * Class-variance-authority definition for {@link Textarea}.
@@ -41,14 +41,10 @@ export const textareaVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "border-(--border) bg-(--textarea-bg) [--textarea-bg:var(--surface)]",
-        outline:
-          "border-(--border) bg-(--textarea-bg) [--textarea-bg:transparent]",
-        filled:
-          "border-transparent bg-(--textarea-bg) [--textarea-bg:var(--accent)]",
-        ghost:
-          "border-transparent bg-(--textarea-bg) [--textarea-bg:transparent] hover:bg-(--accent)/50",
+        default: "border-(--border) bg-(--textarea-bg) [--textarea-bg:var(--surface)]",
+        outline: "border-(--border) bg-(--textarea-bg) [--textarea-bg:transparent]",
+        filled: "border-transparent bg-(--textarea-bg) [--textarea-bg:var(--accent)]",
+        ghost: "border-transparent bg-(--textarea-bg) [--textarea-bg:transparent] hover:bg-(--accent)/50",
       },
       size: {
         s: "min-h-16 px-2.5 py-1.5 text-xs",
@@ -57,8 +53,7 @@ export const textareaVariants = cva(
       },
       effect: {
         none: "",
-        frost:
-          "border border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+        frost: "border border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
         blur: "bg-[color-mix(in_srgb,var(--textarea-bg)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
       },
       resize: {
@@ -74,8 +69,8 @@ export const textareaVariants = cva(
       effect: "none",
       resize: "vertical",
     },
-  },
-);
+  }
+)
 
 /**
  * Props accepted by {@link Textarea}.
@@ -83,39 +78,26 @@ export const textareaVariants = cva(
 export type TextareaProps = React.ComponentPropsWithoutRef<"textarea"> &
   VariantProps<typeof textareaVariants> & {
     /** Visual surface variant. Defaults to `"default"`. */
-    variant?: TextareaVariant;
+    variant?: TextareaVariant
     /** Size preset. Defaults to `"m"`. */
-    size?: TextareaSize;
+    size?: TextareaSize
     /** Surface glass/blur effect. Defaults to `"none"`. */
-    effect?: TextareaEffect;
+    effect?: TextareaEffect
     /** Resize handle behavior. Defaults to `"vertical"`. */
-    resize?: TextareaResize;
+    resize?: TextareaResize
     /** Automatically expands height to fit content using CSS `field-sizing-content`. Defaults to `false`. */
-    autoResize?: boolean;
+    autoResize?: boolean
     /** Marks the textarea as invalid. */
-    invalid?: boolean;
+    invalid?: boolean
     /** Ref forwarded to the `<textarea>` element. */
-    ref?: React.Ref<HTMLTextAreaElement>;
-  };
+    ref?: React.Ref<HTMLTextAreaElement>
+  }
 
 /**
  * Multi-line text input with keyboard-only outer focus rings, surface variants, effects, and optional auto-sizing.
  */
-export function Textarea({
-  className,
-  variant = "default",
-  size = "m",
-  effect = "none",
-  resize = "vertical",
-  autoResize = false,
-  invalid = false,
-  ref,
-  onFocus,
-  onBlur,
-  onPointerDown,
-  ...props
-}: TextareaProps) {
-  const { keyboardFocusProps } = useKeyboardFocus();
+export function Textarea({ className, variant = "default", size = "m", effect = "none", resize = "vertical", autoResize = false, invalid = false, ref, onFocus, onBlur, onPointerDown, ...props }: TextareaProps) {
+  const { keyboardFocusProps } = useKeyboardFocus()
 
   return (
     <textarea
@@ -130,22 +112,22 @@ export function Textarea({
           resize: autoResize ? "none" : resize,
         }),
         autoResize && "field-sizing-content",
-        className,
+        className
       )}
       {...props}
       {...keyboardFocusProps}
       onPointerDown={(event) => {
-        keyboardFocusProps.onPointerDown(event);
-        onPointerDown?.(event);
+        keyboardFocusProps.onPointerDown(event)
+        onPointerDown?.(event)
       }}
       onFocus={(event) => {
-        keyboardFocusProps.onFocus(event);
-        onFocus?.(event);
+        keyboardFocusProps.onFocus(event)
+        onFocus?.(event)
       }}
       onBlur={(event) => {
-        keyboardFocusProps.onBlur(event);
-        onBlur?.(event);
+        keyboardFocusProps.onBlur(event)
+        onBlur?.(event)
       }}
     />
-  );
+  )
 }

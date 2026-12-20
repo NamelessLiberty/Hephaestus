@@ -1,17 +1,17 @@
-import type { FormatNumberOptions, NumberFormatMode } from "../types";
+import type { FormatNumberOptions, NumberFormatMode } from "../types"
 
-export type { FormatNumberOptions, NumberFormatMode } from "../types";
+export type { FormatNumberOptions, NumberFormatMode } from "../types"
 
-const DEFAULT_LENGTH = 2;
-const DEFAULT_DECIMALS = 1;
-const DECIMAL_BASE = 10;
+const DEFAULT_LENGTH = 2
+const DEFAULT_DECIMALS = 1
+const DECIMAL_BASE = 10
 
 const METRIC_UNITS = [
   { value: 1e12, symbol: "T" },
   { value: 1e9, symbol: "B" },
   { value: 1e6, symbol: "M" },
   { value: 1e3, symbol: "K" },
-];
+]
 
 /**
  * Utility class for number formatting, badge capping, and compact metric abbreviations.
@@ -34,68 +34,56 @@ export class Number {
    * Number.format(1200, 3)              // "999+"
    * ```
    */
-  static format(
-    value: number,
-    lengthOrOptions: number | FormatNumberOptions = DEFAULT_LENGTH,
-    mode: NumberFormatMode = "cap",
-  ): string {
-    if (
-      value === null ||
-      value === undefined ||
-      globalThis.Number.isNaN(value)
-    ) {
-      return "0";
+  static format(value: number, lengthOrOptions: number | FormatNumberOptions = DEFAULT_LENGTH, mode: NumberFormatMode = "cap"): string {
+    if (value === null || value === undefined || globalThis.Number.isNaN(value)) {
+      return "0"
     }
 
-    let targetLength = DEFAULT_LENGTH;
-    let targetMode = mode;
-    let decimals = DEFAULT_DECIMALS;
+    let targetLength = DEFAULT_LENGTH
+    let targetMode = mode
+    let decimals = DEFAULT_DECIMALS
 
     if (typeof lengthOrOptions === "number") {
-      targetLength = lengthOrOptions;
-      targetMode = mode;
+      targetLength = lengthOrOptions
+      targetMode = mode
     } else if (typeof lengthOrOptions === "object") {
-      targetLength = lengthOrOptions.length ?? DEFAULT_LENGTH;
-      targetMode = lengthOrOptions.mode ?? "cap";
-      decimals = lengthOrOptions.decimals ?? DEFAULT_DECIMALS;
+      targetLength = lengthOrOptions.length ?? DEFAULT_LENGTH
+      targetMode = lengthOrOptions.mode ?? "cap"
+      decimals = lengthOrOptions.decimals ?? DEFAULT_DECIMALS
     }
 
     if (targetMode === "compact") {
-      const isNegative = value < 0;
-      const absValue = Math.abs(value);
+      const isNegative = value < 0
+      const absValue = Math.abs(value)
 
       for (const unit of METRIC_UNITS) {
         if (absValue >= unit.value) {
-          const formatted = (absValue / unit.value).toFixed(decimals);
-          const clean = formatted.replace(/\.0+$|(\.[0-9]*[1-9])0+$/, "$1");
-          return `${isNegative ? "-" : ""}${clean}${unit.symbol}`;
+          const formatted = (absValue / unit.value).toFixed(decimals)
+          const clean = formatted.replace(/\.0+$|(\.[0-9]*[1-9])0+$/, "$1")
+          return `${isNegative ? "-" : ""}${clean}${unit.symbol}`
         }
       }
 
-      return value % 1 === 0
-        ? value.toString()
-        : value.toFixed(decimals).replace(/\.0+$/, "");
+      return value % 1 === 0 ? value.toString() : value.toFixed(decimals).replace(/\.0+$/, "")
     }
 
     if (targetMode === "cap") {
-      if (targetLength <= 0) return value.toString();
+      if (targetLength <= 0) return value.toString()
 
-      const maxCap = Math.pow(DECIMAL_BASE, targetLength) - 1;
+      const maxCap = Math.pow(DECIMAL_BASE, targetLength) - 1
 
       if (value > maxCap) {
-        return `${maxCap}+`;
+        return `${maxCap}+`
       }
 
       if (value < -maxCap) {
-        return `-${maxCap}+`;
+        return `-${maxCap}+`
       }
 
-      return value % 1 === 0
-        ? value.toString()
-        : globalThis.Number(value.toFixed(decimals)).toString();
+      return value % 1 === 0 ? value.toString() : globalThis.Number(value.toFixed(decimals)).toString()
     }
 
-    return value.toString();
+    return value.toString()
   }
 
   /**
@@ -111,7 +99,7 @@ export class Number {
    * ```
    */
   static formatBadge(value: number, length = DEFAULT_LENGTH): string {
-    return Number.format(value, length, "cap");
+    return Number.format(value, length, "cap")
   }
 
   /**
@@ -127,6 +115,6 @@ export class Number {
    * ```
    */
   static formatCompact(value: number, decimals = DEFAULT_DECIMALS): string {
-    return Number.format(value, { mode: "compact", decimals });
+    return Number.format(value, { mode: "compact", decimals })
   }
 }
