@@ -84,12 +84,14 @@ export type SheetContentProps = React.ComponentPropsWithoutRef<"div"> &
     closeOnEscape?: boolean
     /** Optional classes for the backdrop overlay. */
     overlayClassName?: string
+    /** Optional portal container. When set to an element other than `document.body`, the sheet positions itself `absolute` inside that container. */
+    container?: Element | DocumentFragment | null
   }
 
 /**
  * Portal-rendered slide-over panel with backdrop blur, keyboard Escape handling, and body scroll lock.
  */
-export function SheetContent({ className, side = "right", size = "m", effect = "none", showCloseButton = true, closeOnBackdropClick = true, closeOnEscape = true, overlayClassName, children, ...props }: SheetContentProps) {
+export function SheetContent({ className, side = "right", size = "m", effect = "none", showCloseButton = true, closeOnBackdropClick = true, closeOnEscape = true, overlayClassName, container, children, ...props }: SheetContentProps) {
   const { open, setOpen, titleId, descriptionId } = useSheet()
 
   React.useEffect(() => {
@@ -119,9 +121,12 @@ export function SheetContent({ className, side = "right", size = "m", effect = "
     return null
   }
 
+  const portalTarget = container ?? document.body
+  const isContained = portalTarget !== document.body
+
   return createPortal(
-    <div data-slot="sheet-portal" data-theme={nearestTheme} className="inset-0 fixed z-50">
-      <div aria-hidden="true" data-slot="sheet-overlay" onClick={closeOnBackdropClick ? () => setOpen(false) : undefined} className={cn("inset-0 bg-black/50 backdrop-blur-xs fixed transition-opacity duration-150", overlayClassName)} />
+    <div data-slot="sheet-portal" data-theme={nearestTheme} className={cn("inset-0 z-50", isContained ? "absolute overflow-hidden rounded-[inherit]" : "fixed")}>
+      <div aria-hidden="true" data-slot="sheet-overlay" onClick={closeOnBackdropClick ? () => setOpen(false) : undefined} className={cn("inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-150", isContained ? "absolute" : "fixed", overlayClassName)} />
 
       <div
         role="dialog"
@@ -131,7 +136,7 @@ export function SheetContent({ className, side = "right", size = "m", effect = "
         data-slot="sheet-content"
         data-side={side}
         data-size={size}
-        className={cn(sheetContentVariants({ side, size, effect }), className)}
+        className={cn(sheetContentVariants({ side, size, effect }), isContained && "absolute", className)}
         {...props}
       >
         {children}
@@ -142,6 +147,6 @@ export function SheetContent({ className, side = "right", size = "m", effect = "
         ) : null}
       </div>
     </div>,
-    document.body
+    portalTarget
   )
 }
