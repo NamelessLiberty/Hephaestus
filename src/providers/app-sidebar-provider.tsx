@@ -19,9 +19,14 @@ export interface SidebarItemChild {
 
 export type SidebarItem = SidebarItemChild
 
+export type SidebarSectionIcon = React.ReactNode | { src: string; alt?: string; className?: string }
+
 export interface AppSidebarSection {
   dataKey?: string
   section: string
+  icon?: SidebarSectionIcon
+  leftIcon?: SidebarSectionIcon
+  rightIcon?: SidebarSectionIcon
   items: SidebarItem[]
 }
 

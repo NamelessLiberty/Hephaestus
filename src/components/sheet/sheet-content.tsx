@@ -35,8 +35,16 @@ export const sheetContentVariants = cva(["fixed z-50 flex flex-col border-(--bor
       frost: "border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
       blur: "bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
     },
+    variant: {
+      default: "",
+      floating: "m-2 rounded-(--radius-lg) border shadow-(--shadow-md)",
+    },
   },
   compoundVariants: [
+    { side: "right", variant: "floating", className: "h-[calc(100%-1rem)]" },
+    { side: "left", variant: "floating", className: "h-[calc(100%-1rem)]" },
+    { side: "top", variant: "floating", className: "w-[calc(100%-1rem)]" },
+    { side: "bottom", variant: "floating", className: "w-[calc(100%-1rem)]" },
     { side: "right", size: "s", className: "sm:max-w-xs w-3/4" },
     { side: "right", size: "m", className: "sm:max-w-sm w-3/4" },
     { side: "right", size: "l", className: "sm:max-w-md w-3/4" },
@@ -62,6 +70,7 @@ export const sheetContentVariants = cva(["fixed z-50 flex flex-col border-(--bor
     side: "right",
     size: "m",
     effect: "none",
+    variant: "default",
   },
 })
 
@@ -76,6 +85,8 @@ export type SheetContentProps = React.ComponentPropsWithoutRef<"div"> &
     size?: SheetSize
     /** Surface glass/blur effect. Defaults to `"none"`. */
     effect?: SheetEffect
+    /** Surface layout preset (`"default"` or `"floating"`). Defaults to `"default"`. */
+    variant?: "default" | "floating"
     /** Renders the top-end close button. Defaults to `true`. */
     showCloseButton?: boolean
     /** Closes the sheet when clicking the backdrop overlay. Defaults to `true`. */
@@ -91,7 +102,7 @@ export type SheetContentProps = React.ComponentPropsWithoutRef<"div"> &
 /**
  * Portal-rendered slide-over panel with backdrop blur, keyboard Escape handling, and body scroll lock.
  */
-export function SheetContent({ className, side = "right", size = "m", effect = "none", showCloseButton = true, closeOnBackdropClick = true, closeOnEscape = true, overlayClassName, container, children, ...props }: SheetContentProps) {
+export function SheetContent({ className, side = "right", size = "m", effect = "none", variant = "default", showCloseButton = true, closeOnBackdropClick = true, closeOnEscape = true, overlayClassName, container, children, ...props }: SheetContentProps) {
   const { open, setOpen, titleId, descriptionId } = useSheet()
 
   React.useEffect(() => {
@@ -136,7 +147,7 @@ export function SheetContent({ className, side = "right", size = "m", effect = "
         data-slot="sheet-content"
         data-side={side}
         data-size={size}
-        className={cn(sheetContentVariants({ side, size, effect }), isContained && "absolute", className)}
+        className={cn(sheetContentVariants({ side, size, effect, variant }), isContained && "absolute", className)}
         {...props}
       >
         {children}

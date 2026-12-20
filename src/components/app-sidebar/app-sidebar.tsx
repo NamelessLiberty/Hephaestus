@@ -6,7 +6,7 @@ import { IconChevronDown } from "../../icons"
 import { Number as NumberUtils } from "../../lib/number"
 import { cn } from "../../lib/utils"
 import { AppSidebarNavigationContext } from "../../providers/app-sidebar-provider"
-import type { AppSidebarConfig, SidebarItemChild } from "../../providers/app-sidebar-provider"
+import type { AppSidebarConfig, SidebarItemChild, SidebarSectionIcon } from "../../providers/app-sidebar-provider"
 import type { SidebarPosition, SidebarVariant } from "../../providers/sidebar-provider"
 import { useSidebar } from "../../providers/sidebar-provider"
 import { Badge } from "../badge/badge"
@@ -26,6 +26,14 @@ import { SidebarHeader } from "../sidebar/sidebar-header"
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "../sidebar/sidebar-menu"
 
 const MAX_NAV_DEPTH = 5
+
+function renderSectionIcon(icon?: SidebarSectionIcon): React.ReactNode {
+  if (!icon) return null
+  if (typeof icon === "object" && icon !== null && "src" in icon && typeof icon.src === "string") {
+    return <img src={icon.src} alt={icon.alt ?? ""} className={cn("size-4 shrink-0 rounded-(--radius-xs) object-cover", icon.className)} />
+  }
+  return icon as React.ReactNode
+}
 
 function formatBadge(badge: string | number | undefined): string | null {
   if (badge === undefined || badge === null || badge === "") return null
@@ -261,7 +269,11 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
       <SidebarContent>
         {config.map((section, sIdx) => (
           <SidebarGroup key={`${section.dataKey ?? section.section}-${sIdx}`}>
-            <SidebarGroupLabel>{section.section}</SidebarGroupLabel>
+            <SidebarGroupLabel className="gap-1.5">
+              {renderSectionIcon(section.leftIcon ?? section.icon)}
+              <span className="truncate">{section.section}</span>
+              {section.rightIcon ? <span className="ms-auto flex shrink-0 items-center">{renderSectionIcon(section.rightIcon)}</span> : null}
+            </SidebarGroupLabel>
             <SidebarMenu>
               {section.items.map((item, iIdx) => {
                 if (item.component) return <SidebarMenuItem key={iIdx}>{item.component}</SidebarMenuItem>
