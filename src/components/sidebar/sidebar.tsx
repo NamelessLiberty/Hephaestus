@@ -107,7 +107,7 @@ export function Sidebar({ className, position: propPosition, variant = "sidebar"
       data-position={activePosition}
       data-collapsible={isCollapsed ? collapsible : ""}
       data-variant={variant}
-      className={cn("peer/sidebar group/sidebar relative shrink-0", sidebarSurfaceVariants({ variant, effect }), borderEdge, widthClass, isRight && "order-last", className)}
+      className={cn("peer/sidebar group/sidebar sticky top-0 h-dvh shrink-0 overflow-hidden", sidebarSurfaceVariants({ variant, effect }), borderEdge, widthClass, isRight && "order-last", className)}
       {...props}
     >
       {children}
