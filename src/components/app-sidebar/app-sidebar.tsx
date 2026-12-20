@@ -270,8 +270,10 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
         {config.map((section, sIdx) => (
           <SidebarGroup key={`${section.dataKey ?? section.section}-${sIdx}`}>
             <SidebarGroupLabel className="gap-1.5">
-              {renderSectionIcon(section.leftIcon ?? section.icon)}
-              <span className="truncate">{section.section}</span>
+              <span className="flex min-w-0 items-center gap-1.5">
+                {renderSectionIcon(section.leftIcon ?? section.icon)}
+                <span className="truncate">{section.section}</span>
+              </span>
               {section.rightIcon ? <span className="ms-auto flex shrink-0 items-center">{renderSectionIcon(section.rightIcon)}</span> : null}
             </SidebarGroupLabel>
             <SidebarMenu>
