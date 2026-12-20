@@ -137,7 +137,8 @@ function renderVerticalSubMenu(
         const badgeText = formatBadge(child.badge)
 
         return (
-          <SidebarMenuItem key={idx}>
+          <SidebarMenuItem key={idx} className="relative">
+            {isActive ? <span aria-hidden className="pointer-events-none absolute -start-[9px] top-1.5 bottom-1.5 w-0.5 rounded-full bg-(--color-primary-vibrant)" /> : null}
             <SidebarMenuButton size="s" href={child.href} isActive={isActive} onClick={(e: React.MouseEvent) => (nested ? toggleItem(subKey) : onNavClick(e, child))}>
               <span className="flex min-w-0 flex-1 items-center gap-2">
                 {child.icon}
@@ -231,7 +232,13 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
                           <IconChevronDown className="size-3.5 opacity-60" />
                         </DropdownTrigger>
                         <DropdownContent side={isBottom ? "top" : "bottom"} align="start" offset={8}>
-                          {renderHorizontalSubDropdowns(item.children, pathname, searchParams, (child) => child.href && router.push(child.href))}
+                          {renderHorizontalSubDropdowns(item.children, pathname, searchParams, (child) => {
+                            if (child.onClick) {
+                              child.onClick({ preventDefault: () => undefined } as unknown as React.MouseEvent)
+                            } else if (child.href) {
+                              router.push(child.href)
+                            }
+                          })}
                         </DropdownContent>
                       </Dropdown>
                     )
@@ -283,12 +290,26 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
                 const isActive = item.isActive !== undefined ? item.isActive : isRouteActive(pathname, item.href, searchParams)
                 const hasChildren = Boolean(item.children?.length)
                 const isDescActive = hasChildren && hasActiveDescendant(item, pathname, searchParams)
-                const isOpen = openItems[key] !== undefined ? openItems[key] : isDescActive
+                const isOpen = openItems[key] !== undefined ? openItems[key] : isActive || isDescActive
                 const badgeText = formatBadge(item.badge)
 
                 return (
                   <SidebarMenuItem key={iIdx}>
-                    <SidebarMenuButton href={item.href} isActive={isActive} onClick={(e: React.MouseEvent) => (hasChildren ? toggleItem(key) : handleNavClick(e, item))}>
+                    <SidebarMenuButton
+                      href={item.href}
+                      isActive={isActive}
+                      onClick={(e: React.MouseEvent) => {
+                        if (hasChildren) {
+                          if (item.onClick || item.href) {
+                            handleNavClick(e, item)
+                          } else {
+                            toggleItem(key)
+                          }
+                        } else {
+                          handleNavClick(e, item)
+                        }
+                      }}
+                    >
                       <span className="flex min-w-0 flex-1 items-center gap-2">
                         {item.icon}
                         <span className="truncate">{item.label}</span>
