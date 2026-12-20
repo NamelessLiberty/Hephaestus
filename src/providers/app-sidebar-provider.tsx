@@ -1,0 +1,238 @@
+"use client"
+
+import * as React from "react"
+import { SidebarProvider as BaseSidebarProvider } from "./sidebar-provider"
+import type { SidebarPosition } from "./sidebar-provider"
+
+export interface SidebarItemChild {
+  dataKey?: string
+  label: string
+  href?: string
+  icon?: React.ReactNode
+  badge?: string | number
+  isActive?: boolean
+  preventRedirect?: boolean
+  onClick?: (e: React.MouseEvent) => void
+  component?: React.ReactNode
+  children?: SidebarItemChild[]
+}
+
+export type SidebarItem = SidebarItemChild
+
+export interface AppSidebarSection {
+  dataKey?: string
+  section: string
+  items: SidebarItem[]
+}
+
+export type AppSidebarConfig = AppSidebarSection[]
+
+export interface AppSidebarContextValue {
+  sidebarConfig: AppSidebarConfig
+  setSidebarConfig: (config: AppSidebarConfig | ((prev: AppSidebarConfig) => AppSidebarConfig)) => void
+  position: SidebarPosition
+  setPosition: (pos: SidebarPosition) => void
+  getSection: (sectionName: string) => AppSidebarSection | undefined
+  getItem: (sectionName: string, itemLabel: string) => SidebarItem | undefined
+  getChild: (sectionName: string, parentLabel: string, childLabel: string) => SidebarItemChild | undefined
+  insertSection: (section: AppSidebarSection, position?: number) => void
+  insertItem: (sectionName: string, item: SidebarItem, position?: number) => void
+  insertChild: (sectionName: string, parentLabel: string, child: SidebarItemChild, position?: number) => void
+  removeSection: (sectionName: string) => void
+  removeItem: (sectionName: string, itemLabel: string) => void
+  removeChild: (sectionName: string, parentLabel: string, childLabel: string) => void
+  updateBadge: (sectionName: string, itemLabel: string, badge: string | number) => void
+  updateChildBadge: (sectionName: string, parentLabel: string, childLabel: string, badge: string | number) => void
+}
+
+const DEFAULT_STORAGE_KEY = "hephaestus-sidebar-position"
+const POSITION_EVENT_NAME = "hephaestus-sidebar-position-changed"
+const VALID_POSITIONS: readonly SidebarPosition[] = ["left", "right", "top", "bottom"]
+
+export const AppSidebarNavigationContext = React.createContext<AppSidebarContextValue | undefined>(undefined)
+
+export interface AppSidebarProviderProps extends Omit<React.ComponentProps<typeof BaseSidebarProvider>, "defaultOpen" | "defaultPosition" | "initialConfig"> {
+  children: React.ReactNode
+  initialConfig?: AppSidebarConfig
+  defaultPosition?: SidebarPosition
+  defaultOpen?: boolean
+  storageKey?: string
+}
+
+function matchesKey(target: { dataKey?: string; label?: string; section?: string }, name: string): boolean {
+  return target.dataKey === name || target.label === name || target.section === name
+}
+
+export function AppSidebarProvider({
+  children,
+  initialConfig = [],
+  defaultPosition = "left",
+  storageKey = DEFAULT_STORAGE_KEY,
+  defaultOpen = true,
+  ...sidebarProps
+}: AppSidebarProviderProps) {
+  const [sidebarConfig, setSidebarConfig] = React.useState<AppSidebarConfig>(initialConfig)
+  const [position, setPositionState] = React.useState<SidebarPosition>(defaultPosition)
+
+  React.useEffect(() => {
+    setSidebarConfig(initialConfig)
+  }, [initialConfig])
+
+  React.useEffect(() => {
+    try {
+      const stored = localStorage.getItem(storageKey) as SidebarPosition | null
+      if (stored && VALID_POSITIONS.includes(stored)) {
+        setPositionState(stored)
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [storageKey])
+
+  const setPosition = React.useCallback(
+    (newPos: SidebarPosition) => {
+      setPositionState(newPos)
+      try {
+        localStorage.setItem(storageKey, newPos)
+        window.dispatchEvent(new CustomEvent(POSITION_EVENT_NAME, { detail: { storageKey, pos: newPos } }))
+      } catch {
+        // Ignore storage errors
+      }
+    },
+    [storageKey]
+  )
+
+  React.useEffect(() => {
+    const handlePosEvent = (e: Event) => {
+      const detail = (e as CustomEvent<{ storageKey: string; pos: SidebarPosition }>).detail
+      if (detail && detail.storageKey === storageKey) {
+        setPositionState(detail.pos)
+      }
+    }
+    window.addEventListener(POSITION_EVENT_NAME, handlePosEvent)
+    return () => window.removeEventListener(POSITION_EVENT_NAME, handlePosEvent)
+  }, [storageKey])
+
+  const getSection = React.useCallback((sectionName: string) => sidebarConfig.find((s) => matchesKey(s, sectionName)), [sidebarConfig])
+  const getItem = React.useCallback((sectionName: string, itemLabel: string) => getSection(sectionName)?.items.find((i) => matchesKey(i, itemLabel)), [getSection])
+  const getChild = React.useCallback((sectionName: string, parentLabel: string, childLabel: string) => getItem(sectionName, parentLabel)?.children?.find((c) => matchesKey(c, childLabel)), [getItem])
+
+  const insertSection = React.useCallback((section: AppSidebarSection, insertPosition = 0) => {
+    setSidebarConfig((prev) => {
+      const next = [...prev]
+      next.splice(insertPosition, 0, section)
+      return next
+    })
+  }, [])
+
+  const insertItem = React.useCallback((sectionName: string, item: SidebarItem, insertPosition?: number) => {
+    setSidebarConfig((prev) =>
+      prev.map((sec) => {
+        if (!matchesKey(sec, sectionName)) return sec
+        const items = [...sec.items]
+        items.splice(insertPosition ?? items.length, 0, item)
+        return { ...sec, items }
+      })
+    )
+  }, [])
+
+  const insertChild = React.useCallback((sectionName: string, parentLabel: string, child: SidebarItemChild, insertPosition?: number) => {
+    setSidebarConfig((prev) =>
+      prev.map((sec) => {
+        if (!matchesKey(sec, sectionName)) return sec
+        return {
+          ...sec,
+          items: sec.items.map((item) => {
+            if (!matchesKey(item, parentLabel)) return item
+            const childrenList = [...(item.children ?? [])]
+            childrenList.splice(insertPosition ?? childrenList.length, 0, child)
+            return { ...item, children: childrenList }
+          }),
+        }
+      })
+    )
+  }, [])
+
+  const removeSection = React.useCallback((sectionName: string) => {
+    setSidebarConfig((prev) => prev.filter((sec) => !matchesKey(sec, sectionName)))
+  }, [])
+
+  const removeItem = React.useCallback((sectionName: string, itemLabel: string) => {
+    setSidebarConfig((prev) =>
+      prev.map((sec) => (matchesKey(sec, sectionName) ? { ...sec, items: sec.items.filter((i) => !matchesKey(i, itemLabel)) } : sec))
+    )
+  }, [])
+
+  const removeChild = React.useCallback((sectionName: string, parentLabel: string, childLabel: string) => {
+    setSidebarConfig((prev) =>
+      prev.map((sec) => {
+        if (!matchesKey(sec, sectionName)) return sec
+        return {
+          ...sec,
+          items: sec.items.map((item) =>
+            matchesKey(item, parentLabel) ? { ...item, children: item.children?.filter((c) => !matchesKey(c, childLabel)) } : item
+          ),
+        }
+      })
+    )
+  }, [])
+
+  const updateBadge = React.useCallback((sectionName: string, itemLabel: string, badge: string | number) => {
+    setSidebarConfig((prev) =>
+      prev.map((sec) =>
+        matchesKey(sec, sectionName) ? { ...sec, items: sec.items.map((i) => (matchesKey(i, itemLabel) ? { ...i, badge } : i)) } : sec
+      )
+    )
+  }, [])
+
+  const updateChildBadge = React.useCallback((sectionName: string, parentLabel: string, childLabel: string, badge: string | number) => {
+    setSidebarConfig((prev) =>
+      prev.map((sec) => {
+        if (!matchesKey(sec, sectionName)) return sec
+        return {
+          ...sec,
+          items: sec.items.map((item) =>
+            matchesKey(item, parentLabel) ? { ...item, children: item.children?.map((c) => (matchesKey(c, childLabel) ? { ...c, badge } : c)) } : item
+          ),
+        }
+      })
+    )
+  }, [])
+
+  const value = React.useMemo<AppSidebarContextValue>(
+    () => ({
+      sidebarConfig,
+      setSidebarConfig,
+      position,
+      setPosition,
+      getSection,
+      getItem,
+      getChild,
+      insertSection,
+      insertItem,
+      insertChild,
+      removeSection,
+      removeItem,
+      removeChild,
+      updateBadge,
+      updateChildBadge,
+    }),
+    [sidebarConfig, position, setPosition, getSection, getItem, getChild, insertSection, insertItem, insertChild, removeSection, removeItem, removeChild, updateBadge, updateChildBadge]
+  )
+
+  return (
+    <AppSidebarNavigationContext.Provider value={value}>
+      <BaseSidebarProvider defaultOpen={defaultOpen} {...sidebarProps}>
+        {children}
+      </BaseSidebarProvider>
+    </AppSidebarNavigationContext.Provider>
+  )
+}
+
+export function useAppSidebar(): AppSidebarContextValue {
+  const ctx = React.useContext(AppSidebarNavigationContext)
+  if (!ctx) {
+    throw new Error("useAppSidebar must be used within an AppSidebarProvider")
+  }
+  return ctx
+}

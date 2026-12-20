@@ -32,7 +32,7 @@ export const inputVariants = cva(
     "file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-(--foreground) file:me-2",
     "focus:border-(--color-primary-vibrant) data-[keyboard-focus=true]:ring-2 data-[keyboard-focus=true]:ring-[color-mix(in_srgb,var(--color-primary-vibrant)_25%,transparent)]",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:border-(--color-negative-vibrant) aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)]",
+    "aria-invalid:not(:focus):border-(--color-negative-vibrant) aria-invalid:not(:focus):ring-2 aria-invalid:not(:focus):ring-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)]",
   ].join(" "),
   {
     variants: {

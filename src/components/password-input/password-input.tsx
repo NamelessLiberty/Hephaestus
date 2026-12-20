@@ -92,7 +92,16 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
       {endAdornment && <InputGroupAddon align="inline-end">{endAdornment}</InputGroupAddon>}
       {showToggle && (
         <InputGroupAddon align="inline-end">
-          <InputGroupButton type="button" variant="ghost" size="icon-xs" onClick={toggleRevealed} aria-label={isRevealed ? "Hide value" : "Show value"} tabIndex={-1}>
+          <InputGroupButton
+            type="button"
+            variant="ghost"
+            size="icon-xs"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={toggleRevealed}
+            title={isRevealed ? "Hide value" : "Show value"}
+            aria-label={isRevealed ? "Hide value" : "Show value"}
+            tabIndex={-1}
+          >
             {isRevealed ? <IconEyeOff className="size-3.5" aria-hidden="true" /> : <IconEye className="size-3.5" aria-hidden="true" />}
           </InputGroupButton>
         </InputGroupAddon>

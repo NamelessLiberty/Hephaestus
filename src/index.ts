@@ -633,6 +633,12 @@ export type { ThemeProviderProps } from "./providers/theme-provider"
 export { LanguageProvider, DEFAULT_LOCALE, useFormatter, useLocale, useMessages, useNow, useTranslations } from "./providers/language-provider"
 export type { LanguageProviderProps } from "./providers/language-provider"
 
+export { AppSidebarProvider, AppSidebarNavigationContext, useAppSidebar } from "./providers/app-sidebar-provider"
+export type { AppSidebarConfig, AppSidebarContextValue, AppSidebarProviderProps, AppSidebarSection, SidebarItem, SidebarItemChild } from "./providers/app-sidebar-provider"
+
+export { AppSidebar } from "./components/app-sidebar/app-sidebar"
+export type { AppSidebarProps } from "./components/app-sidebar/app-sidebar"
+
 export * from "./components/media-player"
 
 export * from "./icons"
