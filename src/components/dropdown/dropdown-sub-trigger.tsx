@@ -36,7 +36,11 @@ export function DropdownSubTrigger({ className, inset = false, onClick, children
           setOpen(!open)
         }
       }}
-      className={cn(dropdownItemVariants({ variant: "default", inset }), open && "bg-(--accent) text-(--accent-foreground)", className)}
+      className={cn(
+        dropdownItemVariants({ variant: "default", inset }),
+        open && "bg-[color-mix(in_srgb,var(--color-primary-vibrant)_16%,transparent)] text-(--color-primary-vibrant)",
+        className
+      )}
       {...props}
     >
       {children}

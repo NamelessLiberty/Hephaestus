@@ -13,15 +13,16 @@ export const dropdownItemVariants = cva(
   [
     "relative flex w-full cursor-pointer items-center gap-2 rounded-(--radius-sm) px-2 py-1.5 text-start text-sm",
     "transition-colors duration-100 outline-none select-none",
-    "focus-visible:bg-(--accent) focus-visible:text-(--accent-foreground)",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   ].join(" "),
   {
     variants: {
       variant: {
-        default: "text-(--foreground) hover:bg-(--accent) hover:text-(--accent-foreground)",
-        destructive: "text-(--color-negative-vibrant) hover:bg-[color-mix(in_srgb,var(--color-negative-vibrant)_14%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--color-negative-vibrant)_14%,transparent)]",
+        default:
+          "text-(--foreground) hover:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_16%,transparent)] hover:text-(--color-primary-vibrant) focus-visible:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_16%,transparent)] focus-visible:text-(--color-primary-vibrant)",
+        destructive:
+          "text-(--color-negative-vibrant) hover:bg-[color-mix(in_srgb,var(--color-negative-vibrant)_14%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--color-negative-vibrant)_14%,transparent)]",
       },
       inset: {
         true: "ps-7",
