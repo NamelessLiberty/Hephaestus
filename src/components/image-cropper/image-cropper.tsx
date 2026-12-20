@@ -372,7 +372,7 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
             {cropBoxSize.width > 0 && (
               <div className="inset-0 pointer-events-none absolute z-20 flex items-center justify-center">
                 <div
-                  className={cn("border-white/95 shadow-black/65 relative border-2 shadow-[0_0_0_9999px] transition-all", aspectRatio === "square" ? "rounded-full" : "rounded-2xl")}
+                  className={cn("border-white/95 shadow-black/65 relative border-2 shadow-[0_0_0_9999px] transition-all", aspectRatio === "square" ? "rounded-3xl" : "rounded-2xl")}
                   style={{
                     width: `${cropBoxSize.width}px`,
                     height: `${cropBoxSize.height}px`,
