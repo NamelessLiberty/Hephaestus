@@ -150,10 +150,11 @@ export interface AppSidebarProps {
   header?: React.ReactNode
   footer?: React.ReactNode
   position?: SidebarPosition
+  hiddenRoutes?: string[]
   className?: string
 }
 
-export function AppSidebar({ config: configProp, header, footer, position: positionProp, className }: AppSidebarProps) {
+export function AppSidebar({ config: configProp, header, footer, position: positionProp, hiddenRoutes, className }: AppSidebarProps) {
   const ctx = React.useContext(AppSidebarNavigationContext)
   const config = configProp ?? ctx?.sidebarConfig ?? []
   const position = positionProp ?? ctx?.position ?? "left"
@@ -175,6 +176,10 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
     },
     [router]
   )
+
+  if (hiddenRoutes?.some((route) => pathname === route || pathname.startsWith(`${route}/`))) {
+    return null
+  }
 
   if (position === "top" || position === "bottom") {
     return (
