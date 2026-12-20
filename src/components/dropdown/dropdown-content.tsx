@@ -4,7 +4,7 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { cva } from "class-variance-authority"
 
-import { getNearestTheme } from "../../hooks/use-nearest-theme"
+import { useNearestTheme } from "../../hooks/use-nearest-theme"
 import { cn } from "../../lib/utils"
 import { useDropdown } from "./dropdown-context"
 import type { DropdownAlign, DropdownSide } from "./dropdown-context"
@@ -67,6 +67,7 @@ export interface DropdownContentProps extends React.ComponentPropsWithoutRef<"di
  */
 export function DropdownContent({ className, side = "bottom", align = "start", offset = DEFAULT_OFFSET, container, anchorEl, style, children, ...props }: DropdownContentProps) {
   const { open, triggerRef, contentRef } = useDropdown()
+  const nearestTheme = useNearestTheme(anchorEl ?? triggerRef.current)
   const [coords, setCoords] = React.useState<{
     top: number
     left: number
@@ -109,7 +110,7 @@ export function DropdownContent({ className, side = "bottom", align = "start", o
       ref={contentRef}
       role="menu"
       data-slot="dropdown-content"
-      data-theme={getNearestTheme(anchorEl ?? triggerRef.current)}
+      data-theme={nearestTheme}
       data-side={side}
       data-align={align}
       style={{

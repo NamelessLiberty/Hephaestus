@@ -5,7 +5,7 @@ import { createPortal } from "react-dom"
 import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
 
-import { getNearestTheme } from "../../hooks/use-nearest-theme"
+import { useNearestTheme } from "../../hooks/use-nearest-theme"
 import { cn } from "../../lib/utils"
 import { useDialog } from "./dialog-context"
 import type { DialogEffect, DialogSize } from "./dialog-context"
@@ -95,13 +95,14 @@ export function DialogContent({ className, overlayClassName, size = "m", effect 
 
   const handleClose = React.useCallback(() => setOpen(false), [setOpen])
   useDialogEffects({ open, closeOnEscape, onClose: handleClose })
+  const nearestTheme = useNearestTheme()
 
   return (
     <>
       <span ref={anchorRef} hidden />
       {portalTarget && open
         ? createPortal(
-            <div data-slot="dialog-portal" data-theme={getNearestTheme()} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} className="inset-0 p-4 fixed z-[100] flex items-center justify-center">
+            <div data-slot="dialog-portal" data-theme={nearestTheme} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} className="inset-0 p-4 fixed z-[100] flex items-center justify-center">
               <div
                 aria-hidden="true"
                 data-slot="dialog-overlay"

@@ -6,7 +6,7 @@ import { IconX } from "../../icons"
 import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
 
-import { getNearestTheme } from "../../hooks/use-nearest-theme"
+import { useNearestTheme } from "../../hooks/use-nearest-theme"
 import { cn } from "../../lib/utils"
 import { Button } from "../button/button"
 import { useSheet } from "./sheet-context"
@@ -113,12 +113,14 @@ export function SheetContent({ className, side = "right", size = "m", effect = "
     }
   }, [open, closeOnEscape, setOpen])
 
+  const nearestTheme = useNearestTheme()
+
   if (!open || typeof document === "undefined") {
     return null
   }
 
   return createPortal(
-    <div data-slot="sheet-portal" data-theme={getNearestTheme()} className="inset-0 fixed z-50">
+    <div data-slot="sheet-portal" data-theme={nearestTheme} className="inset-0 fixed z-50">
       <div aria-hidden="true" data-slot="sheet-overlay" onClick={closeOnBackdropClick ? () => setOpen(false) : undefined} className={cn("inset-0 bg-black/50 backdrop-blur-xs fixed transition-opacity duration-150", overlayClassName)} />
 
       <div

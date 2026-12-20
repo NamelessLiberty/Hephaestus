@@ -4,7 +4,7 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { cva } from "class-variance-authority"
 
-import { getNearestTheme } from "../../hooks/use-nearest-theme"
+import { useNearestTheme } from "../../hooks/use-nearest-theme"
 import { cn } from "../../lib/utils"
 import { usePopover } from "./popover-context"
 import type { PopoverAlign, PopoverSide } from "./popover-context"
@@ -86,6 +86,7 @@ export type PopoverContentProps = React.ComponentPropsWithoutRef<"div"> & {
  */
 export function PopoverContent({ className, side = "bottom", align = "center", offset = DEFAULT_OFFSET, style, children, ...props }: PopoverContentProps) {
   const { open, triggerRef, contentRef, contentId } = usePopover()
+  const nearestTheme = useNearestTheme(triggerRef.current)
   const [coords, setCoords] = React.useState<{
     top: number
     left: number
@@ -130,7 +131,7 @@ export function PopoverContent({ className, side = "bottom", align = "center", o
       id={contentId}
       role="dialog"
       data-slot="popover-content"
-      data-theme={getNearestTheme(triggerRef.current)}
+      data-theme={nearestTheme}
       data-side={side}
       data-align={align}
       style={{

@@ -4,7 +4,7 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { cva } from "class-variance-authority"
 
-import { getNearestTheme } from "../../hooks/use-nearest-theme"
+import { useNearestTheme } from "../../hooks/use-nearest-theme"
 import { cn } from "../../lib/utils"
 import { useSelect } from "./select-context"
 
@@ -67,6 +67,8 @@ export function SelectContent({ className, offset = DEFAULT_OFFSET, style, child
     }
   }, [open, offset, triggerRef, contentRef])
 
+  const nearestTheme = useNearestTheme(triggerRef.current)
+
   if (!open || typeof document === "undefined") {
     return null
   }
@@ -77,7 +79,7 @@ export function SelectContent({ className, offset = DEFAULT_OFFSET, style, child
       role="listbox"
       aria-multiselectable={multiple || undefined}
       data-slot="select-content"
-      data-theme={getNearestTheme(triggerRef.current)}
+      data-theme={nearestTheme}
       style={{
         top: coords?.top ?? 0,
         left: coords?.left ?? 0,

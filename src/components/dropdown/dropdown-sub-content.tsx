@@ -3,7 +3,7 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 
-import { getNearestTheme } from "../../hooks/use-nearest-theme"
+import { useNearestTheme } from "../../hooks/use-nearest-theme"
 import { cn } from "../../lib/utils"
 import { useDropdownSub } from "./dropdown-context"
 import { dropdownContentVariants } from "./dropdown-content"
@@ -21,6 +21,7 @@ export type DropdownSubContentProps = React.ComponentPropsWithoutRef<"div">
  */
 export function DropdownSubContent({ className, style, children, ...props }: DropdownSubContentProps) {
   const { open, setOpen, cancelClose, scheduleClose, subTriggerRef } = useDropdownSub()
+  const nearestTheme = useNearestTheme(subTriggerRef.current)
   const contentRef = React.useRef<HTMLDivElement>(null)
   const [coords, setCoords] = React.useState<{
     top: number
@@ -52,7 +53,7 @@ export function DropdownSubContent({ className, style, children, ...props }: Dro
       ref={contentRef}
       role="menu"
       data-slot="dropdown-sub-content"
-      data-theme={getNearestTheme(subTriggerRef.current)}
+      data-theme={nearestTheme}
       onMouseEnter={() => (cancelClose ? cancelClose() : setOpen(true))}
       onMouseLeave={() => (scheduleClose ? scheduleClose() : setOpen(false))}
       style={{

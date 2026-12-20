@@ -5,7 +5,7 @@ import { createPortal } from "react-dom"
 import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
 
-import { getNearestTheme } from "../../hooks/use-nearest-theme"
+import { useNearestTheme } from "../../hooks/use-nearest-theme"
 import { cn } from "../../lib/utils"
 import { useTooltip } from "./tooltip-context"
 import type { TooltipAlign, TooltipSide, TooltipVariant } from "./tooltip-context"
@@ -128,6 +128,8 @@ export function TooltipContent({ className, side = "top", align = "center", offs
     }
   }, [open, side, align, offset, triggerRef])
 
+  const nearestTheme = useNearestTheme(triggerRef.current)
+
   if (!open || typeof document === "undefined") {
     return null
   }
@@ -138,7 +140,7 @@ export function TooltipContent({ className, side = "top", align = "center", offs
       id={tooltipId}
       role="tooltip"
       data-slot="tooltip-content"
-      data-theme={getNearestTheme(triggerRef.current)}
+      data-theme={nearestTheme}
       data-side={side}
       data-align={align}
       style={{
