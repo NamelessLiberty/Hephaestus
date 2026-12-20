@@ -25,47 +25,48 @@ export const popoverContentVariants = cva(
 
 function computePopoverCoords(trigger: HTMLElement, content: HTMLElement, side: PopoverSide, align: PopoverAlign, offset: number) {
   const tRect = trigger.getBoundingClientRect()
-  const cRect = content.getBoundingClientRect()
+  const cWidth = content.offsetWidth
+  const cHeight = content.offsetHeight
   const isRtl = getComputedStyle(trigger).direction === "rtl"
 
   let top: number
   let left: number
 
   if (side === "top" || side === "bottom") {
-    top = side === "bottom" ? tRect.bottom + offset : tRect.top - cRect.height - offset
-    if (side === "bottom" && top + cRect.height > window.innerHeight - VIEWPORT_PADDING) {
-      top = Math.max(VIEWPORT_PADDING, tRect.top - cRect.height - offset)
+    top = side === "bottom" ? tRect.bottom + offset : tRect.top - cHeight - offset
+    if (side === "bottom" && top + cHeight > window.innerHeight - VIEWPORT_PADDING) {
+      top = Math.max(VIEWPORT_PADDING, tRect.top - cHeight - offset)
     } else if (side === "top" && top < VIEWPORT_PADDING) {
-      top = Math.min(window.innerHeight - cRect.height - VIEWPORT_PADDING, tRect.bottom + offset)
+      top = Math.min(window.innerHeight - cHeight - VIEWPORT_PADDING, tRect.bottom + offset)
     }
 
     if (align === "center") {
-      left = tRect.left + (tRect.width - cRect.width) / HALF_DIVISOR
+      left = tRect.left + (tRect.width - cWidth) / HALF_DIVISOR
     } else if ((align === "end" && !isRtl) || (align === "start" && isRtl)) {
-      left = tRect.right - cRect.width
+      left = tRect.right - cWidth
     } else {
       left = tRect.left
     }
   } else {
-    left = side === "right" ? tRect.right + offset : tRect.left - cRect.width - offset
-    if (side === "right" && left + cRect.width > window.innerWidth - VIEWPORT_PADDING) {
-      left = Math.max(VIEWPORT_PADDING, tRect.left - cRect.width - offset)
+    left = side === "right" ? tRect.right + offset : tRect.left - cWidth - offset
+    if (side === "right" && left + cWidth > window.innerWidth - VIEWPORT_PADDING) {
+      left = Math.max(VIEWPORT_PADDING, tRect.left - cWidth - offset)
     } else if (side === "left" && left < VIEWPORT_PADDING) {
-      left = Math.min(window.innerWidth - cRect.width - VIEWPORT_PADDING, tRect.right + offset)
+      left = Math.min(window.innerWidth - cWidth - VIEWPORT_PADDING, tRect.right + offset)
     }
 
     if (align === "center") {
-      top = tRect.top + (tRect.height - cRect.height) / HALF_DIVISOR
+      top = tRect.top + (tRect.height - cHeight) / HALF_DIVISOR
     } else if (align === "end") {
-      top = tRect.bottom - cRect.height
+      top = tRect.bottom - cHeight
     } else {
       top = tRect.top
     }
   }
 
   return {
-    top: Math.max(VIEWPORT_PADDING, Math.min(top, window.innerHeight - cRect.height - VIEWPORT_PADDING)),
-    left: Math.max(VIEWPORT_PADDING, Math.min(left, window.innerWidth - cRect.width - VIEWPORT_PADDING)),
+    top: Math.max(VIEWPORT_PADDING, Math.min(top, window.innerHeight - cHeight - VIEWPORT_PADDING)),
+    left: Math.max(VIEWPORT_PADDING, Math.min(left, window.innerWidth - cWidth - VIEWPORT_PADDING)),
   }
 }
 
