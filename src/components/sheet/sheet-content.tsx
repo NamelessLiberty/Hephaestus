@@ -137,7 +137,7 @@ export function SheetContent({ className, side = "right", size = "m", effect = "
 
   return createPortal(
     <div data-slot="sheet-portal" data-theme={nearestTheme} className={cn("inset-0 z-50", isContained ? "absolute overflow-hidden rounded-[inherit]" : "fixed")}>
-      <div aria-hidden="true" data-slot="sheet-overlay" onClick={closeOnBackdropClick ? () => setOpen(false) : undefined} className={cn("inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-150", isContained ? "absolute" : "fixed", overlayClassName)} />
+      <div aria-hidden="true" data-slot="sheet-overlay" onClick={closeOnBackdropClick ? () => setOpen(false) : undefined} className={cn("inset-0 bg-black/50 [[data-theme=light]_&]:bg-black/15 backdrop-blur-xs transition-opacity duration-150", isContained ? "absolute" : "fixed", overlayClassName)} />
 
       <div
         role="dialog"
