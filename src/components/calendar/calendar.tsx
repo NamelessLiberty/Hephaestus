@@ -368,8 +368,17 @@ export function Calendar({
   const selected = isSelControlled ? selectedProp : internalSel
 
   const isMonthControlled = monthProp !== undefined
-  const [internalMonth, setInternalMonth] = React.useState(() => defaultMonth ?? new Date())
+  const [internalMonth, setInternalMonth] = React.useState(() => defaultMonth ?? new Date(REFERENCE_YEAR, 0, 1))
+  const [today, setToday] = React.useState<Date>(() => new Date(REFERENCE_YEAR, 0, 1))
   const activeMonth = isMonthControlled ? monthProp : internalMonth
+
+  React.useEffect(() => {
+    const now = startOfDay(new Date())
+    setToday(now)
+    if (!isMonthControlled && !defaultMonth) {
+      setInternalMonth(now)
+    }
+  }, [isMonthControlled, defaultMonth])
 
   const setActiveMonth = (next: Date) => {
     const normalized = new Date(next.getFullYear(), next.getMonth(), 1)
@@ -383,7 +392,6 @@ export function Calendar({
     onSelect?.(next)
   }
 
-  const today = React.useMemo(() => startOfDay(new Date()), [])
   const weekdays = React.useMemo(() => getWeekdayHeaders(locale, weekStartsOn), [locale, weekStartsOn])
   const monthNames = React.useMemo(() => getMonthNames(locale), [locale])
   const monthFormatter = React.useMemo(() => new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }), [locale])

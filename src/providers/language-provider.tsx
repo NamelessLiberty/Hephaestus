@@ -44,6 +44,7 @@ export type LanguageProviderProps = React.ComponentProps<typeof NextIntlClientPr
 export function LanguageProvider({
   locale = DEFAULT_LOCALE,
   messages,
+  timeZone = "UTC",
   dir,
   syncDocumentDir = false,
   autoLoadLocale = true,
@@ -98,7 +99,7 @@ export function LanguageProvider({
 
   return (
     <HephaestusLocaleContext.Provider value={contextValue}>
-      <NextIntlClientProvider locale={locale} messages={mergedMessages} {...props}>
+      <NextIntlClientProvider locale={locale} timeZone={timeZone} messages={mergedMessages} {...props}>
         {children}
       </NextIntlClientProvider>
     </HephaestusLocaleContext.Provider>
