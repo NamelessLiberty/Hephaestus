@@ -10,8 +10,8 @@ const codeSlotVariants = cva(
   [
     "relative flex items-center justify-center rounded-(--radius-md) border border-transparent bg-(--surface-well) font-mono font-semibold text-foreground",
     "transition-[border-color,box-shadow,background-color] duration-150 outline-none select-none",
-    "data-[active=true]:z-10 data-[active=true]:border-primary/70 data-[active=true]:bg-surface data-[active=true]:shadow-[0_0_0_3px_color-mix(in_srgb,var(--primary)_18%,transparent)]",
-    "aria-invalid:border-negative data-[active=true]:aria-invalid:shadow-[0_0_0_3px_color-mix(in_srgb,var(--negative)_18%,transparent)]",
+    "data-[active=true]:z-10 data-[active=true]:border-primary data-[active=true]:bg-surface",
+    "aria-invalid:border-negative",
   ].join(" "),
   {
     variants: {

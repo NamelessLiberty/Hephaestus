@@ -19,7 +19,7 @@ export const selectTriggerVariants = cva(
     "hover:bg-(--surface-well-hover)",
     "focus-visible:bg-surface focus-visible:border-primary/70 focus-visible:shadow-(--focus-ring)",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:border-negative aria-invalid:shadow-[0_0_0_3px_color-mix(in_srgb,var(--negative)_18%,transparent)]",
+    "aria-invalid:border-negative",
   ].join(" "),
   {
     variants: {

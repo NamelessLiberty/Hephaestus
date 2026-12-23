@@ -6,12 +6,12 @@ import { cva } from "class-variance-authority"
 import { cn } from "../../lib/utils"
 import { useProgress } from "./progress-context"
 
-const progressTrackVariants = cva("relative flex w-full items-center overflow-hidden rounded-full bg-accent", {
+const progressTrackVariants = cva("relative flex w-full items-center overflow-hidden rounded-full bg-(--surface-well-control)", {
   variants: {
     size: {
-      s: "h-1",
-      m: "h-2",
-      l: "h-3",
+      s: "h-1.5",
+      m: "h-2.5",
+      l: "h-3.5",
     },
   },
   defaultVariants: {

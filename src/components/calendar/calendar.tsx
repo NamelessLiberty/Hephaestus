@@ -48,7 +48,7 @@ export type CalendarCaptionLayout = "label" | "dropdown"
  */
 export type CalendarEffect = "none" | "frost"
 
-const calendarVariants = cva("p-4 w-fit rounded-(--radius-lg) bg-surface text-foreground shadow-(--shadow-surface) select-none", {
+const calendarVariants = cva("p-4.5 w-fit rounded-(--radius-md) bg-surface text-foreground shadow-(--shadow-surface) select-none tabular-nums", {
   variants: {
     effect: {
       none: "",
@@ -231,7 +231,7 @@ function CalendarDayCell({ day, monthDate, today, mode, selected, showOutsideDay
         isRangeStart && "rounded-s-full rounded-e-none",
         isRangeEnd && "rounded-s-none rounded-e-full",
         isRangeStart && isRangeEnd && "rounded-full",
-        isSelected && "bg-primary text-primary-foreground shadow-[0_3px_10px_-2px_color-mix(in_srgb,var(--primary)_60%,transparent)] hover:bg-primary"
+        isSelected && "bg-primary text-primary-foreground hover:bg-primary"
       )}
     >
       {dayFormatter(day.getDate())}

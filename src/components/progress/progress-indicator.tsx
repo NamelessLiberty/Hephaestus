@@ -6,7 +6,7 @@ import { cva } from "class-variance-authority"
 import { cn } from "../../lib/utils"
 import { useProgress } from "./progress-context"
 
-const progressIndicatorVariants = cva("ease-out h-full rounded-full transition-[width] duration-200", {
+const progressIndicatorVariants = cva("ease-(--ease-expressive) h-full rounded-full transition-[width] duration-300", {
   variants: {
     variant: {
       primary: "bg-primary",

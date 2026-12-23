@@ -29,10 +29,12 @@ function normalize(val: string | string[] | undefined): string[] {
   return Array.isArray(val) ? val : [val]
 }
 
-export function ToggleGroup({ type = "single", value, defaultValue, onValueChange, variant = "outline", size = "s", className, children, ...props }: ToggleGroupProps) {
+export function ToggleGroup({ type = "single", value, defaultValue, onValueChange, variant = "ghost", size = "s", className, children, ...props }: ToggleGroupProps) {
   const [internal, setInternal] = React.useState<string[]>(() => normalize(defaultValue))
   const isControlled = value !== undefined
   const values = isControlled ? normalize(value) : internal
+  const groupRef = React.useRef<HTMLDivElement>(null)
+  const [indicator, setIndicator] = React.useState<{ left: number; width: number } | null>(null)
 
   const toggle = React.useCallback(
     (itemValue: string) => {
@@ -45,9 +47,42 @@ export function ToggleGroup({ type = "single", value, defaultValue, onValueChang
     [isControlled, onValueChange, type, values]
   )
 
+  React.useLayoutEffect(() => {
+    const el = groupRef.current
+    if (!el || type !== "single") {
+      setIndicator(null)
+      return
+    }
+    const update = () => {
+      const active = el.querySelector<HTMLElement>('[data-slot="toggle-group-item"][aria-pressed="true"]')
+      if (!active) {
+        setIndicator(null)
+        return
+      }
+      setIndicator({ left: active.offsetLeft, width: active.offsetWidth })
+    }
+    update()
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null
+    ro?.observe(el)
+    return () => ro?.disconnect()
+  }, [type, values, children])
+
   return (
     <ToggleGroupContext.Provider value={{ values, toggle, variant, size }}>
-      <div role="group" data-slot="toggle-group" className={cn("gap-1 inline-flex items-center", className)} {...props}>
+      <div
+        ref={groupRef}
+        role="group"
+        data-slot="toggle-group"
+        className={cn("relative inline-flex items-center gap-0.5 rounded-(--radius-md) bg-(--surface-low) p-1", className)}
+        {...props}
+      >
+        {type === "single" && indicator ? (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-1 left-0 rounded-(--radius-sm) bg-primary transition-[transform,width] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
+            style={{ width: `${indicator.width}px`, transform: `translate3d(${indicator.left}px, 0, 0)` }}
+          />
+        ) : null}
         {children}
       </div>
     </ToggleGroupContext.Provider>
@@ -76,10 +111,10 @@ export function ToggleGroupItem({ value, variant, size, className, children, onC
       }}
       className={cn(
         toggleVariants({
-          variant: variant ?? ctx?.variant ?? "outline",
+          variant: variant ?? ctx?.variant ?? "ghost",
           size: size ?? ctx?.size ?? "s",
         }),
-        pressed && "bg-accent text-foreground",
+        "relative z-10 rounded-(--radius-sm) border-0 bg-transparent hover:bg-transparent data-[state=on]:rounded-(--radius-sm) data-[state=on]:bg-transparent data-[state=on]:text-primary-foreground",
         className
       )}
       {...props}

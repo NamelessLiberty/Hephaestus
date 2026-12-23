@@ -16,7 +16,7 @@ import type { DialogEffect, DialogSize } from "./dialog-context"
  * Always uses the canonical `.frost-heavy` translucent glass material by default.
  */
 export const dialogContentVariants = cva(
-  "frost-heavy materialize-enter relative z-10 flex w-full flex-col gap-3 rounded-(--radius-md) p-5 text-foreground outline-none max-h-[90dvh] overflow-y-auto scrollbar scrollbar-thin",
+  "frost-heavy materialize-enter relative z-10 flex w-full flex-col gap-3.5 rounded-(--radius-md) p-6 text-foreground outline-none max-h-[90dvh] overflow-y-auto scrollbar scrollbar-thin",
   {
     variants: {
       size: {

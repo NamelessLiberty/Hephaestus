@@ -146,7 +146,7 @@ export function RadioGroupItem({ value, disabled, className, children, onClick, 
         className={cn(
           "flex size-5 shrink-0 items-center justify-center rounded-full border-0 transition-all duration-150",
           checked
-            ? "bg-primary shadow-[0_2px_8px_-2px_color-mix(in_srgb,var(--primary)_55%,transparent)]"
+            ? "bg-primary"
             : "bg-(--surface-well-control) group-hover/radio:bg-accent"
         )}
       >

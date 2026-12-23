@@ -30,9 +30,9 @@ export const inputVariants = cva(
     "w-full min-w-0 rounded-(--radius-md) border bg-clip-padding text-foreground transition-[color,background-color,border-color,box-shadow] duration-150 outline-none",
     "placeholder:text-muted-foreground",
     "file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-foreground file:me-2",
-    "focus:bg-surface focus:border-primary/70 focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--primary)_18%,transparent)]",
+    "focus:bg-surface focus:border-primary",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:not(:focus):border-negative aria-invalid:not(:focus):shadow-[0_0_0_3px_color-mix(in_srgb,var(--negative)_18%,transparent)]",
+    "aria-invalid:not(:focus):border-negative",
   ].join(" "),
   {
     variants: {

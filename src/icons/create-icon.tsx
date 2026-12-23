@@ -5,7 +5,7 @@ import * as React from "react"
 import { cn } from "../lib/utils"
 
 const DEFAULT_ICON_SIZE = 24
-const DEFAULT_ICON_STROKE_WIDTH = 1.75
+const DEFAULT_ICON_STROKE_WIDTH = 2
 
 /**
  * Props accepted by all Hephaestus custom icon components.
@@ -30,8 +30,8 @@ export interface HephaestusIconProps extends Omit<React.SVGProps<SVGSVGElement>,
 export type HephaestusIcon = React.ComponentType<HephaestusIconProps>
 
 /**
- * Creates a Hephaestus custom icon component with sharp mitered geometry,
- * `1.75` default stroke weight, and optional duotone accent fills.
+ * Creates a Hephaestus custom icon component with rounded expressive geometry,
+ * `2` default stroke weight, and optional duotone accent fills.
  */
 export function createHephaestusIcon(displayName: string, renderPaths: () => React.ReactNode): HephaestusIcon {
   function IconComponent({ size = DEFAULT_ICON_SIZE, strokeWidth, stroke, color = "currentColor", className, title, children, ref, ...props }: HephaestusIconProps) {
@@ -46,8 +46,8 @@ export function createHephaestusIcon(displayName: string, renderPaths: () => Rea
         fill="none"
         stroke={color}
         strokeWidth={resolvedStrokeWidth}
-        strokeLinecap="square"
-        strokeLinejoin="miter"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         aria-hidden={title ? undefined : true}
         role={title ? "img" : undefined}
         data-slot="hephaestus-icon"

@@ -16,7 +16,7 @@ export const tabsListVariants = cva("group/tabs-list inline-flex items-center te
     variant: {
       default: "gap-2 pb-0 group-data-[orientation=vertical]/tabs:pe-2 border-b border-border-subtle bg-transparent group-data-[orientation=vertical]/tabs:border-e group-data-[orientation=vertical]/tabs:border-b-0",
       line: "gap-2 pb-0 group-data-[orientation=vertical]/tabs:pe-2 border-b border-border-subtle bg-transparent group-data-[orientation=vertical]/tabs:border-e group-data-[orientation=vertical]/tabs:border-b-0",
-      pill: "p-1 gap-1 rounded-full bg-(--surface-well)",
+      pill: "p-1 gap-1 rounded-(--radius-md) bg-(--surface-well)",
     },
     orientation: {
       horizontal: "flex-row",
@@ -50,8 +50,31 @@ export interface TabsListProps extends React.ComponentPropsWithoutRef<"div">, Om
  * Keyboard-navigable container of {@link TabsTrigger} buttons.
  */
 export function TabsList({ className, variant = "default", size = "m", fullWidth = false, onKeyDown, children, ...props }: TabsListProps) {
-  const { orientation } = useTabs()
+  const { orientation, value } = useTabs()
   const listRef = React.useRef<HTMLDivElement>(null)
+  const [indicator, setIndicator] = React.useState<{ left: number; top: number; width: number; height: number } | null>(null)
+
+  React.useLayoutEffect(() => {
+    const el = listRef.current
+    if (!el) return
+    const update = () => {
+      const active = el.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+      if (!active) {
+        setIndicator(null)
+        return
+      }
+      setIndicator({
+        left: active.offsetLeft,
+        top: active.offsetTop,
+        width: active.offsetWidth,
+        height: active.offsetHeight,
+      })
+    }
+    update()
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null
+    ro?.observe(el)
+    return () => ro?.disconnect()
+  }, [value, children, variant, orientation])
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e)
@@ -87,9 +110,40 @@ export function TabsList({ className, variant = "default", size = "m", fullWidth
         data-variant={variant}
         data-size={size}
         onKeyDown={handleKeyDown}
-        className={cn(tabsListVariants({ variant, orientation, fullWidth }), className)}
+        className={cn("relative", tabsListVariants({ variant, orientation, fullWidth }), className)}
         {...props}
       >
+        {indicator ? (
+          variant === "pill" ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-0 rounded-(--radius-sm) bg-surface shadow-(--shadow-sm) transition-[transform,width,height] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
+              style={{
+                width: `${indicator.width}px`,
+                height: `${indicator.height}px`,
+                transform: `translate3d(${indicator.left}px, ${indicator.top}px, 0)`,
+              }}
+            />
+          ) : orientation === "horizontal" ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 h-[3px] rounded-full bg-primary transition-[transform,width] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
+              style={{
+                width: `${indicator.width}px`,
+                transform: `translate3d(${indicator.left}px, 0, 0)`,
+              }}
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute end-0 top-0 w-[3px] rounded-full bg-primary transition-[transform,height] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
+              style={{
+                height: `${indicator.height}px`,
+                transform: `translate3d(0, ${indicator.top}px, 0)`,
+              }}
+            />
+          )
+        ) : null}
         {children}
       </div>
     </TabsListContext.Provider>

@@ -18,8 +18,8 @@ const BUTTON_ICON_SIZE = 16
  */
 export const buttonVariants = cva(
   [
-    "group/button pressable touch-target relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--radius-md) border border-transparent",
-    "bg-clip-padding font-medium whitespace-nowrap select-none transition-all duration-150 motion-reduce:transition-none",
+    "group/button pressable morph-pill touch-target relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--radius-md) border border-transparent",
+    "bg-clip-padding font-semibold tracking-[0.005em] whitespace-nowrap select-none transition-[background-color,box-shadow,color,border-radius,transform] duration-200 ease-(--ease-expressive) motion-reduce:transition-none",
     "focus-visible:outline-none focus-visible:shadow-(--focus-ring)",
     "disabled:pointer-events-none disabled:opacity-50",
     "aria-disabled:pointer-events-none aria-disabled:opacity-50",
@@ -30,17 +30,17 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-(--btn-bg) bg-(image:--btn-sheen) text-primary-foreground shadow-(--shadow-sm) [--btn-bg:var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_90%,var(--foreground)_10%)] hover:shadow-(--shadow-md) data-[active=true]:bg-[color-mix(in_srgb,var(--primary)_82%,var(--foreground)_18%)]",
+          "bg-(--btn-bg) bg-(image:--btn-sheen) text-primary-foreground shadow-(--shadow-sm) [--btn-bg:var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_90%,var(--foreground)_10%)] data-[active=true]:bg-[color-mix(in_srgb,var(--primary)_82%,var(--foreground)_18%)]",
         secondary:
-          "bg-(--btn-bg) bg-(image:--btn-sheen) text-secondary-foreground shadow-(--shadow-sm) [--btn-bg:var(--secondary)] hover:bg-[color-mix(in_srgb,var(--secondary)_90%,var(--foreground)_10%)] hover:shadow-(--shadow-md) data-[active=true]:bg-[color-mix(in_srgb,var(--secondary)_82%,var(--foreground)_18%)]",
+          "bg-(--btn-bg) bg-(image:--btn-sheen) text-secondary-foreground shadow-(--shadow-sm) [--btn-bg:var(--secondary)] hover:bg-[color-mix(in_srgb,var(--secondary)_90%,var(--foreground)_10%)] data-[active=true]:bg-[color-mix(in_srgb,var(--secondary)_82%,var(--foreground)_18%)]",
         outline:
-          "border-border bg-(--btn-bg) text-foreground [--btn-bg:color-mix(in_srgb,var(--foreground)_3.5%,transparent)] hover:border-border-strong hover:bg-(--surface-well-hover) data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
-        dim: "bg-(--btn-bg) text-foreground [--btn-bg:var(--surface-well)] hover:bg-(--surface-well-hover) data-[active=true]:bg-accent",
+          "border-border-strong bg-(--btn-bg) text-foreground [--btn-bg:color-mix(in_srgb,var(--foreground)_3.5%,transparent)] hover:border-primary/50 hover:bg-primary-container hover:text-foreground data-[active=true]:bg-primary-container",
+        dim: "bg-(--btn-bg) text-primary-container-foreground [--btn-bg:var(--primary-container)] hover:bg-[color-mix(in_srgb,var(--primary)_24%,var(--surface))] data-[active=true]:bg-[color-mix(in_srgb,var(--primary)_28%,var(--surface))]",
         ghost: "bg-(--btn-bg) text-foreground [--btn-bg:transparent] hover:bg-(--surface-well-hover) data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
-        link: "bg-(--btn-bg) text-primary underline decoration-primary/40 underline-offset-4 [--btn-bg:transparent] hover:decoration-primary",
-        icon: "rounded-full bg-(--btn-bg) text-foreground [--btn-bg:transparent] hover:bg-(--surface-well-hover) data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
+        link: "rounded-(--radius-xs) bg-(--btn-bg) text-primary underline decoration-primary/40 underline-offset-4 [--btn-bg:transparent] hover:decoration-primary",
+        icon: "rounded-(--radius-md) bg-(--btn-bg) text-foreground [--btn-bg:transparent] hover:bg-(--surface-well-hover) data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
         destructive:
-          "bg-(--btn-bg) text-destructive [--btn-bg:color-mix(in_srgb,var(--destructive)_14%,transparent)] hover:bg-[color-mix(in_srgb,var(--destructive)_24%,transparent)] focus-visible:ring-destructive data-[active=true]:bg-[color-mix(in_srgb,var(--destructive)_30%,transparent)]",
+          "bg-(--btn-bg) text-destructive [--btn-bg:color-mix(in_srgb,var(--destructive)_16%,transparent)] hover:bg-[color-mix(in_srgb,var(--destructive)_26%,transparent)] focus-visible:ring-destructive data-[active=true]:bg-[color-mix(in_srgb,var(--destructive)_32%,transparent)]",
       },
       size: {
         xs: "h-6 gap-1 px-2.5 text-xs has-[[data-icon=inline-start]]:ps-1 has-[[data-icon=inline-end]]:pe-1 [&_svg:not([class*='size-'])]:size-3",

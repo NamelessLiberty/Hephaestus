@@ -26,13 +26,13 @@ export const switchVariants = cva(
     "bg-(--surface-well-control)",
     "focus-visible:shadow-(--focus-ring)",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:shadow-[0_0_0_3px_color-mix(in_srgb,var(--destructive)_22%,transparent)]",
+    "aria-invalid:border-destructive",
   ].join(" "),
   {
     variants: {
       variant: {
-        primary: "data-[state=checked]:bg-primary data-[state=checked]:shadow-[0_2px_10px_-2px_color-mix(in_srgb,var(--primary)_55%,transparent)]",
-        secondary: "data-[state=checked]:bg-secondary data-[state=checked]:shadow-[0_2px_10px_-2px_color-mix(in_srgb,var(--secondary)_55%,transparent)]",
+        primary: "data-[state=checked]:bg-primary",
+        secondary: "data-[state=checked]:bg-secondary",
         dim: "data-[state=checked]:bg-accent",
       },
       size: {
@@ -48,18 +48,25 @@ export const switchVariants = cva(
   }
 )
 
-const switchThumbVariants = cva(["pointer-events-none block rounded-full bg-background shadow-(--shadow-md) transition-transform duration-200 ease-(--ease-spring) motion-reduce:transition-none group-data-[state=checked]/switch:bg-primary-foreground", "translate-x-1 rtl:-translate-x-1"].join(" "), {
-  variants: {
-    size: {
-      s: "size-3.5 group-data-[state=checked]/switch:translate-x-4.5 rtl:group-data-[state=checked]/switch:-translate-x-4.5",
-      m: "size-4 group-data-[state=checked]/switch:translate-x-6 rtl:group-data-[state=checked]/switch:-translate-x-6",
-      l: "size-5 group-data-[state=checked]/switch:translate-x-7 rtl:group-data-[state=checked]/switch:-translate-x-7",
+const switchThumbVariants = cva(
+  [
+    "pointer-events-none block rounded-full bg-background shadow-(--shadow-md) transition-[transform,width,height,background-color] duration-220 ease-(--ease-expressive) motion-reduce:transition-none",
+    "group-active/switch:scale-x-120 group-data-[state=checked]/switch:bg-primary-foreground",
+    "translate-x-1 rtl:-translate-x-1",
+  ].join(" "),
+  {
+    variants: {
+      size: {
+        s: "size-3 group-data-[state=checked]/switch:size-3.5 group-data-[state=checked]/switch:translate-x-4.5 rtl:group-data-[state=checked]/switch:-translate-x-4.5",
+        m: "size-3.5 group-data-[state=checked]/switch:size-4.5 group-data-[state=checked]/switch:translate-x-5.5 rtl:group-data-[state=checked]/switch:-translate-x-5.5",
+        l: "size-4 group-data-[state=checked]/switch:size-5.5 group-data-[state=checked]/switch:translate-x-6.5 rtl:group-data-[state=checked]/switch:-translate-x-6.5",
+      },
     },
-  },
-  defaultVariants: {
-    size: "m",
-  },
-})
+    defaultVariants: {
+      size: "m",
+    },
+  }
+)
 
 /**
  * Props accepted by {@link Switch}.

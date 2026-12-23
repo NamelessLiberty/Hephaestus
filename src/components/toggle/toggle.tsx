@@ -27,24 +27,24 @@ export type ToggleEffect = "none" | "frost"
 export const toggleVariants = cva(
   [
     "group/toggle pressable touch-target relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--radius-md) border border-transparent",
-    "bg-clip-padding font-medium whitespace-nowrap select-none transition-all duration-150 motion-reduce:transition-none",
+    "bg-clip-padding font-semibold whitespace-nowrap select-none transition-[background-color,color,border-color,border-radius,transform] duration-200 ease-(--ease-expressive) motion-reduce:transition-none",
     "focus-visible:outline-none focus-visible:shadow-(--focus-ring)",
     "disabled:pointer-events-none disabled:opacity-50",
-    "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--destructive)_25%,transparent)]",
+    "aria-invalid:border-destructive",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ].join(" "),
   {
     variants: {
       variant: {
-        default: "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent hover:text-foreground data-[state=on]:bg-accent data-[state=on]:text-foreground",
+        default: "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:var(--surface-well)] hover:bg-(--surface-well-hover) hover:text-foreground data-[state=on]:rounded-(--radius-sm) data-[state=on]:bg-primary-container data-[state=on]:text-foreground",
         outline:
-          "border-border bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent hover:text-foreground data-[state=on]:border-primary data-[state=on]:bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] data-[state=on]:text-foreground",
+          "border-border-strong bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-(--surface-well) hover:text-foreground data-[state=on]:rounded-(--radius-sm) data-[state=on]:border-primary/60 data-[state=on]:bg-primary-container data-[state=on]:text-foreground",
         primary:
-          "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent hover:text-foreground data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-primary-foreground data-[state=on]:[--toggle-bg:var(--primary)]",
+          "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:var(--surface-well)] hover:bg-(--surface-well-hover) hover:text-foreground data-[state=on]:rounded-(--radius-sm) data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-primary-foreground data-[state=on]:[--toggle-bg:var(--primary)]",
         secondary:
-          "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent hover:text-foreground data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-secondary-foreground data-[state=on]:[--toggle-bg:var(--secondary)]",
-        dim: "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent hover:text-foreground data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-foreground data-[state=on]:[--toggle-bg:var(--muted)]",
-        ghost: "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent/70 hover:text-foreground data-[state=on]:bg-accent data-[state=on]:text-foreground",
+          "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:var(--surface-well)] hover:bg-(--surface-well-hover) hover:text-foreground data-[state=on]:rounded-(--radius-sm) data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-secondary-foreground data-[state=on]:[--toggle-bg:var(--secondary)]",
+        dim: "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-(--surface-well) hover:text-foreground data-[state=on]:rounded-(--radius-sm) data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-foreground data-[state=on]:[--toggle-bg:var(--surface-high)]",
+        ghost: "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-(--surface-well) hover:text-foreground data-[state=on]:rounded-(--radius-sm) data-[state=on]:bg-primary-container data-[state=on]:text-foreground",
       },
       size: {
         xs: "h-6 min-w-6 gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3",

@@ -180,7 +180,7 @@ export function DataTable<T extends Record<string, unknown>>({
   const someSelected = !allSelected && rowIds.some((id) => selection.isSelected(id))
 
   return (
-    <div data-slot="data-table-wrapper" className={cn("scrollbar relative w-full overflow-x-auto rounded-(--radius-lg) bg-surface shadow-(--shadow-surface)", className)}>
+    <div data-slot="data-table-wrapper" className={cn("scrollbar relative w-full overflow-x-auto rounded-(--radius-md) bg-surface shadow-(--shadow-surface)", className)}>
       <LiveRegion />
       <table ref={tableRef} role={selectable ? "grid" : undefined} data-slot="data-table" aria-multiselectable={selectable || undefined} className="w-full table-fixed border-collapse text-start text-sm text-foreground">
         <caption className="sr-only">{caption ?? t("table.caption")}</caption>
@@ -203,8 +203,8 @@ export function DataTable<T extends Record<string, unknown>>({
                     }
                   }}
                   className={cn(
-                    "touch-target mx-auto inline-flex size-5 items-center justify-center rounded-[7px] border-0 transition-all",
-                    allSelected || someSelected ? "bg-primary text-primary-foreground shadow-(--shadow-sm)" : "bg-(--surface-well-control)"
+                    "touch-target mx-auto inline-flex size-5 items-center justify-center border-0 transition-[background-color,border-radius,box-shadow] duration-200 ease-(--ease-expressive)",
+                    allSelected || someSelected ? "rounded-full bg-primary text-primary-foreground shadow-(--shadow-sm)" : "rounded-[7px] bg-(--surface-well-control)"
                   )}
                 >
                   {allSelected || someSelected ? <IconCheck className="size-3.5" aria-hidden="true" /> : null}
@@ -362,8 +362,8 @@ export function DataTable<T extends Record<string, unknown>>({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "mx-auto inline-flex size-4.5 items-center justify-center rounded-[6px] border-0 transition-all",
-                          selected ? "bg-primary text-primary-foreground" : "bg-(--surface-well-control)"
+                          "mx-auto inline-flex size-4.5 items-center justify-center border-0 transition-[background-color,border-radius] duration-200 ease-(--ease-expressive)",
+                          selected ? "rounded-full bg-primary text-primary-foreground" : "rounded-[6px] bg-(--surface-well-control)"
                         )}
                       >
                         {selected ? <IconCheck className="size-3" /> : null}

@@ -23,23 +23,23 @@ export type CheckboxSize = "s" | "m" | "l"
 export const checkboxVariants = cva(
   [
     "peer pressable relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[7px] border border-transparent bg-(--surface-well-control)",
-    "transition-all duration-150 outline-none select-none motion-reduce:transition-none",
+    "transition-[background-color,border-radius,box-shadow,transform] duration-200 ease-(--ease-expressive) outline-none select-none motion-reduce:transition-none",
     "after:absolute after:-inset-x-2 after:-inset-y-2",
     "hover:bg-accent",
     "focus-visible:shadow-(--focus-ring)",
     "group-has-[:focus-visible]/field-label:ring-0",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
     "group-has-disabled/field:opacity-50",
-    "aria-invalid:shadow-[0_0_0_3px_color-mix(in_srgb,var(--destructive)_22%,transparent)]",
+    "aria-invalid:border-destructive",
   ].join(" "),
   {
     variants: {
       variant: {
         primary:
-          "data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-[0_2px_8px_-2px_color-mix(in_srgb,var(--primary)_55%,transparent)] data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
+          "data-checked:rounded-full data-checked:bg-primary data-checked:text-primary-foreground data-[state=indeterminate]:rounded-full data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
         secondary:
-          "data-checked:bg-secondary data-checked:text-secondary-foreground data-checked:shadow-[0_2px_8px_-2px_color-mix(in_srgb,var(--secondary)_55%,transparent)] data-[state=indeterminate]:bg-secondary data-[state=indeterminate]:text-secondary-foreground",
-        dim: "data-checked:bg-foreground data-checked:text-background data-[state=indeterminate]:bg-foreground data-[state=indeterminate]:text-background",
+          "data-checked:rounded-full data-checked:bg-secondary data-checked:text-secondary-foreground data-[state=indeterminate]:rounded-full data-[state=indeterminate]:bg-secondary data-[state=indeterminate]:text-secondary-foreground",
+        dim: "data-checked:rounded-full data-checked:bg-foreground data-checked:text-background data-[state=indeterminate]:rounded-full data-[state=indeterminate]:bg-foreground data-[state=indeterminate]:text-background",
       },
       size: {
         s: "size-4 [&_svg]:size-3",

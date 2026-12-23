@@ -31,7 +31,7 @@ export type SliderOrientation = "horizontal" | "vertical"
 /**
  * Class-variance-authority definition for {@link Slider} track and range styling.
  */
-export const sliderTrackVariants = cva("relative grow overflow-hidden rounded-full bg-accent select-none", {
+export const sliderTrackVariants = cva("relative grow overflow-hidden rounded-full bg-(--surface-well-control) select-none", {
   variants: {
     orientation: {
       horizontal: "w-full",
@@ -44,12 +44,12 @@ export const sliderTrackVariants = cva("relative grow overflow-hidden rounded-fu
     },
   },
   compoundVariants: [
-    { orientation: "horizontal", size: "s", className: "h-1" },
-    { orientation: "horizontal", size: "m", className: "h-1.5" },
-    { orientation: "horizontal", size: "l", className: "h-2" },
-    { orientation: "vertical", size: "s", className: "w-1" },
-    { orientation: "vertical", size: "m", className: "w-1.5" },
-    { orientation: "vertical", size: "l", className: "w-2" },
+    { orientation: "horizontal", size: "s", className: "h-1.5" },
+    { orientation: "horizontal", size: "m", className: "h-2.5" },
+    { orientation: "horizontal", size: "l", className: "h-3.5" },
+    { orientation: "vertical", size: "s", className: "w-1.5" },
+    { orientation: "vertical", size: "m", className: "w-2.5" },
+    { orientation: "vertical", size: "l", className: "w-3.5" },
   ],
   defaultVariants: {
     orientation: "horizontal",
@@ -83,21 +83,21 @@ export const sliderRangeVariants = cva("absolute rounded-full select-none", {
  */
 export const sliderThumbVariants = cva(
   [
-    "absolute block shrink-0 cursor-grab rounded-full bg-white shadow-(--shadow-sm) ring-1 ring-black/15",
-    "transition-[transform,box-shadow] duration-150 select-none active:cursor-grabbing",
+    "absolute block shrink-0 cursor-grab rounded-full bg-background shadow-(--shadow-md) ring-2 ring-primary",
+    "transition-[transform,box-shadow,border-radius] duration-180 ease-(--ease-expressive) select-none active:cursor-grabbing active:scale-95",
     "hover:scale-110 focus-visible:outline-none focus-visible:shadow-(--focus-ring)",
     "disabled:pointer-events-none disabled:opacity-50",
   ].join(" "),
   {
     variants: {
       size: {
-        s: "size-3.5",
-        m: "size-4",
-        l: "size-5",
+        s: "h-5 w-2",
+        m: "h-6 w-2.5",
+        l: "h-7 w-3",
       },
       orientation: {
         horizontal: "top-1/2 -translate-x-1/2 -translate-y-1/2",
-        vertical: "start-1/2 -translate-x-1/2 translate-y-1/2",
+        vertical: "start-1/2 h-2.5 w-6 -translate-x-1/2 translate-y-1/2",
       },
     },
     defaultVariants: {

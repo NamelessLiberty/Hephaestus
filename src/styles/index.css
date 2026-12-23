@@ -48,23 +48,31 @@
   --frost-blur: 24px;
   --frost-saturate: 165%;
 
-  /* Forged Atelier Tonal Depth Tokens (recessed wells & sculpted surfaces, zero wireframe boxes) */
+  /* Expressive Forged Tonal Container Hierarchy (M3 Expressive · One UI · Airbnb · Apple · HarmonyOS) */
+  --surface-low: color-mix(in srgb, var(--surface) 58%, var(--background));
+  --surface-high: color-mix(in srgb, var(--foreground) 4.5%, var(--surface));
+  --surface-highest: color-mix(in srgb, var(--foreground) 8.5%, var(--surface));
   --surface-well: color-mix(in srgb, var(--foreground) 5.5%, var(--surface));
   --surface-well-hover: color-mix(in srgb, var(--foreground) 9%, var(--surface));
   --surface-well-control: color-mix(in srgb, var(--foreground) 14%, var(--surface));
-  --btn-sheen: linear-gradient(180deg, oklch(1 0 0 / 0.14) 0%, oklch(1 0 0 / 0) 60%);
-  --shadow-surface: 0 2px 6px -1px oklch(0 0 0 / 0.06), 0 12px 28px -12px oklch(0 0 0 / 0.14);
+  --primary-container: color-mix(in srgb, var(--primary) 16%, var(--surface));
+  --primary-container-foreground: color-mix(in srgb, var(--primary) 82%, var(--foreground));
+  --secondary-container: color-mix(in srgb, var(--secondary) 16%, var(--surface));
+  --secondary-container-foreground: color-mix(in srgb, var(--secondary) 82%, var(--foreground));
+  --btn-sheen: linear-gradient(180deg, oklch(1 0 0 / 0.16) 0%, oklch(1 0 0 / 0) 60%);
+  --shadow-surface: 0 2px 8px -2px oklch(0 0 0 / 0.07), 0 14px 32px -14px oklch(0 0 0 / 0.16);
 
   /* Focus Ring */
   --ring-offset: 2px;
   --focus-ring: 0 0 0 var(--ring-offset) var(--background), 0 0 0 calc(var(--ring-offset) + 2px) var(--ring-color);
 
-  /* Motion Timing Tokens (Critically damped feel by default) */
+  /* Motion Timing Tokens (Critically damped default + expressive momentum curve) */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expressive: cubic-bezier(0.34, 1.38, 0.5, 1);
   --ease-press: cubic-bezier(0.2, 0, 0, 1);
   --duration-press: 100ms;
   --duration-fast: 160ms;
-  --duration-enter: 240ms;
+  --duration-enter: 260ms;
   --duration-exit: 180ms;
 
   /* Scrollbar */
@@ -151,13 +159,26 @@ html {
   }
 }
 
-/* Instant pointer-down press feedback */
+/* Instant pointer-down press feedback + expressive squash */
 .pressable {
-  transition: transform var(--duration-press) var(--ease-press);
+  transition:
+    transform var(--duration-press) var(--ease-press),
+    border-radius 220ms var(--ease-expressive);
 }
 
 .pressable:active:not(:disabled):not([aria-disabled="true"]) {
-  transform: scale(0.97);
+  transform: scale(0.955);
+}
+
+/* M3 Expressive shape morph: subtle radius tightening on press */
+.morph-pill:active:not(:disabled):not([aria-disabled="true"]) {
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-pill:active:not(:disabled):not([aria-disabled="true"]) {
+    border-radius: var(--radius-md);
+  }
 }
 
 /* Minimum touch target padding on coarse pointers (touchscreens) */

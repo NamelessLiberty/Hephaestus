@@ -29,7 +29,7 @@ export type BadgeEffect = "none" | "frost"
  */
 export const badgeVariants = cva(
   [
-    "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-full border border-transparent",
+    "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-(--radius-sm) border border-transparent",
     "bg-clip-padding font-semibold tracking-[0.025em] whitespace-nowrap select-none transition-all duration-150",
     "focus-visible:outline-none focus-visible:shadow-(--focus-ring)",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
