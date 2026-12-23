@@ -10,7 +10,10 @@
     "lint": "bun lint",
     "format": "bun fmt .",
     "typecheck": "tsc --noEmit",
-    "bump": "bun scripts/bump.ts"
+    "bump": "bun scripts/bump.ts",
+    "update": "bun ../scripts/update.ts --only Hephaestus",
+    "update:force": "bun ../scripts/update.ts --only Hephaestus --force",
+    "git": "bun ../scripts/git.ts --only Hephaestus"
   },
   "exports": {
     ".": "./src/index.ts",
@@ -29,25 +32,25 @@
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "next-intl": "^4.17.4",
+    "next-intl": "^4.17.5",
     "next-themes": "^0.4.6",
     "react-markdown": "^10.1.0",
-    "react-resizable-panels": "^4.27.3",
-    "recharts": "3.11.3",
+    "react-resizable-panels": "^4.28.0",
+    "recharts": "^3.11.3",
     "remark-breaks": "^4.0.0",
     "remark-gfm": "^4.0.1",
-    "shiki": "^4.6.1",
+    "shiki": "^4.8.2",
     "tailwind-merge": "^3.7.3"
   },
   "peerDependencies": {
-    "next": "^16.0.0",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "next": "^16.5.1",
-    "typescript": "^7.0.2"
+    "next": "^16.5.3",
+    "typescript": "^7.1.2"
   }
 }
