@@ -19,16 +19,16 @@
   --warning-foreground: #f8fafc;
   --info-foreground: #f8fafc;
 
-  --border: rgb(46 52 64 / 0.12);
-  --border-subtle: rgb(46 52 64 / 0.06);
-  --border-strong: rgb(46 52 64 / 0.24);
+  --border: rgb(46 52 64 / 0.09);
+  --border-subtle: rgb(46 52 64 / 0.045);
+  --border-strong: rgb(46 52 64 / 0.19);
 
-  --frost-bg: rgb(236 239 244 / 0.85);
-  --frost-bg-heavy: rgb(229 233 240 / 0.94);
+  --frost-bg: rgb(236 239 244 / 0.58);
+  --frost-bg-heavy: rgb(229 233 240 / 0.7);
   --frost-bg-solid: #e5e9f0;
-  --frost-border: rgb(46 52 64 / 0.12);
-  --frost-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.85);
-  --frost-scrim: rgb(46 52 64 / 0.28);
+  --frost-border: rgb(46 52 64 / 0.11);
+  --frost-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.92);
+  --frost-scrim: rgb(46 52 64 / 0.16);
   --frost-shadow: 0 16px 36px -6px rgb(46 52 64 / 0.2), 0 4px 12px -2px rgb(46 52 64 / 0.1);
   --alert-frost-tint: 18%;
 

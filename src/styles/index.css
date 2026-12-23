@@ -41,12 +41,12 @@
 
   /* Blur Scale */
   --blur-low: 8px;
-  --blur-med: 20px;
-  --blur-high: 32px;
+  --blur-med: 18px;
+  --blur-high: 28px;
 
-  /* Frost Material Parameters (Apple translucent glass craft) */
+  /* Frost Material Parameters (unmistakable Apple frosted glass) */
   --frost-blur: var(--blur-med);
-  --frost-saturate: 180%;
+  --frost-saturate: 195%;
 
   /* Focus Ring */
   --ring-offset: 2px;
@@ -118,6 +118,10 @@ html {
     -webkit-backdrop-filter: none !important;
     border-color: var(--border) !important;
   }
+
+  .materialize-enter {
+    animation-name: hephaestus-fade-in !important;
+  }
 }
 
 /* More Contrast Fallback — near-solid surface with explicit strong border */
@@ -128,6 +132,10 @@ html {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     border-color: var(--border-strong) !important;
+  }
+
+  .materialize-enter {
+    animation-name: hephaestus-fade-in !important;
   }
 
   :focus-visible {
@@ -197,10 +205,12 @@ html {
   letter-spacing: var(--text-caption-tracking);
 }
 
-/* Focus visible default ring */
-:where(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--ring-color);
-  outline-offset: var(--ring-offset);
+/* Focus visible default ring (in @layer base so component outline-none + custom ring utilities take precedence) */
+@layer base {
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring-color);
+    outline-offset: var(--ring-offset);
+  }
 }
 
 /* Scrollbars */

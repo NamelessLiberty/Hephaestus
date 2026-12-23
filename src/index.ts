@@ -636,6 +636,21 @@ export { LanguageProvider, DEFAULT_LOCALE, getLocaleDirection, useLocaleDirectio
 export type { LanguageProviderProps } from "./providers/language-provider"
 export { LanguageSelector } from "./components/language-selector/language-selector"
 export type { LanguageSelectorProps } from "./components/language-selector/language-selector"
+export {
+  NUMBER_FORMAT_STYLES,
+  NUMBERING_SYSTEMS,
+  CALENDAR_SYSTEMS,
+  buildIntlLocale,
+  formatHephaestusNumber,
+  formatHephaestusDate,
+} from "./lib/intl-format"
+export type {
+  NumberFormatStyle,
+  NumberingSystemId,
+  CalendarSystemId,
+  FormatNumberOptions,
+  FormatDateOptions,
+} from "./lib/intl-format"
 export { DEFAULT_HEPHAESTUS_MESSAGES, LOCALE_GROUPS, SUPPORTED_LOCALES, getLocaleGroup, getLocaleVariantLabel, normalizeLocaleCode, getLoadedLocaleMessages, loadLocaleMessages, mergeMessages, lookupDefaultMessage } from "./lib/i18n-defaults"
 export type { HephaestusMessages, LocaleGroup, LocaleVariant, SupportedLocale } from "./lib/i18n-defaults"
 export {

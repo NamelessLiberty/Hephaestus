@@ -17,6 +17,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
   Button,
+  CALENDAR_SYSTEMS,
+  Calendar,
   Card,
   CardContent,
   CardDescription,
@@ -74,6 +76,8 @@ import {
   LanguageProvider,
   LanguageSelector,
   MultiSelectList,
+  NUMBERING_SYSTEMS,
+  NUMBER_FORMAT_STYLES,
   NativeSelect,
   NativeSelectOption,
   PasswordInput,
@@ -111,8 +115,12 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  formatHephaestusDate,
+  formatHephaestusNumber,
   getLocaleDirection,
+  useHephaestusI18n,
 } from "../../src"
+import type { CalendarSystemId, NumberFormatStyle, NumberingSystemId } from "../../src"
 import { IconArchive, IconHome, IconSettings, IconStar, IconTrash } from "../../src/icons"
 
 const MIN_USERNAME_LENGTH = 3
@@ -184,11 +192,65 @@ function buildOptions(count: number, seed: number) {
   }))
 }
 
+const INTL_TEST_DATE = new Date(Date.UTC(2026, 11, 23, 12, 0, 0))
+
+function IntlShowcaseSection() {
+  const { locale, numberFormat, numberingSystem, calendarSystem, formatNumber, formatDate } = useHephaestusI18n()
+
+  return (
+    <section data-testid="intl-section" className="grid grid-cols-1 gap-6 md:grid-cols-2" aria-label="Intl formatting showcase">
+      <Card>
+        <CardHeader>
+          <CardTitle>Intl Numbers &amp; Calendars</CardTitle>
+          <CardDescription>{locale} · {numberFormat} · {numberingSystem} · {calendarSystem}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3 text-xs">
+          <div className="grid grid-cols-2 gap-2" data-testid="intl-formats">
+            {NUMBER_FORMAT_STYLES.map((style) => (
+              <div key={style} data-testid={`intl-format-${style}`}>
+                <span className="text-muted-foreground">{style}: </span>
+                <span className="font-medium">{formatNumber(style === "percent" ? 0.6425 : 12345.67, { style })}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col gap-1" data-testid="intl-numbering">
+            {NUMBERING_SYSTEMS.map((ns) => (
+              <div key={ns.id} data-testid={`intl-nu-${ns.id}`}>
+                <span className="text-muted-foreground">{ns.id}: </span>
+                <span className="font-medium">{formatHephaestusNumber(12345, { locale, style: "decimal", numberingSystem: ns.id })}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col gap-1" data-testid="intl-calendars">
+            {CALENDAR_SYSTEMS.map((cal) => (
+              <div key={cal.id} data-testid={`intl-ca-${cal.id}`}>
+                <span className="text-muted-foreground">{cal.id}: </span>
+                <span className="font-medium">{formatHephaestusDate(INTL_TEST_DATE, { locale, calendar: cal.id, numberingSystem, dateStyle: "medium" })}</span>
+              </div>
+            ))}
+          </div>
+          <div data-testid="intl-active-date" className="font-medium text-foreground">
+            {formatDate(INTL_TEST_DATE, { dateStyle: "long" })}
+          </div>
+        </CardContent>
+      </Card>
+      <div className="flex items-start justify-center">
+        <Calendar defaultMonth={new Date(2026, 11, 1)} data-testid="intl-calendar" />
+      </div>
+    </section>
+  )
+}
+
 function HarnessApp() {
   const params = new URLSearchParams(window.location.search)
   const initialTheme = (params.get("theme") as "dark" | "light" | "amoled") || "dark"
   const initialLocale = params.get("locale") || "en"
   const explicitDir = params.get("dir") as "ltr" | "rtl" | null
+  const numberFormat = (params.get("numberFormat") as NumberFormatStyle) || "decimal"
+  const numberingSystem = (params.get("numberingSystem") as NumberingSystemId) || "latn"
+  const calendarSystem = (params.get("calendar") as CalendarSystemId) || "gregory"
+  const currency = params.get("currency") || "USD"
+  const unit = params.get("unit") || "kilometer"
   const rowCount = Number(params.get("rows") || DEFAULT_TABLE_ROWS)
   const optionCount = Number(params.get("options") || DEFAULT_OPTION_COUNT)
   const tableState = params.get("tableState") || "ready"
@@ -232,7 +294,16 @@ function HarnessApp() {
 
   return (
     <ThemeProvider defaultTheme={theme} forcedTheme={theme}>
-      <LanguageProvider locale={locale} dir={dir} syncDocumentDir>
+      <LanguageProvider
+        locale={locale}
+        dir={dir}
+        numberFormat={numberFormat}
+        numberingSystem={numberingSystem}
+        calendarSystem={calendarSystem}
+        currency={currency}
+        unit={unit}
+        syncDocumentDir
+      >
         <TooltipProvider>
           <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 p-4 sm:p-6">
             <header className="flex flex-wrap items-center justify-between gap-3 border-b border-(--border-subtle) pb-4">
@@ -560,6 +631,9 @@ function HarnessApp() {
                 <ToastStackItem>Notification 3: All themes pass</ToastStackItem>
               </ToastStack>
             </section>
+
+            {/* Intl Number Formats, Numbering Systems & 13 Calendar Systems */}
+            <IntlShowcaseSection />
           </main>
         </TooltipProvider>
       </LanguageProvider>

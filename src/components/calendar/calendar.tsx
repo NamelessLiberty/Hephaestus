@@ -5,6 +5,9 @@ import { IconChevronLeft, IconChevronRight } from "../../icons"
 import { cva } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
+import { buildIntlLocale, formatHephaestusDate, formatHephaestusNumber } from "../../lib/intl-format"
+import type { CalendarSystemId, NumberingSystemId } from "../../lib/intl-format"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { Button } from "../button/button"
 import { Select } from "../select/select"
 import { SelectContent } from "../select/select-content"
@@ -83,8 +86,13 @@ function buildMonthGrid(monthDate: Date, weekStartsOn: 0 | 1): Date[] {
   })
 }
 
-function getWeekdayHeaders(locale: string | undefined, weekStartsOn: 0 | 1): string[] {
-  const fmt = new Intl.DateTimeFormat(locale, { weekday: "short" })
+function getWeekdayHeaders(intlLocale: string | undefined, weekStartsOn: 0 | 1): string[] {
+  let fmt: Intl.DateTimeFormat
+  try {
+    fmt = new Intl.DateTimeFormat(intlLocale, { weekday: "short" })
+  } catch {
+    fmt = new Intl.DateTimeFormat("en", { weekday: "short" })
+  }
   const baseSunday = new Date(REFERENCE_YEAR, 0, SUNDAY_DAY_IN_JAN_2024)
   return Array.from({ length: DAYS_IN_WEEK }, (_, idx) => {
     const d = new Date(baseSunday)
@@ -93,9 +101,15 @@ function getWeekdayHeaders(locale: string | undefined, weekStartsOn: 0 | 1): str
   })
 }
 
-function getMonthNames(locale: string | undefined): string[] {
-  const fmt = new Intl.DateTimeFormat(locale, { month: "long" })
-  return Array.from({ length: MONTHS_IN_YEAR }, (_, m) => fmt.format(new Date(REFERENCE_YEAR, m, 1)))
+function getMonthNames(intlLocale: string | undefined, calendar: CalendarSystemId, numberingSystem: NumberingSystemId): string[] {
+  return Array.from({ length: MONTHS_IN_YEAR }, (_, m) =>
+    formatHephaestusDate(new Date(REFERENCE_YEAR, m, 1), {
+      locale: intlLocale,
+      calendar,
+      numberingSystem,
+      month: "long",
+    })
+  )
 }
 
 function isDateDisabled(day: Date, minDate?: Date, maxDate?: Date, disabled?: (date: Date) => boolean): boolean {
@@ -152,8 +166,12 @@ export interface CalendarProps extends Omit<React.ComponentPropsWithoutRef<"div"
   maxDate?: Date
   /** Predicate returning `true` for dates that cannot be selected. */
   disabled?: (date: Date) => boolean
-  /** BCP 47 locale tag for weekday and month names. */
+  /** BCP 47 locale tag for weekday and month names. Defaults to `LanguageProvider` locale. */
   locale?: string
+  /** Calendar system override (all 13 supported calendars). Defaults to `LanguageProvider` calendarSystem. */
+  calendarSystem?: CalendarSystemId
+  /** Numbering system override (`latn`, `arab`, `hanidec`, `deva`, `beng`). Defaults to `LanguageProvider` numberingSystem. */
+  numberingSystem?: NumberingSystemId
   /** Surface effect. Defaults to `"none"`. */
   effect?: CalendarEffect
 }
@@ -166,10 +184,11 @@ interface DayCellProps {
   selected: Date | CalendarDateRange | Date[] | undefined
   showOutsideDays: boolean
   isDisabled: boolean
+  dayFormatter: (day: number) => string
   onPick: (day: Date) => void
 }
 
-function CalendarDayCell({ day, monthDate, today, mode, selected, showOutsideDays, isDisabled, onPick }: DayCellProps) {
+function CalendarDayCell({ day, monthDate, today, mode, selected, showOutsideDays, isDisabled, dayFormatter, onPick }: DayCellProps) {
   const isOutside = day.getMonth() !== monthDate.getMonth()
   if (isOutside && !showOutsideDays) {
     return <div className="size-8" />
@@ -207,7 +226,7 @@ function CalendarDayCell({ day, monthDate, today, mode, selected, showOutsideDay
         "size-8 text-xs font-medium relative flex cursor-pointer items-center justify-center rounded-(--radius-sm) transition-colors outline-none",
         "hover:bg-accent hover:text-accent-foreground focus-visible:shadow-(--focus-ring)",
         "disabled:pointer-events-none disabled:opacity-35",
-        isOutside && "text-grey opacity-55",
+        isOutside && "text-muted-foreground font-normal",
         isToday && !isSelected && "border border-primary/60 text-foreground",
         isInRange && "rounded-none bg-[color-mix(in_srgb,var(--primary)_20%,transparent)]",
         isRangeStart && "rounded-s-(--radius-sm) rounded-e-none",
@@ -216,7 +235,7 @@ function CalendarDayCell({ day, monthDate, today, mode, selected, showOutsideDay
         isSelected && "text-white bg-primary hover:bg-primary"
       )}
     >
-      {day.getDate()}
+      {dayFormatter(day.getDate())}
     </button>
   )
 }
@@ -229,6 +248,8 @@ interface MonthPanelProps {
   monthNames: string[]
   years: number[]
   monthFormatter: Intl.DateTimeFormat
+  dayFormatter: (day: number) => string
+  yearFormatter: (year: number) => string
   weekdays: string[]
   weekStartsOn: 0 | 1
   today: Date
@@ -244,7 +265,7 @@ interface MonthPanelProps {
   onPick: (day: Date) => void
 }
 
-function CalendarDropdownCaption({ monthDate, monthNames, years, onSetMonth }: { monthDate: Date; monthNames: string[]; years: number[]; onSetMonth: (next: Date) => void }) {
+function CalendarDropdownCaption({ monthDate, monthNames, years, yearFormatter, onSetMonth }: { monthDate: Date; monthNames: string[]; years: number[]; yearFormatter: (year: number) => string; onSetMonth: (next: Date) => void }) {
   return (
     <div className="gap-1.5 flex items-center">
       <Select value={String(monthDate.getMonth())} onValueChange={(m) => onSetMonth(new Date(monthDate.getFullYear(), Number(m), 1))}>
@@ -266,7 +287,7 @@ function CalendarDropdownCaption({ monthDate, monthNames, years, onSetMonth }: {
         <SelectContent>
           {years.map((yr) => (
             <SelectItem key={yr} value={String(yr)}>
-              {yr}
+              {yearFormatter(yr)}
             </SelectItem>
           ))}
         </SelectContent>
@@ -283,6 +304,8 @@ function CalendarMonthPanel({
   monthNames,
   years,
   monthFormatter,
+  dayFormatter,
+  yearFormatter,
   weekdays,
   weekStartsOn,
   today,
@@ -311,7 +334,7 @@ function CalendarMonthPanel({
         )}
 
         {captionLayout === "dropdown" && monthIdx === 0 ? (
-          <CalendarDropdownCaption monthDate={monthDate} monthNames={monthNames} years={years} onSetMonth={onSetMonth} />
+          <CalendarDropdownCaption monthDate={monthDate} monthNames={monthNames} years={years} yearFormatter={yearFormatter} onSetMonth={onSetMonth} />
         ) : (
           <span className="text-sm font-semibold font-heading">{monthFormatter.format(monthDate)}</span>
         )}
@@ -332,7 +355,7 @@ function CalendarMonthPanel({
           </div>
         ))}
         {grid.map((day, idx) => (
-          <CalendarDayCell key={idx} day={day} monthDate={monthDate} today={today} mode={mode} selected={selected} showOutsideDays={showOutsideDays} isDisabled={isDateDisabled(day, minDate, maxDate, disabled)} onPick={onPick} />
+          <CalendarDayCell key={idx} day={day} monthDate={monthDate} today={today} mode={mode} selected={selected} showOutsideDays={showOutsideDays} isDisabled={isDateDisabled(day, minDate, maxDate, disabled)} dayFormatter={dayFormatter} onPick={onPick} />
         ))}
       </div>
     </div>
@@ -360,9 +383,20 @@ export function Calendar({
   maxDate,
   disabled,
   locale,
+  calendarSystem,
+  numberingSystem,
   effect = "none",
   ...props
 }: CalendarProps) {
+  const i18n = useHephaestusI18n()
+  const activeLocale = locale ?? i18n.locale
+  const activeCalendar = calendarSystem ?? i18n.calendarSystem
+  const activeNumberingSystem = numberingSystem ?? i18n.numberingSystem
+  const intlLocale = React.useMemo(
+    () => buildIntlLocale(activeLocale, { calendar: activeCalendar, numberingSystem: activeNumberingSystem }),
+    [activeLocale, activeCalendar, activeNumberingSystem]
+  )
+
   const isSelControlled = selectedProp !== undefined
   const [internalSel, setInternalSel] = React.useState(defaultSelected)
   const selected = isSelControlled ? selectedProp : internalSel
@@ -392,16 +426,55 @@ export function Calendar({
     onSelect?.(next)
   }
 
-  const weekdays = React.useMemo(() => getWeekdayHeaders(locale, weekStartsOn), [locale, weekStartsOn])
-  const monthNames = React.useMemo(() => getMonthNames(locale), [locale])
-  const monthFormatter = React.useMemo(() => new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }), [locale])
+  const weekdays = React.useMemo(() => getWeekdayHeaders(intlLocale, weekStartsOn), [intlLocale, weekStartsOn])
+  const monthNames = React.useMemo(
+    () => getMonthNames(activeLocale, activeCalendar, activeNumberingSystem),
+    [activeLocale, activeCalendar, activeNumberingSystem]
+  )
+  const monthFormatter = React.useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat(intlLocale, {
+        month: "long",
+        year: "numeric",
+        calendar: activeCalendar,
+        numberingSystem: activeNumberingSystem,
+      })
+    } catch {
+      return new Intl.DateTimeFormat("en", { month: "long", year: "numeric" })
+    }
+  }, [intlLocale, activeLocale, activeCalendar, activeNumberingSystem])
+  const dayFormatter = React.useCallback(
+    (day: number) =>
+      formatHephaestusNumber(day, {
+        locale: activeLocale,
+        style: "decimal",
+        numberingSystem: activeNumberingSystem,
+      }),
+    [activeLocale, activeNumberingSystem]
+  )
+  const yearFormatter = React.useCallback(
+    (year: number) =>
+      formatHephaestusNumber(year, {
+        locale: activeLocale,
+        style: "decimal",
+        numberingSystem: activeNumberingSystem,
+        maximumFractionDigits: 0,
+      }).replace(/[,.\s\u00a0\u202f]/g, ""),
+    [activeLocale, activeNumberingSystem]
+  )
   const baseYear = activeMonth.getFullYear()
   const years = React.useMemo(() => Array.from({ length: YEAR_RANGE_TOTAL }, (_, i) => baseYear - YEAR_RANGE_OFFSET + i), [baseYear])
 
   const monthsToRender = Array.from({ length: numberOfMonths }, (_, offset) => addMonths(activeMonth, offset))
 
   return (
-    <div data-slot="calendar" className={cn(calendarVariants({ effect }), className)} {...props}>
+    <div
+      data-slot="calendar"
+      data-calendar={activeCalendar}
+      data-numbering-system={activeNumberingSystem}
+      className={cn(calendarVariants({ effect }), className)}
+      {...props}
+    >
       <div className="gap-6 flex flex-wrap">
         {monthsToRender.map((monthDate, monthIdx) => (
           <CalendarMonthPanel
@@ -413,6 +486,8 @@ export function Calendar({
             monthNames={monthNames}
             years={years}
             monthFormatter={monthFormatter}
+            dayFormatter={dayFormatter}
+            yearFormatter={yearFormatter}
             weekdays={weekdays}
             weekStartsOn={weekStartsOn}
             today={today}

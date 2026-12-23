@@ -20,18 +20,18 @@
   --warning-foreground: oklch(1 0 0);
   --info-foreground: oklch(1 0 0);
 
-  /* Borders — subtle hairline separation; stronger under prefers-contrast: more */
-  --border: oklch(0.1776 0 0 / 0.1);
-  --border-subtle: oklch(0.1776 0 0 / 0.055);
-  --border-strong: oklch(0.1776 0 0 / 0.22);
+  /* Borders — whisper-soft hairline separation */
+  --border: oklch(0.1776 0 0 / 0.08);
+  --border-subtle: oklch(0.1776 0 0 / 0.045);
+  --border-strong: oklch(0.1776 0 0 / 0.18);
 
-  /* Frost / Glass */
-  --frost-bg: oklch(1 0 0 / 0.82);
-  --frost-bg-heavy: oklch(1 0 0 / 0.92);
+  /* Frost / Glass — clearly translucent frosted glass */
+  --frost-bg: oklch(1 0 0 / 0.56);
+  --frost-bg-heavy: oklch(1 0 0 / 0.68);
   --frost-bg-solid: oklch(0.99 0 0);
   --frost-border: oklch(0.1776 0 0 / 0.1);
-  --frost-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.85);
-  --frost-scrim: oklch(0.1776 0 0 / 0.28);
+  --frost-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.92);
+  --frost-scrim: oklch(0.1776 0 0 / 0.16);
   --frost-shadow: 0 16px 36px -6px oklch(0.1776 0 0 / 0.22), 0 4px 12px -2px oklch(0.1776 0 0 / 0.12);
   --alert-frost-tint: 18%;
 
