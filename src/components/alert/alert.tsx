@@ -25,10 +25,10 @@ export const alertVariants = cva(
     variants: {
       priority: {
         none: "border-(--frost-border) bg-(--frost-bg) [--alert-accent:var(--foreground)]",
-        low: "border-(--alert-accent) bg-[color-mix(in_oklch,var(--frost-bg),var(--alert-accent)_var(--alert-frost-tint,22%))] [--alert-accent:var(--color-priority-low-vibrant)]",
-        medium: "border-(--alert-accent) bg-[color-mix(in_oklch,var(--frost-bg),var(--alert-accent)_var(--alert-frost-tint,22%))] [--alert-accent:var(--color-priority-medium-vibrant)]",
-        high: "border-(--alert-accent) bg-[color-mix(in_oklch,var(--frost-bg),var(--alert-accent)_var(--alert-frost-tint,22%))] [--alert-accent:var(--color-priority-high-vibrant)]",
-        ultra: "border-(--alert-accent) bg-[color-mix(in_oklch,var(--frost-bg),var(--alert-accent)_var(--alert-frost-tint,22%))] [--alert-accent:var(--color-priority-ultra-vibrant)]",
+        low: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--color-priority-low-vibrant)]",
+        medium: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--color-priority-medium-vibrant)]",
+        high: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--color-priority-high-vibrant)]",
+        ultra: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--color-priority-ultra-vibrant)]",
       },
     },
     defaultVariants: {
