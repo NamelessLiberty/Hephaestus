@@ -13,5 +13,5 @@ export type CardDescriptionProps = React.ComponentPropsWithoutRef<"div">
  * Supporting subtitle text rendered inside a {@link CardHeader}.
  */
 export function CardDescription({ className, ...props }: CardDescriptionProps) {
-  return <div data-slot="card-description" className={cn("pl-1 text-sm text-start text-muted-foreground", className)} {...props} />
+  return <div data-slot="card-description" className={cn("ps-1 text-start text-sm text-muted-foreground", className)} {...props} />
 }

@@ -24,12 +24,12 @@ export function ResizableHandle({
     <ResizablePrimitive.Separator
       data-slot="resizable-handle"
       className={cn(
-        "after:inset-y-0 after:w-1 aria-[orientation=horizontal]:after:start-0 aria-[orientation=horizontal]:after:h-1 aria-[orientation=horizontal]:after:translate-x-0 relative flex w-px items-center justify-center bg-(--border) after:absolute after:start-1/2 after:-translate-x-1/2 focus-visible:shadow-(--focus-ring) focus-visible:outline-none aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>div]:rotate-90",
+        "after:inset-y-0 after:w-1 aria-[orientation=horizontal]:after:start-0 aria-[orientation=horizontal]:after:h-1 aria-[orientation=horizontal]:after:translate-x-0 relative flex w-px items-center justify-center bg-border after:absolute after:start-1/2 after:-translate-x-1/2 focus-visible:shadow-(--focus-ring) focus-visible:outline-none aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>div]:rotate-90",
         className
       )}
       {...props}
     >
-      {withHandle && <div className="h-6 w-1 z-10 flex shrink-0 rounded-lg bg-(--border)" />}
+      {withHandle && <div className="h-6 w-1 z-10 flex shrink-0 rounded-lg bg-border" />}
     </ResizablePrimitive.Separator>
   )
 }

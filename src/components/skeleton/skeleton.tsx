@@ -14,7 +14,7 @@ export type SkeletonAnimation = "pulse" | "shimmer" | "static"
 /**
  * Class-variance-authority definition for {@link Skeleton}.
  */
-export const skeletonVariants = cva("block rounded-(--radius-md) bg-(--accent)", {
+export const skeletonVariants = cva("block rounded-(--radius-md) bg-accent", {
   variants: {
     animation: {
       pulse: "animate-pulse",

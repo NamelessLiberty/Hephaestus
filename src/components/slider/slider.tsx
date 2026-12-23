@@ -31,7 +31,7 @@ export type SliderOrientation = "horizontal" | "vertical"
 /**
  * Class-variance-authority definition for {@link Slider} track and range styling.
  */
-export const sliderTrackVariants = cva("relative grow overflow-hidden rounded-full bg-(--accent) select-none", {
+export const sliderTrackVariants = cva("relative grow overflow-hidden rounded-full bg-accent select-none", {
   variants: {
     orientation: {
       horizontal: "w-full",
@@ -63,9 +63,9 @@ export const sliderTrackVariants = cva("relative grow overflow-hidden rounded-fu
 export const sliderRangeVariants = cva("absolute rounded-full select-none", {
   variants: {
     variant: {
-      primary: "bg-(--color-primary-vibrant)",
-      secondary: "bg-(--color-secondary-vibrant)",
-      dim: "bg-(--color-dim-vibrant)",
+      primary: "bg-primary",
+      secondary: "bg-secondary",
+      dim: "bg-dim",
     },
     orientation: {
       horizontal: "h-full",

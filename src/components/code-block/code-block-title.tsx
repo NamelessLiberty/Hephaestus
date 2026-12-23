@@ -17,8 +17,8 @@ export function CodeBlockTitle({ className, ...props }: CodeBlockTitleProps) {
     <div
       data-slot="code-block-title"
       className={cn(
-        "min-w-0 gap-1.5 text-xs font-medium flex items-center truncate font-sans text-(--foreground)",
-        "group-data-[variant=destructive]/code-block:text-(--color-negative-vibrant)",
+        "min-w-0 gap-1.5 text-xs font-medium flex items-center truncate font-sans text-foreground",
+        "group-data-[variant=destructive]/code-block:text-negative",
         "[&_svg]:size-3.5 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}

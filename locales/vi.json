@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Đóng",
+      "cancel": "Hủy",
+      "confirm": "Xác nhận",
+      "clear": "Xóa",
+      "search": "Tìm kiếm",
+      "loading": "Đang tải",
+      "retry": "Thử lại",
+      "empty": "Không có mục nào",
+      "error": "Đã xảy ra lỗi",
+      "previous": "Trước",
+      "next": "Tiếp",
+      "more": "Thêm",
+      "selectedCount": "Đã chọn {count}",
+      "required": "Bắt buộc",
+      "optional": "Tùy chọn",
+      "showPassword": "Hiện mật khẩu",
+      "hidePassword": "Ẩn mật khẩu",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "copyFailed": "Sao chép thất bại"
+    },
+    "dialog": {
+      "close": "Đóng hộp thoại"
+    },
+    "sheet": {
+      "close": "Đóng bảng"
+    },
+    "drawer": {
+      "close": "Đóng ngăn kéo",
+      "dragHandle": "Kéo để đổi kích thước hoặc đóng"
+    },
+    "alert": {
+      "dismiss": "Bỏ qua cảnh báo",
+      "notificationsRegion": "Thông báo"
+    },
+    "breadcrumb": {
+      "label": "Đường dẫn điều hướng",
+      "morePages": "Thêm trang"
+    },
+    "pagination": {
+      "label": "Phân trang",
+      "previous": "Đến trang trước",
+      "next": "Đến trang tiếp theo",
+      "page": "Trang {page}",
+      "morePages": "Thêm trang"
+    },
+    "carousel": {
+      "label": "Băng chuyền",
+      "previousSlide": "Trang chiếu trước",
+      "nextSlide": "Trang chiếu tiếp theo",
+      "slideOf": "Trang chiếu {current} / {total}",
+      "goToSlide": "Đến trang chiếu {index}"
+    },
+    "calendar": {
+      "previousMonth": "Tháng trước",
+      "nextMonth": "Tháng sau",
+      "selectMonth": "Chọn tháng",
+      "selectYear": "Chọn năm",
+      "today": "Hôm nay"
+    },
+    "command": {
+      "title": "Bảng lệnh",
+      "description": "Tìm kiếm lệnh để chạy",
+      "placeholder": "Nhập lệnh hoặc tìm kiếm...",
+      "empty": "Không tìm thấy kết quả"
+    },
+    "combobox": {
+      "placeholder": "Chọn tùy chọn...",
+      "empty": "Không tìm thấy tùy chọn",
+      "removeItem": "Xóa {label}",
+      "toggleOptions": "Bật/tắt tùy chọn"
+    },
+    "select": {
+      "placeholder": "Chọn một tùy chọn"
+    },
+    "sidebar": {
+      "label": "Điều hướng thanh bên",
+      "toggle": "Bật/tắt thanh bên",
+      "expand": "Mở rộng thanh bên",
+      "collapse": "Thu gọn thanh bên",
+      "resize": "Đổi kích thước thanh bên"
+    },
+    "table": {
+      "caption": "Bảng dữ liệu",
+      "sortAscending": "Sắp xếp tăng dần",
+      "sortDescending": "Sắp xếp giảm dần",
+      "sortNone": "Chưa sắp xếp",
+      "sortBy": "Sắp xếp theo {column}",
+      "selectAllRows": "Chọn tất cả hàng",
+      "selectRow": "Chọn hàng {row}",
+      "resizeColumn": "Đổi kích thước cột {column}",
+      "columnResized": "Chiều rộng cột {column} là {width} pixel",
+      "empty": "Không có hàng nào để hiển thị",
+      "selectedAnnouncement": "Đã chọn {count} trên {total} hàng"
+    },
+    "drag": {
+      "instructions": "Nhấn Space hoặc Enter để nhấc, dùng phím mũi tên để di chuyển, nhấn Space hoặc Enter để thả, hoặc Escape để hủy.",
+      "lifted": "Đã nhấc {item}. Vị trí {position}.",
+      "moved": "Đã di chuyển {item} tới {position}.",
+      "dropped": "Đã thả {item} tại {position}.",
+      "cancelled": "Đã hủy di chuyển {item}. Trở về vị trí ban đầu."
+    },
+    "selection": {
+      "toggledOn": "Đã chọn {item}",
+      "toggledOff": "Đã bỏ chọn {item}",
+      "rangeSelected": "Đã chọn {count} mục",
+      "allSelected": "Đã chọn tất cả {count} mục",
+      "cleared": "Đã xóa lựa chọn"
+    },
+    "validation": {
+      "summaryTitle": "Vui lòng sửa {count} lỗi xác thực",
+      "valueMissing": "Trường này là bắt buộc",
+      "typeMismatch": "Vui lòng nhập giá trị hợp lệ",
+      "patternMismatch": "Giá trị không khớp với định dạng yêu cầu",
+      "tooShort": "Giá trị quá ngắn",
+      "tooLong": "Giá trị quá dài",
+      "rangeUnderflow": "Giá trị thấp hơn mức tối thiểu cho phép",
+      "rangeOverflow": "Giá trị vượt quá mức tối đa cho phép",
+      "stepMismatch": "Vui lòng nhập giá trị bước hợp lệ",
+      "valid": "Hợp lệ",
+      "validating": "Đang xác thực..."
+    },
+    "code": {
+      "digitLabel": "Ký tự {index} trên {total}",
+      "groupLabel": "Mã xác minh"
+    },
+    "media": {
+      "play": "Phát",
+      "pause": "Tạm dừng",
+      "mute": "Tắt tiếng",
+      "unmute": "Bật tiếng",
+      "fullscreen": "Toàn màn hình",
+      "exitFullscreen": "Thoát toàn màn hình",
+      "seek": "Tìm vị trí",
+      "volume": "Âm lượng",
+      "settings": "Cài đặt phát lại",
+      "speed": "Tốc độ phát",
+      "quality": "Chất lượng",
+      "captions": "Phụ đề",
+      "pip": "Hình trong hình",
+      "resizePip": "Kéo để đổi kích thước hình trong hình"
+    },
+    "swipe": {
+      "actionsLabel": "Thao tác vuốt",
+      "openActions": "Hiện thao tác"
+    },
+    "radialMenu": {
+      "label": "Menu hướng tâm",
+      "close": "Đóng menu"
+    },
+    "dock": {
+      "label": "Điều hướng dock"
+    },
+    "questionnaire": {
+      "previous": "Trước",
+      "next": "Tiếp",
+      "skip": "Bỏ qua",
+      "submit": "Gửi",
+      "progress": "Bước {current} / {total}"
+    },
+    "toast": {
+      "regionLabel": "Thông báo nổi",
+      "expand": "Mở rộng thông báo",
+      "collapse": "Thu gọn thông báo"
+    },
+    "colorSelector": {
+      "label": "Bộ chọn màu",
+      "customColor": "Màu tùy chỉnh"
+    },
+    "iconSelector": {
+      "label": "Bộ chọn biểu tượng",
+      "searchPlaceholder": "Tìm biểu tượng...",
+      "empty": "Không tìm thấy biểu tượng"
+    },
+    "imageCropper": {
+      "label": "Cắt ảnh",
+      "zoom": "Thu phóng",
+      "rotate": "Xoay",
+      "reset": "Đặt lại vùng cắt"
+    }
+  }
+}

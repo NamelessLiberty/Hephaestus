@@ -21,8 +21,8 @@ export const itemVariants = cva("group/item text-xs flex w-full flex-wrap items-
   variants: {
     variant: {
       default: "bg-transparent",
-      outline: "border-(--border)",
-      muted: "bg-(--accent)/60",
+      outline: "border-border",
+      muted: "bg-accent/60",
     },
     size: {
       default: "gap-3 p-3",
@@ -46,7 +46,7 @@ export const itemMediaVariants = cva("gap-2 flex shrink-0 items-center justify-c
   variants: {
     variant: {
       default: "bg-transparent",
-      icon: "size-8 [&_svg:not([class*='size-'])]:size-4 rounded-(--radius-sm) border border-(--border) bg-(--accent)",
+      icon: "size-8 [&_svg:not([class*='size-'])]:size-4 rounded-(--radius-sm) border border-border bg-accent",
       image: "size-10 overflow-hidden rounded-(--radius-sm) [&_img]:size-full [&_img]:object-cover",
     },
   },
@@ -70,13 +70,13 @@ export function ItemContent({ className, ...props }: ItemContentProps) {
 export type ItemTitleProps = React.HTMLAttributes<HTMLDivElement>
 
 export function ItemTitle({ className, ...props }: ItemTitleProps) {
-  return <div data-slot="item-title" className={cn("gap-2 text-xs font-medium flex w-fit items-center text-(--foreground)", className)} {...props} />
+  return <div data-slot="item-title" className={cn("gap-2 text-xs font-medium flex w-fit items-center text-foreground", className)} {...props} />
 }
 
 export type ItemDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>
 
 export function ItemDescription({ className, ...props }: ItemDescriptionProps) {
-  return <p data-slot="item-description" className={cn("text-xs leading-normal line-clamp-2 text-(--color-grey-vibrant)", className)} {...props} />
+  return <p data-slot="item-description" className={cn("text-xs leading-normal line-clamp-2 text-grey", className)} {...props} />
 }
 
 export type ItemActionsProps = React.HTMLAttributes<HTMLDivElement>

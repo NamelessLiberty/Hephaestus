@@ -14,12 +14,12 @@ export function NativeSelect({ className, size = "default", ...props }: NativeSe
         data-slot="native-select"
         data-size={size}
         className={cn(
-          "h-8 min-w-0 px-2.5 pe-7 text-xs data-[size=sm]:h-7 w-full appearance-none rounded-(--radius-md) border border-(--border) bg-(--surface) text-(--foreground) transition-colors outline-none select-none focus-visible:border-(--color-primary-vibrant) focus-visible:shadow-(--focus-ring) disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+          "touch-target h-9 w-full min-w-0 appearance-none rounded-(--radius-md) border border-border bg-surface px-3 pe-8 text-sm text-foreground transition-colors outline-none select-none focus-visible:border-primary focus-visible:shadow-(--focus-ring) aria-invalid:border-destructive disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[size=sm]:h-8",
           className
         )}
         {...props}
       />
-      <IconSelector className="end-2 size-3.5 pointer-events-none absolute top-1/2 -translate-y-1/2 text-(--color-grey-vibrant)" aria-hidden="true" data-slot="native-select-icon" />
+      <IconSelector className="pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" data-slot="native-select-icon" />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import { cn } from "../../lib/utils"
 interface HoverCardContextValue {
   open: boolean
   setOpen: (open: boolean) => void
+  contentId: string
 }
 
 const HoverCardContext = React.createContext<HoverCardContextValue | null>(null)
@@ -18,10 +19,15 @@ export interface HoverCardProps {
   children?: React.ReactNode
 }
 
+/**
+ * Frosted hover/focus preview card supporting both pointer hover and keyboard focus,
+ * plus `Escape` dismissal.
+ */
 export function HoverCard({ open: openProp, defaultOpen = false, onOpenChange, children }: HoverCardProps) {
   const [internal, setInternal] = React.useState(defaultOpen)
   const isControlled = openProp !== undefined
   const open = isControlled ? openProp : internal
+  const contentId = React.useId()
 
   const setOpen = React.useCallback(
     (next: boolean) => {
@@ -31,9 +37,27 @@ export function HoverCard({ open: openProp, defaultOpen = false, onOpenChange, c
     [isControlled, onOpenChange]
   )
 
+  React.useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [open, setOpen])
+
   return (
-    <HoverCardContext.Provider value={{ open, setOpen }}>
-      <div data-slot="hover-card" className="relative inline-block" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+    <HoverCardContext.Provider value={{ open, setOpen, contentId }}>
+      <div
+        data-slot="hover-card"
+        className="relative inline-block"
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onFocus={() => setOpen(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false)
+        }}
+      >
         {children}
       </div>
     </HoverCardContext.Provider>
@@ -43,7 +67,15 @@ export function HoverCard({ open: openProp, defaultOpen = false, onOpenChange, c
 export type HoverCardTriggerProps = React.HTMLAttributes<HTMLSpanElement>
 
 export function HoverCardTrigger({ className, ...props }: HoverCardTriggerProps) {
-  return <span data-slot="hover-card-trigger" className={cn("inline-flex cursor-pointer", className)} {...props} />
+  const ctx = React.useContext(HoverCardContext)
+  return (
+    <span
+      data-slot="hover-card-trigger"
+      aria-describedby={ctx?.open ? ctx.contentId : undefined}
+      className={cn("inline-flex cursor-pointer", className)}
+      {...props}
+    />
+  )
 }
 
 export type HoverCardContentProps = React.HTMLAttributes<HTMLDivElement>
@@ -53,6 +85,12 @@ export function HoverCardContent({ className, ...props }: HoverCardContentProps)
   if (!ctx?.open) return null
 
   return (
-    <div data-slot="hover-card-content" className={cn("start-0 mt-2 w-64 p-3 text-xs absolute top-full z-50 rounded-(--radius-md) border border-(--border) bg-(--surface) text-(--foreground) shadow-(--shadow-md)", className)} {...props} />
+    <div
+      id={ctx.contentId}
+      role="region"
+      data-slot="hover-card-content"
+      className={cn("frost materialize-enter absolute start-0 top-full z-50 mt-2 w-64 rounded-(--radius-md) p-3.5 text-sm text-foreground", className)}
+      {...props}
+    />
   )
 }

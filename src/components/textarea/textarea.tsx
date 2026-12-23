@@ -32,19 +32,19 @@ export type TextareaResize = "none" | "vertical" | "horizontal" | "both"
  */
 export const textareaVariants = cva(
   [
-    "flex min-h-20 w-full min-w-0 rounded-(--radius-md) border bg-clip-padding text-start text-(--foreground) transition-[color,background-color,border-color,box-shadow] duration-150 outline-none",
-    "placeholder:text-(--color-grey-vibrant)",
-    "focus:border-(--color-primary-vibrant) data-[keyboard-focus=true]:ring-2 data-[keyboard-focus=true]:ring-[color-mix(in_srgb,var(--color-primary-vibrant)_25%,transparent)]",
+    "flex min-h-20 w-full min-w-0 rounded-(--radius-md) border bg-clip-padding text-start text-foreground transition-[color,background-color,border-color,box-shadow] duration-150 outline-none",
+    "placeholder:text-grey",
+    "focus:border-primary data-[keyboard-focus=true]:ring-2 data-[keyboard-focus=true]:ring-[color-mix(in_srgb,var(--primary)_25%,transparent)]",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:border-(--color-negative-vibrant) aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)]",
+    "aria-invalid:border-negative aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--negative)_25%,transparent)]",
   ].join(" "),
   {
     variants: {
       variant: {
-        default: "border-(--border) bg-(--textarea-bg) [--textarea-bg:var(--surface)]",
-        outline: "border-(--border) bg-(--textarea-bg) [--textarea-bg:transparent]",
+        default: "border-border bg-(--textarea-bg) [--textarea-bg:var(--surface)]",
+        outline: "border-border bg-(--textarea-bg) [--textarea-bg:transparent]",
         filled: "border-transparent bg-(--textarea-bg) [--textarea-bg:var(--accent)]",
-        ghost: "border-transparent bg-(--textarea-bg) [--textarea-bg:transparent] hover:bg-(--accent)/50",
+        ghost: "border-transparent bg-(--textarea-bg) [--textarea-bg:transparent] hover:bg-accent/50",
       },
       size: {
         s: "min-h-16 px-2.5 py-1.5 text-xs",
@@ -53,7 +53,7 @@ export const textareaVariants = cva(
       },
       effect: {
         none: "",
-        frost: "border border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+        frost: "border border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
         blur: "bg-[color-mix(in_srgb,var(--textarea-bg)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
       },
       resize: {

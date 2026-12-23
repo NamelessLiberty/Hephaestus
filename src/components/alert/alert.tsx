@@ -24,11 +24,11 @@ export const alertVariants = cva(
   {
     variants: {
       priority: {
-        none: "border-(--frost-border) bg-(--frost-bg) [--alert-accent:var(--foreground)]",
-        low: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--color-priority-low-vibrant)]",
-        medium: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--color-priority-medium-vibrant)]",
-        high: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--color-priority-high-vibrant)]",
-        ultra: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--color-priority-ultra-vibrant)]",
+        none: "border-frost-border bg-(--frost-bg) [--alert-accent:var(--foreground)]",
+        low: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--priority-low)]",
+        medium: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--priority-medium)]",
+        high: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--priority-high)]",
+        ultra: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--priority-ultra)]",
       },
     },
     defaultVariants: {

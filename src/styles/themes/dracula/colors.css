@@ -1,0 +1,82 @@
+.dracula,
+[data-theme="dracula"] {
+  color-scheme: dark;
+
+  /* Dracula Palette (WCAG AA tuned on #282a36) */
+  --amber: #f1fa8c;
+  --black: #1e1f29;
+  --blue: #8be9fd;
+  --blue-grey: #9aa4c2;
+  --brown: #d4a682;
+  --cyan: #8be9fd;
+  --dark-blue: #6fb5f7;
+  --dark-green: #50fa7b;
+  --dark-grey: #6272a4;
+  --dark-purple: #a580f5;
+  --deep-orange: #ffb86c;
+  --deep-purple: #bd93f9;
+  --green: #50fa7b;
+  --grey: #b1b9d4;
+  --indigo: #a5a8ff;
+  --light-blue: #8be9fd;
+  --light-green: #7dff9d;
+  --light-grey: #d2d6e6;
+  --lime: #c6fa82;
+  --orange: #ffb86c;
+  --pink: #ff79c6;
+  --purple: #bd93f9;
+  --red: #ff8585;
+  --teal: #8be9fd;
+  --white: #f8f8f2;
+  --yellow: #f1fa8c;
+  --coral: #ff9282;
+  --crimson: #ff6e6e;
+  --emerald: #50fa7b;
+  --gold: #f1fa8c;
+  --magenta: #ff79c6;
+  --mint: #8be9fd;
+  --navy: #7c95e8;
+  --rose: #ff8fc7;
+  --silver: #d2d6e6;
+  --sky: #8be9fd;
+  --slate: #9aa4c2;
+  --violet: #bd93f9;
+
+  --primary: #bd93f9; /* Dracula Purple */
+  --secondary: #50fa7b; /* Dracula Green */
+  --neutral: var(--grey);
+  --dim: var(--dark-grey);
+  --important: var(--orange);
+  --positive: var(--green);
+  --warning: var(--yellow);
+  --negative: var(--red);
+  --info: var(--cyan);
+
+  --eleuthia: #ffb86c;
+  --borealis: #8be9fd;
+  --akaromi: #ff79c6;
+  --kiroshi: #8be9fd;
+  --tesseract: #50fa7b;
+  --apertune: #ff6e6e;
+  --reliquary: #bd93f9;
+  --spica: #8be9fd;
+  --astra: #ffb86c;
+  --amadeus: #50fa7b;
+  --vex: #ff6e6e;
+  --nyxis: #50fa7b;
+
+  --state-created: var(--indigo);
+  --state-initial: var(--teal);
+  --state-active: var(--blue);
+  --state-final: var(--green);
+  --state-alternative: var(--purple);
+  --state-problem: var(--orange);
+  --state-passive: var(--blue-grey);
+  --state-failed: var(--red);
+  --state-cancelled: var(--grey);
+
+  --priority-ultra: var(--red);
+  --priority-high: var(--orange);
+  --priority-medium: var(--yellow);
+  --priority-low: var(--green);
+}

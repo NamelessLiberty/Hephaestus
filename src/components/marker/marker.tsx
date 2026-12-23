@@ -7,11 +7,11 @@ import { cn } from "../../lib/utils"
 export const markerVariants = cva("gap-1.5 px-2.5 py-0.5 text-xs font-medium inline-flex items-center rounded-full border transition-colors", {
   variants: {
     variant: {
-      default: "border-(--border) bg-(--surface) text-(--foreground)",
-      primary: "border-(--color-primary-vibrant)/30 bg-(--color-primary-vibrant)/15 text-(--color-primary-vibrant)",
-      positive: "border-(--color-positive-vibrant)/30 bg-(--color-positive-vibrant)/15 text-(--color-positive-vibrant)",
-      warning: "border-(--color-warning-vibrant)/30 bg-(--color-warning-vibrant)/15 text-(--color-warning-vibrant)",
-      destructive: "border-(--color-negative-vibrant)/30 bg-(--color-negative-vibrant)/15 text-(--color-negative-vibrant)",
+      default: "border-border bg-surface text-foreground",
+      primary: "border-primary/30 bg-primary/15 text-primary",
+      positive: "border-positive/30 bg-positive/15 text-positive",
+      warning: "border-warning/30 bg-warning/15 text-warning",
+      destructive: "border-negative/30 bg-negative/15 text-negative",
     },
   },
   defaultVariants: {

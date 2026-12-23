@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Schließen",
+      "cancel": "Abbrechen",
+      "confirm": "Bestätigen",
+      "clear": "Löschen",
+      "search": "Suchen",
+      "loading": "Laden",
+      "retry": "Erneut versuchen",
+      "empty": "Keine Einträge",
+      "error": "Etwas ist schiefgelaufen",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "more": "Mehr",
+      "selectedCount": "{count} ausgewählt",
+      "required": "Erforderlich",
+      "optional": "Optional",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "copyFailed": "Kopieren fehlgeschlagen"
+    },
+    "dialog": {
+      "close": "Dialog schließen"
+    },
+    "sheet": {
+      "close": "Panel schließen"
+    },
+    "drawer": {
+      "close": "Schublade schließen",
+      "dragHandle": "Ziehen zum Ändern oder Schließen"
+    },
+    "alert": {
+      "dismiss": "Hinweis schließen",
+      "notificationsRegion": "Benachrichtigungen"
+    },
+    "breadcrumb": {
+      "label": "Brotkrümelnavigation",
+      "morePages": "Weitere Seiten"
+    },
+    "command": {
+      "title": "Befehlspalette",
+      "description": "Befehl suchen",
+      "placeholder": "Befehl eingeben oder suchen...",
+      "empty": "Keine Ergebnisse gefunden"
+    },
+    "combobox": {
+      "placeholder": "Option auswählen...",
+      "empty": "Keine Optionen gefunden",
+      "removeItem": "{label} entfernen",
+      "toggleOptions": "Optionen umschalten"
+    },
+    "table": {
+      "caption": "Datentabelle",
+      "sortAscending": "Aufsteigend sortiert",
+      "sortDescending": "Absteigend sortiert",
+      "sortNone": "Nicht sortiert",
+      "sortBy": "Sortieren nach {column}",
+      "selectAllRows": "Alle Zeilen auswählen",
+      "resizeColumn": "Spalte {column} skalieren",
+      "columnResized": "Spalte {column} Breite {width} Pixel",
+      "empty": "Keine Zeilen vorhanden",
+      "selectedAnnouncement": "{count} von {total} Zeilen ausgewählt",
+      "selectRow": "Zeile {row} auswählen"
+    },
+    "validation": {
+      "summaryTitle": "Bitte beheben Sie {count} Fehler",
+      "valueMissing": "Dieses Feld ist erforderlich",
+      "typeMismatch": "Bitte geben Sie einen gültigen Wert ein",
+      "patternMismatch": "Wert entspricht nicht dem erforderlichen Format",
+      "tooShort": "Wert ist zu kurz",
+      "tooLong": "Wert ist zu lang",
+      "rangeUnderflow": "Wert liegt unter dem zulässigen Minimum",
+      "rangeOverflow": "Wert überschreitet das zulässige Maximum",
+      "stepMismatch": "Bitte geben Sie einen gültigen Schrittwert ein",
+      "valid": "Gültig",
+      "validating": "Wird überprüft..."
+    },
+    "toast": {
+      "regionLabel": "Toast-Benachrichtigungen",
+      "expand": "Benachrichtigungen ausklappen",
+      "collapse": "Benachrichtigungen einklappen"
+    },
+    "pagination": {
+      "label": "Seitennavigation",
+      "previous": "Zur vorherigen Seite",
+      "next": "Zur nächsten Seite",
+      "page": "Seite {page}",
+      "morePages": "Weitere Seiten"
+    },
+    "carousel": {
+      "label": "Karussell",
+      "previousSlide": "Vorherige Folie",
+      "nextSlide": "Nächste Folie",
+      "slideOf": "Folie {current} von {total}",
+      "goToSlide": "Zu Folie {index} wechseln"
+    },
+    "calendar": {
+      "previousMonth": "Vorheriger Monat",
+      "nextMonth": "Nächster Monat",
+      "selectMonth": "Monat auswählen",
+      "selectYear": "Jahr auswählen",
+      "today": "Heute"
+    },
+    "select": {
+      "placeholder": "Option auswählen"
+    },
+    "sidebar": {
+      "label": "Seitenleisten-Navigation",
+      "toggle": "Seitenleiste umschalten",
+      "expand": "Seitenleiste ausklappen",
+      "collapse": "Seitenleiste einklappen",
+      "resize": "Seitenleiste skalieren"
+    },
+    "drag": {
+      "instructions": "Leertaste oder Eingabetaste zum Aufnehmen drücken, Pfeiltasten zum Verschieben, Leertaste oder Eingabetaste zum Ablegen, Escape zum Abbrechen.",
+      "lifted": "{item} aufgenommen. Position {position}.",
+      "moved": "{item} nach {position} verschoben.",
+      "dropped": "{item} an {position} abgelegt.",
+      "cancelled": "Verschieben von {item} abgebrochen. Zur Ausgangsposition zurückgekehrt."
+    },
+    "selection": {
+      "toggledOn": "{item} ausgewählt",
+      "toggledOff": "{item} abgewählt",
+      "rangeSelected": "{count} Elemente ausgewählt",
+      "allSelected": "Alle {count} Elemente ausgewählt",
+      "cleared": "Auswahl aufgehoben"
+    },
+    "code": {
+      "digitLabel": "Zeichen {index} von {total}",
+      "groupLabel": "Bestätigungscode"
+    },
+    "media": {
+      "play": "Wiedergabe",
+      "pause": "Pause",
+      "mute": "Stummschalten",
+      "unmute": "Stummschaltung aufheben",
+      "fullscreen": "Vollbildmodus",
+      "exitFullscreen": "Vollbildmodus beenden",
+      "seek": "Position suchen",
+      "volume": "Lautstärke",
+      "settings": "Wiedergabeeinstellungen",
+      "speed": "Wiedergabegeschwindigkeit",
+      "quality": "Qualität",
+      "captions": "Untertitel",
+      "pip": "Bild-in-Bild",
+      "resizePip": "Ziehen, um Bild-in-Bild-Größe zu ändern"
+    },
+    "swipe": {
+      "actionsLabel": "Wischaktionen",
+      "openActions": "Aktionen anzeigen"
+    },
+    "radialMenu": {
+      "label": "Radialmenü",
+      "close": "Menü schließen"
+    },
+    "dock": {
+      "label": "Dock-Navigation"
+    },
+    "questionnaire": {
+      "previous": "Zurück",
+      "next": "Weiter",
+      "skip": "Überspringen",
+      "submit": "Absenden",
+      "progress": "Schritt {current} von {total}"
+    },
+    "colorSelector": {
+      "label": "Farbauswahl",
+      "customColor": "Benutzerdefinierte Farbe"
+    },
+    "iconSelector": {
+      "label": "Symbolauswahl",
+      "searchPlaceholder": "Symbole suchen...",
+      "empty": "Keine Symbole gefunden"
+    },
+    "imageCropper": {
+      "label": "Bildzuschneider",
+      "zoom": "Zoomen",
+      "rotate": "Drehen",
+      "reset": "Zuschnitt zurücksetzen"
+    }
+  }
+}

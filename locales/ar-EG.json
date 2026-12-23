@@ -1,0 +1,189 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "اقفل",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد",
+      "clear": "امسح",
+      "search": "ابحث",
+      "loading": "بيحمّل",
+      "retry": "جرّب تاني",
+      "empty": "مفيش عناصر",
+      "error": "حصلت مشكلة",
+      "previous": "اللي فات",
+      "next": "اللي جاي",
+      "more": "أكتر",
+      "selectedCount": "اتحدد {count}",
+      "required": "مطلوب",
+      "optional": "اختياري",
+      "showPassword": "اظهر كلمة السر",
+      "hidePassword": "اخفي كلمة السر",
+      "copy": "انسخ",
+      "copied": "اتنسخ",
+      "copyFailed": "فشل النسخ"
+    },
+    "dialog": {
+      "close": "اقفل النافذة"
+    },
+    "sheet": {
+      "close": "اقفل اللوحة"
+    },
+    "drawer": {
+      "close": "اقفل الدرج",
+      "dragHandle": "اسحب لتغيير الحجم أو القفل"
+    },
+    "alert": {
+      "dismiss": "اقفل التنبيه",
+      "notificationsRegion": "الإشعارات"
+    },
+    "breadcrumb": {
+      "label": "مسار التنقل",
+      "morePages": "صفحات تانية"
+    },
+    "pagination": {
+      "label": "ترقيم الصفحات",
+      "previous": "روح للصفحة اللي فاتت",
+      "next": "روح للصفحة اللي جاية",
+      "page": "صفحة {page}",
+      "morePages": "صفحات تانية"
+    },
+    "carousel": {
+      "label": "عرض الشرائح",
+      "previousSlide": "الشريحة اللي فاتت",
+      "nextSlide": "الشريحة اللي جاية",
+      "slideOf": "شريحة {current} من {total}",
+      "goToSlide": "روح للشريحة {index}"
+    },
+    "calendar": {
+      "previousMonth": "الشهر اللي فات",
+      "nextMonth": "الشهر اللي جاي",
+      "selectMonth": "اختار الشهر",
+      "selectYear": "اختار السنة",
+      "today": "النهاردة"
+    },
+    "command": {
+      "title": "لوحة الأوامر",
+      "description": "ابحث عن أمر للتنفيذ",
+      "placeholder": "اكتب أمر أو ابحث...",
+      "empty": "مفيش نتائج"
+    },
+    "combobox": {
+      "placeholder": "اختار خيار...",
+      "empty": "مفيش خيارات",
+      "removeItem": "شيل {label}",
+      "toggleOptions": "بدّل الخيارات"
+    },
+    "select": {
+      "placeholder": "اختار خيار"
+    },
+    "sidebar": {
+      "label": "قائمة الجنب",
+      "toggle": "بدّل قائمة الجنب",
+      "expand": "وسّع قائمة الجنب",
+      "collapse": "اقفل قائمة الجنب",
+      "resize": "غيّر حجم قائمة الجنب"
+    },
+    "table": {
+      "caption": "جدول البيانات",
+      "sortAscending": "مترتب تصاعدي",
+      "sortDescending": "مترتب تنازلي",
+      "sortNone": "مش مترتب",
+      "sortBy": "رتّب حسب {column}",
+      "selectAllRows": "حدّد كل الصفوف",
+      "selectRow": "حدّد صف {row}",
+      "resizeColumn": "غيّر عرض عمود {column}",
+      "columnResized": "عرض عمود {column} بقى {width} بكسل",
+      "empty": "مفيش صفوف للعرض",
+      "selectedAnnouncement": "اتحدد {count} من أصل {total} صفوف"
+    },
+    "drag": {
+      "instructions": "دوس Space أو Enter عشان تشيل، استخدم الأسهم للتحريك، دوس Space أو Enter عشان تسيب، أو Escape للإلغاء.",
+      "lifted": "اتشال {item}. المكان {position}.",
+      "moved": "اتحرك {item} للمكان {position}.",
+      "dropped": "اتساب {item} في المكان {position}.",
+      "cancelled": "اتلغى تحريك {item}. رجع لمكانه الأصلي."
+    },
+    "selection": {
+      "toggledOn": "اتحدد {item}",
+      "toggledOff": "اتلغى تحديد {item}",
+      "rangeSelected": "اتحدد {count} عناصر",
+      "allSelected": "اتحدد كل {count} العناصر",
+      "cleared": "اتمسح التحديد"
+    },
+    "validation": {
+      "summaryTitle": "من فضلك صلّح {count} أخطاء في التحقق",
+      "valueMissing": "الخانة دي مطلوبة",
+      "typeMismatch": "من فضلك دخل قيمة صح",
+      "patternMismatch": "القيمة مش مطابقة للشكل المطلوب",
+      "tooShort": "القيمة قصيرة أوي",
+      "tooLong": "القيمة طويلة أوي",
+      "rangeUnderflow": "القيمة أقل من الحد الأدنى المسموح",
+      "rangeOverflow": "القيمة أعلى من الحد الأقصى المسموح",
+      "stepMismatch": "من فضلك دخل قيمة خطوة صح",
+      "valid": "صالح",
+      "validating": "بيتحقق..."
+    },
+    "code": {
+      "digitLabel": "حرف {index} من {total}",
+      "groupLabel": "رمز التحقق"
+    },
+    "media": {
+      "play": "شغّل",
+      "pause": "وقّف",
+      "mute": "اكتم الصوت",
+      "unmute": "افتح الصوت",
+      "fullscreen": "ملء الشاشة",
+      "exitFullscreen": "اخرج من ملء الشاشة",
+      "seek": "قدّم أو رجّع",
+      "volume": "الصوت",
+      "settings": "إعدادات التشغيل",
+      "speed": "سرعة التشغيل",
+      "quality": "الجودة",
+      "captions": "الترجمة",
+      "pip": "صورة جوه صورة",
+      "resizePip": "اسحب لتغيير حجم صورة جوه صورة"
+    },
+    "swipe": {
+      "actionsLabel": "إجراءات السحب",
+      "openActions": "اظهر الإجراءات"
+    },
+    "radialMenu": {
+      "label": "القائمة الدائرية",
+      "close": "اقفل القائمة"
+    },
+    "dock": {
+      "label": "شريط التنقل"
+    },
+    "questionnaire": {
+      "previous": "اللي فات",
+      "next": "اللي جاي",
+      "skip": "تخطي",
+      "submit": "إرسال",
+      "progress": "خطوة {current} من {total}"
+    },
+    "toast": {
+      "regionLabel": "إشعارات منبثقة",
+      "expand": "وسّع الإشعارات",
+      "collapse": "اقفل الإشعارات"
+    },
+    "colorSelector": {
+      "label": "مختار الألوان",
+      "customColor": "لون مخصص"
+    },
+    "iconSelector": {
+      "label": "مختار الأيقونات",
+      "searchPlaceholder": "ابحث عن أيقونات...",
+      "empty": "مفيش أيقونات"
+    },
+    "imageCropper": {
+      "label": "قص الصور",
+      "zoom": "تكبير",
+      "rotate": "تدوير",
+      "reset": "إعادة ضبط القص"
+    },
+    "languageSelector": {
+      "language": "اللغة",
+      "variant": "اللهجة / المنطقة"
+    }
+  }
+}

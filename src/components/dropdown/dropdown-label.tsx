@@ -16,5 +16,5 @@ export interface DropdownLabelProps extends React.ComponentPropsWithoutRef<"div"
  * Non-interactive section heading inside {@link DropdownContent}.
  */
 export function DropdownLabel({ className, inset = false, ...props }: DropdownLabelProps) {
-  return <div data-slot="dropdown-label" data-inset={inset ? "true" : undefined} className={cn("px-2 py-1 text-xs font-medium text-(--color-grey-vibrant)", inset && "ps-7", className)} {...props} />
+  return <div data-slot="dropdown-label" data-inset={inset ? "true" : undefined} className={cn("px-2 py-1 text-xs font-medium text-grey", inset && "ps-7", className)} {...props} />
 }

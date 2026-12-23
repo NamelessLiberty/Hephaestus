@@ -8,7 +8,7 @@ import { cn } from "../../lib/utils"
 import type { AvatarSize } from "./avatar-context"
 
 const avatarGroupCountVariants = cva(
-  "font-medium relative inline-flex shrink-0 items-center justify-center rounded-(--radius-md) border border-(--border) bg-(--surface) font-mono text-(--color-grey-vibrant) ring-2 ring-(--background) select-none",
+  "font-medium relative inline-flex shrink-0 items-center justify-center rounded-(--radius-md) border border-border bg-surface font-mono text-grey ring-2 ring-background select-none",
   {
     variants: {
       size: {

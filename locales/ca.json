@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Tancar",
+      "cancel": "Cancel·lar",
+      "confirm": "Confirmar",
+      "clear": "Netejar",
+      "search": "Cercar",
+      "loading": "Carregant",
+      "retry": "Tornar a intentar",
+      "empty": "Cap element",
+      "error": "Alguna cosa ha anat malament",
+      "previous": "Anterior",
+      "next": "Següent",
+      "more": "Més",
+      "selectedCount": "{count} seleccionats",
+      "required": "Obligatori",
+      "optional": "Opcional",
+      "showPassword": "Mostrar contrasenya",
+      "hidePassword": "Amagar contrasenya",
+      "copy": "Copiar",
+      "copied": "Copiat",
+      "copyFailed": "Error en copiar"
+    },
+    "dialog": {
+      "close": "Tancar diàleg"
+    },
+    "sheet": {
+      "close": "Tancar taula lateral"
+    },
+    "drawer": {
+      "close": "Tancar calaix",
+      "dragHandle": "Arrossega per canviar la mida o tancar"
+    },
+    "alert": {
+      "dismiss": "Descartar alerta",
+      "notificationsRegion": "Notificacions"
+    },
+    "breadcrumb": {
+      "label": "Fil d'Ariadna",
+      "morePages": "Més pàgines"
+    },
+    "pagination": {
+      "label": "Paginació",
+      "previous": "Anar a la pàgina anterior",
+      "next": "Anar a la pàgina següent",
+      "page": "Pàgina {page}",
+      "morePages": "Més pàgines"
+    },
+    "carousel": {
+      "label": "Carrusel",
+      "previousSlide": "Diapositiva anterior",
+      "nextSlide": "Diapositiva següent",
+      "slideOf": "Diapositiva {current} de {total}",
+      "goToSlide": "Anar a la diapositiva {index}"
+    },
+    "calendar": {
+      "previousMonth": "Mes anterior",
+      "nextMonth": "Mes següent",
+      "selectMonth": "Seleccionar mes",
+      "selectYear": "Seleccionar any",
+      "today": "Avui"
+    },
+    "command": {
+      "title": "Paleta d'ordres",
+      "description": "Cerca una ordre per executar",
+      "placeholder": "Escriu una ordre o cerca...",
+      "empty": "No s'han trobat resultats"
+    },
+    "combobox": {
+      "placeholder": "Selecciona una opció...",
+      "empty": "No s'han trobat opcions",
+      "removeItem": "Eliminar {label}",
+      "toggleOptions": "Mostrar opcions"
+    },
+    "select": {
+      "placeholder": "Selecciona una opció"
+    },
+    "sidebar": {
+      "label": "Navegació lateral",
+      "toggle": "Commutar barra lateral",
+      "expand": "Expandir barra lateral",
+      "collapse": "Contraure barra lateral",
+      "resize": "Redimensionar barra lateral"
+    },
+    "table": {
+      "caption": "Taula de dades",
+      "sortAscending": "Ordenat ascendentment",
+      "sortDescending": "Ordenat descendentment",
+      "sortNone": "Sense ordenar",
+      "sortBy": "Ordenar per {column}",
+      "selectAllRows": "Seleccionar totes les files",
+      "selectRow": "Seleccionar fila {row}",
+      "resizeColumn": "Redimensionar columna {column}",
+      "columnResized": "Amplada de columna {column}: {width} píxels",
+      "empty": "No hi ha files per mostrar",
+      "selectedAnnouncement": "{count} de {total} files seleccionades"
+    },
+    "drag": {
+      "instructions": "Prem Espai o Retorn per agafar, fes servir les fletxes per moure, Espai o Retorn per deixar anar, o Esc per cancel·lar.",
+      "lifted": "{item} agafat. Posició {position}.",
+      "moved": "{item} mogut a {position}.",
+      "dropped": "{item} deixat a {position}.",
+      "cancelled": "S'ha cancel·lat el moviment de {item}. Ha tornat a la posició inicial."
+    },
+    "selection": {
+      "toggledOn": "{item} seleccionat",
+      "toggledOff": "{item} desseleccionat",
+      "rangeSelected": "{count} elements seleccionats",
+      "allSelected": "Tots els {count} elements seleccionats",
+      "cleared": "Selecció netejada"
+    },
+    "validation": {
+      "summaryTitle": "Corregeix {count} errors de validació",
+      "valueMissing": "Aquest camp és obligatori",
+      "typeMismatch": "Introdueix un valor vàlid",
+      "patternMismatch": "El valor no coincideix amb el format requerit",
+      "tooShort": "El valor és massa curt",
+      "tooLong": "El valor és massa llarg",
+      "rangeUnderflow": "El valor és inferior al mínim permès",
+      "rangeOverflow": "El valor supera el màxim permès",
+      "stepMismatch": "Introdueix un valor de pas vàlid",
+      "valid": "Vàlid",
+      "validating": "Validant..."
+    },
+    "code": {
+      "digitLabel": "Caràcter {index} de {total}",
+      "groupLabel": "Codi de verificació"
+    },
+    "media": {
+      "play": "Reproduir",
+      "pause": "Pausar",
+      "mute": "Silenciar",
+      "unmute": "Activar so",
+      "fullscreen": "Pantalla completa",
+      "exitFullscreen": "Sortir de pantalla completa",
+      "seek": "Cercar posició",
+      "volume": "Volum",
+      "settings": "Configuració de reproducció",
+      "speed": "Velocitat de reproducció",
+      "quality": "Qualitat",
+      "captions": "Subtítols",
+      "pip": "Imatge sobre imatge",
+      "resizePip": "Arrossega per redimensionar imatge sobre imatge"
+    },
+    "swipe": {
+      "actionsLabel": "Accions de lliscament",
+      "openActions": "Mostrar accions"
+    },
+    "radialMenu": {
+      "label": "Menú radial",
+      "close": "Tancar menú"
+    },
+    "dock": {
+      "label": "Navegació del dock"
+    },
+    "questionnaire": {
+      "previous": "Anterior",
+      "next": "Següent",
+      "skip": "Ometre",
+      "submit": "Enviar",
+      "progress": "Pas {current} de {total}"
+    },
+    "toast": {
+      "regionLabel": "Notificacions emergents",
+      "expand": "Expandir notificacions",
+      "collapse": "Contraure notificacions"
+    },
+    "colorSelector": {
+      "label": "Selector de color",
+      "customColor": "Color personalitzat"
+    },
+    "iconSelector": {
+      "label": "Selector d'icones",
+      "searchPlaceholder": "Cercar icones...",
+      "empty": "No s'han trobat icones"
+    },
+    "imageCropper": {
+      "label": "Retallador d'imatge",
+      "zoom": "Zoom",
+      "rotate": "Girar",
+      "reset": "Restablir retall"
+    }
+  }
+}

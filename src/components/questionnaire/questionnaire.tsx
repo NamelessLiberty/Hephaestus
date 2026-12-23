@@ -45,7 +45,7 @@ export function Questionnaire({ className, children, ...props }: QuestionnairePr
         toggleChoice,
       }}
     >
-      <div data-slot="questionnaire" className={cn("gap-4 p-5 flex w-full flex-col rounded-(--radius-lg) border border-(--border) bg-(--surface)", className)} {...props}>
+      <div data-slot="questionnaire" className={cn("gap-4 p-5 flex w-full flex-col rounded-(--radius-lg) border border-border bg-surface", className)} {...props}>
         {children}
       </div>
     </QuestionnaireContext.Provider>
@@ -61,13 +61,13 @@ export function QuestionnaireItem({ className, ...props }: QuestionnaireItemProp
 export type QuestionnaireTitleProps = React.HTMLAttributes<HTMLHeadingElement>
 
 export function QuestionnaireTitle({ className, ...props }: QuestionnaireTitleProps) {
-  return <h3 data-slot="questionnaire-title" className={cn("text-base font-semibold text-(--foreground)", className)} {...props} />
+  return <h3 data-slot="questionnaire-title" className={cn("text-base font-semibold text-foreground", className)} {...props} />
 }
 
 export type QuestionnaireDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>
 
 export function QuestionnaireDescription({ className, ...props }: QuestionnaireDescriptionProps) {
-  return <p data-slot="questionnaire-description" className={cn("text-xs text-(--color-grey-vibrant)", className)} {...props} />
+  return <p data-slot="questionnaire-description" className={cn("text-xs text-grey", className)} {...props} />
 }
 
 export type QuestionnaireChoicesProps = React.HTMLAttributes<HTMLDivElement>
@@ -96,13 +96,13 @@ export function QuestionnaireChoice({ value, selected: selectedProp, className, 
       }}
       className={cn(
         "gap-3 px-3.5 py-2.5 text-xs flex w-full items-center justify-between rounded-(--radius-md) border text-start transition-colors",
-        isSelected ? "border-(--color-primary-vibrant) bg-(--color-primary-vibrant)/10 text-(--foreground)" : "border-(--border) bg-transparent text-(--foreground) hover:bg-(--accent)",
+        isSelected ? "border-primary bg-primary/10 text-foreground" : "border-border bg-transparent text-foreground hover:bg-accent",
         className
       )}
       {...props}
     >
       <div className="gap-0.5 flex flex-1 flex-col">{children}</div>
-      {isSelected && <IconCheck className="size-4 shrink-0 text-(--color-primary-vibrant)" />}
+      {isSelected && <IconCheck className="size-4 shrink-0 text-primary" />}
     </button>
   )
 }
@@ -110,7 +110,7 @@ export function QuestionnaireChoice({ value, selected: selectedProp, className, 
 export type QuestionnaireChoiceDescriptionProps = React.HTMLAttributes<HTMLSpanElement>
 
 export function QuestionnaireChoiceDescription({ className, ...props }: QuestionnaireChoiceDescriptionProps) {
-  return <span data-slot="questionnaire-choice-description" className={cn("text-[11px] text-(--color-grey-vibrant)", className)} {...props} />
+  return <span data-slot="questionnaire-choice-description" className={cn("text-[11px] text-grey", className)} {...props} />
 }
 
 export type QuestionnaireInputProps = React.ComponentProps<typeof Input>
@@ -122,7 +122,7 @@ export function QuestionnaireInput(props: QuestionnaireInputProps) {
 export type QuestionnaireErrorProps = React.HTMLAttributes<HTMLParagraphElement>
 
 export function QuestionnaireError({ className, ...props }: QuestionnaireErrorProps) {
-  return <p data-slot="questionnaire-error" className={cn("text-xs text-(--color-negative-vibrant)", className)} {...props} />
+  return <p data-slot="questionnaire-error" className={cn("text-xs text-negative", className)} {...props} />
 }
 
 export type QuestionnaireProgressProps = React.HTMLAttributes<HTMLDivElement>
@@ -131,8 +131,8 @@ export function QuestionnaireProgress({ className, ...props }: QuestionnaireProg
   const ctx = React.useContext(QuestionnaireContext)
   const pct = ctx ? Math.min(PERCENT_SCALE, Math.round(((ctx.step + 1) / Math.max(1, ctx.totalSteps)) * PERCENT_SCALE)) : 0
   return (
-    <div data-slot="questionnaire-progress" className={cn("h-1.5 w-full overflow-hidden rounded-full bg-(--accent)", className)} {...props}>
-      <div className="h-full bg-(--color-primary-vibrant) transition-all duration-200" style={{ width: `${pct}%` }} />
+    <div data-slot="questionnaire-progress" className={cn("h-1.5 w-full overflow-hidden rounded-full bg-accent", className)} {...props}>
+      <div className="h-full bg-primary transition-all duration-200" style={{ width: `${pct}%` }} />
     </div>
   )
 }

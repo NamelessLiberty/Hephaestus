@@ -198,13 +198,13 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
 
         {/* Settings Popover (Speed + Audio Normalization) */}
         {menuOpen === "settings" && (
-          <div className="bottom-11 right-0 w-52 rounded-xl border-white/15 bg-zinc-950/95 p-2 shadow-2xl backdrop-blur absolute z-30 border">
-            <div className="px-2 py-1 font-semibold tracking-wider text-white/50 text-[11px] uppercase">Audio</div>
-            <button type="button" onClick={() => setAudioNormalization(!state.audioNormalization)} className="mb-1.5 px-2 py-1.5 text-xs text-white/90 hover:bg-white/10 flex w-full items-center justify-between rounded-lg">
+          <div role="menu" className="frost materialize-enter absolute end-0 bottom-11 z-30 w-52 rounded-(--radius-md) p-2">
+            <div className="px-2 py-1 font-semibold tracking-wider text-muted-foreground text-[11px] uppercase">Audio</div>
+            <button type="button" onClick={() => setAudioNormalization(!state.audioNormalization)} className="mb-1.5 flex w-full items-center justify-between rounded-(--radius-sm) px-2 py-1.5 text-start text-xs text-foreground hover:bg-accent">
               <span>Normalize Audio</span>
               {state.audioNormalization && <IconCheck className="size-3.5 text-primary" />}
             </button>
-            <div className="border-white/10 px-2 pb-1 pt-2 font-semibold tracking-wider text-white/50 border-t text-[11px] uppercase">Speed</div>
+            <div className="border-border-subtle text-muted-foreground border-t text-[11px] uppercase">Speed</div>
             {PLAYBACK_RATES.map((rate) => (
               <button
                 key={rate}
@@ -213,7 +213,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
                   setPlaybackRate(rate)
                   setMenuOpen("none")
                 }}
-                className="px-2 py-1.5 text-xs text-white/90 hover:bg-white/10 flex w-full items-center justify-between rounded-lg"
+                className="flex w-full items-center justify-between rounded-(--radius-sm) px-2 py-1.5 text-start text-xs text-foreground hover:bg-accent"
               >
                 <span>{rate === 1 ? "Normal (1x)" : `${rate}x`}</span>
                 {state.playbackRate === rate && <IconCheck className="size-3.5 text-primary" />}
@@ -224,8 +224,8 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
 
         {/* Audio Tracks Popover */}
         {menuOpen === "audio" && audioTracks.length > 0 && (
-          <div className="bottom-11 right-0 max-h-72 w-64 gap-1 rounded-xl border-white/15 bg-zinc-950/95 p-2.5 shadow-2xl backdrop-blur absolute z-30 flex flex-col overflow-y-auto border">
-            <div className="px-2 py-1 font-semibold tracking-wider text-white/50 text-[11px] uppercase">Audio Tracks</div>
+          <div role="menu" className="frost materialize-enter absolute end-0 bottom-11 z-30 flex max-h-72 w-64 flex-col gap-1 overflow-y-auto rounded-(--radius-md) p-2.5">
+            <div className="px-2 py-1 font-semibold tracking-wider text-muted-foreground text-[11px] uppercase">Audio Tracks</div>
             {audioTracks.map((track) => (
               <button
                 key={`aud-${track.index}`}
@@ -234,7 +234,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
                   selectAudioTrack(track.index)
                   setMenuOpen("none")
                 }}
-                className="px-2 py-1.5 text-xs text-white/90 hover:bg-white/10 flex w-full items-center justify-between rounded-lg text-left"
+                className="flex w-full items-center justify-between rounded-(--radius-sm) px-2 py-1.5 text-start text-xs text-foreground hover:bg-accent"
               >
                 <span className="truncate">{track.label}</span>
                 {activeAudioIndex === track.index && <IconCheck className="size-3.5 text-primary shrink-0" />}
@@ -245,15 +245,15 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
 
         {/* Subtitles Popover */}
         {menuOpen === "subtitles" && subtitleTracks.length > 0 && (
-          <div className="bottom-11 right-0 max-h-72 w-64 gap-1 rounded-xl border-white/15 bg-zinc-950/95 p-2.5 shadow-2xl backdrop-blur absolute z-30 flex flex-col overflow-y-auto border">
-            <div className="px-2 py-1 font-semibold tracking-wider text-white/50 text-[11px] uppercase">Subtitles</div>
+          <div role="menu" className="frost materialize-enter absolute end-0 bottom-11 z-30 flex max-h-72 w-64 flex-col gap-1 overflow-y-auto rounded-(--radius-md) p-2.5">
+            <div className="px-2 py-1 font-semibold tracking-wider text-muted-foreground text-[11px] uppercase">Subtitles</div>
             <button
               type="button"
               onClick={() => {
                 selectSubtitleTrack(null)
                 setMenuOpen("none")
               }}
-              className="px-2 py-1.5 text-xs text-white/90 hover:bg-white/10 flex w-full items-center justify-between rounded-lg text-left"
+              className="flex w-full items-center justify-between rounded-(--radius-sm) px-2 py-1.5 text-start text-xs text-foreground hover:bg-accent"
             >
               <span>Off</span>
               {activeSubtitleIndex === null && <IconCheck className="size-3.5 text-primary shrink-0" />}
@@ -266,7 +266,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
                   selectSubtitleTrack(track.index)
                   setMenuOpen("none")
                 }}
-                className="px-2 py-1.5 text-xs text-white/90 hover:bg-white/10 flex w-full items-center justify-between rounded-lg text-left"
+                className="flex w-full items-center justify-between rounded-(--radius-sm) px-2 py-1.5 text-start text-xs text-foreground hover:bg-accent"
               >
                 <span className="truncate">{track.label}</span>
                 {activeSubtitleIndex === track.index && <IconCheck className="size-3.5 text-primary shrink-0" />}

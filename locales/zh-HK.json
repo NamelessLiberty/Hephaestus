@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "關閉",
+      "cancel": "取消",
+      "confirm": "確認",
+      "clear": "清除",
+      "search": "搜尋",
+      "loading": "載入中",
+      "retry": "重試",
+      "empty": "沒有項目",
+      "error": "發生錯誤",
+      "previous": "上一項",
+      "next": "下一項",
+      "more": "更多",
+      "selectedCount": "已揀選 {count} 項",
+      "required": "必填",
+      "optional": "選填",
+      "showPassword": "顯示密碼",
+      "hidePassword": "隱藏密碼",
+      "copy": "複製",
+      "copied": "已複製",
+      "copyFailed": "複製失敗"
+    },
+    "dialog": {
+      "close": "關閉對話方塊"
+    },
+    "sheet": {
+      "close": "關閉面板"
+    },
+    "drawer": {
+      "close": "關閉抽屜",
+      "dragHandle": "拖曳以調整大小或關閉"
+    },
+    "alert": {
+      "dismiss": "關閉提示",
+      "notificationsRegion": "通知"
+    },
+    "breadcrumb": {
+      "label": "導覽路徑",
+      "morePages": "更多頁面"
+    },
+    "pagination": {
+      "label": "分頁",
+      "previous": "前往上一頁",
+      "next": "前往下一頁",
+      "page": "第 {page} 頁",
+      "morePages": "更多頁面"
+    },
+    "carousel": {
+      "label": "輪播",
+      "previousSlide": "上一張投影片",
+      "nextSlide": "下一張投影片",
+      "slideOf": "第 {current} 張，共 {total} 張",
+      "goToSlide": "前往第 {index} 張投影片"
+    },
+    "calendar": {
+      "previousMonth": "上個月",
+      "nextMonth": "下個月",
+      "selectMonth": "揀選月份",
+      "selectYear": "揀選年份",
+      "today": "今日"
+    },
+    "command": {
+      "title": "指令面板",
+      "description": "搜尋要執行的指令",
+      "placeholder": "輸入指令或搜尋...",
+      "empty": "找不到結果"
+    },
+    "combobox": {
+      "placeholder": "揀選選項...",
+      "empty": "找不到選項",
+      "removeItem": "移除 {label}",
+      "toggleOptions": "切換選項"
+    },
+    "select": {
+      "placeholder": "請揀選一個選項"
+    },
+    "sidebar": {
+      "label": "側邊欄導覽",
+      "toggle": "切換側邊欄",
+      "expand": "展開側邊欄",
+      "collapse": "收合側邊欄",
+      "resize": "調整側邊欄大小"
+    },
+    "table": {
+      "caption": "資料表",
+      "sortAscending": "遞增排序",
+      "sortDescending": "遞減排序",
+      "sortNone": "未排序",
+      "sortBy": "按 {column} 排序",
+      "selectAllRows": "揀選所有列",
+      "selectRow": "揀選第 {row} 列",
+      "resizeColumn": "調整 {column} 欄闊",
+      "columnResized": "{column} 欄闊 {width} 像素",
+      "empty": "沒有可顯示的資料列",
+      "selectedAnnouncement": "已揀選 {count} / {total} 列"
+    },
+    "drag": {
+      "instructions": "按空白鍵或 Enter 鍵拾取，使用方向鍵移動，按空白鍵或 Enter 鍵放下，或按 Esc 鍵取消。",
+      "lifted": "已拾取 {item}。位置 {position}。",
+      "moved": "已將 {item} 移至 {position}。",
+      "dropped": "已將 {item} 放於 {position}。",
+      "cancelled": "已取消移動 {item}。已返回初始位置。"
+    },
+    "selection": {
+      "toggledOn": "已揀選 {item}",
+      "toggledOff": "已取消揀選 {item}",
+      "rangeSelected": "已揀選 {count} 個項目",
+      "allSelected": "已全選 {count} 個項目",
+      "cleared": "已清除揀選"
+    },
+    "validation": {
+      "summaryTitle": "請修正 {count} 個驗證錯誤",
+      "valueMissing": "此欄位為必填",
+      "typeMismatch": "請輸入有效的數值",
+      "patternMismatch": "數值不符合要求的格式",
+      "tooShort": "數值太短",
+      "tooLong": "數值太長",
+      "rangeUnderflow": "數值低於允許的最小值",
+      "rangeOverflow": "數值超過允許的最大值",
+      "stepMismatch": "請輸入有效的步進值",
+      "valid": "有效",
+      "validating": "驗證中..."
+    },
+    "code": {
+      "digitLabel": "第 {index} 個字元，共 {total} 個",
+      "groupLabel": "驗證碼"
+    },
+    "media": {
+      "play": "播放",
+      "pause": "暫停",
+      "mute": "靜音",
+      "unmute": "取消靜音",
+      "fullscreen": "全螢幕",
+      "exitFullscreen": "退出全螢幕",
+      "seek": "搜尋進度",
+      "volume": "音量",
+      "settings": "播放設定",
+      "speed": "播放速度",
+      "quality": "畫質",
+      "captions": "字幕",
+      "pip": "畫中畫",
+      "resizePip": "拖曳以調整畫中畫大小"
+    },
+    "swipe": {
+      "actionsLabel": "滑動操作",
+      "openActions": "顯示操作"
+    },
+    "radialMenu": {
+      "label": "放射狀選單",
+      "close": "關閉選單"
+    },
+    "dock": {
+      "label": "Dock 導覽"
+    },
+    "questionnaire": {
+      "previous": "上一步",
+      "next": "下一步",
+      "skip": "略過",
+      "submit": "遞交",
+      "progress": "第 {current} 步，共 {total} 步"
+    },
+    "toast": {
+      "regionLabel": "Toast 通知",
+      "expand": "展開通知",
+      "collapse": "收合通知"
+    },
+    "colorSelector": {
+      "label": "顏色選擇器",
+      "customColor": "自訂顏色"
+    },
+    "iconSelector": {
+      "label": "圖示選擇器",
+      "searchPlaceholder": "搜尋圖示...",
+      "empty": "找不到圖示"
+    },
+    "imageCropper": {
+      "label": "圖片裁剪器",
+      "zoom": "縮放",
+      "rotate": "旋轉",
+      "reset": "重設裁剪"
+    }
+  }
+}

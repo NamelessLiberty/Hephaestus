@@ -7,6 +7,7 @@ import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 
 /**
  * Supported surface effects for {@link RadialMenu}.
@@ -34,12 +35,12 @@ export type RadialMenuItem = {
 /**
  * Class-variance-authority definition for {@link RadialMenu} item nodes and orbit track.
  */
-export const radialMenuVariants = cva("ease-out pointer-events-auto border transition-all duration-200", {
+export const radialMenuVariants = cva("frost pointer-events-auto transition-all duration-200 ease-[var(--ease-spring)] motion-reduce:transition-none", {
   variants: {
     effect: {
-      none: "border-(--border) bg-(--surface) text-(--foreground) shadow-(--shadow-lg)",
-      frost: "border-(--frost-border) bg-(--frost-bg) text-(--foreground) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-      blur: "border-(--border) bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] text-(--foreground) shadow-(--shadow-lg) [backdrop-filter:blur(var(--blur-med))]",
+      none: "frost",
+      frost: "frost",
+      blur: "frost",
     },
   },
   defaultVariants: {
@@ -80,7 +81,10 @@ function clamp(value: number, min: number, max: number): number {
  * Generic rotating top-half semi-circle orbit menu centered around an anchor trigger.
  * Supports touch/pointer drag rotation, wheel rotation, and smooth fan-out entry animation.
  */
-export function RadialMenu({ open, onOpenChange, items, anchorRef, radius = DEFAULT_ORBIT_RADIUS, effect = "frost", onSelect, className, ariaLabel = "Radial menu" }: RadialMenuProps): React.JSX.Element | null {
+export function RadialMenu({ open, onOpenChange, items, anchorRef, radius = DEFAULT_ORBIT_RADIUS, effect = "frost", onSelect, className, ariaLabel }: RadialMenuProps): React.JSX.Element | null {
+  const { t, isRtl } = useHephaestusI18n()
+  const menuRef = React.useRef<HTMLDivElement>(null)
+  const resolvedAriaLabel = ariaLabel ?? t("radialMenu.label")
   const [mounted, setMounted] = React.useState(false)
   const [entered, setEntered] = React.useState(false)
   const [anchorPos, setAnchorPos] = React.useState<{
@@ -203,6 +207,11 @@ export function RadialMenu({ open, onOpenChange, items, anchorRef, radius = DEFA
       startRotation: rotationDeg,
       moved: false,
     }
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      // Ignore synthetic events
+    }
   }
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -226,15 +235,39 @@ export function RadialMenu({ open, onOpenChange, items, anchorRef, radius = DEFA
     }
   }
 
+  const handleMenuKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const nodes = Array.from(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])
+    if (nodes.length === 0) return
+    const idx = nodes.indexOf(document.activeElement as HTMLElement)
+    const nextKey = isRtl ? "ArrowLeft" : "ArrowRight"
+    const prevKey = isRtl ? "ArrowRight" : "ArrowLeft"
+    if (e.key === nextKey || e.key === "ArrowDown") {
+      e.preventDefault()
+      nodes[(idx + 1) % nodes.length]?.focus()
+    } else if (e.key === prevKey || e.key === "ArrowUp") {
+      e.preventDefault()
+      nodes[(idx - 1 + nodes.length) % nodes.length]?.focus()
+    } else if (e.key === "Home") {
+      e.preventDefault()
+      nodes[0]?.focus()
+    } else if (e.key === "End") {
+      e.preventDefault()
+      nodes[nodes.length - 1]?.focus()
+    }
+  }
+
   const menuBody = (
     <>
       {/* Backdrop to dismiss on outside tap */}
-      <div aria-hidden="true" onClick={() => onOpenChange(false)} className="inset-0 bg-black/25 fixed z-[55] backdrop-blur-[1px] transition-opacity duration-200" />
+      <div aria-hidden="true" onClick={() => onOpenChange(false)} className="fixed inset-0 z-[55] bg-(--frost-scrim) transition-opacity duration-200 motion-reduce:transition-none" />
 
       {/* Orbit container centered on the middle icon, spanning the top half */}
       <div
+        ref={menuRef}
         role="menu"
-        aria-label={ariaLabel}
+        aria-label={resolvedAriaLabel}
+        data-slot="radial-menu"
+        onKeyDown={handleMenuKeyDown}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -267,7 +300,7 @@ export function RadialMenu({ open, onOpenChange, items, anchorRef, radius = DEFA
             width: radius * 2,
             height: radius,
           }}
-          className={cn("bottom-0 ease-out pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-t-full border border-b-0 border-(--border)/45 transition-all duration-300", entered ? "scale-100 opacity-100" : "scale-75 opacity-0")}
+          className={cn("bottom-0 ease-out pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-t-full border border-b-0 border-border/45 transition-all duration-300", entered ? "scale-100 opacity-100" : "scale-75 opacity-0")}
         />
 
         {/* Orbiting items along the top-half semi-circle */}

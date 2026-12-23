@@ -21,5 +21,5 @@ export function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
     return null
   }
 
-  return <div data-slot="avatar-fallback" className={cn("font-medium flex size-full items-center justify-center rounded-[inherit] bg-(--accent) text-(--color-grey-vibrant)", className)} {...props} />
+  return <div data-slot="avatar-fallback" className={cn("font-medium flex size-full items-center justify-center rounded-[inherit] bg-accent text-grey", className)} {...props} />
 }

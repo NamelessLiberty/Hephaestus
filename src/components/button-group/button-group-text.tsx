@@ -12,7 +12,7 @@ import type { ButtonSize } from "./button-group-context"
  * Class-variance-authority definition for {@link ButtonGroupText}.
  */
 export const buttonGroupTextVariants = cva(
-  "gap-2 font-medium inline-flex shrink-0 items-center rounded-(--radius-md) border border-(--border) bg-(--surface) text-(--surface-foreground) select-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "gap-2 font-medium inline-flex shrink-0 items-center rounded-(--radius-md) border border-border bg-surface text-surface-foreground select-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       size: {

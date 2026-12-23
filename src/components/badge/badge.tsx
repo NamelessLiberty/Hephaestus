@@ -37,26 +37,26 @@ export const badgeVariants = cva(
   {
     variants: {
       variant: {
-        primary: "text-white bg-(--badge-bg) [--badge-bg:var(--color-primary-vibrant)]",
-        secondary: "bg-(--badge-bg) text-[#09090b] [--badge-bg:var(--color-secondary-vibrant)]",
-        outline: "border-(--border) bg-(--badge-bg) text-(--foreground) [--badge-bg:transparent]",
-        dim: "bg-(--badge-bg) text-(--foreground) [--badge-bg:var(--color-dim-vibrant)]",
-        ghost: "bg-(--badge-bg) text-(--color-grey-vibrant) [--badge-bg:transparent] hover:bg-(--accent) hover:text-(--foreground)",
-        destructive: "bg-(--badge-bg) text-(--color-negative-vibrant) [--badge-bg:color-mix(in_srgb,var(--color-negative-vibrant)_16%,transparent)]",
-        positive: "bg-(--badge-bg) text-(--color-positive-vibrant) [--badge-bg:color-mix(in_srgb,var(--color-positive-vibrant)_16%,transparent)]",
-        warning: "bg-(--badge-bg) text-(--color-warning-vibrant) [--badge-bg:color-mix(in_srgb,var(--color-warning-vibrant)_18%,transparent)]",
-        info: "bg-(--badge-bg) text-(--color-info-vibrant) [--badge-bg:color-mix(in_srgb,var(--color-info-vibrant)_16%,transparent)]",
+        primary: "bg-(--badge-bg) text-primary-foreground [--badge-bg:var(--primary)]",
+        secondary: "bg-(--badge-bg) text-secondary-foreground [--badge-bg:var(--secondary)]",
+        outline: "border-border bg-(--badge-bg) text-foreground [--badge-bg:transparent]",
+        dim: "bg-(--badge-bg) text-foreground [--badge-bg:var(--muted)]",
+        ghost: "bg-(--badge-bg) text-muted-foreground [--badge-bg:transparent] hover:bg-accent hover:text-foreground",
+        destructive: "bg-(--badge-bg) text-destructive [--badge-bg:color-mix(in_srgb,var(--destructive)_16%,transparent)]",
+        positive: "bg-(--badge-bg) text-positive [--badge-bg:color-mix(in_srgb,var(--positive)_16%,transparent)]",
+        warning: "bg-(--badge-bg) text-warning [--badge-bg:color-mix(in_srgb,var(--warning)_18%,transparent)]",
+        info: "bg-(--badge-bg) text-info [--badge-bg:color-mix(in_srgb,var(--info)_16%,transparent)]",
       },
       size: {
-        xs: "h-4 px-1.5 [&_svg:not([class*='size-'])]:size-2.5 text-[10px]",
+        xs: "h-4 px-1.5 text-[10px] [&_svg:not([class*='size-'])]:size-2.5",
         s: "h-5 px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
         m: "h-6 px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5",
         l: "h-7 px-3 text-sm [&_svg:not([class*='size-'])]:size-4",
       },
       effect: {
         none: "",
-        frost: "border border-(--frost-border) bg-(--frost-bg)! text-(--foreground)! shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-        blur: "bg-[color-mix(in_srgb,var(--badge-bg)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+        frost: "frost",
+        blur: "frost",
       },
     },
     defaultVariants: {

@@ -29,7 +29,7 @@ export function SidebarRail({ className, onClick, ...props }: SidebarRailProps) 
           toggleSidebar()
         }
       }}
-      className={cn("inset-y-0 w-2 sm:block absolute z-20 hidden cursor-ew-resize transition-colors", "hover:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_30%,transparent)]", isRight ? "-start-1" : "-end-1", className)}
+      className={cn("inset-y-0 w-2 sm:block absolute z-20 hidden cursor-ew-resize transition-colors", "hover:bg-[color-mix(in_srgb,var(--primary)_30%,transparent)]", isRight ? "-start-1" : "-end-1", className)}
       {...props}
     />
   )

@@ -1,0 +1,82 @@
+.nord,
+[data-theme="nord"] {
+  color-scheme: dark;
+
+  /* Nord Polar Night / Frost / Aurora (WCAG AA tuned on #2e3440) */
+  --amber: #ebcb8b;
+  --black: #242933;
+  --blue: #88c0d0;
+  --blue-grey: #a5b1c4;
+  --brown: #d08770;
+  --cyan: #8fbcbb;
+  --dark-blue: #81a1c1;
+  --dark-green: #a3be8c;
+  --dark-grey: #616e88;
+  --dark-purple: #b48ead;
+  --deep-orange: #d89078;
+  --deep-purple: #c59ebf;
+  --green: #b0cc99;
+  --grey: #b8c2d1;
+  --indigo: #88a9cc;
+  --light-blue: #88c0d0;
+  --light-green: #b0c99a;
+  --light-grey: #d8dee9;
+  --lime: #b5cc96;
+  --orange: #e09c82;
+  --pink: #d49eb8;
+  --purple: #c59ebf;
+  --red: #f2a0a8;
+  --teal: #8fbcbb;
+  --white: #eceff4;
+  --yellow: #ebcb8b;
+  --coral: #e09c82;
+  --crimson: #e08d95;
+  --emerald: #a3be8c;
+  --gold: #ebcb8b;
+  --magenta: #c59ebf;
+  --mint: #8fbcbb;
+  --navy: #81a1c1;
+  --rose: #e08d95;
+  --silver: #d8dee9;
+  --sky: #88c0d0;
+  --slate: #a5b1c4;
+  --violet: #b48ead;
+
+  --primary: #88c0d0; /* Nord Frost */
+  --secondary: #a3be8c; /* Aurora Green */
+  --neutral: var(--grey);
+  --dim: var(--dark-grey);
+  --important: var(--orange);
+  --positive: var(--green);
+  --warning: var(--amber);
+  --negative: var(--red);
+  --info: var(--blue);
+
+  --eleuthia: #ebcb8b;
+  --borealis: #81a1c1;
+  --akaromi: #d49eb8;
+  --kiroshi: #88c0d0;
+  --tesseract: #a3be8c;
+  --apertune: #e08d95;
+  --reliquary: #c59ebf;
+  --spica: #88c0d0;
+  --astra: #e09c82;
+  --amadeus: #8fbcbb;
+  --vex: #e08d95;
+  --nyxis: #a3be8c;
+
+  --state-created: var(--indigo);
+  --state-initial: var(--teal);
+  --state-active: var(--blue);
+  --state-final: var(--green);
+  --state-alternative: var(--purple);
+  --state-problem: var(--orange);
+  --state-passive: var(--blue-grey);
+  --state-failed: var(--red);
+  --state-cancelled: var(--grey);
+
+  --priority-ultra: var(--red);
+  --priority-high: var(--orange);
+  --priority-medium: var(--yellow);
+  --priority-low: var(--green);
+}

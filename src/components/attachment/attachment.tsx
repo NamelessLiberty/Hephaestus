@@ -6,7 +6,7 @@ import { Button } from "../button/button"
 export type AttachmentProps = React.HTMLAttributes<HTMLDivElement>
 
 export function Attachment({ className, ...props }: AttachmentProps) {
-  return <div data-slot="attachment" className={cn("gap-3 p-2.5 text-xs flex items-center rounded-(--radius-md) border border-(--border) bg-(--surface)", className)} {...props} />
+  return <div data-slot="attachment" className={cn("gap-3 p-2.5 text-xs flex items-center rounded-(--radius-md) border border-border bg-surface", className)} {...props} />
 }
 
 export type AttachmentGroupProps = React.HTMLAttributes<HTMLDivElement>
@@ -18,7 +18,7 @@ export function AttachmentGroup({ className, ...props }: AttachmentGroupProps) {
 export type AttachmentMediaProps = React.HTMLAttributes<HTMLDivElement>
 
 export function AttachmentMedia({ className, ...props }: AttachmentMediaProps) {
-  return <div data-slot="attachment-media" className={cn("size-9 flex shrink-0 items-center justify-center overflow-hidden rounded-(--radius-sm) bg-(--accent) text-(--color-grey-vibrant)", className)} {...props} />
+  return <div data-slot="attachment-media" className={cn("size-9 flex shrink-0 items-center justify-center overflow-hidden rounded-(--radius-sm) bg-accent text-grey", className)} {...props} />
 }
 
 export type AttachmentContentProps = React.HTMLAttributes<HTMLDivElement>
@@ -30,13 +30,13 @@ export function AttachmentContent({ className, ...props }: AttachmentContentProp
 export type AttachmentTitleProps = React.HTMLAttributes<HTMLDivElement>
 
 export function AttachmentTitle({ className, ...props }: AttachmentTitleProps) {
-  return <div data-slot="attachment-title" className={cn("font-medium truncate text-(--foreground)", className)} {...props} />
+  return <div data-slot="attachment-title" className={cn("font-medium truncate text-foreground", className)} {...props} />
 }
 
 export type AttachmentDescriptionProps = React.HTMLAttributes<HTMLDivElement>
 
 export function AttachmentDescription({ className, ...props }: AttachmentDescriptionProps) {
-  return <div data-slot="attachment-description" className={cn("truncate text-[11px] text-(--color-grey-vibrant)", className)} {...props} />
+  return <div data-slot="attachment-description" className={cn("truncate text-[11px] text-grey", className)} {...props} />
 }
 
 export type AttachmentActionsProps = React.HTMLAttributes<HTMLDivElement>

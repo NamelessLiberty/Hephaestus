@@ -56,7 +56,7 @@ export function CopyButton({ value, onCopy, timeout = DEFAULT_RESET_MS, label, c
 
   return (
     <Button type="button" variant={variant} size={size} iconOnly={isIconOnly} aria-label={props["aria-label"] ?? (copied ? "Copied" : "Copy")} onClick={handleClick} {...props}>
-      {copied ? <IconCheck className="text-(--color-positive-vibrant)" aria-hidden="true" /> : <IconCopy aria-hidden="true" />}
+      {copied ? <IconCheck className="text-positive" aria-hidden="true" /> : <IconCopy aria-hidden="true" />}
       {!isIconOnly && (copied ? (copiedLabel ?? label) : label)}
     </Button>
   )

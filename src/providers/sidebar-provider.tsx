@@ -375,7 +375,7 @@ export function SidebarProvider({
         data-state={state}
         data-position={position}
         className={cn(
-          "group/sidebar-wrapper flex min-h-full w-full flex-1 has-[[data-variant=inset]]:bg-(--surface) has-[[data-variant=inset]]:text-(--foreground)",
+          "group/sidebar-wrapper flex min-h-full w-full flex-1 has-[[data-variant=inset]]:bg-surface has-[[data-variant=inset]]:text-foreground",
           position === "top" || position === "bottom" ? "flex-col" : "flex-row",
           className
         )}

@@ -15,11 +15,11 @@ import type { SelectSize } from "./select-context"
 export const selectTriggerVariants = cva(
   [
     "flex w-full cursor-pointer items-center justify-between gap-2 rounded-(--radius-md) border-0 bg-(--frost-bg) bg-clip-padding shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-    "text-start text-(--foreground) whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-150 outline-none select-none",
-    "hover:bg-(--accent)/50",
-    "focus-visible:border-(--color-primary-vibrant) focus-visible:shadow-(--focus-ring)",
+    "text-start text-foreground whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-150 outline-none select-none",
+    "hover:bg-accent/50",
+    "focus-visible:border-primary focus-visible:shadow-(--focus-ring)",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:border-(--color-negative-vibrant) aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)]",
+    "aria-invalid:border-negative aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--negative)_25%,transparent)]",
   ].join(" "),
   {
     variants: {
@@ -73,7 +73,7 @@ export function SelectTrigger({ className, size = "m", showIcon = true, disabled
       {...props}
     >
       {children}
-      {showIcon ? <IconSelector className="size-4 pointer-events-none shrink-0 text-(--color-grey-vibrant)" /> : null}
+      {showIcon ? <IconSelector className="size-4 pointer-events-none shrink-0 text-grey" /> : null}
     </button>
   )
 }

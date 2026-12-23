@@ -1,0 +1,189 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "बंद करा",
+      "cancel": "रद्द करा",
+      "confirm": "पुष्टी करा",
+      "clear": "साफ करा",
+      "search": "शोधा",
+      "loading": "लोड होत आहे",
+      "retry": "पुन्हा प्रयत्न करा",
+      "empty": "कोणतेही आयटम नाहीत",
+      "error": "काहीतरी चूक झाली",
+      "previous": "मागील",
+      "next": "पुढील",
+      "more": "अधिक",
+      "selectedCount": "{count} निवडले",
+      "required": "आवश्यक",
+      "optional": "पर्यायी",
+      "showPassword": "पासवर्ड दाखवा",
+      "hidePassword": "पासवर्ड लपवा",
+      "copy": "कॉपी करा",
+      "copied": "कॉपी केले",
+      "copyFailed": "कॉपी करण्यात अयशस्वी"
+    },
+    "dialog": {
+      "close": "संवाद बंद करा"
+    },
+    "sheet": {
+      "close": "शीट बंद करा"
+    },
+    "drawer": {
+      "close": "ड्रॉवर बंद करा",
+      "dragHandle": "आकार बदलण्यासाठी किंवा बंद करण्यासाठी ड्रॅग करा"
+    },
+    "alert": {
+      "dismiss": "सूचना बंद करा",
+      "notificationsRegion": "सूचना"
+    },
+    "breadcrumb": {
+      "label": "ब्रेडक्रंब",
+      "morePages": "अधिक पृष्ठे"
+    },
+    "pagination": {
+      "label": "पृष्ठांकन",
+      "previous": "मागील पृष्ठावर जा",
+      "next": "पुढील पृष्ठावर जा",
+      "page": "पृष्ठ {page}",
+      "morePages": "अधिक पृष्ठे"
+    },
+    "carousel": {
+      "label": "कॅरोसेल",
+      "previousSlide": "मागील स्लाइड",
+      "nextSlide": "पुढील स्लाइड",
+      "slideOf": "{total} पैकी स्लाइड {current}",
+      "goToSlide": "स्लाइड {index} वर जा"
+    },
+    "calendar": {
+      "previousMonth": "मागील महिना",
+      "nextMonth": "पुढील महिना",
+      "selectMonth": "महिना निवडा",
+      "selectYear": "वर्ष निवडा",
+      "today": "आज"
+    },
+    "command": {
+      "title": "कमांड पॅलेट",
+      "description": "चालवण्यासाठी कमांड शोधा",
+      "placeholder": "कमांड टाइप करा किंवा शोधा...",
+      "empty": "कोणतेही परिणाम सापडले नाहीत"
+    },
+    "combobox": {
+      "placeholder": "पर्याय निवडा...",
+      "empty": "कोणतेही पर्याय सापडले नाहीत",
+      "removeItem": "{label} काढा",
+      "toggleOptions": "पर्याय टॉगल करा"
+    },
+    "select": {
+      "placeholder": "एक पर्याय निवडा"
+    },
+    "sidebar": {
+      "label": "साइडबार नेव्हिगेशन",
+      "toggle": "साइडबार टॉगल करा",
+      "expand": "साइडबार विस्तृत करा",
+      "collapse": "साइडबार संकुचित करा",
+      "resize": "साइडबारचा आकार बदला"
+    },
+    "table": {
+      "caption": "डेटा तक्ता",
+      "sortAscending": "चढत्या क्रमाने क्रमवारी लावली",
+      "sortDescending": "उतरत्या क्रमाने क्रमवारी लावली",
+      "sortNone": "क्रमवारी लावलेली नाही",
+      "sortBy": "{column} नुसार क्रमवारी लावा",
+      "selectAllRows": "सर्व ओळी निवडा",
+      "selectRow": "ओळ {row} निवडा",
+      "resizeColumn": "{column} स्तंभाचा आकार बदला",
+      "columnResized": "{column} स्तंभाची रुंदी {width} पिक्सेल",
+      "empty": "दाखवण्यासाठी कोणत्याही ओळी नाहीत",
+      "selectedAnnouncement": "{total} पैकी {count} ओळी निवडल्या"
+    },
+    "drag": {
+      "instructions": "उचलण्यासाठी Space किंवा Enter दाबा, हलवण्यासाठी बाण की वापरा, सोडण्यासाठी Space किंवा Enter दाबा किंवा रद्द करण्यासाठी Escape दाबा.",
+      "lifted": "{item} उचलले. स्थिती {position}.",
+      "moved": "{item} स्थिती {position} वर हलवले.",
+      "dropped": "{item} स्थिती {position} वर सोडले.",
+      "cancelled": "{item} हलवणे रद्द केले. सुरुवातीच्या स्थितीवर परत आले."
+    },
+    "selection": {
+      "toggledOn": "{item} निवडले",
+      "toggledOff": "{item} निवड रद्द केली",
+      "rangeSelected": "{count} आयटम निवडले",
+      "allSelected": "सर्व {count} आयटम निवडले",
+      "cleared": "निवड साफ केली"
+    },
+    "validation": {
+      "summaryTitle": "कृपया {count} प्रमाणीकरण त्रुटी दुरुस्त करा",
+      "valueMissing": "हे क्षेत्र आवश्यक आहे",
+      "typeMismatch": "कृपया वैध मूल्य प्रविष्ट करा",
+      "patternMismatch": "मूल्य आवश्यक स्वरूपाशी जुळत नाही",
+      "tooShort": "मूल्य खूप लहान आहे",
+      "tooLong": "मूल्य खूप मोठे आहे",
+      "rangeUnderflow": "मूल्य किमान अनुमत मर्यादेपेक्षा कमी आहे",
+      "rangeOverflow": "मूल्य कमाल अनुमत मर्यादेपेक्षा जास्त आहे",
+      "stepMismatch": "कृपया वैध टप्पा मूल्य प्रविष्ट करा",
+      "valid": "वैध",
+      "validating": "पडताळणी करत आहे..."
+    },
+    "code": {
+      "digitLabel": "{total} पैकी अक्षर {index}",
+      "groupLabel": "पडताळणी कोड"
+    },
+    "media": {
+      "play": "चालवा",
+      "pause": "थांबवा",
+      "mute": "म्यूट करा",
+      "unmute": "अनम्यूट करा",
+      "fullscreen": "पूर्ण स्क्रीनवर जा",
+      "exitFullscreen": "पूर्ण स्क्रीनमधून बाहेर पडा",
+      "seek": "स्थितीवर जा",
+      "volume": "आवाज",
+      "settings": "प्लेबॅक सेटिंग्ज",
+      "speed": "प्लेबॅक वेग",
+      "quality": "गुणवत्ता",
+      "captions": "मथळे",
+      "pip": "पिक्चर-इन-पिक्चर",
+      "resizePip": "पिक्चर-इन-पिक्चरचा आकार बदलण्यासाठी ड्रॅग करा"
+    },
+    "swipe": {
+      "actionsLabel": "स्वाइप क्रिया",
+      "openActions": "क्रिया दाखवा"
+    },
+    "radialMenu": {
+      "label": "रेडियल मेनू",
+      "close": "मेनू बंद करा"
+    },
+    "dock": {
+      "label": "डॉक नेव्हिगेशन"
+    },
+    "questionnaire": {
+      "previous": "मागील",
+      "next": "पुढील",
+      "skip": "वगळा",
+      "submit": "सबमिट करा",
+      "progress": "{total} पैकी टप्पा {current}"
+    },
+    "toast": {
+      "regionLabel": "टोस्ट सूचना",
+      "expand": "सूचना विस्तृत करा",
+      "collapse": "सूचना संकुचित करा"
+    },
+    "colorSelector": {
+      "label": "रंग निवडक",
+      "customColor": "सानुकूल रंग"
+    },
+    "iconSelector": {
+      "label": "आयकॉन निवडक",
+      "searchPlaceholder": "आयकॉन शोधा...",
+      "empty": "कोणतेही आयकॉन सापडले नाहीत"
+    },
+    "imageCropper": {
+      "label": "प्रतिमा क्रॉपर",
+      "zoom": "झूम",
+      "rotate": "फिरवा",
+      "reset": "क्रॉप रीसेट करा"
+    },
+    "languageSelector": {
+      "language": "भाषा",
+      "variant": "बोली / प्रदेश"
+    }
+  }
+}

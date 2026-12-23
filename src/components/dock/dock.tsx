@@ -24,9 +24,9 @@ const DEFAULT_MAX_VISIBLE = 4
 export const dockVariants = cva("gap-1 p-1.5 pointer-events-auto flex items-center rounded-full border shadow-(--shadow-lg) transition-all duration-200", {
   variants: {
     effect: {
-      none: "border-(--border) bg-(--surface) text-(--foreground)",
-      frost: "border-(--frost-border) bg-(--frost-bg) text-(--foreground) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-      blur: "border-(--border) bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] text-(--foreground) [backdrop-filter:blur(var(--blur-med))]",
+      none: "border-border bg-surface text-foreground",
+      frost: "border-frost-border bg-(--frost-bg) text-foreground shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+      blur: "border-border bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] text-foreground [backdrop-filter:blur(var(--blur-med))]",
     },
   },
   defaultVariants: {
@@ -66,7 +66,7 @@ function DockOverflowMenu({ items, pathname, onNavigate }: { items: DockItemData
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger variant="ghost" size="s" className="h-12 min-w-14 gap-0.5 px-2.5 flex-col rounded-full text-(--foreground)/75 hover:text-(--foreground)">
+      <PopoverTrigger variant="ghost" size="s" className="h-12 min-w-14 gap-0.5 px-2.5 flex-col rounded-full text-foreground/75 hover:text-foreground">
         <IconDots className="size-5" aria-hidden="true" />
         <span className="leading-tight font-medium text-[10px]">More</span>
       </PopoverTrigger>
@@ -76,7 +76,7 @@ function DockOverflowMenu({ items, pathname, onNavigate }: { items: DockItemData
             const active = item.isActive !== undefined ? item.isActive : isSidebarHrefActive(pathname, item.href)
             const rowClass = cn(
               "h-9 gap-2 px-2.5 text-xs font-medium flex w-full cursor-pointer items-center justify-between rounded-(--radius-md) text-start transition-colors",
-              active ? "font-semibold bg-[color-mix(in_srgb,var(--color-primary-vibrant)_16%,transparent)] text-(--color-primary-vibrant)" : "text-(--foreground) hover:bg-(--accent)"
+              active ? "font-semibold bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] text-primary" : "text-foreground hover:bg-accent"
             )
             const inner = (
               <>

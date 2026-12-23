@@ -14,7 +14,7 @@ export type FieldOrientation = "vertical" | "horizontal" | "responsive"
 /**
  * Class-variance-authority definition for {@link Field}.
  */
-export const fieldVariants = cva("group/field gap-2.5 flex w-full data-[invalid=true]:text-(--color-negative-vibrant)", {
+export const fieldVariants = cva("group/field gap-2.5 flex w-full data-[invalid=true]:text-negative", {
   variants: {
     orientation: {
       vertical: "flex-col *:w-full [&>.sr-only]:w-auto",

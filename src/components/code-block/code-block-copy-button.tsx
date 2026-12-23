@@ -55,7 +55,7 @@ export function CodeBlockCopyButton({ value, copiedDuration = DEFAULT_COPIED_DUR
         size={size}
         iconOnly={iconOnly}
         aria-label={copied ? "Copied" : "Copy code"}
-        className={cn("text-(--color-grey-vibrant) hover:text-(--foreground)", copied && "text-(--color-positive-vibrant) hover:text-(--color-positive-vibrant)", className)}
+        className={cn("text-grey hover:text-foreground", copied && "text-positive hover:text-positive", className)}
         onClick={handleClick}
         {...props}
       >

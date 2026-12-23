@@ -16,7 +16,7 @@ export type LabelSize = "s" | "m" | "l"
  */
 export const labelVariants = cva(
   [
-    "inline-flex w-fit items-center gap-1.5 font-medium leading-none text-start text-(--foreground) select-none",
+    "inline-flex w-fit items-center gap-1.5 font-medium leading-none text-start text-foreground select-none",
     "group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50",
     "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
   ].join(" "),
@@ -28,7 +28,7 @@ export const labelVariants = cva(
         l: "text-base",
       },
       required: {
-        true: "after:ms-0.5 after:text-(--color-negative-vibrant) after:content-['*']",
+        true: "after:ms-0.5 after:text-negative after:content-['*']",
         false: "",
       },
     },

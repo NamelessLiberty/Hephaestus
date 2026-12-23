@@ -38,13 +38,13 @@ export function DropdownSubTrigger({ className, inset = false, onClick, children
       }}
       className={cn(
         dropdownItemVariants({ variant: "default", inset }),
-        open && "bg-[color-mix(in_srgb,var(--color-primary-vibrant)_16%,transparent)] text-(--color-primary-vibrant)",
+        open && "bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] text-primary",
         className
       )}
       {...props}
     >
       {children}
-      <IconChevronRight className="size-4 ms-auto text-(--color-grey-vibrant)" />
+      <IconChevronRight className="size-4 ms-auto text-grey" />
     </button>
   )
 }

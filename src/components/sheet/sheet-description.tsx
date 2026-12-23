@@ -16,5 +16,5 @@ export type SheetDescriptionProps = React.ComponentPropsWithoutRef<"p">
 export function SheetDescription({ className, id, ...props }: SheetDescriptionProps) {
   const { descriptionId } = useSheet()
 
-  return <p id={id ?? descriptionId} data-slot="sheet-description" className={cn("text-sm text-(--color-grey-vibrant)", className)} {...props} />
+  return <p id={id ?? descriptionId} data-slot="sheet-description" className={cn("text-sm text-grey", className)} {...props} />
 }

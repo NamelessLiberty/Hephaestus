@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "閉じる",
+      "cancel": "キャンセル",
+      "confirm": "確定",
+      "clear": "クリア",
+      "search": "検索",
+      "loading": "読み込み中",
+      "retry": "再試行",
+      "empty": "項目がありません",
+      "error": "エラーが発生しました",
+      "previous": "前へ",
+      "next": "次へ",
+      "more": "もっと見る",
+      "selectedCount": "{count}件選択中",
+      "required": "必須",
+      "optional": "任意",
+      "showPassword": "パスワードを表示",
+      "hidePassword": "パスワードを非表示",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "copyFailed": "コピーに失敗しました"
+    },
+    "dialog": {
+      "close": "ダイアログを閉じる"
+    },
+    "sheet": {
+      "close": "シートを閉じる"
+    },
+    "drawer": {
+      "close": "ドロワーを閉じる",
+      "dragHandle": "ドラッグしてサイズ変更または閉じる"
+    },
+    "alert": {
+      "dismiss": "アラートを閉じる",
+      "notificationsRegion": "通知"
+    },
+    "breadcrumb": {
+      "label": "パンくずリスト",
+      "morePages": "他のページ"
+    },
+    "pagination": {
+      "label": "ページネーション",
+      "previous": "前のページへ",
+      "next": "次のページへ",
+      "page": "{page}ページ",
+      "morePages": "他のページ"
+    },
+    "carousel": {
+      "label": "カルーセル",
+      "previousSlide": "前のスライド",
+      "nextSlide": "次のスライド",
+      "slideOf": "スライド {current} / {total}",
+      "goToSlide": "スライド {index} へ移動"
+    },
+    "calendar": {
+      "previousMonth": "前月",
+      "nextMonth": "翌月",
+      "selectMonth": "月を選択",
+      "selectYear": "年を選択",
+      "today": "今日"
+    },
+    "command": {
+      "title": "コマンドパレット",
+      "description": "実行するコマンドを検索",
+      "placeholder": "コマンドを入力または検索...",
+      "empty": "結果が見つかりません"
+    },
+    "combobox": {
+      "placeholder": "オプションを選択...",
+      "empty": "オプションが見つかりません",
+      "removeItem": "{label}を削除",
+      "toggleOptions": "オプションを切り替え"
+    },
+    "select": {
+      "placeholder": "オプションを選択"
+    },
+    "sidebar": {
+      "label": "サイドバーナビゲーション",
+      "toggle": "サイドバーを切り替え",
+      "expand": "サイドバーを展開",
+      "collapse": "サイドバーを折りたたむ",
+      "resize": "サイドバーのサイズを変更"
+    },
+    "table": {
+      "caption": "データテーブル",
+      "sortAscending": "昇順で並び替え",
+      "sortDescending": "降順で並び替え",
+      "sortNone": "並び替えなし",
+      "sortBy": "{column}で並び替え",
+      "selectAllRows": "すべての行を選択",
+      "selectRow": "行 {row} を選択",
+      "resizeColumn": "{column}列の幅を変更",
+      "columnResized": "{column}列の幅 {width}ピクセル",
+      "empty": "表示する行がありません",
+      "selectedAnnouncement": "{total}行中{count}行を選択"
+    },
+    "drag": {
+      "instructions": "SpaceまたはEnterで持ち上げ、矢印キーで移動、SpaceまたはEnterで配置、Escapeでキャンセルします。",
+      "lifted": "{item}を持ち上げました。位置 {position}。",
+      "moved": "{item}を{position}に移動しました。",
+      "dropped": "{item}を{position}に配置しました。",
+      "cancelled": "{item}の移動をキャンセルしました。元の位置に戻りました。"
+    },
+    "selection": {
+      "toggledOn": "{item}を選択しました",
+      "toggledOff": "{item}の選択を解除しました",
+      "rangeSelected": "{count}件を選択しました",
+      "allSelected": "すべて（{count}件）を選択しました",
+      "cleared": "選択を解除しました"
+    },
+    "validation": {
+      "summaryTitle": "{count}件の入力エラーを修正してください",
+      "valueMissing": "この項目は必須です",
+      "typeMismatch": "有効な値を入力してください",
+      "patternMismatch": "必要な形式と一致しません",
+      "tooShort": "値が短すぎます",
+      "tooLong": "値が長すぎます",
+      "rangeUnderflow": "最小値未満です",
+      "rangeOverflow": "最大値を超えています",
+      "stepMismatch": "有効なステップ値を入力してください",
+      "valid": "有効",
+      "validating": "確認中..."
+    },
+    "code": {
+      "digitLabel": "{total}文字中{index}文字目",
+      "groupLabel": "確認コード"
+    },
+    "media": {
+      "play": "再生",
+      "pause": "一時停止",
+      "mute": "ミュート",
+      "unmute": "ミュート解除",
+      "fullscreen": "全画面表示",
+      "exitFullscreen": "全画面表示を終了",
+      "seek": "再生位置を移動",
+      "volume": "音量",
+      "settings": "再生設定",
+      "speed": "再生速度",
+      "quality": "画質",
+      "captions": "字幕",
+      "pip": "ピクチャインピクチャ",
+      "resizePip": "ドラッグしてピクチャインピクチャのサイズを変更"
+    },
+    "swipe": {
+      "actionsLabel": "スワイプ操作",
+      "openActions": "操作を表示"
+    },
+    "radialMenu": {
+      "label": "ラジアルメニュー",
+      "close": "メニューを閉じる"
+    },
+    "dock": {
+      "label": "ドックナビゲーション"
+    },
+    "questionnaire": {
+      "previous": "前へ",
+      "next": "次へ",
+      "skip": "スキップ",
+      "submit": "送信",
+      "progress": "ステップ {current} / {total}"
+    },
+    "toast": {
+      "regionLabel": "トースト通知",
+      "expand": "通知を展開",
+      "collapse": "通知を折りたたむ"
+    },
+    "colorSelector": {
+      "label": "カラーセレクター",
+      "customColor": "カスタムカラー"
+    },
+    "iconSelector": {
+      "label": "アイコンセレクター",
+      "searchPlaceholder": "アイコンを検索...",
+      "empty": "アイコンが見つかりません"
+    },
+    "imageCropper": {
+      "label": "画像トリミング",
+      "zoom": "ズーム",
+      "rotate": "回転",
+      "reset": "トリミングをリセット"
+    }
+  }
+}

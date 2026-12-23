@@ -30,7 +30,7 @@ export interface BannerImageProps extends Omit<ImageProps, "src" | "alt" | "clas
  */
 export function BannerImage({ src, alt, className, imgClassName, sizes = "100vw", unoptimized = true, ...imgProps }: BannerImageProps): React.JSX.Element {
   return (
-    <div className={cn("relative size-full overflow-hidden bg-(--surface)", className)}>
+    <div className={cn("relative size-full overflow-hidden bg-surface", className)}>
       <Image src={src} alt={alt} fill sizes={sizes} unoptimized={unoptimized} className={cn("md:object-contain object-cover object-center", imgClassName)} {...imgProps} />
     </div>
   )
@@ -106,14 +106,14 @@ export function ProfileBanner({
   const hasValidFrame = isValidMediaUrl(avatarFrame)
 
   return (
-    <div className={cn("relative w-full border-b border-(--border)/60 bg-(--surface)/20", className)}>
+    <div className={cn("relative w-full border-b border-border/60 bg-surface/20", className)}>
       <div className="px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8 w-full">
         {/* 1. Hero Banner */}
-        <div className="h-36 rounded-2xl sm:h-48 sm:rounded-3xl md:aspect-[6/1] md:h-auto relative w-full overflow-hidden border border-(--border) bg-(--surface) shadow-md">
+        <div className="h-36 rounded-2xl sm:h-48 sm:rounded-3xl md:aspect-[6/1] md:h-auto relative w-full overflow-hidden border border-border bg-surface shadow-md">
           {hasValidBanner ? (
             <BannerImage src={bannerUrl!} alt={`${nameToShow}'s banner`} />
           ) : (
-            <div className="pr-8 flex size-full items-center justify-end bg-gradient-to-br from-(--surface) via-(--background) to-(--accent)/30 select-none">
+            <div className="pe-8 flex size-full items-center justify-end bg-gradient-to-br from-surface via-background to-accent/30 select-none">
               <span className="text-7xl font-black tracking-tighter md:text-8xl font-heading opacity-15">{fallbackWatermark}</span>
             </div>
           )}
@@ -126,7 +126,7 @@ export function ProfileBanner({
 
           <div className="inset-0 pointer-events-none absolute z-2 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
 
-          {actions && <div className="top-2.5 right-2.5 gap-1.5 sm:top-3 sm:right-3 absolute z-10 flex items-center">{actions}</div>}
+          {actions && <div className="top-2.5 end-2.5 gap-1.5 sm:top-3 sm:end-3 absolute z-10 flex items-center">{actions}</div>}
         </div>
 
         {/* 2. Profile Details Bar */}
@@ -135,15 +135,15 @@ export function ProfileBanner({
           <div className="-mt-10 gap-3 sm:-mt-12 lg:flex-row lg:items-end lg:justify-between flex flex-col">
             <div className="min-w-0 gap-3 sm:gap-4 flex flex-1 items-end">
               <div className={cn("relative shrink-0", avatarShape === "poster" ? "w-24 sm:w-28 aspect-[2/3]" : "size-20 sm:size-24")}>
-                <div className={cn("shadow-2xl relative size-full overflow-hidden border-3 border-background bg-(--surface) ring-1 ring-border/50", avatarShape === "poster" ? "rounded-(--radius-md)" : "rounded-full")}>
+                <div className={cn("shadow-2xl relative size-full overflow-hidden border-3 border-background bg-surface ring-1 ring-border/50", avatarShape === "poster" ? "rounded-(--radius-md)" : "rounded-full")}>
                   {hasValidAvatar ? (
                     <Image src={avatarUrl!} alt={nameToShow} fill sizes="(max-width: 640px) 80px, 96px" priority unoptimized className="size-full object-cover" />
                   ) : (
-                    <div className="text-xl font-black sm:text-2xl flex size-full items-center justify-center bg-(--color-primary-vibrant)/15 font-heading text-(--color-primary-vibrant) uppercase select-none">{initial}</div>
+                    <div className="text-xl font-black sm:text-2xl flex size-full items-center justify-center bg-primary/15 font-heading text-primary uppercase select-none">{initial}</div>
                   )}
                   {avatarBadge && (
-                    <Badge variant="dim" size="xs" effect="blur" className="top-1.5 start-1.5 gap-1.5 pointer-events-none absolute z-10 border border-(--border)/60">
-                      <span className="size-1.5 rounded-full bg-(--color-positive-vibrant)" />
+                    <Badge variant="dim" size="xs" effect="blur" className="top-1.5 start-1.5 gap-1.5 pointer-events-none absolute z-10 border border-border/60">
+                      <span className="size-1.5 rounded-full bg-positive" />
                       {avatarBadge}
                     </Badge>
                   )}
@@ -177,7 +177,7 @@ export function ProfileBanner({
                     </Badge>
                   )}
 
-                  {showUsername && <span className="text-xs font-medium sm:text-sm font-mono text-(--color-grey-vibrant)">@{username}</span>}
+                  {showUsername && <span className="text-xs font-medium sm:text-sm font-mono text-grey">@{username}</span>}
 
                   {statusText && (
                     <div className="max-w-xs md:flex hidden items-center">
@@ -185,7 +185,7 @@ export function ProfileBanner({
                         <span className="size-1 rounded-full bg-border" />
                         <span className="size-1.5 rounded-full bg-border/90" />
                       </div>
-                      <div className="rounded-2xl px-2.5 py-0.5 text-xs font-medium shadow-xs backdrop-blur-md truncate border border-(--border)/70 bg-(--surface)/90 text-(--foreground)">{statusText}</div>
+                      <div className="rounded-2xl px-2.5 py-0.5 text-xs font-medium shadow-xs backdrop-blur-md truncate border border-border/70 bg-surface/90 text-foreground">{statusText}</div>
                     </div>
                   )}
                 </div>
@@ -197,7 +197,7 @@ export function ProfileBanner({
 
           {statusText && (
             <div className="mt-2.5 md:hidden">
-              <div className="rounded-xl px-3 py-1 text-xs font-medium shadow-xs backdrop-blur-md inline-block max-w-full truncate border border-(--border)/70 bg-(--surface)/90 text-(--foreground)">{statusText}</div>
+              <div className="rounded-xl px-3 py-1 text-xs font-medium shadow-xs backdrop-blur-md inline-block max-w-full truncate border border-border/70 bg-surface/90 text-foreground">{statusText}</div>
             </div>
           )}
 

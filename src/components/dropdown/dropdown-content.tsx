@@ -4,106 +4,71 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { cva } from "class-variance-authority"
 
+import { useFloatingPosition } from "../../hooks/use-floating-position"
 import { useNearestTheme } from "../../hooks/use-nearest-theme"
 import { cn } from "../../lib/utils"
 import { useDropdown } from "./dropdown-context"
 import type { DropdownAlign, DropdownSide } from "./dropdown-context"
 
 const DEFAULT_OFFSET = 6
-const VIEWPORT_PADDING = 8
-const HALF_DIVISOR = 2
 
 /**
  * Class-variance-authority definition for {@link DropdownContent}.
+ * Always uses the canonical `.frost` translucent glass material.
  */
 export const dropdownContentVariants = cva(
-  [
-    "fixed z-[120] min-w-44 rounded-(--radius-md) border border-(--frost-border) bg-(--frost-bg) p-1 text-(--foreground) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))] outline-none",
-    "alert-enter",
-  ].join(" ")
+  "frost materialize-enter fixed z-[120] min-w-44 rounded-(--radius-md) p-1 text-foreground outline-none"
 )
 
-function computeDropdownCoords(trigger: HTMLElement, content: HTMLElement, side: DropdownSide, align: DropdownAlign, offset: number) {
-  const tRect = trigger.getBoundingClientRect()
-  const cRect = content.getBoundingClientRect()
-  const isRtl = getComputedStyle(trigger).direction === "rtl"
-
-  let top = side === "bottom" ? tRect.bottom + offset : tRect.top - cRect.height - offset
-  if (side === "bottom" && top + cRect.height > window.innerHeight - VIEWPORT_PADDING) {
-    top = Math.max(VIEWPORT_PADDING, tRect.top - cRect.height - offset)
-  } else if (side === "top" && top < VIEWPORT_PADDING) {
-    top = Math.min(window.innerHeight - cRect.height - VIEWPORT_PADDING, tRect.bottom + offset)
-  }
-
-  let left = tRect.left
-  if (align === "center") {
-    left = tRect.left + (tRect.width - cRect.width) / HALF_DIVISOR
-  } else if ((align === "end" && !isRtl) || (align === "start" && isRtl)) {
-    left = tRect.right - cRect.width
-  }
-  left = Math.max(VIEWPORT_PADDING, Math.min(left, window.innerWidth - cRect.width - VIEWPORT_PADDING))
-
-  return { top, left }
-}
-
-/**
- * Props accepted by {@link DropdownContent}.
- */
 export interface DropdownContentProps extends React.ComponentPropsWithoutRef<"div"> {
-  /** Preferred vertical side relative to the trigger. Defaults to `"bottom"`. */
   side?: DropdownSide
-  /** Horizontal alignment relative to the trigger. Defaults to `"start"`. */
   align?: DropdownAlign
-  /** Pixel gap between trigger and menu. Defaults to `6`. */
   offset?: number
-  /** Optional portal target element. Defaults to `document.body`. */
   container?: Element | DocumentFragment | null
-  /** Optional external anchor element when no {@link DropdownTrigger} is rendered. */
   anchorEl?: HTMLElement | null
 }
 
 /**
- * Portal-rendered menu surface positioned relative to {@link DropdownTrigger}.
+ * Portal-rendered frosted menu surface anchored to {@link DropdownTrigger} with
+ * RTL-aware positioning, `transform-origin`, and APG keyboard menu navigation.
  */
-export function DropdownContent({ className, side = "bottom", align = "start", offset = DEFAULT_OFFSET, container, anchorEl, style, children, ...props }: DropdownContentProps) {
+export function DropdownContent({ className, side = "bottom", align = "start", offset = DEFAULT_OFFSET, container, anchorEl, style, children, onKeyDown, ...props }: DropdownContentProps) {
   const { open, triggerRef, contentRef } = useDropdown()
+  const externalAnchorRef = React.useRef<HTMLElement | null>(null)
+  externalAnchorRef.current = anchorEl ?? triggerRef.current
   const nearestTheme = useNearestTheme(anchorEl ?? triggerRef.current)
-  const [coords, setCoords] = React.useState<{
-    top: number
-    left: number
-  } | null>(null)
+  const coords = useFloatingPosition({ open, triggerRef: externalAnchorRef, contentRef, side, align, offset })
 
-  React.useLayoutEffect(() => {
-    if (!open) {
-      setCoords(null)
-      return
-    }
-    const update = () => {
-      const anchor = anchorEl ?? triggerRef.current
-      if (anchor && contentRef.current) {
-        setCoords(computeDropdownCoords(anchor, contentRef.current, side, align, offset))
-      }
-    }
-    update()
-    let ro: ResizeObserver | null = null
-    if (typeof ResizeObserver !== "undefined") {
-      ro = new ResizeObserver(update)
-      const anchor = anchorEl ?? triggerRef.current
-      if (anchor) ro.observe(anchor)
-      if (document.body) ro.observe(document.body)
-    }
-    window.addEventListener("resize", update)
-    window.addEventListener("scroll", update, true)
-    return () => {
-      ro?.disconnect()
-      window.removeEventListener("resize", update)
-      window.removeEventListener("scroll", update, true)
-    }
-  }, [open, side, align, offset, triggerRef, contentRef, anchorEl])
+  React.useEffect(() => {
+    if (!open) return
+    const raf = requestAnimationFrame(() => {
+      const firstItem = contentRef.current?.querySelector<HTMLElement>('[role^="menuitem"]:not([disabled]):not([aria-disabled="true"])')
+      firstItem?.focus()
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [open, contentRef])
 
-  if (!open || typeof document === "undefined") {
-    return null
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(e)
+    const items = Array.from(contentRef.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([disabled]):not([aria-disabled="true"])') ?? [])
+    if (items.length === 0) return
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement)
+    if (e.key === "ArrowDown") {
+      e.preventDefault()
+      items[(currentIndex + 1) % items.length]?.focus()
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault()
+      items[(currentIndex - 1 + items.length) % items.length]?.focus()
+    } else if (e.key === "Home") {
+      e.preventDefault()
+      items[0]?.focus()
+    } else if (e.key === "End") {
+      e.preventDefault()
+      items[items.length - 1]?.focus()
+    }
   }
+
+  if (!open || typeof document === "undefined") return null
 
   return createPortal(
     <div
@@ -111,11 +76,13 @@ export function DropdownContent({ className, side = "bottom", align = "start", o
       role="menu"
       data-slot="dropdown-content"
       data-theme={nearestTheme}
-      data-side={side}
+      data-side={coords?.resolvedSide ?? side}
       data-align={align}
+      onKeyDown={handleKeyDown}
       style={{
         top: coords?.top ?? 0,
         left: coords?.left ?? 0,
+        transformOrigin: coords?.transformOrigin,
         visibility: coords ? "visible" : "hidden",
         ...style,
       }}

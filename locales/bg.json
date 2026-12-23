@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Затвори",
+      "cancel": "Отказ",
+      "confirm": "Потвърди",
+      "clear": "Изчисти",
+      "search": "Търсене",
+      "loading": "Зареждане",
+      "retry": "Опитай отново",
+      "empty": "Няма елементи",
+      "error": "Нещо се обърка",
+      "previous": "Предишен",
+      "next": "Следващ",
+      "more": "Още",
+      "selectedCount": "Избрани: {count}",
+      "required": "Задължително",
+      "optional": "По избор",
+      "showPassword": "Покажи паролата",
+      "hidePassword": "Скрий паролата",
+      "copy": "Копирай",
+      "copied": "Копирано",
+      "copyFailed": "Неуспешно копиране"
+    },
+    "dialog": {
+      "close": "Затвори диалоговия прозорец"
+    },
+    "sheet": {
+      "close": "Затвори панела"
+    },
+    "drawer": {
+      "close": "Затвори чекмеджето",
+      "dragHandle": "Плъзнете за преоразмеряване или затваряне"
+    },
+    "alert": {
+      "dismiss": "Затвори известието",
+      "notificationsRegion": "Известия"
+    },
+    "breadcrumb": {
+      "label": "Навигационна пътека",
+      "morePages": "Още страници"
+    },
+    "pagination": {
+      "label": "Страниране",
+      "previous": "Към предишната страница",
+      "next": "Към следващата страница",
+      "page": "Страница {page}",
+      "morePages": "Още страници"
+    },
+    "carousel": {
+      "label": "Въртележка",
+      "previousSlide": "Предишен слайд",
+      "nextSlide": "Следващ слайд",
+      "slideOf": "Слайд {current} от {total}",
+      "goToSlide": "Към слайд {index}"
+    },
+    "calendar": {
+      "previousMonth": "Предишен месец",
+      "nextMonth": "Следващ месец",
+      "selectMonth": "Избери месец",
+      "selectYear": "Избери година",
+      "today": "Днес"
+    },
+    "command": {
+      "title": "Палитра с команди",
+      "description": "Търсене на команда за изпълнение",
+      "placeholder": "Въведете команда или потърсете...",
+      "empty": "Няма намерени резултати"
+    },
+    "combobox": {
+      "placeholder": "Изберете опция...",
+      "empty": "Няма намерени опции",
+      "removeItem": "Премахни {label}",
+      "toggleOptions": "Превключи опциите"
+    },
+    "select": {
+      "placeholder": "Изберете опция"
+    },
+    "sidebar": {
+      "label": "Странична навигация",
+      "toggle": "Превключи страничната лента",
+      "expand": "Разгъни страничната лента",
+      "collapse": "Свий страничната лента",
+      "resize": "Преоразмери страничната лента"
+    },
+    "table": {
+      "caption": "Таблица с данни",
+      "sortAscending": "Сортирано възходящо",
+      "sortDescending": "Сортирано низходящо",
+      "sortNone": "Несортирано",
+      "sortBy": "Сортирай по {column}",
+      "selectAllRows": "Избери всички редове",
+      "selectRow": "Избери ред {row}",
+      "resizeColumn": "Преоразмери колона {column}",
+      "columnResized": "Ширина на колона {column}: {width} пиксела",
+      "empty": "Няма редове за показване",
+      "selectedAnnouncement": "Избрани {count} от {total} реда"
+    },
+    "drag": {
+      "instructions": "Натиснете Space или Enter за вдигане, стрелките за преместване, Space или Enter за пускане, или Escape за отказ.",
+      "lifted": "Вдигнато: {item}. Позиция {position}.",
+      "moved": "{item} преместено на {position}.",
+      "dropped": "{item} пуснато на {position}.",
+      "cancelled": "Преместването на {item} е отменено. Върнато на началната позиция."
+    },
+    "selection": {
+      "toggledOn": "{item} е избрано",
+      "toggledOff": "Изборът на {item} е премахнат",
+      "rangeSelected": "Избрани са {count} елемента",
+      "allSelected": "Всички {count} елемента са избрани",
+      "cleared": "Изборът е изчистен"
+    },
+    "validation": {
+      "summaryTitle": "Моля, поправете {count} грешки при валидирането",
+      "valueMissing": "Това поле е задължително",
+      "typeMismatch": "Моля, въведете валидна стойност",
+      "patternMismatch": "Стойността не отговаря на изисквания формат",
+      "tooShort": "Стойността е твърде кратка",
+      "tooLong": "Стойността е твърде дълга",
+      "rangeUnderflow": "Стойността е под допустимия минимум",
+      "rangeOverflow": "Стойността надвишава допустимия максимум",
+      "stepMismatch": "Моля, въведете валидна стъпка",
+      "valid": "Валидно",
+      "validating": "Валидиране..."
+    },
+    "code": {
+      "digitLabel": "Символ {index} от {total}",
+      "groupLabel": "Код за потвърждение"
+    },
+    "media": {
+      "play": "Възпроизведи",
+      "pause": "Пауза",
+      "mute": "Заглуши",
+      "unmute": "Включи звука",
+      "fullscreen": "На цял екран",
+      "exitFullscreen": "Излез от цял екран",
+      "seek": "Превърти до позиция",
+      "volume": "Сила на звука",
+      "settings": "Настройки на възпроизвеждането",
+      "speed": "Скорост на възпроизвеждане",
+      "quality": "Качество",
+      "captions": "Субтитри",
+      "pip": "Картина в картината",
+      "resizePip": "Плъзнете за преоразмеряване на картина в картината"
+    },
+    "swipe": {
+      "actionsLabel": "Действия с плъзгане",
+      "openActions": "Покажи действията"
+    },
+    "radialMenu": {
+      "label": "Радиално меню",
+      "close": "Затвори менюто"
+    },
+    "dock": {
+      "label": "Док навигация"
+    },
+    "questionnaire": {
+      "previous": "Назад",
+      "next": "Напред",
+      "skip": "Пропусни",
+      "submit": "Изпрати",
+      "progress": "Стъпка {current} от {total}"
+    },
+    "toast": {
+      "regionLabel": "Изскачащи известия",
+      "expand": "Разгъни известията",
+      "collapse": "Свий известията"
+    },
+    "colorSelector": {
+      "label": "Избор на цвят",
+      "customColor": "Персонализиран цвят"
+    },
+    "iconSelector": {
+      "label": "Избор на икона",
+      "searchPlaceholder": "Търсене на икони...",
+      "empty": "Няма намерени икони"
+    },
+    "imageCropper": {
+      "label": "Изрязване на изображение",
+      "zoom": "Мащабиране",
+      "rotate": "Завъртане",
+      "reset": "Нулирай изрязването"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 @import "./index.css";
 
-@theme reference {
-  /* Surface, Border & Accent Colors */
+@theme inline {
+  /* Core Semantic Tokens -> use directly: bg-background, text-foreground, bg-surface, bg-primary, text-secondary, border-border, ring-ring */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
@@ -9,7 +9,27 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-color: var(--accent-color);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-positive: var(--positive);
+  --color-positive-foreground: var(--positive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-negative: var(--negative);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-neutral: var(--neutral);
+  --color-dim: var(--dim);
+  --color-important: var(--important);
   --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
   --color-frost: var(--frost-bg);
   --color-frost-border: var(--frost-border);
   --color-ring: var(--ring-color);
@@ -18,6 +38,77 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+
+  /* Simple Palette Tokens -> use directly: bg-blue, text-red, border-green, bg-amber, text-grey, bg-purple, etc. */
+  --color-amber: var(--amber);
+  --color-black: var(--black);
+  --color-blue: var(--blue);
+  --color-blue-grey: var(--blue-grey);
+  --color-brown: var(--brown);
+  --color-cyan: var(--cyan);
+  --color-dark-blue: var(--dark-blue);
+  --color-dark-green: var(--dark-green);
+  --color-dark-grey: var(--dark-grey);
+  --color-dark-purple: var(--dark-purple);
+  --color-deep-orange: var(--deep-orange);
+  --color-deep-purple: var(--deep-purple);
+  --color-green: var(--green);
+  --color-grey: var(--grey);
+  --color-indigo: var(--indigo);
+  --color-light-blue: var(--light-blue);
+  --color-light-green: var(--light-green);
+  --color-light-grey: var(--light-grey);
+  --color-lime: var(--lime);
+  --color-orange: var(--orange);
+  --color-pink: var(--pink);
+  --color-purple: var(--purple);
+  --color-red: var(--red);
+  --color-teal: var(--teal);
+  --color-white: var(--white);
+  --color-yellow: var(--yellow);
+  --color-coral: var(--coral);
+  --color-crimson: var(--crimson);
+  --color-emerald: var(--emerald);
+  --color-gold: var(--gold);
+  --color-magenta: var(--magenta);
+  --color-mint: var(--mint);
+  --color-navy: var(--navy);
+  --color-rose: var(--rose);
+  --color-silver: var(--silver);
+  --color-sky: var(--sky);
+  --color-slate: var(--slate);
+  --color-violet: var(--violet);
+
+  /* App Tokens */
+  --color-eleuthia: var(--eleuthia);
+  --color-borealis: var(--borealis);
+  --color-akaromi: var(--akaromi);
+  --color-kiroshi: var(--kiroshi);
+  --color-tesseract: var(--tesseract);
+  --color-apertune: var(--apertune);
+  --color-reliquary: var(--reliquary);
+  --color-spica: var(--spica);
+  --color-astra: var(--astra);
+  --color-amadeus: var(--amadeus);
+  --color-vex: var(--vex);
+  --color-nyxis: var(--nyxis);
+
+  /* State Tokens */
+  --color-state-created: var(--state-created);
+  --color-state-initial: var(--state-initial);
+  --color-state-active: var(--state-active);
+  --color-state-final: var(--state-final);
+  --color-state-alternative: var(--state-alternative);
+  --color-state-problem: var(--state-problem);
+  --color-state-passive: var(--state-passive);
+  --color-state-failed: var(--state-failed);
+  --color-state-cancelled: var(--state-cancelled);
+
+  /* Priority Tokens */
+  --color-priority-ultra: var(--priority-ultra);
+  --color-priority-high: var(--priority-high);
+  --color-priority-medium: var(--priority-medium);
+  --color-priority-low: var(--priority-low);
 
   /* Blur */
   --blur-low: var(--blur-low);
@@ -34,98 +125,20 @@
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
 
-  /* Radii */
+  /* Radii (Default = 12px) */
   --radius-none: var(--radius-none);
+  --radius-xs: var(--radius-xs);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
   --radius-xlg: var(--radius-xlg);
-
-  /* Base Colors */
-  --color-amber-vibrant: oklch(0.749 0.1562 78);
-  --color-black-vibrant: oklch(0.141 0.0044 285.8);
-  --color-blue-vibrant: oklch(0.71 0.1626 245);
-  --color-blue-grey-vibrant: oklch(0.68 0.0601 247.9);
-  --color-brown-vibrant: oklch(0.621 0.0958 54.5);
-  --color-cyan-vibrant: oklch(0.75 0.1275 201.9);
-  --color-dark-blue-vibrant: oklch(0.501 0.1946 263.9);
-  --color-dark-green-vibrant: oklch(0.571 0.1572 150);
-  --color-dark-grey-vibrant: oklch(0.37 0.0119 285.8);
-  --color-dark-purple-vibrant: oklch(0.57 0.1689 305.6);
-  --color-deep-orange-vibrant: oklch(0.65 0.1964 41.9);
-  --color-deep-purple-vibrant: oklch(0.65 0.1879 288.1);
-  --color-green-vibrant: oklch(0.701 0.175 147.9);
-  --color-grey-vibrant: oklch(0.552 0.0138 285.9);
-  --color-indigo-vibrant: oklch(0.659 0.1781 273.1);
-  --color-light-blue-vibrant: oklch(0.76 0.1498 232);
-  --color-light-green-vibrant: oklch(0.771 0.1673 136);
-  --color-light-grey-vibrant: oklch(0.772 0.0113 286.1);
-  --color-lime-vibrant: oklch(0.799 0.1745 122);
-  --color-orange-vibrant: oklch(0.74 0.1773 58);
-  --color-pink-vibrant: oklch(0.71 0.1781 350);
-  --color-purple-vibrant: oklch(0.691 0.1819 310.2);
-  --color-red-vibrant: oklch(0.61 0.2354 26.1);
-  --color-teal-vibrant: oklch(0.701 0.1276 179.6);
-  --color-white-vibrant: oklch(0.985 0 0);
-  --color-yellow-vibrant: oklch(0.83 0.1706 95.7);
-  --color-coral-vibrant: oklch(0.72 0.1748 30.2);
-  --color-crimson-vibrant: oklch(0.581 0.1943 14.2);
-  --color-emerald-vibrant: oklch(0.689 0.1607 158.2);
-  --color-gold-vibrant: oklch(0.75 0.1534 88.3);
-  --color-magenta-vibrant: oklch(0.69 0.1937 331.8);
-  --color-mint-vibrant: oklch(0.771 0.1559 165.9);
-  --color-navy-vibrant: oklch(0.429 0.1626 264.1);
-  --color-rose-vibrant: oklch(0.689 0.1818 357.8);
-  --color-silver-vibrant: oklch(0.79 0.0149 238.1);
-  --color-sky-vibrant: oklch(0.741 0.1346 219.6);
-  --color-slate-vibrant: oklch(0.649 0.0333 249.8);
-  --color-violet-vibrant: oklch(0.67 0.1891 294);
-
-  /* App Colors */
-  --color-eleuthia-vibrant: oklch(0.769 0.1647 70.1);
-  --color-borealis-vibrant: oklch(0.585 0.2041 277.1);
-  --color-akaromi-vibrant: oklch(0.592 0.2546 342.3);
-  --color-kiroshi-vibrant: oklch(0.715 0.1257 215.2);
-  --color-tesseract-vibrant: oklch(0.768 0.2044 130.8);
-  --color-apertune-vibrant: oklch(0.656 0.2118 354.3);
-  --color-reliquary-vibrant: oklch(0.558 0.2525 302.3);
-  --color-spica-vibrant: oklch(0.685 0.1479 237.3);
-  --color-astra-vibrant: oklch(0.705 0.1867 47.6);
-  --color-amadeus-vibrant: oklch(0.704 0.123 182.5);
-  --color-vex-vibrant: oklch(0.637 0.2078 25.3);
-  --color-nyxis-vibrant: oklch(0.696 0.1491 162.5);
-
-  /* Meaning Colors */
-  --color-primary-vibrant: oklch(0.609 0.3034 312.9);
-  --color-secondary-vibrant: oklch(0.875 0.1488 201.7);
-  --color-neutral-vibrant: var(--color-grey-vibrant);
-  --color-dim-vibrant: var(--color-dark-grey-vibrant);
-  --color-important-vibrant: var(--color-deep-orange-vibrant);
-  --color-positive-vibrant: var(--color-green-vibrant);
-  --color-warning-vibrant: var(--color-amber-vibrant);
-  --color-negative-vibrant: var(--color-red-vibrant);
-
-  /* State Colors */
-  --color-state-created-vibrant: var(--color-indigo-vibrant);
-  --color-state-initial-vibrant: var(--color-teal-vibrant);
-  --color-state-active-vibrant: var(--color-blue-vibrant);
-  --color-state-final-vibrant: var(--color-green-vibrant);
-  --color-state-alternative-vibrant: var(--color-purple-vibrant);
-  --color-state-problem-vibrant: var(--color-orange-vibrant);
-  --color-state-passive-vibrant: var(--color-blue-grey-vibrant);
-  --color-state-failed-vibrant: var(--color-red-vibrant);
-  --color-state-cancelled-vibrant: var(--color-grey-vibrant);
-
-  /* Priority Colors */
-  --color-priority-ultra-vibrant: var(--color-red-vibrant);
-  --color-priority-high-vibrant: var(--color-orange-vibrant);
-  --color-priority-medium-vibrant: var(--color-yellow-vibrant);
-  --color-priority-low-vibrant: var(--color-green-vibrant);
+  --radius-full: var(--radius-full);
 }
 
 @utility bg-frost {
   background-color: var(--frost-bg);
-  box-shadow: var(--frost-highlight);
+  border: 1px solid var(--frost-border);
+  box-shadow: var(--frost-highlight), var(--frost-shadow);
   backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
   -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
 }

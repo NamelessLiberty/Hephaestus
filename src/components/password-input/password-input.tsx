@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { IconEye, IconEyeOff } from "../../icons"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { InputGroup } from "../input-group/input-group"
 import { InputGroupAddon } from "../input-group/input-group-addon"
 import { InputGroupButton } from "../input-group/input-group-button"
@@ -59,6 +60,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
   },
   ref
 ) {
+  const { t } = useHephaestusI18n()
   const [internalRevealed, setInternalRevealed] = React.useState(defaultRevealed)
   const isControlled = revealedProp !== undefined
   const isRevealed = isControlled ? revealedProp : internalRevealed
@@ -98,9 +100,9 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
             size="icon-xs"
             onMouseDown={(e) => e.preventDefault()}
             onClick={toggleRevealed}
-            title={isRevealed ? "Hide value" : "Show value"}
-            aria-label={isRevealed ? "Hide value" : "Show value"}
-            tabIndex={-1}
+            title={isRevealed ? t("common.hidePassword") : t("common.showPassword")}
+            aria-label={isRevealed ? t("common.hidePassword") : t("common.showPassword")}
+            aria-pressed={isRevealed}
           >
             {isRevealed ? <IconEyeOff className="size-3.5" aria-hidden="true" /> : <IconEye className="size-3.5" aria-hidden="true" />}
           </InputGroupButton>

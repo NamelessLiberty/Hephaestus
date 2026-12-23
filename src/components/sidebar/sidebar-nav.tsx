@@ -47,7 +47,7 @@ function renderHorizontalSubItems(items: SidebarNavItem[], pathname: string | un
     if (hasNested && child.children !== undefined) {
       return (
         <DropdownSub key={child.id ?? child.label ?? idx}>
-          <DropdownSubTrigger className={cn(active && "font-semibold text-(--color-primary-vibrant)")}>
+          <DropdownSubTrigger className={cn(active && "font-semibold text-primary")}>
             <span className="gap-2 flex items-center">
               {child.icon}
               <span>{child.label}</span>
@@ -66,7 +66,7 @@ function renderHorizontalSubItems(items: SidebarNavItem[], pathname: string | un
           child.onClick?.()
           onNavigate?.(child)
         }}
-        className={cn(active && "font-semibold text-(--color-primary-vibrant)")}
+        className={cn(active && "font-semibold text-primary")}
       >
         <span className="gap-2 flex items-center">
           {child.icon}
@@ -157,7 +157,7 @@ function VerticalSidebarExpandableItem({
   return (
     <SidebarMenuItem>
       <Collapsible open={open} onOpenChange={setOpen}>
-        <ButtonGroup size="m" attached className={cn("w-full rounded-(--radius-md)", active && "bg-[color-mix(in_srgb,var(--color-primary-vibrant)_14%,transparent)] text-(--color-primary-vibrant)")}>
+        <ButtonGroup size="m" attached className={cn("w-full rounded-(--radius-md)", active && "bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] text-primary")}>
           <Button
             href={item.href}
             variant="ghost"
@@ -166,7 +166,7 @@ function VerticalSidebarExpandableItem({
             onClick={item.href !== undefined ? handleSelect : () => setOpen((prev) => !prev)}
             className={cn(
               "h-9 min-w-0 gap-2.5 px-2.5 text-sm flex-1 justify-start",
-              active ? "font-semibold text-(--color-primary-vibrant) hover:bg-transparent hover:text-(--color-primary-vibrant)" : "text-(--foreground)/80 hover:text-(--foreground)"
+              active ? "font-semibold text-primary hover:bg-transparent hover:text-primary" : "text-foreground/80 hover:text-foreground"
             )}
           >
             <span className="truncate">{item.label}</span>
@@ -180,14 +180,14 @@ function VerticalSidebarExpandableItem({
             aria-label={`Toggle ${item.label}`}
             className={cn(
               "h-9 w-9 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-e-(--radius-md)",
-              active ? "text-(--color-primary-vibrant) hover:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_10%,transparent)]" : "text-(--color-grey-vibrant) hover:bg-(--accent) hover:text-(--foreground)"
+              active ? "text-primary hover:bg-[color-mix(in_srgb,var(--primary)_10%,transparent)]" : "text-grey hover:bg-accent hover:text-foreground"
             )}
           >
             <IconChevronDown className={cn("size-3.5 transition-transform duration-150", open && "rotate-180")} />
           </CollapsibleTrigger>
         </ButtonGroup>
         <CollapsibleContent>
-          <ul className="ms-3 mt-1 gap-0.5 ps-2.5 flex flex-col border-s border-(--border)">
+          <ul className="ms-3 mt-1 gap-0.5 ps-2.5 flex flex-col border-s border-border">
             {item.children?.map((child, idx) => (
               <VerticalSidebarItem key={child.id ?? child.label ?? idx} item={child} pathname={pathname} onNavigate={onNavigate} depth={depth + 1} />
             ))}
@@ -253,7 +253,7 @@ function VerticalSidebarSection({ section, pathname, onNavigate }: { section: Si
     <SidebarGroup>
       {section.label !== undefined && !isCollapsed ? (
         <SidebarGroupLabel>
-          <button type="button" onClick={() => setExpanded((prev) => !prev)} className="min-w-0 gap-1.5 flex flex-1 cursor-pointer items-center text-start outline-none hover:text-(--foreground)">
+          <button type="button" onClick={() => setExpanded((prev) => !prev)} className="min-w-0 gap-1.5 flex flex-1 cursor-pointer items-center text-start outline-none hover:text-foreground">
             <span className="truncate">{section.label}</span>
             {badgeText !== null ? (
               <Badge size="xs" variant="secondary">
@@ -263,7 +263,7 @@ function VerticalSidebarSection({ section, pathname, onNavigate }: { section: Si
           </button>
           <div className="gap-1 flex items-center">
             {section.actions}
-            <button type="button" aria-label={`Toggle ${section.label}`} onClick={() => setExpanded((prev) => !prev)} className="rounded p-0.5 cursor-pointer hover:text-(--foreground)">
+            <button type="button" aria-label={`Toggle ${section.label}`} onClick={() => setExpanded((prev) => !prev)} className="rounded p-0.5 cursor-pointer hover:text-foreground">
               <IconChevronDown className={cn("size-3.5 transition-transform duration-150", !expanded && "-rotate-90")} />
             </button>
           </div>

@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Lukk",
+      "cancel": "Avbryt",
+      "confirm": "Bekreft",
+      "clear": "Tøm",
+      "search": "Søk",
+      "loading": "Laster",
+      "retry": "Prøv igjen",
+      "empty": "Ingen elementer",
+      "error": "Noe gikk galt",
+      "previous": "Forrige",
+      "next": "Neste",
+      "more": "Mer",
+      "selectedCount": "{count} valgt",
+      "required": "Påkrevd",
+      "optional": "Valgfri",
+      "showPassword": "Vis passord",
+      "hidePassword": "Skjul passord",
+      "copy": "Kopier",
+      "copied": "Kopiert",
+      "copyFailed": "Kunne ikke kopiere"
+    },
+    "dialog": {
+      "close": "Lukk dialog"
+    },
+    "sheet": {
+      "close": "Lukk panel"
+    },
+    "drawer": {
+      "close": "Lukk skuff",
+      "dragHandle": "Dra for å endre størrelse eller lukke"
+    },
+    "alert": {
+      "dismiss": "Lukk varsel",
+      "notificationsRegion": "Varsler"
+    },
+    "breadcrumb": {
+      "label": "Brødsmulesti",
+      "morePages": "Flere sider"
+    },
+    "pagination": {
+      "label": "Paginering",
+      "previous": "Gå til forrige side",
+      "next": "Gå til neste side",
+      "page": "Side {page}",
+      "morePages": "Flere sider"
+    },
+    "carousel": {
+      "label": "Karusell",
+      "previousSlide": "Forrige lysbilde",
+      "nextSlide": "Neste lysbilde",
+      "slideOf": "Lysbilde {current} av {total}",
+      "goToSlide": "Gå til lysbilde {index}"
+    },
+    "calendar": {
+      "previousMonth": "Forrige måned",
+      "nextMonth": "Neste måned",
+      "selectMonth": "Velg måned",
+      "selectYear": "Velg år",
+      "today": "I dag"
+    },
+    "command": {
+      "title": "Kommandopalett",
+      "description": "Søk etter en kommando",
+      "placeholder": "Skriv en kommando eller søk...",
+      "empty": "Ingen resultater funnet"
+    },
+    "combobox": {
+      "placeholder": "Velg alternativ...",
+      "empty": "Ingen alternativer funnet",
+      "removeItem": "Fjern {label}",
+      "toggleOptions": "Vis eller skjul alternativer"
+    },
+    "select": {
+      "placeholder": "Velg et alternativ"
+    },
+    "sidebar": {
+      "label": "Sidenavigasjon",
+      "toggle": "Vis eller skjul sidepanel",
+      "expand": "Utvid sidepanel",
+      "collapse": "Skjul sidepanel",
+      "resize": "Endre størrelse på sidepanel"
+    },
+    "table": {
+      "caption": "Datatabell",
+      "sortAscending": "Sortert stigende",
+      "sortDescending": "Sortert synkende",
+      "sortNone": "Ikke sortert",
+      "sortBy": "Sorter etter {column}",
+      "selectAllRows": "Velg alle rader",
+      "selectRow": "Velg rad {row}",
+      "resizeColumn": "Endre størrelse på kolonne {column}",
+      "columnResized": "Kolonne {column} bredde {width} piksler",
+      "empty": "Ingen rader å vise",
+      "selectedAnnouncement": "{count} av {total} rader valgt"
+    },
+    "drag": {
+      "instructions": "Trykk på Mellomrom eller Enter for å løfte, bruk piltastene til å flytte, trykk på Mellomrom eller Enter for å slippe, eller Escape for å avbryte.",
+      "lifted": "Løftet {item}. Posisjon {position}.",
+      "moved": "Flyttet {item} til {position}.",
+      "dropped": "Slapp {item} ved {position}.",
+      "cancelled": "Avbrøt flytting av {item}. Returnerte til startposisjon."
+    },
+    "selection": {
+      "toggledOn": "{item} valgt",
+      "toggledOff": "{item} fjernet fra valg",
+      "rangeSelected": "Valgte {count} elementer",
+      "allSelected": "Alle {count} elementer valgt",
+      "cleared": "Valg tømt"
+    },
+    "validation": {
+      "summaryTitle": "Vennligst rett {count} valideringsfeil",
+      "valueMissing": "Dette feltet er påkrevd",
+      "typeMismatch": "Vennligst oppgi en gyldig verdi",
+      "patternMismatch": "Verdien samsvarer ikke med påkrevd format",
+      "tooShort": "Verdien er for kort",
+      "tooLong": "Verdien er for lang",
+      "rangeUnderflow": "Verdien er under tillatt minimum",
+      "rangeOverflow": "Verdien overskrider tillatt maksimum",
+      "stepMismatch": "Vennligst oppgi en gyldig trinnverdi",
+      "valid": "Gyldig",
+      "validating": "Validerer..."
+    },
+    "code": {
+      "digitLabel": "Tegn {index} av {total}",
+      "groupLabel": "Bekreftelseskode"
+    },
+    "media": {
+      "play": "Spill av",
+      "pause": "Pause",
+      "mute": "Demp",
+      "unmute": "Slå på lyd",
+      "fullscreen": "Fullskjerm",
+      "exitFullscreen": "Avslutt fullskjerm",
+      "seek": "Søk posisjon",
+      "volume": "Volum",
+      "settings": "Avspillingsinnstillinger",
+      "speed": "Avspillingshastighet",
+      "quality": "Kvalitet",
+      "captions": "Undertekster",
+      "pip": "Bilde i bilde",
+      "resizePip": "Dra for å endre størrelse på bilde i bilde"
+    },
+    "swipe": {
+      "actionsLabel": "Sveipehandlinger",
+      "openActions": "Vis handlinger"
+    },
+    "radialMenu": {
+      "label": "Radialmeny",
+      "close": "Lukk meny"
+    },
+    "dock": {
+      "label": "Dock-navigasjon"
+    },
+    "questionnaire": {
+      "previous": "Forrige",
+      "next": "Neste",
+      "skip": "Hopp over",
+      "submit": "Send inn",
+      "progress": "Steg {current} av {total}"
+    },
+    "toast": {
+      "regionLabel": "Toast-varsler",
+      "expand": "Utvid varsler",
+      "collapse": "Skjul varsler"
+    },
+    "colorSelector": {
+      "label": "Fargevelger",
+      "customColor": "Egendefinert farge"
+    },
+    "iconSelector": {
+      "label": "Ikonvelger",
+      "searchPlaceholder": "Søk etter ikoner...",
+      "empty": "Ingen ikoner funnet"
+    },
+    "imageCropper": {
+      "label": "Bildebeskjæring",
+      "zoom": "Zoom",
+      "rotate": "Roter",
+      "reset": "Tilbakestill beskjæring"
+    }
+  }
+}

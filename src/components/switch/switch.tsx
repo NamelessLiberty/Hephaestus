@@ -21,19 +21,19 @@ export type SwitchVariant = "primary" | "secondary" | "dim"
  */
 export const switchVariants = cva(
   [
-    "group/switch relative inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent",
-    "transition-colors duration-150 outline-none select-none",
-    "bg-(--accent) data-[state=unchecked]:bg-(--accent)",
+    "group/switch pressable relative inline-flex shrink-0 cursor-pointer items-center rounded-full border border-border",
+    "transition-colors duration-150 outline-none select-none motion-reduce:transition-none",
+    "bg-accent data-[state=unchecked]:bg-muted",
     "focus-visible:shadow-(--focus-ring)",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:border-(--color-negative-vibrant) aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)]",
+    "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--destructive)_25%,transparent)]",
   ].join(" "),
   {
     variants: {
       variant: {
-        primary: "data-[state=checked]:bg-(--color-primary-vibrant)",
-        secondary: "data-[state=checked]:bg-(--color-secondary-vibrant)",
-        dim: "data-[state=checked]:bg-(--color-dim-vibrant)",
+        primary: "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
+        secondary: "data-[state=checked]:border-secondary data-[state=checked]:bg-secondary",
+        dim: "data-[state=checked]:border-border-strong data-[state=checked]:bg-accent",
       },
       size: {
         s: "h-4 w-7",
@@ -48,12 +48,12 @@ export const switchVariants = cva(
   }
 )
 
-const switchThumbVariants = cva(["pointer-events-none block rounded-full bg-white shadow-(--shadow-sm) transition-transform duration-150", "translate-x-0 rtl:-translate-x-0"].join(" "), {
+const switchThumbVariants = cva(["pointer-events-none block rounded-full bg-foreground shadow-(--shadow-sm) transition-transform duration-150 motion-reduce:transition-none group-data-[state=checked]/switch:bg-primary-foreground", "translate-x-0.5 rtl:-translate-x-0.5"].join(" "), {
   variants: {
     size: {
-      s: "size-3 group-data-[state=checked]/switch:translate-x-3 rtl:group-data-[state=checked]/switch:-translate-x-3",
-      m: "size-4 group-data-[state=checked]/switch:translate-x-4 rtl:group-data-[state=checked]/switch:-translate-x-4",
-      l: "size-5 group-data-[state=checked]/switch:translate-x-5 rtl:group-data-[state=checked]/switch:-translate-x-5",
+      s: "size-3 group-data-[state=checked]/switch:translate-x-3.5 rtl:group-data-[state=checked]/switch:-translate-x-3.5",
+      m: "size-4 group-data-[state=checked]/switch:translate-x-4.5 rtl:group-data-[state=checked]/switch:-translate-x-4.5",
+      l: "size-5 group-data-[state=checked]/switch:translate-x-5.5 rtl:group-data-[state=checked]/switch:-translate-x-5.5",
     },
   },
   defaultVariants: {

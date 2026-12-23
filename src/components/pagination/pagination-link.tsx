@@ -26,7 +26,7 @@ export function PaginationLink({ className, isActive = false, size = "m", iconOn
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive ? "true" : undefined}
-      className={cn(isActive && "border-(--color-primary-vibrant) text-(--foreground)", className)}
+      className={cn(isActive && "border-primary text-foreground", className)}
       {...(props as ButtonProps)}
     />
   )

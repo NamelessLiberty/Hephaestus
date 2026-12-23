@@ -28,7 +28,7 @@ function DockSubMenu({ items, pathname, onClose, onNavigate }: { items: DockItem
   return (
     <div
       data-slot="dock-submenu"
-      className="mb-3 max-h-64 min-w-44 gap-0.5 p-1.5 absolute start-1/2 bottom-full z-50 flex -translate-x-1/2 flex-col overflow-y-auto rounded-(--radius-lg) border border-(--frost-border) bg-(--frost-bg) shadow-(--shadow-lg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))] rtl:translate-x-1/2"
+      className="mb-3 max-h-64 min-w-44 gap-0.5 p-1.5 absolute start-1/2 bottom-full z-50 flex -translate-x-1/2 flex-col overflow-y-auto rounded-(--radius-lg) border border-frost-border bg-(--frost-bg) shadow-(--shadow-lg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))] rtl:translate-x-1/2"
       onClick={(event) => event.stopPropagation()}
     >
       {items.map((child, idx) => {
@@ -58,7 +58,7 @@ function DockSubMenu({ items, pathname, onClose, onNavigate }: { items: DockItem
 
         const rowClass = cn(
           "h-8 gap-2 px-2.5 flex w-full cursor-pointer items-center justify-between rounded-(--radius-md) text-start transition-colors",
-          active ? "font-semibold bg-[color-mix(in_srgb,var(--color-primary-vibrant)_16%,transparent)] text-(--color-primary-vibrant)" : "text-(--foreground) hover:bg-(--accent)"
+          active ? "font-semibold bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] text-primary" : "text-foreground hover:bg-accent"
         )
 
         if (child.href !== undefined) {
@@ -123,7 +123,7 @@ function useDockLongPress(hasChildren: boolean, onOpenMenu: () => void) {
 function DockPillContent({ item, isActive }: { item: DockItemData; isActive: boolean }) {
   return (
     <>
-      {isActive ? <span aria-hidden="true" className="inset-0 pointer-events-none absolute rounded-full bg-[color-mix(in_srgb,var(--color-primary-vibrant)_14%,transparent)]" /> : null}
+      {isActive ? <span aria-hidden="true" className="inset-0 pointer-events-none absolute rounded-full bg-[color-mix(in_srgb,var(--primary)_14%,transparent)]" /> : null}
       <span className={cn("[&>svg]:size-5 relative z-10 transition-transform duration-150", isActive && "scale-105")}>{item.icon}</span>
       <span className="max-w-16 leading-tight font-medium relative z-10 truncate text-[10px]">{item.label}</span>
       {item.badge !== undefined ? (
@@ -186,7 +186,7 @@ export function DockItem({ item, pathname, onNavigate, isPreview = false }: Dock
   const pillClass = cn(
     "h-12 min-w-14 gap-0.5 px-2.5 relative flex flex-1 cursor-pointer flex-col items-center justify-center rounded-full transition-all duration-150 outline-none select-none",
     "focus-visible:shadow-(--focus-ring)",
-    isActive ? "font-semibold text-(--color-primary-vibrant)" : "text-(--foreground)/75 hover:text-(--foreground)"
+    isActive ? "font-semibold text-primary" : "text-foreground/75 hover:text-foreground"
   )
 
   const pressHandlers = {

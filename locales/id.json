@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Tutup",
+      "cancel": "Batal",
+      "confirm": "Konfirmasi",
+      "clear": "Hapus",
+      "search": "Cari",
+      "loading": "Memuat",
+      "retry": "Coba lagi",
+      "empty": "Tidak ada item",
+      "error": "Terjadi kesalahan",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "more": "Lainnya",
+      "selectedCount": "{count} dipilih",
+      "required": "Wajib diisi",
+      "optional": "Opsional",
+      "showPassword": "Tampilkan kata sandi",
+      "hidePassword": "Sembunyikan kata sandi",
+      "copy": "Salin",
+      "copied": "Disalin",
+      "copyFailed": "Gagal menyalin"
+    },
+    "dialog": {
+      "close": "Tutup dialog"
+    },
+    "sheet": {
+      "close": "Tutup panel"
+    },
+    "drawer": {
+      "close": "Tutup laci",
+      "dragHandle": "Seret untuk mengubah ukuran atau menutup"
+    },
+    "alert": {
+      "dismiss": "Tutup peringatan",
+      "notificationsRegion": "Notifikasi"
+    },
+    "breadcrumb": {
+      "label": "Navigasi remah roti",
+      "morePages": "Halaman lainnya"
+    },
+    "pagination": {
+      "label": "Paginasi",
+      "previous": "Buka halaman sebelumnya",
+      "next": "Buka halaman berikutnya",
+      "page": "Halaman {page}",
+      "morePages": "Halaman lainnya"
+    },
+    "carousel": {
+      "label": "Karusel",
+      "previousSlide": "Slide sebelumnya",
+      "nextSlide": "Slide berikutnya",
+      "slideOf": "Slide {current} dari {total}",
+      "goToSlide": "Buka slide {index}"
+    },
+    "calendar": {
+      "previousMonth": "Bulan sebelumnya",
+      "nextMonth": "Bulan berikutnya",
+      "selectMonth": "Pilih bulan",
+      "selectYear": "Pilih tahun",
+      "today": "Hari ini"
+    },
+    "command": {
+      "title": "Palet perintah",
+      "description": "Cari perintah untuk dijalankan",
+      "placeholder": "Ketik perintah atau cari...",
+      "empty": "Tidak ada hasil ditemukan"
+    },
+    "combobox": {
+      "placeholder": "Pilih opsi...",
+      "empty": "Tidak ada opsi ditemukan",
+      "removeItem": "Hapus {label}",
+      "toggleOptions": "Alihkan opsi"
+    },
+    "select": {
+      "placeholder": "Pilih opsi"
+    },
+    "sidebar": {
+      "label": "Navigasi bilah sisi",
+      "toggle": "Alihkan bilah sisi",
+      "expand": "Perluas bilah sisi",
+      "collapse": "Ciutkan bilah sisi",
+      "resize": "Ubah ukuran bilah sisi"
+    },
+    "table": {
+      "caption": "Tabel data",
+      "sortAscending": "Diurutkan menaik",
+      "sortDescending": "Diurutkan menurun",
+      "sortNone": "Tidak diurutkan",
+      "sortBy": "Urutkan menurut {column}",
+      "selectAllRows": "Pilih semua baris",
+      "selectRow": "Pilih baris {row}",
+      "resizeColumn": "Ubah ukuran kolom {column}",
+      "columnResized": "Lebar kolom {column} {width} piksel",
+      "empty": "Tidak ada baris untuk ditampilkan",
+      "selectedAnnouncement": "{count} dari {total} baris dipilih"
+    },
+    "drag": {
+      "instructions": "Tekan Spasi atau Enter untuk mengangkat, gunakan tombol panah untuk memindahkan, tekan Spasi atau Enter untuk menjatuhkan, atau Escape untuk membatalkan.",
+      "lifted": "Mengangkat {item}. Posisi {position}.",
+      "moved": "Memindahkan {item} ke {position}.",
+      "dropped": "Menjatuhkan {item} di {position}.",
+      "cancelled": "Membatalkan pemindahan {item}. Kembali ke posisi awal."
+    },
+    "selection": {
+      "toggledOn": "{item} dipilih",
+      "toggledOff": "{item} batal dipilih",
+      "rangeSelected": "{count} item dipilih",
+      "allSelected": "Semua {count} item dipilih",
+      "cleared": "Pilihan dihapus"
+    },
+    "validation": {
+      "summaryTitle": "Harap perbaiki {count} kesalahan validasi",
+      "valueMissing": "Bidang ini wajib diisi",
+      "typeMismatch": "Harap masukkan nilai yang valid",
+      "patternMismatch": "Nilai tidak sesuai dengan format yang diperlukan",
+      "tooShort": "Nilai terlalu pendek",
+      "tooLong": "Nilai terlalu panjang",
+      "rangeUnderflow": "Nilai di bawah batas minimum yang diizinkan",
+      "rangeOverflow": "Nilai melebihi batas maksimum yang diizinkan",
+      "stepMismatch": "Harap masukkan nilai langkah yang valid",
+      "valid": "Valid",
+      "validating": "Memvalidasi..."
+    },
+    "code": {
+      "digitLabel": "Karakter {index} dari {total}",
+      "groupLabel": "Kode verifikasi"
+    },
+    "media": {
+      "play": "Putar",
+      "pause": "Jeda",
+      "mute": "Bisukan",
+      "unmute": "Suarakan",
+      "fullscreen": "Layar penuh",
+      "exitFullscreen": "Keluar dari layar penuh",
+      "seek": "Cari posisi",
+      "volume": "Volume",
+      "settings": "Pengaturan pemutaran",
+      "speed": "Kecepatan pemutaran",
+      "quality": "Kualitas",
+      "captions": "Takarir",
+      "pip": "Gambar dalam gambar",
+      "resizePip": "Seret untuk mengubah ukuran gambar dalam gambar"
+    },
+    "swipe": {
+      "actionsLabel": "Tindakan usap",
+      "openActions": "Tampilkan tindakan"
+    },
+    "radialMenu": {
+      "label": "Menu radial",
+      "close": "Tutup menu"
+    },
+    "dock": {
+      "label": "Navigasi dok"
+    },
+    "questionnaire": {
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "skip": "Lewati",
+      "submit": "Kirim",
+      "progress": "Langkah {current} dari {total}"
+    },
+    "toast": {
+      "regionLabel": "Notifikasi toast",
+      "expand": "Perluas notifikasi",
+      "collapse": "Ciutkan notifikasi"
+    },
+    "colorSelector": {
+      "label": "Pemilih warna",
+      "customColor": "Warna khusus"
+    },
+    "iconSelector": {
+      "label": "Pemilih ikon",
+      "searchPlaceholder": "Cari ikon...",
+      "empty": "Tidak ada ikon ditemukan"
+    },
+    "imageCropper": {
+      "label": "Pemotong gambar",
+      "zoom": "Perbesar",
+      "rotate": "Putar",
+      "reset": "Reset potongan"
+    }
+  }
+}

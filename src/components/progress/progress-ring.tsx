@@ -13,12 +13,12 @@ const SIZE_MAP: Record<ProgressSize, { px: number; stroke: number; text: string 
 }
 
 const VARIANT_STROKE: Record<ProgressVariant, string> = {
-  primary: "stroke-(--color-primary-vibrant)",
-  secondary: "stroke-(--color-secondary-vibrant)",
-  positive: "stroke-(--color-positive-vibrant)",
-  warning: "stroke-(--color-warning-vibrant)",
-  negative: "stroke-(--color-negative-vibrant)",
-  dim: "stroke-(--color-dim-vibrant)",
+  primary: "stroke-primary",
+  secondary: "stroke-secondary",
+  positive: "stroke-positive",
+  warning: "stroke-warning",
+  negative: "stroke-negative",
+  dim: "stroke-dim",
 }
 
 /**
@@ -53,7 +53,7 @@ export function ProgressRing({ value, minValue = 0, maxValue = DEFAULT_MAX_PROGR
   return (
     <div role="progressbar" aria-valuemin={minValue} aria-valuemax={maxValue} aria-valuenow={value} className={cn("relative inline-flex shrink-0 items-center justify-center", className)} style={{ width: px, height: px }} {...props}>
       <svg width={px} height={px} viewBox={`0 0 ${px} ${px}`} className="-rotate-90">
-        <circle cx={px / 2} cy={px / 2} r={radius} className="stroke-(--accent)" strokeWidth={stroke} fill="none" />
+        <circle cx={px / 2} cy={px / 2} r={radius} className="stroke-accent" strokeWidth={stroke} fill="none" />
         <circle
           cx={px / 2}
           cy={px / 2}
@@ -66,7 +66,7 @@ export function ProgressRing({ value, minValue = 0, maxValue = DEFAULT_MAX_PROGR
           fill="none"
         />
       </svg>
-      {label !== undefined && <span className={cn("font-bold absolute font-mono text-(--foreground) tabular-nums", text)}>{label}</span>}
+      {label !== undefined && <span className={cn("font-bold absolute font-mono text-foreground tabular-nums", text)}>{label}</span>}
     </div>
   )
 }

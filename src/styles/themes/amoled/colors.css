@@ -2,84 +2,85 @@
 [data-theme="amoled"] {
   color-scheme: dark;
 
-  /* Base Colors */
-  --color-amber-vibrant: oklch(0.72 0.15 78.4);
-  --color-black-vibrant: oklch(0.193 0.006 285.8);
-  --color-blue-vibrant: oklch(0.679 0.171 245);
-  --color-blue-grey-vibrant: oklch(0.65 0.0643 248.1);
-  --color-brown-vibrant: oklch(0.589 0.1021 53.5);
-  --color-cyan-vibrant: oklch(0.721 0.1226 201.6);
-  --color-dark-blue-vibrant: oklch(0.47 0.2008 264);
-  --color-dark-green-vibrant: oklch(0.539 0.1479 150.2);
-  --color-dark-grey-vibrant: oklch(0.386 0.0134 285.8);
-  --color-dark-purple-vibrant: oklch(0.54 0.1795 306.1);
-  --color-deep-orange-vibrant: oklch(0.619 0.1868 42);
-  --color-deep-purple-vibrant: oklch(0.621 0.1995 288.1);
-  --color-green-vibrant: oklch(0.67 0.1838 148);
-  --color-grey-vibrant: oklch(0.562 0.0153 285.9);
-  --color-indigo-vibrant: oklch(0.629 0.1891 273);
-  --color-light-blue-vibrant: oklch(0.729 0.1487 232);
-  --color-light-green-vibrant: oklch(0.74 0.1767 136);
-  --color-light-grey-vibrant: oklch(0.76 0.0127 286.1);
-  --color-lime-vibrant: oklch(0.769 0.1842 122);
-  --color-orange-vibrant: oklch(0.709 0.1698 57.9);
-  --color-pink-vibrant: oklch(0.68 0.1878 350.2);
-  --color-purple-vibrant: oklch(0.661 0.1911 310);
-  --color-red-vibrant: oklch(0.589 0.2348 26);
-  --color-teal-vibrant: oklch(0.67 0.1215 180);
-  --color-white-vibrant: oklch(1 0 0);
-  --color-yellow-vibrant: oklch(0.8 0.1646 96.3);
-  --color-coral-vibrant: oklch(0.69 0.184 29.9);
-  --color-crimson-vibrant: oklch(0.551 0.2022 14.2);
-  --color-emerald-vibrant: oklch(0.661 0.1545 158.1);
-  --color-gold-vibrant: oklch(0.721 0.1473 88.1);
-  --color-magenta-vibrant: oklch(0.66 0.2016 331.9);
-  --color-mint-vibrant: oklch(0.741 0.1542 165.8);
-  --color-navy-vibrant: oklch(0.401 0.1692 264);
-  --color-rose-vibrant: oklch(0.659 0.1886 357.7);
-  --color-silver-vibrant: oklch(0.761 0.0151 238.1);
-  --color-sky-vibrant: oklch(0.709 0.1294 220.3);
-  --color-slate-vibrant: oklch(0.62 0.035 251.3);
-  --color-violet-vibrant: oklch(0.641 0.1955 294.1);
+  /* Base Palette (WCAG 2.1 AA >= 4.5:1 on #000000) */
+  --amber: oklch(0.79 0.15 78.4);
+  --black: #000000;
+  --blue: oklch(0.73 0.16 245);
+  --blue-grey: oklch(0.71 0.06 248.1);
+  --brown: oklch(0.67 0.1 53.5);
+  --cyan: oklch(0.76 0.1226 201.6);
+  --dark-blue: oklch(0.62 0.185 264);
+  --dark-green: oklch(0.68 0.148 150.2);
+  --dark-grey: oklch(0.46 0 0);
+  --dark-purple: oklch(0.68 0.175 306.1);
+  --deep-orange: oklch(0.71 0.18 42);
+  --deep-purple: oklch(0.71 0.185 288.1);
+  --green: oklch(0.75 0.18 146);
+  --grey: oklch(0.71 0 0);
+  --indigo: oklch(0.71 0.175 273);
+  --light-blue: oklch(0.77 0.145 232);
+  --light-green: oklch(0.78 0.17 136);
+  --light-grey: oklch(0.81 0 0);
+  --lime: oklch(0.81 0.175 122);
+  --orange: oklch(0.76 0.165 57.9);
+  --pink: oklch(0.74 0.175 350.2);
+  --purple: oklch(0.73 0.18 310);
+  --red: oklch(0.69 0.2 25);
+  --teal: oklch(0.73 0.12 180);
+  --white: oklch(1 0 0);
+  --yellow: oklch(0.84 0.16 96.3);
+  --coral: oklch(0.74 0.175 29.9);
+  --crimson: oklch(0.67 0.195 14.2);
+  --emerald: oklch(0.72 0.15 158.1);
+  --gold: oklch(0.77 0.145 88.1);
+  --magenta: oklch(0.72 0.19 331.9);
+  --mint: oklch(0.78 0.15 165.8);
+  --navy: oklch(0.61 0.165 264);
+  --rose: oklch(0.72 0.18 357.7);
+  --silver: oklch(0.81 0 0);
+  --sky: oklch(0.76 0.13 220.3);
+  --slate: oklch(0.71 0.032 251.3);
+  --violet: oklch(0.71 0.185 294.1);
+
+  /* Brand & Semantic Colors */
+  --primary: oklch(0.66 0.18 281.3); /* Majorelle Blue #6050DC adapted for AMOLED */
+  --secondary: #50dc61; /* Rotated green companion */
+  --neutral: var(--grey);
+  --dim: var(--dark-grey);
+  --important: var(--deep-orange);
+  --positive: var(--green);
+  --warning: var(--amber);
+  --negative: var(--red);
+  --info: var(--blue);
 
   /* App Colors */
-  --color-eleuthia-vibrant: oklch(0.748 0.162 70.1);
-  --color-borealis-vibrant: oklch(0.566 0.2034 277.1);
-  --color-akaromi-vibrant: oklch(0.571 0.2456 342.4);
-  --color-kiroshi-vibrant: oklch(0.694 0.1227 215.2);
-  --color-tesseract-vibrant: oklch(0.747 0.2035 130.8);
-  --color-apertune-vibrant: oklch(0.637 0.2117 354.3);
-  --color-reliquary-vibrant: oklch(0.537 0.2525 302.3);
-  --color-spica-vibrant: oklch(0.666 0.1453 237);
-  --color-astra-vibrant: oklch(0.686 0.1864 47.7);
-  --color-amadeus-vibrant: oklch(0.683 0.1216 182.9);
-  --color-vex-vibrant: oklch(0.617 0.2084 25.3);
-  --color-nyxis-vibrant: oklch(0.675 0.1472 162.4);
-
-  /* Theme-Specific Meaning Colors */
-  --color-primary-vibrant: oklch(0.609 0.3034 312.9);
-  --color-secondary-vibrant: oklch(0.875 0.1488 201.7);
-  --color-dim-vibrant: var(--color-dark-grey-vibrant);
-  --color-neutral-vibrant: var(--color-grey-vibrant);
-  --color-important-vibrant: var(--color-deep-orange-vibrant);
-  --color-positive-vibrant: var(--color-green-vibrant);
-  --color-warning-vibrant: var(--color-amber-vibrant);
-  --color-negative-vibrant: var(--color-red-vibrant);
+  --eleuthia: oklch(0.748 0.162 70.1);
+  --borealis: oklch(0.64 0.195 277.1);
+  --akaromi: oklch(0.66 0.23 342.4);
+  --kiroshi: oklch(0.72 0.12 215.2);
+  --tesseract: oklch(0.76 0.195 130.8);
+  --apertune: oklch(0.69 0.2 354.3);
+  --reliquary: oklch(0.65 0.225 302.3);
+  --spica: oklch(0.7 0.14 237);
+  --astra: oklch(0.72 0.18 47.7);
+  --amadeus: oklch(0.72 0.12 182.9);
+  --vex: oklch(0.69 0.2 25.3);
+  --nyxis: oklch(0.71 0.145 162.4);
 
   /* State Colors */
-  --color-state-created-vibrant: var(--color-indigo-vibrant);
-  --color-state-initial-vibrant: var(--color-teal-vibrant);
-  --color-state-active-vibrant: var(--color-blue-vibrant);
-  --color-state-final-vibrant: var(--color-green-vibrant);
-  --color-state-alternative-vibrant: var(--color-purple-vibrant);
-  --color-state-problem-vibrant: var(--color-orange-vibrant);
-  --color-state-passive-vibrant: var(--color-blue-grey-vibrant);
-  --color-state-failed-vibrant: var(--color-red-vibrant);
-  --color-state-cancelled-vibrant: var(--color-grey-vibrant);
+  --state-created: var(--indigo);
+  --state-initial: var(--teal);
+  --state-active: var(--blue);
+  --state-final: var(--green);
+  --state-alternative: var(--purple);
+  --state-problem: var(--orange);
+  --state-passive: var(--blue-grey);
+  --state-failed: var(--red);
+  --state-cancelled: var(--grey);
 
   /* Priority Colors */
-  --color-priority-ultra-vibrant: var(--color-red-vibrant);
-  --color-priority-high-vibrant: var(--color-orange-vibrant);
-  --color-priority-medium-vibrant: var(--color-yellow-vibrant);
-  --color-priority-low-vibrant: var(--color-green-vibrant);
+  --priority-ultra: var(--red);
+  --priority-high: var(--orange);
+  --priority-medium: var(--yellow);
+  --priority-low: var(--green);
 }

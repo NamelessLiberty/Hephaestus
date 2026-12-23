@@ -3,50 +3,33 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 
+import { useFloatingPosition } from "../../hooks/use-floating-position"
 import { useNearestTheme } from "../../hooks/use-nearest-theme"
 import { cn } from "../../lib/utils"
 import { useDropdownSub } from "./dropdown-context"
 import { dropdownContentVariants } from "./dropdown-content"
 
 const SUBMENU_GAP = 4
-const VIEWPORT_PADDING = 8
 
-/**
- * Props accepted by {@link DropdownSubContent}.
- */
 export type DropdownSubContentProps = React.ComponentPropsWithoutRef<"div">
 
 /**
- * Portal-rendered submenu panel anchored beside {@link DropdownSubTrigger}.
+ * Portal-rendered frosted submenu panel anchored logically beside {@link DropdownSubTrigger}.
  */
 export function DropdownSubContent({ className, style, children, ...props }: DropdownSubContentProps) {
   const { open, setOpen, cancelClose, scheduleClose, subTriggerRef } = useDropdownSub()
   const nearestTheme = useNearestTheme(subTriggerRef.current)
   const contentRef = React.useRef<HTMLDivElement>(null)
-  const [coords, setCoords] = React.useState<{
-    top: number
-    left: number
-  } | null>(null)
+  const coords = useFloatingPosition({
+    open,
+    triggerRef: subTriggerRef,
+    contentRef,
+    side: "end",
+    align: "start",
+    offset: SUBMENU_GAP,
+  })
 
-  React.useLayoutEffect(() => {
-    if (!open || !subTriggerRef.current || !contentRef.current) {
-      setCoords(null)
-      return
-    }
-    const tRect = subTriggerRef.current.getBoundingClientRect()
-    const cRect = contentRef.current.getBoundingClientRect()
-    const isRtl = getComputedStyle(subTriggerRef.current).direction === "rtl"
-    let left = isRtl ? tRect.left - cRect.width - SUBMENU_GAP : tRect.right + SUBMENU_GAP
-    if (left + cRect.width > window.innerWidth - VIEWPORT_PADDING) {
-      left = Math.max(VIEWPORT_PADDING, tRect.left - cRect.width - SUBMENU_GAP)
-    }
-    const top = Math.min(tRect.top, window.innerHeight - cRect.height - VIEWPORT_PADDING)
-    setCoords({ top: Math.max(VIEWPORT_PADDING, top), left })
-  }, [open, subTriggerRef])
-
-  if (!open || typeof document === "undefined") {
-    return null
-  }
+  if (!open || typeof document === "undefined") return null
 
   return createPortal(
     <div
@@ -59,6 +42,7 @@ export function DropdownSubContent({ className, style, children, ...props }: Dro
       style={{
         top: coords?.top ?? 0,
         left: coords?.left ?? 0,
+        transformOrigin: coords?.transformOrigin,
         visibility: coords ? "visible" : "hidden",
         ...style,
       }}

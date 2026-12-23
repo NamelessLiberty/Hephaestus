@@ -632,8 +632,49 @@ export type { ComponentCategory, ComponentPropKind, ComponentPropSchema, Compone
 export { ThemeProvider, HEPHAESTUS_THEMES, DEFAULT_HEPHAESTUS_THEME, useTheme } from "./providers/theme-provider"
 export type { ThemeProviderProps } from "./providers/theme-provider"
 
-export { LanguageProvider, DEFAULT_LOCALE, useFormatter, useLocale, useMessages, useNow, useTranslations } from "./providers/language-provider"
+export { LanguageProvider, DEFAULT_LOCALE, getLocaleDirection, useLocaleDirection, useHephaestusI18n, useFormatter, useLocale, useMessages, useNow, useTranslations } from "./providers/language-provider"
 export type { LanguageProviderProps } from "./providers/language-provider"
+export { LanguageSelector } from "./components/language-selector/language-selector"
+export type { LanguageSelectorProps } from "./components/language-selector/language-selector"
+export { DEFAULT_HEPHAESTUS_MESSAGES, LOCALE_GROUPS, SUPPORTED_LOCALES, getLocaleGroup, getLocaleVariantLabel, normalizeLocaleCode, getLoadedLocaleMessages, loadLocaleMessages, mergeMessages, lookupDefaultMessage } from "./lib/i18n-defaults"
+export type { HephaestusMessages, LocaleGroup, LocaleVariant, SupportedLocale } from "./lib/i18n-defaults"
+export {
+  TAP_HYSTERESIS_PX,
+  DRAG_THRESHOLD_PX,
+  SPRING_DEFAULT_DAMPING,
+  SPRING_FLICK_DAMPING,
+  SPRING_DEFAULT_RESPONSE,
+  DECELERATION_NORMAL,
+  DECELERATION_SNAPPY,
+  RUBBERBAND_CONSTANT,
+  projectMomentum,
+  rubberband,
+  relativeVelocity,
+  computePointerVelocity,
+  pushPointerSample,
+  toPhysicsSpring,
+  stepSpring,
+  nearestSnapPoint,
+} from "./lib/physics"
+export type { PointerSample, SpringParams, SpringState } from "./lib/physics"
+export { useMediaPreferences } from "./hooks/use-media-preferences"
+export type { MediaPreferences } from "./hooks/use-media-preferences"
+export { useSpring } from "./hooks/use-spring"
+export type { UseSpringOptions } from "./hooks/use-spring"
+export { useFocusTrap, getFocusableElements } from "./hooks/use-focus-trap"
+export type { UseFocusTrapOptions } from "./hooks/use-focus-trap"
+export { useLiveAnnouncer } from "./hooks/use-live-announcer"
+export type { LivePoliteness } from "./hooks/use-live-announcer"
+export { useMultiSelect } from "./hooks/use-multi-select"
+export type { UseMultiSelectOptions } from "./hooks/use-multi-select"
+export { useFloatingPosition, computeFloatingCoords, resolvePhysicalSide } from "./hooks/use-floating-position"
+export type { FloatingSide, FloatingAlign, FloatingCoords } from "./hooks/use-floating-position"
+export { Form, FormErrorSummary, FormFieldError, useFormContext } from "./components/form/form"
+export type { FormProps, FormErrorSummaryProps, FormFieldErrorProps, FormValidationError, FormFieldValidator } from "./components/form/form"
+export { DataTable } from "./components/table/data-table"
+export type { DataTableProps, DataTableColumn, SortDirection } from "./components/table/data-table"
+export { MultiSelectList } from "./components/multi-select-list/multi-select-list"
+export type { MultiSelectListProps, MultiSelectOption } from "./components/multi-select-list/multi-select-list"
 
 export { AppSidebarProvider, AppSidebarNavigationContext, useAppSidebar } from "./providers/app-sidebar-provider"
 export type { AppSidebarConfig, AppSidebarContextValue, AppSidebarProviderProps, AppSidebarSection, SidebarItem, SidebarItemChild } from "./providers/app-sidebar-provider"

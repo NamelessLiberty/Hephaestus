@@ -11,9 +11,9 @@ const TAB_ICON_SIZE = 14
 
 const tabsTriggerVariants = cva(
   [
-    "relative inline-flex cursor-pointer items-center justify-center gap-1.5 font-medium whitespace-nowrap",
-    "transition-all duration-150 outline-none select-none",
-    "text-(--color-grey-vibrant) hover:text-(--foreground)",
+    "pressable touch-target relative inline-flex cursor-pointer items-center justify-center gap-1.5 font-medium whitespace-nowrap",
+    "transition-all duration-150 outline-none select-none motion-reduce:transition-none",
+    "text-muted-foreground hover:text-foreground",
     "focus-visible:shadow-(--focus-ring)",
     "disabled:pointer-events-none disabled:opacity-50",
     "group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start",
@@ -22,9 +22,9 @@ const tabsTriggerVariants = cva(
   {
     variants: {
       variant: {
-        default: "rounded-(--radius-sm) data-[state=active]:bg-(--accent) data-[state=active]:text-(--foreground) data-[state=active]:shadow-(--shadow-sm)",
-        line: "pb-2 group-data-[orientation=horizontal]/tabs:after:inset-x-1 group-data-[orientation=horizontal]/tabs:after:bottom-0 group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-1 group-data-[orientation=vertical]/tabs:after:end-0 group-data-[orientation=vertical]/tabs:after:w-0.5 rounded-(--radius-sm) after:absolute after:bg-(--color-primary-vibrant) after:opacity-0 after:transition-opacity data-[state=active]:text-(--foreground) data-[state=active]:after:opacity-100",
-        pill: "data-[state=active]:text-white rounded-full data-[state=active]:bg-(--color-primary-vibrant)",
+        default: "rounded-(--radius-sm) data-[state=active]:bg-accent data-[state=active]:text-foreground data-[state=active]:shadow-(--shadow-sm)",
+        line: "rounded-(--radius-sm) pb-2 after:absolute after:bg-primary after:opacity-0 after:transition-opacity data-[state=active]:text-foreground data-[state=active]:after:opacity-100 group-data-[orientation=horizontal]/tabs:after:inset-x-1 group-data-[orientation=horizontal]/tabs:after:bottom-0 group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-1 group-data-[orientation=vertical]/tabs:after:end-0 group-data-[orientation=vertical]/tabs:after:w-0.5",
+        pill: "rounded-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
       },
       size: {
         s: "h-7 px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5",

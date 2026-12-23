@@ -23,7 +23,7 @@ const IMAGE_BADGE_POSITION_CLASSES: Record<ImageBadgePosition, string> = {
   "bottom-right": "bottom-2 end-2",
 }
 
-export const imageVariants = cva("relative block w-full overflow-hidden border border-(--border) bg-(--surface)", {
+export const imageVariants = cva("relative block w-full overflow-hidden border border-border bg-surface", {
   variants: {
     aspectRatio: {
       auto: "",
@@ -83,7 +83,7 @@ export function Image({ src, alt = "", aspectRatio = "2/3", fit = "cover", round
       {hasSrc ? (
         <NextImage src={trimmedSrc} alt={alt} width={0} height={0} sizes="100vw" unoptimized onError={() => setFailed(true)} className={cn("size-full", fit === "contain" ? "object-contain" : "object-cover")} />
       ) : (
-        <div className="min-h-24 flex size-full items-center justify-center bg-(--accent)/40 text-(--color-grey-vibrant)">
+        <div className="min-h-24 flex size-full items-center justify-center bg-accent/40 text-grey">
           <IconPhoto className="size-6 opacity-60" />
         </div>
       )}

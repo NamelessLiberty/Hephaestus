@@ -17,7 +17,7 @@ export type CodeBlockLineVariant = "default" | "added" | "removed" | "highlighte
 export const codeBlockLineVariants = cva(
   [
     "relative -mx-4 block min-h-lh px-4 group-data-[size=s]/code-block:-mx-3 group-data-[size=s]/code-block:px-3",
-    "before:min-w-6 before:text-end before:text-(--color-grey-vibrant) before:opacity-60",
+    "before:min-w-6 before:text-end before:text-grey before:opacity-60",
     "after:absolute after:start-1 after:top-0 after:select-none",
     "in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-3",
     "in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none",
@@ -26,9 +26,9 @@ export const codeBlockLineVariants = cva(
     variants: {
       variant: {
         default: "",
-        added: "bg-[color-mix(in_srgb,var(--color-positive-vibrant)_12%,transparent)] after:text-(--color-positive-vibrant) after:content-['+']",
-        removed: "bg-[color-mix(in_srgb,var(--color-negative-vibrant)_12%,transparent)] after:text-(--color-negative-vibrant) after:content-['−']",
-        highlighted: "bg-[color-mix(in_srgb,var(--color-primary-vibrant)_12%,transparent)]",
+        added: "bg-[color-mix(in_srgb,var(--positive)_12%,transparent)] after:text-positive after:content-['+']",
+        removed: "bg-[color-mix(in_srgb,var(--negative)_12%,transparent)] after:text-negative after:content-['−']",
+        highlighted: "bg-[color-mix(in_srgb,var(--primary)_12%,transparent)]",
       },
     },
     defaultVariants: {

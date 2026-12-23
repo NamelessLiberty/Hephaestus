@@ -9,12 +9,12 @@ import { useProgress } from "./progress-context"
 const progressIndicatorVariants = cva("ease-out h-full rounded-full transition-[width] duration-200", {
   variants: {
     variant: {
-      primary: "bg-(--color-primary-vibrant)",
-      secondary: "bg-(--color-secondary-vibrant)",
-      positive: "bg-(--color-positive-vibrant)",
-      warning: "bg-(--color-warning-vibrant)",
-      negative: "bg-(--color-negative-vibrant)",
-      dim: "bg-(--color-dim-vibrant)",
+      primary: "bg-primary",
+      secondary: "bg-secondary",
+      positive: "bg-positive",
+      warning: "bg-warning",
+      negative: "bg-negative",
+      dim: "bg-dim",
     },
   },
   defaultVariants: {

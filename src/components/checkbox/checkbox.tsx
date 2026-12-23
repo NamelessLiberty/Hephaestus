@@ -22,29 +22,29 @@ export type CheckboxSize = "s" | "m" | "l"
  */
 export const checkboxVariants = cva(
   [
-    "peer relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-(--border) bg-(--surface)",
-    "transition-all duration-150 outline-none select-none",
+    "peer pressable relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--radius-xs) border border-border bg-surface",
+    "transition-all duration-150 outline-none select-none motion-reduce:transition-none",
     "after:absolute after:-inset-x-2 after:-inset-y-2",
-    "hover:border-[color-mix(in_srgb,var(--foreground)_35%,var(--border))]",
+    "hover:border-border-strong",
     "focus-visible:shadow-(--focus-ring)",
     "group-has-[:focus-visible]/field-label:ring-0",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
     "group-has-disabled/field:opacity-50",
-    "aria-invalid:border-(--color-negative-vibrant) aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)]",
+    "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--destructive)_25%,transparent)]",
   ].join(" "),
   {
     variants: {
       variant: {
         primary:
-          "data-checked:text-white data-[state=indeterminate]:text-white data-checked:border-(--color-primary-vibrant) data-checked:bg-(--color-primary-vibrant) data-[state=indeterminate]:border-(--color-primary-vibrant) data-[state=indeterminate]:bg-(--color-primary-vibrant)",
+          "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
         secondary:
-          "data-checked:border-(--color-secondary-vibrant) data-checked:bg-(--color-secondary-vibrant) data-checked:text-[#09090b] data-[state=indeterminate]:border-(--color-secondary-vibrant) data-[state=indeterminate]:bg-(--color-secondary-vibrant) data-[state=indeterminate]:text-[#09090b]",
-        dim: "data-checked:border-(--color-dim-vibrant) data-checked:bg-(--color-dim-vibrant) data-checked:text-(--foreground) data-[state=indeterminate]:border-(--color-dim-vibrant) data-[state=indeterminate]:bg-(--color-dim-vibrant) data-[state=indeterminate]:text-(--foreground)",
+          "data-checked:border-secondary data-checked:bg-secondary data-checked:text-secondary-foreground data-[state=indeterminate]:border-secondary data-[state=indeterminate]:bg-secondary data-[state=indeterminate]:text-secondary-foreground",
+        dim: "data-checked:border-border-strong data-checked:bg-muted data-checked:text-foreground data-[state=indeterminate]:border-border-strong data-[state=indeterminate]:bg-muted data-[state=indeterminate]:text-foreground",
       },
       size: {
-        s: "size-3.5 [&_svg]:size-2.5",
-        m: "size-4 [&_svg]:size-3",
-        l: "size-5 [&_svg]:size-3.5",
+        s: "size-4 [&_svg]:size-3",
+        m: "size-5 [&_svg]:size-3.5",
+        l: "size-6 [&_svg]:size-4",
       },
     },
     defaultVariants: {

@@ -29,10 +29,10 @@ export const codeBlockVariants = cva(
   {
     variants: {
       variant: {
-        default: "border border-(--border) bg-(--surface) text-(--foreground)",
-        outline: "border border-(--border) bg-transparent text-(--foreground)",
-        filled: "border border-transparent bg-(--accent) text-(--foreground)",
-        destructive: "border border-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)] bg-[color-mix(in_srgb,var(--color-negative-vibrant)_8%,var(--surface))] text-(--color-negative-vibrant)",
+        default: "border border-border bg-surface text-foreground",
+        outline: "border border-border bg-transparent text-foreground",
+        filled: "border border-transparent bg-accent text-foreground",
+        destructive: "border border-[color-mix(in_srgb,var(--negative)_25%,transparent)] bg-[color-mix(in_srgb,var(--negative)_8%,var(--surface))] text-negative",
       },
       size: {
         s: "text-xs",
@@ -41,7 +41,7 @@ export const codeBlockVariants = cva(
       },
       effect: {
         none: "",
-        frost: "border border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+        frost: "border border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
         blur: "bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
       },
     },

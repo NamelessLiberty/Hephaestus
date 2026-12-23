@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Close",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "clear": "Clear",
+      "search": "Search",
+      "loading": "Loading",
+      "retry": "Retry",
+      "empty": "No items",
+      "error": "Something went wrong",
+      "previous": "Previous",
+      "next": "Next",
+      "more": "More",
+      "selectedCount": "{count} selected",
+      "required": "Required",
+      "optional": "Optional",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Failed to copy"
+    },
+    "dialog": {
+      "close": "Close dialog"
+    },
+    "sheet": {
+      "close": "Close sheet"
+    },
+    "drawer": {
+      "close": "Close drawer",
+      "dragHandle": "Drag to resize or dismiss"
+    },
+    "alert": {
+      "dismiss": "Dismiss alert",
+      "notificationsRegion": "Notifications"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "morePages": "More pages"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Go to previous page",
+      "next": "Go to next page",
+      "page": "Page {page}",
+      "morePages": "More pages"
+    },
+    "carousel": {
+      "label": "Carousel",
+      "previousSlide": "Previous slide",
+      "nextSlide": "Next slide",
+      "slideOf": "Slide {current} of {total}",
+      "goToSlide": "Go to slide {index}"
+    },
+    "calendar": {
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "selectMonth": "Select month",
+      "selectYear": "Select year",
+      "today": "Today"
+    },
+    "command": {
+      "title": "Command palette",
+      "description": "Search for a command to run",
+      "placeholder": "Type a command or search...",
+      "empty": "No results found"
+    },
+    "combobox": {
+      "placeholder": "Select option...",
+      "empty": "No options found",
+      "removeItem": "Remove {label}",
+      "toggleOptions": "Toggle options"
+    },
+    "select": {
+      "placeholder": "Select an option"
+    },
+    "sidebar": {
+      "label": "Sidebar navigation",
+      "toggle": "Toggle sidebar",
+      "expand": "Expand sidebar",
+      "collapse": "Collapse sidebar",
+      "resize": "Resize sidebar"
+    },
+    "table": {
+      "caption": "Data table",
+      "sortAscending": "Sorted ascending",
+      "sortDescending": "Sorted descending",
+      "sortNone": "Not sorted",
+      "sortBy": "Sort by {column}",
+      "selectAllRows": "Select all rows",
+      "selectRow": "Select row {row}",
+      "resizeColumn": "Resize {column} column",
+      "columnResized": "{column} column width {width} pixels",
+      "empty": "No rows to display",
+      "selectedAnnouncement": "{count} of {total} rows selected"
+    },
+    "drag": {
+      "instructions": "Press Space or Enter to pick up, use arrow keys to move, press Space or Enter to drop, or Escape to cancel.",
+      "lifted": "Picked up {item}. Position {position}.",
+      "moved": "Moved {item} to {position}.",
+      "dropped": "Dropped {item} at {position}.",
+      "cancelled": "Cancelled moving {item}. Returned to starting position."
+    },
+    "selection": {
+      "toggledOn": "{item} selected",
+      "toggledOff": "{item} deselected",
+      "rangeSelected": "Selected {count} items",
+      "allSelected": "All {count} items selected",
+      "cleared": "Selection cleared"
+    },
+    "validation": {
+      "summaryTitle": "Please fix {count} validation errors",
+      "valueMissing": "This field is required",
+      "typeMismatch": "Please enter a valid value",
+      "patternMismatch": "Value does not match the required format",
+      "tooShort": "Value is too short",
+      "tooLong": "Value is too long",
+      "rangeUnderflow": "Value is below the minimum allowed",
+      "rangeOverflow": "Value exceeds the maximum allowed",
+      "stepMismatch": "Please enter a valid step value",
+      "valid": "Valid",
+      "validating": "Validating..."
+    },
+    "code": {
+      "digitLabel": "Character {index} of {total}",
+      "groupLabel": "Verification code"
+    },
+    "media": {
+      "play": "Play",
+      "pause": "Pause",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "fullscreen": "Enter fullscreen",
+      "exitFullscreen": "Exit fullscreen",
+      "seek": "Seek position",
+      "volume": "Volume",
+      "settings": "Playback settings",
+      "speed": "Playback speed",
+      "quality": "Quality",
+      "captions": "Captions",
+      "pip": "Picture in picture",
+      "resizePip": "Drag to resize picture in picture"
+    },
+    "swipe": {
+      "actionsLabel": "Swipe actions",
+      "openActions": "Reveal actions"
+    },
+    "radialMenu": {
+      "label": "Radial menu",
+      "close": "Close menu"
+    },
+    "dock": {
+      "label": "Dock navigation"
+    },
+    "questionnaire": {
+      "previous": "Previous",
+      "next": "Next",
+      "skip": "Skip",
+      "submit": "Submit",
+      "progress": "Step {current} of {total}"
+    },
+    "toast": {
+      "regionLabel": "Toast notifications",
+      "expand": "Expand notifications",
+      "collapse": "Collapse notifications"
+    },
+    "colorSelector": {
+      "label": "Color selector",
+      "customColor": "Custom color"
+    },
+    "iconSelector": {
+      "label": "Icon selector",
+      "searchPlaceholder": "Search icons...",
+      "empty": "No icons found"
+    },
+    "imageCropper": {
+      "label": "Image cropper",
+      "zoom": "Zoom",
+      "rotate": "Rotate",
+      "reset": "Reset crop"
+    }
+  }
+}

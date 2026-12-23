@@ -7,7 +7,7 @@ import { cn } from "../../lib/utils"
 export type EmptyProps = React.HTMLAttributes<HTMLDivElement>
 
 export function Empty({ className, ...props }: EmptyProps) {
-  return <div data-slot="empty" className={cn("min-w-0 gap-4 p-8 flex w-full flex-1 flex-col items-center justify-center rounded-(--radius-lg) border border-dashed border-(--border) text-center text-balance", className)} {...props} />
+  return <div data-slot="empty" className={cn("min-w-0 gap-4 p-8 flex w-full flex-1 flex-col items-center justify-center rounded-(--radius-lg) border border-dashed border-border text-center text-balance", className)} {...props} />
 }
 
 export type EmptyHeaderProps = React.HTMLAttributes<HTMLDivElement>
@@ -20,7 +20,7 @@ export const emptyMediaVariants = cva("mb-2 flex shrink-0 items-center justify-c
   variants: {
     variant: {
       default: "bg-transparent",
-      icon: "size-10 [&_svg:not([class*='size-'])]:size-5 flex shrink-0 items-center justify-center rounded-(--radius-md) bg-(--accent) text-(--foreground)",
+      icon: "size-10 [&_svg:not([class*='size-'])]:size-5 flex shrink-0 items-center justify-center rounded-(--radius-md) bg-accent text-foreground",
     },
   },
   defaultVariants: {
@@ -37,13 +37,13 @@ export function EmptyMedia({ className, variant = "default", ...props }: EmptyMe
 export type EmptyTitleProps = React.HTMLAttributes<HTMLDivElement>
 
 export function EmptyTitle({ className, ...props }: EmptyTitleProps) {
-  return <div data-slot="empty-title" className={cn("text-sm font-semibold tracking-tight text-(--foreground)", className)} {...props} />
+  return <div data-slot="empty-title" className={cn("text-sm font-semibold tracking-tight text-foreground", className)} {...props} />
 }
 
 export type EmptyDescriptionProps = React.HTMLAttributes<HTMLDivElement>
 
 export function EmptyDescription({ className, ...props }: EmptyDescriptionProps) {
-  return <div data-slot="empty-description" className={cn("text-xs leading-relaxed text-(--color-grey-vibrant) [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-(--color-primary-vibrant)", className)} {...props} />
+  return <div data-slot="empty-description" className={cn("text-xs leading-relaxed text-grey [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary", className)} {...props} />
 }
 
 export type EmptyContentProps = React.HTMLAttributes<HTMLDivElement>

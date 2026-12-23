@@ -3,8 +3,19 @@
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
-export const HEPHAESTUS_THEMES = ["dark", "light", "amoled"] as const
-export const DEFAULT_HEPHAESTUS_THEME = "amoled"
+export const HEPHAESTUS_THEMES = [
+  "dark",
+  "light",
+  "amoled",
+  "catppuccin-mocha",
+  "catppuccin-latte",
+  "tokyo-night",
+  "nord",
+  "dracula",
+  "sepia",
+  "snow-storm",
+] as const
+export const DEFAULT_HEPHAESTUS_THEME = "dark"
 
 export type ThemeProviderProps = React.ComponentProps<typeof NextThemesProvider>
 

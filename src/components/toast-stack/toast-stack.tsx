@@ -4,9 +4,19 @@ import * as React from "react"
 
 import { cn } from "../../lib/utils"
 import { IconX } from "../../icons"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { Button } from "../button/button"
 
 const HOVER_LEAVE_DELAY_MS = 120
+const DEFAULT_MAX_VISIBLE = 3
+const DEFAULT_PEEK_OFFSET = 10
+const DEFAULT_SCALE_STEP = 0.05
+const DEFAULT_OPACITY_STEP = 0.14
+const DEFAULT_GAP = 8
+const FALLBACK_ITEM_HEIGHT = 64
+const MIN_STACK_SCALE = 0.78
+const MAX_STAGGER_INDEX = 6
+const STAGGER_STEP_MS = 18
 
 export type ToastStackDirection = "down" | "up"
 
@@ -46,10 +56,8 @@ export function ToastStackItem({ effect = "frost", className, children, ...props
     <div
       data-slot="toast-stack-item"
       className={cn(
-        "w-full rounded-(--radius-md) p-3 text-sm text-(--foreground)",
-        effect === "frost"
-          ? "border border-(--frost-border) bg-(--frost-bg) shadow-(--shadow-md) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]"
-          : "border border-(--border) bg-(--surface) shadow-(--shadow-sm)",
+        "w-full rounded-(--radius-md) p-3 text-sm text-foreground",
+        effect === "frost" ? "frost" : "frost",
         className
       )}
       {...props}
@@ -64,11 +72,11 @@ export function ToastStackItem({ effect = "frost", className, children, ...props
  * smoothly into a vertical stack on hover or focus.
  */
 export function ToastStack({
-  maxVisible = 3,
-  peekOffset = 10,
-  scaleStep = 0.05,
-  opacityStep = 0.14,
-  gap = 8,
+  maxVisible = DEFAULT_MAX_VISIBLE,
+  peekOffset = DEFAULT_PEEK_OFFSET,
+  scaleStep = DEFAULT_SCALE_STEP,
+  opacityStep = DEFAULT_OPACITY_STEP,
+  gap = DEFAULT_GAP,
   direction = "down",
   defaultExpanded = false,
   expanded: expandedProp,
@@ -83,6 +91,7 @@ export function ToastStack({
   onBlur,
   ...props
 }: ToastStackProps) {
+  const { t } = useHephaestusI18n()
   const items = React.useMemo(() => React.Children.toArray(children), [children])
   const count = items.length
 
@@ -112,7 +121,7 @@ export function ToastStack({
 
   React.useEffect(() => {
     const measure = () => {
-      const next = items.map((_, i) => itemRefs.current[i]?.offsetHeight ?? 64)
+      const next = items.map((_, i) => itemRefs.current[i]?.offsetHeight ?? FALLBACK_ITEM_HEIGHT)
       setHeights((prev) => (prev.length === next.length && prev.every((h, idx) => h === next[idx]) ? prev : next))
     }
 
@@ -162,8 +171,8 @@ export function ToastStack({
 
   if (count === 0) return null
 
-  const resolvedHeights = items.map((_, i) => heights[i] ?? 64)
-  const frontHeight = resolvedHeights[0] ?? 64
+  const resolvedHeights = items.map((_, i) => heights[i] ?? FALLBACK_ITEM_HEIGHT)
+  const frontHeight = resolvedHeights[0] ?? FALLBACK_ITEM_HEIGHT
   const visibleLayers = Math.min(count, maxVisible)
   const collapsedHeight = frontHeight + Math.max(0, visibleLayers - 1) * peekOffset
   const expandedHeight = resolvedHeights.reduce((sum, h) => sum + h, 0) + Math.max(0, count - 1) * gap
@@ -172,11 +181,13 @@ export function ToastStack({
   let runningTop = 0
   for (let i = 0; i < count; i++) {
     cumulativeTops.push(runningTop)
-    runningTop += (resolvedHeights[i] ?? 64) + gap
+    runningTop += (resolvedHeights[i] ?? FALLBACK_ITEM_HEIGHT) + gap
   }
 
   return (
     <div
+      role="region"
+      aria-label={props["aria-label"] ?? t("toast.regionLabel")}
       data-slot="toast-stack"
       data-expanded={isExpanded}
       data-direction={direction}
@@ -208,11 +219,11 @@ export function ToastStack({
           } else if (direction === "up") {
             const collapsedBase = collapsedHeight - itemHeight
             translateY = collapsedBase - clampedLayer * peekOffset
-            scale = Math.max(0.78, 1 - clampedLayer * scaleStep)
+            scale = Math.max(MIN_STACK_SCALE, 1 - clampedLayer * scaleStep)
             opacity = hiddenInPile ? 0 : Math.max(0, 1 - clampedLayer * opacityStep)
           } else {
             translateY = index === 0 ? 0 : frontHeight - itemHeight + clampedLayer * peekOffset
-            scale = Math.max(0.78, 1 - clampedLayer * scaleStep)
+            scale = Math.max(MIN_STACK_SCALE, 1 - clampedLayer * scaleStep)
             opacity = hiddenInPile ? 0 : Math.max(0, 1 - clampedLayer * opacityStep)
           }
 
@@ -232,8 +243,8 @@ export function ToastStack({
                 opacity,
                 transitionProperty: "transform, opacity",
                 transitionDuration: "300ms",
-                transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-                transitionDelay: isExpanded ? `${Math.min(index, 6) * 18}ms` : "0ms",
+                transitionTimingFunction: "var(--ease-spring)",
+                transitionDelay: isExpanded ? `${Math.min(index, MAX_STAGGER_INDEX) * STAGGER_STEP_MS}ms` : "0ms",
               }}
               className={cn(
                 "absolute inset-x-0 top-0 will-change-transform motion-reduce:transition-none",
@@ -254,8 +265,8 @@ export function ToastStack({
           )}
         >
           <div className="flex justify-end overflow-hidden pt-2">
-            <Button type="button" size="xs" variant="outline" effect="frost" startIcon={<IconX />} onClick={onClearAll}>
-              Clear all ({count})
+            <Button type="button" size="xs" variant="outline" effect="frost" startIcon={<IconX aria-hidden="true" />} onClick={onClearAll}>
+              {t("common.clear")} ({count})
             </Button>
           </div>
         </div>

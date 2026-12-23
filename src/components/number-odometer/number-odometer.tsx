@@ -14,15 +14,15 @@ export type NumberOdometerSize = "xs" | "s" | "m" | "l" | "xl" | "2xl" | "3xl"
 export const numberOdometerVariants = cva("inline-flex items-baseline tabular-nums leading-none select-none", {
   variants: {
     variant: {
-      default: "text-(--foreground)",
-      muted: "text-(--foreground)/75",
-      dim: "text-(--color-grey-vibrant)",
-      primary: "text-(--color-primary-vibrant)",
-      secondary: "text-(--color-secondary-vibrant)",
-      positive: "text-(--color-positive-vibrant)",
-      warning: "text-(--color-warning-vibrant)",
-      destructive: "text-(--color-negative-vibrant)",
-      info: "text-(--color-info-vibrant)",
+      default: "text-foreground",
+      muted: "text-foreground/75",
+      dim: "text-grey",
+      primary: "text-primary",
+      secondary: "text-secondary",
+      positive: "text-positive",
+      warning: "text-warning",
+      destructive: "text-negative",
+      info: "text-info",
     },
     size: {
       xs: "text-xs",

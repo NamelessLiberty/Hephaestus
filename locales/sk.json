@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Zavrieť",
+      "cancel": "Zrušiť",
+      "confirm": "Potvrdiť",
+      "clear": "Vymazať",
+      "search": "Hľadať",
+      "loading": "Načítava sa",
+      "retry": "Skúsiť znova",
+      "empty": "Žiadne položky",
+      "error": "Niečo sa pokazilo",
+      "previous": "Predchádzajúce",
+      "next": "Ďalšie",
+      "more": "Viac",
+      "selectedCount": "Vybrané: {count}",
+      "required": "Povinné",
+      "optional": "Voliteľné",
+      "showPassword": "Zobraziť heslo",
+      "hidePassword": "Skryť heslo",
+      "copy": "Kopírovať",
+      "copied": "Skopírované",
+      "copyFailed": "Kopírovanie zlyhalo"
+    },
+    "dialog": {
+      "close": "Zavrieť dialóg"
+    },
+    "sheet": {
+      "close": "Zavrieť panel"
+    },
+    "drawer": {
+      "close": "Zavrieť zásuvku",
+      "dragHandle": "Potiahnutím zmeníte veľkosť alebo zavriete"
+    },
+    "alert": {
+      "dismiss": "Zavrieť upozornenie",
+      "notificationsRegion": "Oznámenia"
+    },
+    "breadcrumb": {
+      "label": "Omrvinková navigácia",
+      "morePages": "Ďalšie stránky"
+    },
+    "pagination": {
+      "label": "Stránkovanie",
+      "previous": "Prejsť na predchádzajúcu stránku",
+      "next": "Prejsť na ďalšiu stránku",
+      "page": "Strana {page}",
+      "morePages": "Ďalšie stránky"
+    },
+    "carousel": {
+      "label": "Karusel",
+      "previousSlide": "Predchádzajúca snímka",
+      "nextSlide": "Ďalšia snímka",
+      "slideOf": "Snímka {current} z {total}",
+      "goToSlide": "Prejsť na snímku {index}"
+    },
+    "calendar": {
+      "previousMonth": "Predchádzajúci mesiac",
+      "nextMonth": "Ďalší mesiac",
+      "selectMonth": "Vybrať mesiac",
+      "selectYear": "Vybrať rok",
+      "today": "Dnes"
+    },
+    "command": {
+      "title": "Paleta príkazov",
+      "description": "Vyhľadajte príkaz na spustenie",
+      "placeholder": "Zadajte príkaz alebo hľadajte...",
+      "empty": "Nenašli sa žiadne výsledky"
+    },
+    "combobox": {
+      "placeholder": "Vyberte možnosť...",
+      "empty": "Nenašli sa žiadne možnosti",
+      "removeItem": "Odstrániť {label}",
+      "toggleOptions": "Prepnúť možnosti"
+    },
+    "select": {
+      "placeholder": "Vyberte možnosť"
+    },
+    "sidebar": {
+      "label": "Bočná navigácia",
+      "toggle": "Prepnúť bočný panel",
+      "expand": "Rozbaliť bočný panel",
+      "collapse": "Zbaliť bočný panel",
+      "resize": "Zmeniť šírku bočného panela"
+    },
+    "table": {
+      "caption": "Tabuľka údajov",
+      "sortAscending": "Zoradené vzostupne",
+      "sortDescending": "Zoradené zostupne",
+      "sortNone": "Nezoradené",
+      "sortBy": "Zoradiť podľa {column}",
+      "selectAllRows": "Vybrať všetky riadky",
+      "selectRow": "Vybrať riadok {row}",
+      "resizeColumn": "Zmeniť šírku stĺpca {column}",
+      "columnResized": "Šírka stĺpca {column}: {width} pixelov",
+      "empty": "Žiadne riadky na zobrazenie",
+      "selectedAnnouncement": "Vybraných {count} z {total} riadkov"
+    },
+    "drag": {
+      "instructions": "Stlačte Medzerník alebo Enter na uchopenie, šípkami presuňte, Medzerníkom alebo Enterom pustite alebo Escape zrušte.",
+      "lifted": "Uchopené: {item}. Pozícia {position}.",
+      "moved": "Presunuté: {item} na {position}.",
+      "dropped": "Pustené: {item} na {position}.",
+      "cancelled": "Presun {item} zrušený. Vrátené na počiatočnú pozíciu."
+    },
+    "selection": {
+      "toggledOn": "{item} vybrané",
+      "toggledOff": "{item} odznačené",
+      "rangeSelected": "Vybraných {count} položiek",
+      "allSelected": "Vybrané všetky položky ({count})",
+      "cleared": "Výber vymazaný"
+    },
+    "validation": {
+      "summaryTitle": "Opravte prosím {count} chýb overenia",
+      "valueMissing": "Toto pole je povinné",
+      "typeMismatch": "Zadajte platnú hodnotu",
+      "patternMismatch": "Hodnota nezodpovedá požadovanému formátu",
+      "tooShort": "Hodnota je príliš krátka",
+      "tooLong": "Hodnota je príliš dlhá",
+      "rangeUnderflow": "Hodnota je pod povoleným minimom",
+      "rangeOverflow": "Hodnota prekračuje povolené maximum",
+      "stepMismatch": "Zadajte platnú hodnotu kroku",
+      "valid": "Platné",
+      "validating": "Overuje sa..."
+    },
+    "code": {
+      "digitLabel": "Znak {index} z {total}",
+      "groupLabel": "Overovací kód"
+    },
+    "media": {
+      "play": "Prehrať",
+      "pause": "Pozastaviť",
+      "mute": "Stlmiť",
+      "unmute": "Zrušiť stlmenie",
+      "fullscreen": "Celá obrazovka",
+      "exitFullscreen": "Ukončiť celú obrazovku",
+      "seek": "Posunúť pozíciu",
+      "volume": "Hlasitosť",
+      "settings": "Nastavenia prehrávania",
+      "speed": "Rýchlosť prehrávania",
+      "quality": "Kvalita",
+      "captions": "Titulky",
+      "pip": "Obraz v obraze",
+      "resizePip": "Potiahnutím zmeníte veľkosť obrazu v obraze"
+    },
+    "swipe": {
+      "actionsLabel": "Akcie potiahnutím",
+      "openActions": "Zobraziť akcie"
+    },
+    "radialMenu": {
+      "label": "Kruhová ponuka",
+      "close": "Zavrieť ponuku"
+    },
+    "dock": {
+      "label": "Navigácia doku"
+    },
+    "questionnaire": {
+      "previous": "Predchádzajúce",
+      "next": "Ďalšie",
+      "skip": "Preskočiť",
+      "submit": "Odoslať",
+      "progress": "Krok {current} z {total}"
+    },
+    "toast": {
+      "regionLabel": "Oznámenia",
+      "expand": "Rozbaliť oznámenia",
+      "collapse": "Zbaliť oznámenia"
+    },
+    "colorSelector": {
+      "label": "Výber farby",
+      "customColor": "Vlastná farba"
+    },
+    "iconSelector": {
+      "label": "Výber ikony",
+      "searchPlaceholder": "Hľadať ikony...",
+      "empty": "Nenašli sa žiadne ikony"
+    },
+    "imageCropper": {
+      "label": "Orezanie obrázka",
+      "zoom": "Priblíženie",
+      "rotate": "Otočiť",
+      "reset": "Obnoviť orezanie"
+    }
+  }
+}

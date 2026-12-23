@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Cerrar",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "clear": "Limpiar",
+      "search": "Buscar",
+      "loading": "Cargando",
+      "retry": "Reintentar",
+      "empty": "Sin elementos",
+      "error": "Algo salió mal",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "more": "Más",
+      "selectedCount": "{count} seleccionados",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña",
+      "required": "Obligatorio",
+      "optional": "Opcional",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "copyFailed": "Error al copiar"
+    },
+    "dialog": {
+      "close": "Cerrar diálogo"
+    },
+    "sheet": {
+      "close": "Cerrar panel"
+    },
+    "drawer": {
+      "close": "Cerrar cajón",
+      "dragHandle": "Arrastra para cerrar"
+    },
+    "alert": {
+      "dismiss": "Descartar alerta",
+      "notificationsRegion": "Notificaciones"
+    },
+    "breadcrumb": {
+      "label": "Ruta de navegación",
+      "morePages": "Más páginas"
+    },
+    "pagination": {
+      "label": "Paginación",
+      "previous": "Ir a la página anterior",
+      "next": "Ir a la página siguiente",
+      "page": "Página {page}",
+      "morePages": "Más páginas"
+    },
+    "carousel": {
+      "label": "Carrusel",
+      "previousSlide": "Diapositiva anterior",
+      "nextSlide": "Siguiente diapositiva",
+      "slideOf": "Diapositiva {current} de {total}",
+      "goToSlide": "Ir a la diapositiva {index}"
+    },
+    "calendar": {
+      "previousMonth": "Mes anterior",
+      "nextMonth": "Mes siguiente",
+      "selectMonth": "Seleccionar mes",
+      "selectYear": "Seleccionar año",
+      "today": "Hoy"
+    },
+    "command": {
+      "title": "Paleta de comandos",
+      "description": "Buscar un comando",
+      "placeholder": "Escribe un comando...",
+      "empty": "No se encontraron resultados"
+    },
+    "combobox": {
+      "placeholder": "Seleccionar opción...",
+      "empty": "No hay opciones",
+      "toggleOptions": "Mostrar opciones",
+      "removeItem": "Eliminar {label}"
+    },
+    "select": {
+      "placeholder": "Selecciona una opción"
+    },
+    "sidebar": {
+      "label": "Navegación lateral",
+      "toggle": "Alternar barra lateral",
+      "expand": "Expandir barra lateral",
+      "collapse": "Contraer barra lateral",
+      "resize": "Redimensionar barra lateral"
+    },
+    "table": {
+      "caption": "Tabla de datos",
+      "sortAscending": "Ordenado ascendentemente",
+      "sortDescending": "Ordenado descendentemente",
+      "sortNone": "Sin ordenar",
+      "sortBy": "Ordenar por {column}",
+      "selectAllRows": "Seleccionar todas las filas",
+      "resizeColumn": "Redimensionar columna {column}",
+      "columnResized": "Ancho de columna {column}: {width} píxeles",
+      "empty": "No hay filas para mostrar",
+      "selectedAnnouncement": "{count} de {total} filas seleccionadas",
+      "selectRow": "Seleccionar fila {row}"
+    },
+    "drag": {
+      "instructions": "Pulsa Espacio o Intro para tomar, usa las flechas para mover, Espacio o Intro para soltar o Escape para cancelar.",
+      "lifted": "{item} tomado. Posición {position}.",
+      "moved": "{item} movido a {position}.",
+      "dropped": "{item} soltado en {position}.",
+      "cancelled": "Se canceló el movimiento de {item}. Volvió a la posición inicial."
+    },
+    "selection": {
+      "toggledOn": "{item} seleccionado",
+      "toggledOff": "{item} deseleccionado",
+      "rangeSelected": "{count} elementos seleccionados",
+      "allSelected": "Los {count} elementos seleccionados",
+      "cleared": "Selección borrada"
+    },
+    "validation": {
+      "summaryTitle": "Corrige {count} errores de validación",
+      "valueMissing": "Este campo es obligatorio",
+      "typeMismatch": "Introduce un valor válido",
+      "patternMismatch": "El valor no coincide con el formato requerido",
+      "tooShort": "El valor es demasiado corto",
+      "tooLong": "El valor es demasiado largo",
+      "rangeUnderflow": "El valor está por debajo del mínimo permitido",
+      "rangeOverflow": "El valor supera el máximo permitido",
+      "stepMismatch": "Introduce un valor de incremento válido",
+      "valid": "Válido",
+      "validating": "Validando..."
+    },
+    "code": {
+      "digitLabel": "Carácter {index} de {total}",
+      "groupLabel": "Código de verificación"
+    },
+    "media": {
+      "play": "Reproducir",
+      "pause": "Pausar",
+      "mute": "Silenciar",
+      "unmute": "Activar sonido",
+      "fullscreen": "Pantalla completa",
+      "exitFullscreen": "Salir de pantalla completa",
+      "seek": "Buscar posición",
+      "volume": "Volumen",
+      "settings": "Ajustes de reproducción",
+      "speed": "Velocidad de reproducción",
+      "quality": "Calidad",
+      "captions": "Subtítulos",
+      "pip": "Imagen en imagen",
+      "resizePip": "Arrastra para cambiar el tamaño de imagen en imagen"
+    },
+    "swipe": {
+      "actionsLabel": "Acciones al deslizar",
+      "openActions": "Mostrar acciones"
+    },
+    "radialMenu": {
+      "label": "Menú radial",
+      "close": "Cerrar menú"
+    },
+    "dock": {
+      "label": "Barra de navegación"
+    },
+    "questionnaire": {
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "skip": "Omitir",
+      "submit": "Enviar",
+      "progress": "Paso {current} de {total}"
+    },
+    "toast": {
+      "regionLabel": "Notificaciones",
+      "expand": "Expandir notificaciones",
+      "collapse": "Contraer notificaciones"
+    },
+    "colorSelector": {
+      "label": "Selector de color",
+      "customColor": "Color personalizado"
+    },
+    "iconSelector": {
+      "label": "Selector de iconos",
+      "searchPlaceholder": "Buscar iconos...",
+      "empty": "No se encontraron iconos"
+    },
+    "imageCropper": {
+      "label": "Recortador de imagen",
+      "zoom": "Zoom",
+      "rotate": "Rotar",
+      "reset": "Restablecer recorte"
+    }
+  }
+}

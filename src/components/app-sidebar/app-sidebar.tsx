@@ -81,7 +81,7 @@ function renderHorizontalSubDropdowns(
     if (nested) {
       return (
         <DropdownSub key={idx}>
-          <DropdownSubTrigger className={cn((isSubActive || isDescActive) && "font-semibold text-(--color-primary-vibrant)")}>
+          <DropdownSubTrigger className={cn((isSubActive || isDescActive) && "font-semibold text-primary")}>
             <span className="flex items-center gap-2">
               {child.icon}
               <span>{child.label}</span>
@@ -104,7 +104,7 @@ function renderHorizontalSubDropdowns(
 
     const badgeText = formatBadge(child.badge)
     return (
-      <DropdownItem key={idx} className={cn(isSubActive && "font-semibold text-(--color-primary-vibrant)")} onClick={() => onNavigate(child)}>
+      <DropdownItem key={idx} className={cn(isSubActive && "font-semibold text-primary")} onClick={() => onNavigate(child)}>
         <span className="flex items-center gap-2">
           {child.icon}
           <span>{child.label}</span>
@@ -126,7 +126,7 @@ function renderVerticalSubMenu(
   depth = 2
 ): React.ReactNode {
   return (
-    <ul className="ms-3.5 mt-1 flex flex-col gap-0.5 border-s border-(--border)/60 ps-2">
+    <ul className="ms-3.5 mt-1 flex flex-col gap-0.5 border-s border-border/60 ps-2">
       {children.map((child, idx) => {
         if (child.component) return <SidebarMenuItem key={idx}>{child.component}</SidebarMenuItem>
         const subKey = `${parentKey}:${child.dataKey ?? child.label}:${idx}`
@@ -138,7 +138,7 @@ function renderVerticalSubMenu(
 
         return (
           <SidebarMenuItem key={idx} className="relative">
-            {isActive ? <span aria-hidden className="pointer-events-none absolute -start-[9px] top-1.5 bottom-1.5 w-0.5 rounded-full bg-(--color-primary-vibrant)" /> : null}
+            {isActive ? <span aria-hidden className="pointer-events-none absolute -start-[9px] top-1.5 bottom-1.5 w-0.5 rounded-full bg-primary" /> : null}
             <SidebarMenuButton size="s" href={child.href} isActive={isActive} onClick={(e: React.MouseEvent) => (nested ? toggleItem(subKey) : onNavClick(e, child))}>
               <span className="flex min-w-0 flex-1 items-center gap-2">
                 {child.icon}
@@ -200,7 +200,7 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
         {header ? <div className="w-[240px] shrink-0">{header}</div> : null}
         <div className="relative flex min-w-0 flex-1 items-center overflow-hidden">
           <nav className="no-scrollbar flex min-w-0 flex-1 items-center justify-start overflow-x-auto px-2 py-1 select-none">
-            <div className="mx-auto flex shrink-0 items-center gap-1 rounded-2xl border border-(--border)/60 bg-(--accent)/30 p-1 shadow-2xs backdrop-blur-md">
+            <div className="mx-auto flex shrink-0 items-center gap-1 rounded-2xl border border-border/60 bg-accent/30 p-1 shadow-2xs backdrop-blur-md">
               {config.flatMap((section, sIdx) =>
                 section.items.map((item, iIdx) => {
                   if (item.component) {
@@ -223,8 +223,8 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
                           className={cn(
                             "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200",
                             isPillActive
-                              ? "border border-(--color-primary-vibrant)/40 bg-(--color-primary-vibrant)/15 font-bold text-(--color-primary-vibrant) shadow-xs ring-1 ring-(--color-primary-vibrant)/20"
-                              : "border border-transparent text-(--color-grey-vibrant) hover:bg-(--accent)/60 hover:text-(--foreground)"
+                              ? "border border-primary/40 bg-primary/15 font-bold text-primary shadow-xs ring-1 ring-primary/20"
+                              : "border border-transparent text-grey hover:bg-accent/60 hover:text-foreground"
                           )}
                         >
                           {item.icon}
@@ -251,8 +251,8 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
                       className={cn(
                         "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200",
                         isPillActive
-                          ? "border border-(--color-primary-vibrant)/40 bg-(--color-primary-vibrant)/15 font-bold text-(--color-primary-vibrant) shadow-xs ring-1 ring-(--color-primary-vibrant)/20"
-                          : "border border-transparent text-(--color-grey-vibrant) hover:bg-(--accent)/60 hover:text-(--foreground)"
+                          ? "border border-primary/40 bg-primary/15 font-bold text-primary shadow-xs ring-1 ring-primary/20"
+                          : "border border-transparent text-grey hover:bg-accent/60 hover:text-foreground"
                       )}
                       onClick={(e) => handleNavClick(e, item)}
                     >

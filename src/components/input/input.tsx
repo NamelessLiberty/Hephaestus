@@ -27,20 +27,20 @@ export type InputEffect = "none" | "frost" | "blur"
  */
 export const inputVariants = cva(
   [
-    "w-full min-w-0 rounded-(--radius-md) border bg-clip-padding text-(--foreground) transition-[color,background-color,border-color,box-shadow] duration-150 outline-none",
-    "placeholder:text-(--color-grey-vibrant)",
-    "file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-(--foreground) file:me-2",
-    "focus:border-(--color-primary-vibrant) data-[keyboard-focus=true]:ring-2 data-[keyboard-focus=true]:ring-[color-mix(in_srgb,var(--color-primary-vibrant)_25%,transparent)]",
+    "w-full min-w-0 rounded-(--radius-md) border bg-clip-padding text-foreground transition-[color,background-color,border-color,box-shadow] duration-150 outline-none",
+    "placeholder:text-grey",
+    "file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-foreground file:me-2",
+    "focus:border-primary data-[keyboard-focus=true]:ring-2 data-[keyboard-focus=true]:ring-[color-mix(in_srgb,var(--primary)_25%,transparent)]",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:not(:focus):border-(--color-negative-vibrant) aria-invalid:not(:focus):ring-2 aria-invalid:not(:focus):ring-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)]",
+    "aria-invalid:not(:focus):border-negative aria-invalid:not(:focus):ring-2 aria-invalid:not(:focus):ring-[color-mix(in_srgb,var(--negative)_25%,transparent)]",
   ].join(" "),
   {
     variants: {
       variant: {
-        default: "border-(--border) bg-(--input-bg) [--input-bg:var(--surface)]",
-        outline: "border-(--border) bg-(--input-bg) [--input-bg:transparent]",
+        default: "border-border bg-(--input-bg) [--input-bg:var(--surface)]",
+        outline: "border-border bg-(--input-bg) [--input-bg:transparent]",
         filled: "border-transparent bg-(--input-bg) [--input-bg:var(--accent)]",
-        ghost: "border-transparent bg-(--input-bg) [--input-bg:transparent] hover:bg-(--accent)/50",
+        ghost: "border-transparent bg-(--input-bg) [--input-bg:transparent] hover:bg-accent/50",
       },
       size: {
         xs: "h-6 px-2 text-xs file:h-4 file:text-xs",
@@ -186,7 +186,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
     <div className="space-y-1 w-full">
       {inputElement}
       {isInvalid && validationState.message ? (
-        <p role="alert" className="text-xs text-(--color-negative-vibrant)">
+        <p role="alert" className="text-xs text-negative">
           {validationState.message}
         </p>
       ) : null}

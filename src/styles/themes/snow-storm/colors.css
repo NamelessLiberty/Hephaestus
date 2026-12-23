@@ -1,0 +1,82 @@
+.snow-storm,
+[data-theme="snow-storm"] {
+  color-scheme: light;
+
+  /* Nord Snow Storm Light Palette (WCAG AA tuned on #eceff4) */
+  --amber: #704500;
+  --black: #2e3440;
+  --blue: #2e5d8f;
+  --blue-grey: #4c566a;
+  --brown: #7a4c38;
+  --cyan: #246874;
+  --dark-blue: #254d7a;
+  --dark-green: #2f6b3e;
+  --dark-grey: #3b4252;
+  --dark-purple: #643f7d;
+  --deep-orange: #a03e1d;
+  --deep-purple: #643f7d;
+  --green: #225e32;
+  --grey: #4c566a;
+  --indigo: #39558a;
+  --light-blue: #216682;
+  --light-green: #316e41;
+  --light-grey: #616e88;
+  --lime: #3d6d24;
+  --orange: #a03e1d;
+  --pink: #8c3464;
+  --purple: #6d4587;
+  --red: #9c2b35;
+  --teal: #246874;
+  --white: #f8fafc;
+  --yellow: #7f5900;
+  --coral: #9e3d2f;
+  --crimson: #94232d;
+  --emerald: #23694f;
+  --gold: #7f5900;
+  --magenta: #8c3464;
+  --mint: #246874;
+  --navy: #254d7a;
+  --rose: #923143;
+  --silver: #4c566a;
+  --sky: #216682;
+  --slate: #4c566a;
+  --violet: #5f418a;
+
+  --primary: #2e5d8f; /* Deep Nord Frost */
+  --secondary: #316e41; /* Deep Aurora Green */
+  --neutral: var(--grey);
+  --dim: #d8dee9;
+  --important: var(--orange);
+  --positive: var(--green);
+  --warning: var(--amber);
+  --negative: var(--red);
+  --info: var(--blue);
+
+  --eleuthia: #a03e1d;
+  --borealis: #2e5d8f;
+  --akaromi: #8c3464;
+  --kiroshi: #246874;
+  --tesseract: #316e41;
+  --apertune: #9c2b35;
+  --reliquary: #6d4587;
+  --spica: #216682;
+  --astra: #a03e1d;
+  --amadeus: #246874;
+  --vex: #9c2b35;
+  --nyxis: #23694f;
+
+  --state-created: var(--indigo);
+  --state-initial: var(--teal);
+  --state-active: var(--blue);
+  --state-final: var(--green);
+  --state-alternative: var(--purple);
+  --state-problem: var(--orange);
+  --state-passive: var(--blue-grey);
+  --state-failed: var(--red);
+  --state-cancelled: var(--grey);
+
+  --priority-ultra: var(--red);
+  --priority-high: var(--orange);
+  --priority-medium: var(--yellow);
+  --priority-low: var(--green);
+}

@@ -18,7 +18,7 @@ export type SidebarEffect = "none" | "frost" | "blur"
 /**
  * Class-variance-authority definition for {@link Sidebar}.
  */
-export const sidebarSurfaceVariants = cva("flex flex-col border-(--border) bg-(--surface) text-(--foreground) transition-all duration-200", {
+export const sidebarSurfaceVariants = cva("flex flex-col border-border bg-surface text-foreground transition-all duration-200", {
   variants: {
     variant: {
       sidebar: "",
@@ -27,7 +27,7 @@ export const sidebarSurfaceVariants = cva("flex flex-col border-(--border) bg-(-
     },
     effect: {
       none: "",
-      frost: "border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+      frost: "border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
       blur: "bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
     },
   },
@@ -85,7 +85,7 @@ export function Sidebar({ className, position: propPosition, variant = "sidebar"
           "peer/sidebar group/sidebar",
           sidebarSurfaceVariants({ variant, effect }),
           "sticky z-40 flex h-14 w-full shrink-0 flex-row items-center justify-between gap-3 px-4 sm:px-6",
-          variant !== "inset" && "border-(--border)/60 bg-(--background)/80 backdrop-blur-xl",
+          variant !== "inset" && "border-border/60 bg-background/80 backdrop-blur-xl",
           activePosition === "top" ? (variant === "inset" ? "top-0" : "top-0 border-b") : variant === "inset" ? "bottom-0 order-last" : "bottom-0 order-last border-t",
           className
         )}

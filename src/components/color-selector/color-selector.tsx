@@ -7,7 +7,7 @@ import type { ColorRegistryEntry } from "../../lib/color-registry"
 import { cn } from "../../lib/utils"
 
 export interface ColorSelectorProps extends Omit<React.ComponentPropsWithoutRef<"div">, "onChange"> {
-  /** Currently selected color value (e.g. `"var(--color-indigo-vibrant)"`, registry `id`, or hex). */
+  /** Currently selected color value (e.g. `"var(--indigo)"`, registry `id`, or hex). */
   value?: string
   /** Callback fired when a color is selected. */
   onValueChange?: (value: string) => void
@@ -40,7 +40,7 @@ export function ColorSelector({ value, onValueChange, colors = COLOR_REGISTRY, a
             onClick={() => onValueChange?.(cssValue)}
             className={cn(
               "size-5 relative flex shrink-0 cursor-pointer items-center justify-center rounded-full border transition-transform hover:scale-110 focus-visible:shadow-(--focus-ring) focus-visible:outline-none",
-              isSelected ? "border-(--foreground) ring-2 ring-(--color-primary-vibrant)/60" : "border-(--border)"
+              isSelected ? "border-foreground ring-2 ring-primary/60" : "border-border"
             )}
             style={{ backgroundColor: cssValue }}
           >
@@ -50,7 +50,7 @@ export function ColorSelector({ value, onValueChange, colors = COLOR_REGISTRY, a
       })}
 
       {allowCustom && (
-        <label title="Custom color" className="size-5 relative flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-(--border) bg-(--surface)">
+        <label title="Custom color" className="size-5 relative flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-border bg-surface">
           <input type="color" value={value?.startsWith("#") ? value : "#6366f1"} onChange={(e) => onValueChange?.(e.target.value)} className="inset-0 absolute size-full cursor-pointer opacity-0" aria-label="Custom color" />
           <span className="size-2.5 from-red-500 via-green-500 to-blue-500 rounded-full bg-conic" />
         </label>

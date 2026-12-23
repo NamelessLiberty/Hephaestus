@@ -1,0 +1,189 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "বন্ধ করুন",
+      "cancel": "বাতিল করুন",
+      "confirm": "নিশ্চিত করুন",
+      "clear": "মুছে ফেলুন",
+      "search": "খুঁজুন",
+      "loading": "লোড হচ্ছে",
+      "retry": "আবার চেষ্টা করুন",
+      "empty": "কোনো আইটেম নেই",
+      "error": "কিছু ভুল হয়েছে",
+      "previous": "পূর্ববর্তী",
+      "next": "পরবর্তী",
+      "more": "আরও",
+      "selectedCount": "{count}টি নির্বাচিত",
+      "required": "আবশ্যিক",
+      "optional": "ঐচ্ছিক",
+      "showPassword": "পাসওয়ার্ড দেখান",
+      "hidePassword": "পাসওয়ার্ড লুকান",
+      "copy": "কপি করুন",
+      "copied": "কপি হয়েছে",
+      "copyFailed": "কপি করা যায়নি"
+    },
+    "dialog": {
+      "close": "ডায়ালগ বন্ধ করুন"
+    },
+    "sheet": {
+      "close": "শিট বন্ধ করুন"
+    },
+    "drawer": {
+      "close": "ড্রয়ার বন্ধ করুন",
+      "dragHandle": "আকার পরিবর্তন বা বন্ধ করতে টানুন"
+    },
+    "alert": {
+      "dismiss": "সতর্কতা বন্ধ করুন",
+      "notificationsRegion": "বিজ্ঞপ্তি"
+    },
+    "breadcrumb": {
+      "label": "ব্রেডক্রাম্ব",
+      "morePages": "আরও পৃষ্ঠা"
+    },
+    "pagination": {
+      "label": "পৃষ্ঠাঙ্কন",
+      "previous": "পূর্ববর্তী পৃষ্ঠায় যান",
+      "next": "পরবর্তী পৃষ্ঠায় যান",
+      "page": "পৃষ্ঠা {page}",
+      "morePages": "আরও পৃষ্ঠা"
+    },
+    "carousel": {
+      "label": "ক্যারোসেল",
+      "previousSlide": "পূর্ববর্তী স্লাইড",
+      "nextSlide": "পরবর্তী স্লাইড",
+      "slideOf": "{total}টির মধ্যে স্লাইড {current}",
+      "goToSlide": "স্লাইড {index}-এ যান"
+    },
+    "calendar": {
+      "previousMonth": "পূর্ববর্তী মাস",
+      "nextMonth": "পরবর্তী মাস",
+      "selectMonth": "মাস নির্বাচন করুন",
+      "selectYear": "বছর নির্বাচন করুন",
+      "today": "আজ"
+    },
+    "command": {
+      "title": "কমান্ড প্যালেট",
+      "description": "চালানোর জন্য একটি কমান্ড খুঁজুন",
+      "placeholder": "কমান্ড লিখুন বা খুঁজুন...",
+      "empty": "কোনো ফলাফল পাওয়া যায়নি"
+    },
+    "combobox": {
+      "placeholder": "বিকল্প নির্বাচন করুন...",
+      "empty": "কোনো বিকল্প পাওয়া যায়নি",
+      "removeItem": "{label} সরান",
+      "toggleOptions": "বিকল্পগুলো টগল করুন"
+    },
+    "select": {
+      "placeholder": "একটি বিকল্প নির্বাচন করুন"
+    },
+    "sidebar": {
+      "label": "সাইডবার নেভিগেশন",
+      "toggle": "সাইডবার টগল করুন",
+      "expand": "সাইডবার প্রসারিত করুন",
+      "collapse": "সাইডবার সংকুচিত করুন",
+      "resize": "সাইডবারের আকার পরিবর্তন করুন"
+    },
+    "table": {
+      "caption": "ডেটা সারণী",
+      "sortAscending": "আরোহী ক্রমে সাজানো",
+      "sortDescending": "অবরোহী ক্রমে সাজানো",
+      "sortNone": "সাজানো নয়",
+      "sortBy": "{column} অনুযায়ী সাজান",
+      "selectAllRows": "সব সারি নির্বাচন করুন",
+      "selectRow": "সারি {row} নির্বাচন করুন",
+      "resizeColumn": "{column} কলামের আকার পরিবর্তন করুন",
+      "columnResized": "{column} কলামের প্রস্থ {width} পিক্সেল",
+      "empty": "দেখানোর জন্য কোনো সারি নেই",
+      "selectedAnnouncement": "{total}টির মধ্যে {count}টি সারি নির্বাচিত"
+    },
+    "drag": {
+      "instructions": "তুলতে Space বা Enter চাপুন, সরাতে তীর কী ব্যবহার করুন, রাখতে Space বা Enter চাপুন, অথবা বাতিল করতে Escape চাপুন।",
+      "lifted": "{item} তোলা হয়েছে। অবস্থান {position}।",
+      "moved": "{item} অবস্থান {position}-এ সরানো হয়েছে।",
+      "dropped": "{item} অবস্থান {position}-এ রাখা হয়েছে।",
+      "cancelled": "{item} সরানো বাতিল করা হয়েছে। শুরুর অবস্থানে ফিরে এসেছে।"
+    },
+    "selection": {
+      "toggledOn": "{item} নির্বাচিত",
+      "toggledOff": "{item} অনির্বাচিত",
+      "rangeSelected": "{count}টি আইটেম নির্বাচিত",
+      "allSelected": "সব {count}টি আইটেম নির্বাচিত",
+      "cleared": "নির্বাচন মুছে ফেলা হয়েছে"
+    },
+    "validation": {
+      "summaryTitle": "অনুগ্রহ করে {count}টি যাচাইকরণ ত্রুটি ঠিক করুন",
+      "valueMissing": "এই ঘরটি পূরণ করা আবশ্যিক",
+      "typeMismatch": "অনুগ্রহ করে একটি বৈধ মান লিখুন",
+      "patternMismatch": "মানটি প্রয়োজনীয় বিন্যাসের সাথে মেলে না",
+      "tooShort": "মানটি খুবই ছোট",
+      "tooLong": "মানটি খুবই বড়",
+      "rangeUnderflow": "মানটি সর্বনিম্ন অনুমোদিত সীমার চেয়ে কম",
+      "rangeOverflow": "মানটি সর্বোচ্চ অনুমোদিত সীমা অতিক্রম করেছে",
+      "stepMismatch": "অনুগ্রহ করে একটি বৈধ ধাপের মান লিখুন",
+      "valid": "বৈধ",
+      "validating": "যাচাই করা হচ্ছে..."
+    },
+    "code": {
+      "digitLabel": "{total}টির মধ্যে অক্ষর {index}",
+      "groupLabel": "যাচাইকরণ কোড"
+    },
+    "media": {
+      "play": "চালান",
+      "pause": "বিরতি দিন",
+      "mute": "মিউট করুন",
+      "unmute": "আনমিউট করুন",
+      "fullscreen": "পূর্ণস্ক্রিন চালু করুন",
+      "exitFullscreen": "পূর্ণস্ক্রিন থেকে বের হন",
+      "seek": "অবস্থানে যান",
+      "volume": "ভলিউম",
+      "settings": "প্লেব্যাক সেটিংস",
+      "speed": "প্লেব্যাক গতি",
+      "quality": "গুণমান",
+      "captions": "ক্যাপশন",
+      "pip": "পিকচার-ইন-পিকচার",
+      "resizePip": "পিকচার-ইন-পিকচারের আকার পরিবর্তন করতে টানুন"
+    },
+    "swipe": {
+      "actionsLabel": "সোয়াইপ ক্রিয়া",
+      "openActions": "ক্রিয়া দেখান"
+    },
+    "radialMenu": {
+      "label": "রেডিয়াল মেনু",
+      "close": "মেনু বন্ধ করুন"
+    },
+    "dock": {
+      "label": "ডক নেভিগেশন"
+    },
+    "questionnaire": {
+      "previous": "পূর্ববর্তী",
+      "next": "পরবর্তী",
+      "skip": "এড়িয়ে যান",
+      "submit": "জমা দিন",
+      "progress": "{total}টির মধ্যে ধাপ {current}"
+    },
+    "toast": {
+      "regionLabel": "টোস্ট বিজ্ঞপ্তি",
+      "expand": "বিজ্ঞপ্তি প্রসারিত করুন",
+      "collapse": "বিজ্ঞপ্তি সংকুচিত করুন"
+    },
+    "colorSelector": {
+      "label": "রঙ নির্বাচক",
+      "customColor": "কাস্টম রঙ"
+    },
+    "iconSelector": {
+      "label": "আইকন নির্বাচক",
+      "searchPlaceholder": "আইকন খুঁজুন...",
+      "empty": "কোনো আইকন পাওয়া যায়নি"
+    },
+    "imageCropper": {
+      "label": "ছবি ক্রপার",
+      "zoom": "জুম",
+      "rotate": "ঘোরান",
+      "reset": "ক্রপ রিসেট করুন"
+    },
+    "languageSelector": {
+      "language": "ভাষা",
+      "variant": "উপভাষা / অঞ্চল"
+    }
+  }
+}

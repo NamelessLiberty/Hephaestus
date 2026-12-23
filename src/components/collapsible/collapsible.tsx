@@ -25,13 +25,13 @@ export type CollapsibleEffect = "none" | "frost" | "blur"
 /**
  * Class-variance-authority definition for {@link Collapsible}.
  */
-export const collapsibleVariants = cva("group/collapsible flex flex-col rounded-(--radius-md) text-(--foreground) transition-colors duration-150", {
+export const collapsibleVariants = cva("group/collapsible flex flex-col rounded-(--radius-md) text-foreground transition-colors duration-150", {
   variants: {
     variant: {
       ghost: "",
-      default: "border border-(--border) bg-(--surface) shadow-(--shadow-sm)",
-      outline: "border border-(--border) bg-transparent",
-      filled: "border border-transparent bg-(--accent)",
+      default: "border border-border bg-surface shadow-(--shadow-sm)",
+      outline: "border border-border bg-transparent",
+      filled: "border border-transparent bg-accent",
     },
     size: {
       s: "[--collapsible-gap:0.75rem] [--collapsible-padding:1rem]",
@@ -40,7 +40,7 @@ export const collapsibleVariants = cva("group/collapsible flex flex-col rounded-
     },
     effect: {
       none: "",
-      frost: "border border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+      frost: "border border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
       blur: "bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
     },
   },

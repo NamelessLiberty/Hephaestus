@@ -16,5 +16,5 @@ export type SheetTitleProps = React.ComponentPropsWithoutRef<"h2">
 export function SheetTitle({ className, id, ...props }: SheetTitleProps) {
   const { titleId } = useSheet()
 
-  return <h2 id={id ?? titleId} data-slot="sheet-title" className={cn("text-base font-semibold font-heading text-(--foreground)", className)} {...props} />
+  return <h2 id={id ?? titleId} data-slot="sheet-title" className={cn("text-base font-semibold font-heading text-foreground", className)} {...props} />
 }

@@ -2,9 +2,23 @@
 
 import * as React from "react"
 
+import { useLiveAnnouncer } from "../../hooks/use-live-announcer"
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { cardVariants } from "../card/card"
 import type { CardEffect, CardSize, CardVariant } from "../card/card"
+
+const DEFAULT_RADIUS = 260
+const DEFAULT_NEIGHBOR_LIFT = 10
+const DEFAULT_NEIGHBOR_PUSH = 8
+const DEFAULT_NEIGHBOR_SCALE = 0.025
+const DEFAULT_LIFT_SCALE = 1.045
+const DEFAULT_LIFT_OFFSET = 6
+const HALF_DIVISOR = 2
+const MAX_TILT_DEG = 4
+const TILT_FACTOR = 0.025
+const KEYBOARD_STEP_PX = 24
+const KEYBOARD_LARGE_STEP_PX = 64
 
 interface DragLiftGroupState {
   activeId: string | null
@@ -22,36 +36,23 @@ interface DragLiftGroupState {
 const DragLiftGroupContext = React.createContext<DragLiftGroupState | null>(null)
 
 export interface DragLiftGroupProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Radius in pixels within which neighboring {@link DragLift} cards react to the lifted card. Defaults to `260`. */
   radius?: number
-  /** Maximum vertical lift in pixels applied to neighboring cards. Defaults to `10`. */
   neighborLift?: number
-  /** Maximum outward push in pixels applied to neighboring cards. Defaults to `8`. */
   neighborPush?: number
-  /** Maximum additional scale applied to neighboring cards. Defaults to `0.025`. */
   neighborScale?: number
 }
 
-/**
- * Coordinates proximity lift, shadow, and subtle magnetic repulsion across neighboring {@link DragLift} cards.
- */
 export function DragLiftGroup({
-  radius = 260,
-  neighborLift = 10,
-  neighborPush = 8,
-  neighborScale = 0.025,
+  radius = DEFAULT_RADIUS,
+  neighborLift = DEFAULT_NEIGHBOR_LIFT,
+  neighborPush = DEFAULT_NEIGHBOR_PUSH,
+  neighborScale = DEFAULT_NEIGHBOR_SCALE,
   className,
   children,
   ...props
 }: DragLiftGroupProps) {
-  const [dragState, setDragState] = React.useState<{
-    activeId: string | null
-    pointerX: number
-    pointerY: number
-    dx: number
-    dy: number
-  }>({
-    activeId: null,
+  const [dragState, setDragState] = React.useState({
+    activeId: null as string | null,
     pointerX: 0,
     pointerY: 0,
     dx: 0,
@@ -59,14 +60,7 @@ export function DragLiftGroup({
   })
 
   const value = React.useMemo<DragLiftGroupState>(
-    () => ({
-      ...dragState,
-      radius,
-      neighborLift,
-      neighborPush,
-      neighborScale,
-      setDragState,
-    }),
+    () => ({ ...dragState, radius, neighborLift, neighborPush, neighborScale, setDragState }),
     [dragState, radius, neighborLift, neighborPush, neighborScale]
   )
 
@@ -80,46 +74,40 @@ export function DragLiftGroup({
 }
 
 export interface DragLiftProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Visual surface style matching {@link Card}. Defaults to `"default"`. */
   variant?: CardVariant
-  /** Internal spacing preset matching {@link Card}. Defaults to `"m"`. */
   size?: CardSize
-  /** Surface glass/blur effect matching {@link Card}. Defaults to `"none"`. */
   effect?: CardEffect
-  /** Scale applied to the card while lifted/dragged. Defaults to `1.045`. */
   liftScale?: number
-  /** Resting vertical lift offset in pixels while grabbed. Defaults to `6`. */
   liftOffset?: number
-  /** Whether the card springs back to origin when released. Defaults to `true`. */
   snapBack?: boolean
-  /** Disables drag interactions. Defaults to `false`. */
   disabled?: boolean
-  /** Optional decorative/companion layer rendered around the card that also lifts smoothly with it. */
+  /** Accessible item name announced during keyboard drag-and-drop. */
+  dragLabel?: string
   around?: React.ReactNode
-  /** Fired when lifting starts. */
   onLiftStart?: () => void
-  /** Fired when lifting ends. */
   onLiftEnd?: () => void
+  onDropPosition?: (offset: { x: number; y: number }) => void
 }
 
-const ELEVATED_SHADOW =
-  "0 24px 48px -8px oklch(0 0 0 / 0.72), 0 12px 24px -4px oklch(0 0 0 / 0.5), 0 0 0 1px color-mix(in srgb, var(--color-primary-vibrant) 25%, transparent)"
-
 /**
- * Interactive draggable card that lifts upward, grows its shadow, and lifts nearby companion
- * elements or sibling {@link DragLift} cards inside a {@link DragLiftGroup}.
+ * Accessible draggable card supporting both:
+ * - Fluid 1:1 pointer dragging (respecting grab offset, pointer capture, proximity lift)
+ * - Full keyboard drag-and-drop (`Space`/`Enter` to lift, Arrow keys to move, `Space`/`Enter` to drop, `Escape` to cancel)
+ * with polite `aria-live` status announcements for every state transition.
  */
 export function DragLift({
   variant = "default",
   size = "m",
   effect = "none",
-  liftScale = 1.045,
-  liftOffset = 6,
+  liftScale = DEFAULT_LIFT_SCALE,
+  liftOffset = DEFAULT_LIFT_OFFSET,
   snapBack = true,
   disabled = false,
+  dragLabel = "item",
   around,
   onLiftStart,
   onLiftEnd,
+  onDropPosition,
   className,
   style,
   children,
@@ -127,23 +115,26 @@ export function DragLift({
   onPointerMove,
   onPointerUp,
   onPointerCancel,
+  onKeyDown,
   ...props
 }: DragLiftProps) {
   const cardId = React.useId()
+  const instructionsId = `${cardId}-instructions`
   const group = React.useContext(DragLiftGroupContext)
+  const { t, isRtl } = useHephaestusI18n()
+  const { announce, LiveRegion } = useLiveAnnouncer()
   const cardRef = React.useRef<HTMLDivElement | null>(null)
   const originRef = React.useRef<{ startX: number; startY: number; baseX: number; baseY: number } | null>(null)
+  const preKeyboardOffsetRef = React.useRef<{ x: number; y: number }>({ x: 0, y: 0 })
 
   const [isLifted, setIsLifted] = React.useState(false)
   const [offset, setOffset] = React.useState({ x: 0, y: 0 })
 
   const neighborTransform = React.useMemo(() => {
-    if (!group || !group.activeId || group.activeId === cardId || !cardRef.current) {
-      return null
-    }
+    if (!group || !group.activeId || group.activeId === cardId || !cardRef.current) return null
     const rect = cardRef.current.getBoundingClientRect()
-    const cx = rect.left + rect.width / 2
-    const cy = rect.top + rect.height / 2
+    const cx = rect.left + rect.width / HALF_DIVISOR
+    const cy = rect.top + rect.height / HALF_DIVISOR
     const dx = cx - group.pointerX
     const dy = cy - group.pointerY
     const dist = Math.hypot(dx, dy)
@@ -162,27 +153,23 @@ export function DragLift({
     }
   }, [group, cardId])
 
+  const formatPosition = (pos: { x: number; y: number }) => `${Math.round(pos.x)}, ${Math.round(pos.y)}`
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     onPointerDown?.(e)
     if (disabled || e.button !== 0) return
     const target = e.target as HTMLElement | null
     if (target?.closest("button, a, input, select, textarea, [data-drag-lift-ignore]")) return
 
-    originRef.current = {
-      startX: e.clientX,
-      startY: e.clientY,
-      baseX: offset.x,
-      baseY: offset.y,
-    }
+    originRef.current = { startX: e.clientX, startY: e.clientY, baseX: offset.x, baseY: offset.y }
     setIsLifted(true)
-    e.currentTarget.setPointerCapture(e.pointerId)
-    group?.setDragState({
-      activeId: cardId,
-      pointerX: e.clientX,
-      pointerY: e.clientY,
-      dx: offset.x,
-      dy: offset.y,
-    })
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      // Ignore synthetic events
+    }
+    group?.setDragState({ activeId: cardId, pointerX: e.clientX, pointerY: e.clientY, dx: offset.x, dy: offset.y })
+    announce(t("drag.lifted", { item: dragLabel, position: formatPosition(offset) }))
     onLiftStart?.()
   }
 
@@ -192,101 +179,135 @@ export function DragLift({
     const dx = originRef.current.baseX + (e.clientX - originRef.current.startX)
     const dy = originRef.current.baseY + (e.clientY - originRef.current.startY)
     setOffset({ x: dx, y: dy })
-    group?.setDragState({
-      activeId: cardId,
-      pointerX: e.clientX,
-      pointerY: e.clientY,
-      dx,
-      dy,
-    })
+    group?.setDragState({ activeId: cardId, pointerX: e.clientX, pointerY: e.clientY, dx, dy })
   }
 
-  const finishLift = () => {
-    if (!originRef.current) return
+  const finishLift = (cancelled = false) => {
+    const finalOffset = offset
     originRef.current = null
     setIsLifted(false)
-    if (snapBack) {
-      setOffset({ x: 0, y: 0 })
+    if (cancelled) {
+      setOffset(preKeyboardOffsetRef.current)
+      announce(t("drag.cancelled", { item: dragLabel }), "assertive")
+    } else {
+      onDropPosition?.(finalOffset)
+      announce(t("drag.dropped", { item: dragLabel, position: formatPosition(finalOffset) }))
+      if (snapBack) setOffset({ x: 0, y: 0 })
     }
     if (group?.activeId === cardId) {
-      group.setDragState({
-        activeId: null,
-        pointerX: 0,
-        pointerY: 0,
-        dx: 0,
-        dy: 0,
-      })
+      group.setDragState({ activeId: null, pointerX: 0, pointerY: 0, dx: 0, dy: 0 })
     }
     onLiftEnd?.()
   }
 
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    onPointerUp?.(e)
-    finishLift()
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(e)
+    if (disabled) return
+
+    if (e.key === " " || e.key === "Enter") {
+      e.preventDefault()
+      if (!isLifted) {
+        preKeyboardOffsetRef.current = offset
+        setIsLifted(true)
+        onLiftStart?.()
+        announce(t("drag.lifted", { item: dragLabel, position: formatPosition(offset) }))
+      } else {
+        finishLift(false)
+      }
+      return
+    }
+
+    if (!isLifted) return
+
+    if (e.key === "Escape") {
+      e.preventDefault()
+      finishLift(true)
+      return
+    }
+
+    const step = e.shiftKey ? KEYBOARD_LARGE_STEP_PX : KEYBOARD_STEP_PX
+    const dirFactor = isRtl ? -1 : 1
+    let dx = 0
+    let dy = 0
+    if (e.key === "ArrowRight") dx = step * dirFactor
+    else if (e.key === "ArrowLeft") dx = -step * dirFactor
+    else if (e.key === "ArrowDown") dy = step
+    else if (e.key === "ArrowUp") dy = -step
+    else return
+
+    e.preventDefault()
+    const next = { x: offset.x + dx, y: offset.y + dy }
+    setOffset(next)
+    announce(t("drag.moved", { item: dragLabel, position: formatPosition(next) }))
   }
 
-  const handlePointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
-    onPointerCancel?.(e)
-    finishLift()
-  }
-
-  const tiltDeg = isLifted ? Math.max(-4, Math.min(4, offset.x * 0.025)) : 0
+  const tiltDeg = isLifted ? Math.max(-MAX_TILT_DEG, Math.min(MAX_TILT_DEG, offset.x * TILT_FACTOR)) : 0
 
   let computedTransform = `translate3d(${offset.x}px, ${offset.y}px, 0)`
-  let computedShadow: string | undefined
   if (isLifted) {
     computedTransform = `translate3d(${offset.x}px, ${offset.y - liftOffset}px, 0) scale(${liftScale}) rotate(${tiltDeg}deg)`
-    computedShadow = ELEVATED_SHADOW
   } else if (neighborTransform) {
     computedTransform = `translate3d(${offset.x + neighborTransform.tx}px, ${offset.y + neighborTransform.ty}px, 0) scale(${neighborTransform.scale})`
-    computedShadow = `0 ${Math.round(8 + neighborTransform.influence * 12)}px ${Math.round(18 + neighborTransform.influence * 16)}px -4px oklch(0 0 0 / ${(0.4 + neighborTransform.influence * 0.25).toFixed(2)})`
   }
 
   return (
-    <div
-      ref={cardRef}
-      data-slot="drag-lift"
-      data-lifted={isLifted}
-      data-neighbor-lifted={Boolean(neighborTransform)}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerCancel}
-      style={
-        {
-          "--drag-lift-progress": isLifted ? "1" : neighborTransform ? neighborTransform.influence.toFixed(3) : "0",
-          "--drag-lift-x": `${offset.x}px`,
-          "--drag-lift-y": `${offset.y}px`,
+    <>
+      <LiveRegion />
+      <span id={instructionsId} className="sr-only">
+        {t("drag.instructions")}
+      </span>
+      <div
+        ref={cardRef}
+        role="button"
+        tabIndex={disabled ? -1 : 0}
+        aria-disabled={disabled || undefined}
+        aria-pressed={isLifted}
+        aria-describedby={instructionsId}
+        data-slot="drag-lift"
+        data-lifted={isLifted}
+        data-neighbor-lifted={Boolean(neighborTransform)}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={(e) => {
+          onPointerUp?.(e)
+          if (originRef.current) finishLift(false)
+        }}
+        onPointerCancel={(e) => {
+          onPointerCancel?.(e)
+          if (originRef.current) finishLift(true)
+        }}
+        onKeyDown={handleKeyDown}
+        style={{
           transform: computedTransform,
-          boxShadow: computedShadow,
           transition: isLifted
-            ? "box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)"
-            : "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1)",
+            ? "box-shadow 220ms var(--ease-spring)"
+            : "transform 320ms var(--ease-spring), box-shadow 320ms var(--ease-spring)",
           ...style,
-        } as React.CSSProperties
-      }
-      className={cn(
-        cardVariants({ variant, size, effect }),
-        "relative touch-none select-none will-change-transform motion-reduce:transition-none",
-        !disabled && (isLifted ? "z-30 cursor-grabbing" : "z-10 cursor-grab"),
-        disabled && "cursor-default",
-        className
-      )}
-      {...props}
-    >
-      {around ? (
-        <div
-          data-slot="drag-lift-around"
-          style={{
-            transform: isLifted ? "translate3d(0, -4px, 0) scale(1.03)" : "translate3d(0, 0, 0) scale(1)",
-            transition: "transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease",
-          }}
-          className="pointer-events-none relative z-10"
-        >
-          {around}
-        </div>
-      ) : null}
-      {children}
-    </div>
+        }}
+        className={cn(
+          cardVariants({ variant, size, effect }),
+          "relative touch-none select-none outline-none focus-visible:shadow-(--focus-ring) motion-reduce:transition-none",
+          isLifted && "z-30 cursor-grabbing shadow-(--frost-shadow) ring-2 ring-(--ring-color)",
+          !isLifted && !disabled && "z-10 cursor-grab shadow-(--shadow-sm)",
+          disabled && "cursor-default opacity-60",
+          className
+        )}
+        {...props}
+      >
+        {around ? (
+          <div
+            data-slot="drag-lift-around"
+            style={{
+              transform: isLifted ? "translate3d(0, -4px, 0) scale(1.03)" : "translate3d(0, 0, 0) scale(1)",
+              transition: "transform 260ms var(--ease-spring), opacity 220ms ease",
+            }}
+            className="pointer-events-none relative z-10 motion-reduce:transition-none"
+          >
+            {around}
+          </div>
+        ) : null}
+        {children}
+      </div>
+    </>
   )
 }

@@ -7,9 +7,9 @@ import { cn } from "../../lib/utils"
 export const bubbleVariants = cva("gap-1 px-3.5 py-2.5 text-sm leading-relaxed relative flex max-w-[85%] flex-col rounded-(--radius-lg)", {
   variants: {
     variant: {
-      default: "border border-(--border) bg-(--surface) text-(--foreground)",
-      primary: "text-white bg-(--color-primary-vibrant)",
-      muted: "bg-(--accent) text-(--foreground)",
+      default: "border border-border bg-surface text-foreground",
+      primary: "text-white bg-primary",
+      muted: "bg-accent text-foreground",
     },
   },
   defaultVariants: {

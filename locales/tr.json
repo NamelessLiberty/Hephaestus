@@ -1,0 +1,189 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Kapat",
+      "cancel": "İptal",
+      "confirm": "Onayla",
+      "clear": "Temizle",
+      "search": "Ara",
+      "loading": "Yükleniyor",
+      "retry": "Yeniden dene",
+      "empty": "Öğe yok",
+      "error": "Bir şeyler ters gitti",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "more": "Daha fazla",
+      "selectedCount": "{count} seçildi",
+      "required": "Gerekli",
+      "optional": "İsteğe bağlı",
+      "showPassword": "Şifreyi göster",
+      "hidePassword": "Şifreyi gizle",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "copyFailed": "Kopyalanamadı"
+    },
+    "dialog": {
+      "close": "İletişim kutusunu kapat"
+    },
+    "sheet": {
+      "close": "Sayfayı kapat"
+    },
+    "drawer": {
+      "close": "Çekmeceyi kapat",
+      "dragHandle": "Yeniden boyutlandırmak veya kapatmak için sürükleyin"
+    },
+    "alert": {
+      "dismiss": "Uyarıyı kapat",
+      "notificationsRegion": "Bildirimler"
+    },
+    "breadcrumb": {
+      "label": "İçerik haritası",
+      "morePages": "Daha fazla sayfa"
+    },
+    "pagination": {
+      "label": "Sayfalandırma",
+      "previous": "Önceki sayfaya git",
+      "next": "Sonraki sayfaya git",
+      "page": "Sayfa {page}",
+      "morePages": "Daha fazla sayfa"
+    },
+    "carousel": {
+      "label": "Döngü",
+      "previousSlide": "Önceki slayt",
+      "nextSlide": "Sonraki slayt",
+      "slideOf": "{total} slayttan {current}. slayt",
+      "goToSlide": "{index}. slayta git"
+    },
+    "calendar": {
+      "previousMonth": "Önceki ay",
+      "nextMonth": "Sonraki ay",
+      "selectMonth": "Ay seç",
+      "selectYear": "Yıl seç",
+      "today": "Bugün"
+    },
+    "command": {
+      "title": "Komut paleti",
+      "description": "Çalıştırmak için bir komut arayın",
+      "placeholder": "Bir komut yazın veya arayın...",
+      "empty": "Sonuç bulunamadı"
+    },
+    "combobox": {
+      "placeholder": "Seçenek belirleyin...",
+      "empty": "Seçenek bulunamadı",
+      "removeItem": "{label} öğesini kaldır",
+      "toggleOptions": "Seçenekleri aç/kapat"
+    },
+    "select": {
+      "placeholder": "Bir seçenek belirleyin"
+    },
+    "sidebar": {
+      "label": "Kenar çubuğu gezinmesi",
+      "toggle": "Kenar çubuğunu aç/kapat",
+      "expand": "Kenar çubuğunu genişlet",
+      "collapse": "Kenar çubuğunu daralt",
+      "resize": "Kenar çubuğunu yeniden boyutlandır"
+    },
+    "table": {
+      "caption": "Veri tablosu",
+      "sortAscending": "Artan sıralandı",
+      "sortDescending": "Azalan sıralandı",
+      "sortNone": "Sıralanmadı",
+      "sortBy": "{column} sütununa göre sırala",
+      "selectAllRows": "Tüm satırları seç",
+      "selectRow": "{row}. satırı seç",
+      "resizeColumn": "{column} sütununu yeniden boyutlandır",
+      "columnResized": "{column} sütun genişliği {width} piksel",
+      "empty": "Görüntülenecek satır yok",
+      "selectedAnnouncement": "{total} satırdan {count} tanesi seçildi"
+    },
+    "drag": {
+      "instructions": "Almak için Space veya Enter'a basın, taşımak için ok tuşlarını kullanın, bırakmak için Space veya Enter'a basın veya iptal etmek için Escape'e basın.",
+      "lifted": "{item} alındı. Konum {position}.",
+      "moved": "{item}, {position} konumuna taşındı.",
+      "dropped": "{item}, {position} konumuna bırakıldı.",
+      "cancelled": "{item} taşıma işlemi iptal edildi. Başlangıç konumuna döndürüldü."
+    },
+    "selection": {
+      "toggledOn": "{item} seçildi",
+      "toggledOff": "{item} seçimi kaldırıldı",
+      "rangeSelected": "{count} öğe seçildi",
+      "allSelected": "Tüm {count} öğe seçildi",
+      "cleared": "Seçim temizlendi"
+    },
+    "validation": {
+      "summaryTitle": "Lütfen {count} doğrulama hatasını düzeltin",
+      "valueMissing": "Bu alan gereklidir",
+      "typeMismatch": "Lütfen geçerli bir değer girin",
+      "patternMismatch": "Değer gerekli biçimle eşleşmiyor",
+      "tooShort": "Değer çok kısa",
+      "tooLong": "Değer çok uzun",
+      "rangeUnderflow": "Değer izin verilen minimumun altında",
+      "rangeOverflow": "Değer izin verilen maksimumu aşıyor",
+      "stepMismatch": "Lütfen geçerli bir adım değeri girin",
+      "valid": "Geçerli",
+      "validating": "Doğrulanıyor..."
+    },
+    "code": {
+      "digitLabel": "{total} karakterden {index}. karakter",
+      "groupLabel": "Doğrulama kodu"
+    },
+    "media": {
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "mute": "Sesi kapat",
+      "unmute": "Sesi aç",
+      "fullscreen": "Tam ekrana geç",
+      "exitFullscreen": "Tam ekrandan çık",
+      "seek": "Konuma git",
+      "volume": "Ses düzeyi",
+      "settings": "Oynatma ayarları",
+      "speed": "Oynatma hızı",
+      "quality": "Kalite",
+      "captions": "Altyazılar",
+      "pip": "Resim içinde resim",
+      "resizePip": "Resim içinde resmi yeniden boyutlandırmak için sürükleyin"
+    },
+    "swipe": {
+      "actionsLabel": "Kaydırma eylemleri",
+      "openActions": "Eylemleri göster"
+    },
+    "radialMenu": {
+      "label": "Radyal menü",
+      "close": "Menüyü kapat"
+    },
+    "dock": {
+      "label": "Dock gezinmesi"
+    },
+    "questionnaire": {
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "skip": "Atla",
+      "submit": "Gönder",
+      "progress": "Adım {current} / {total}"
+    },
+    "toast": {
+      "regionLabel": "Bildirim kutuları",
+      "expand": "Bildirimleri genişlet",
+      "collapse": "Bildirimleri daralt"
+    },
+    "colorSelector": {
+      "label": "Renk seçici",
+      "customColor": "Özel renk"
+    },
+    "iconSelector": {
+      "label": "Simge seçici",
+      "searchPlaceholder": "Simge ara...",
+      "empty": "Simge bulunamadı"
+    },
+    "imageCropper": {
+      "label": "Görsel kırpıcı",
+      "zoom": "Yakınlaştır",
+      "rotate": "Döndür",
+      "reset": "Kırpmayı sıfırla"
+    },
+    "languageSelector": {
+      "language": "Dil",
+      "variant": "Lehçe / Bölge"
+    }
+  }
+}

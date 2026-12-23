@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "סגור",
+      "cancel": "ביטול",
+      "confirm": "אישור",
+      "clear": "נקה",
+      "search": "חיפוש",
+      "loading": "טוען",
+      "retry": "נסה שוב",
+      "empty": "אין פריטים",
+      "error": "משהו השתבש",
+      "previous": "הקודם",
+      "next": "הבא",
+      "more": "עוד",
+      "selectedCount": "{count} נבחרו",
+      "required": "חובה",
+      "optional": "אופציונלי",
+      "showPassword": "הצג סיסמה",
+      "hidePassword": "הסתר סיסמה",
+      "copy": "העתק",
+      "copied": "הועתק",
+      "copyFailed": "ההעתקה נכשלה"
+    },
+    "dialog": {
+      "close": "סגור תיבת דו-שיח"
+    },
+    "sheet": {
+      "close": "סגור חלונית"
+    },
+    "drawer": {
+      "close": "סגור מגירה",
+      "dragHandle": "גרור לשינוי גודל או סגירה"
+    },
+    "alert": {
+      "dismiss": "סגור התראה",
+      "notificationsRegion": "התראות"
+    },
+    "breadcrumb": {
+      "label": "פירורי לחם",
+      "morePages": "עמודים נוספים"
+    },
+    "pagination": {
+      "label": "עימוד",
+      "previous": "עבור לעמוד הקודם",
+      "next": "עבור לעמוד הבא",
+      "page": "עמוד {page}",
+      "morePages": "עמודים נוספים"
+    },
+    "carousel": {
+      "label": "קרוסלה",
+      "previousSlide": "שקופית קודמת",
+      "nextSlide": "שקופית הבאה",
+      "slideOf": "שקופית {current} מתוך {total}",
+      "goToSlide": "עבור לשקופית {index}"
+    },
+    "calendar": {
+      "previousMonth": "החודש הקודם",
+      "nextMonth": "החודש הבא",
+      "selectMonth": "בחר חודש",
+      "selectYear": "בחר שנה",
+      "today": "היום"
+    },
+    "command": {
+      "title": "לוח פקודות",
+      "description": "חפש פקודה להרצה",
+      "placeholder": "הקלד פקודה או חפש...",
+      "empty": "לא נמצאו תוצאות"
+    },
+    "combobox": {
+      "placeholder": "בחר אפשרות...",
+      "empty": "לא נמצאו אפשרויות",
+      "removeItem": "הסר {label}",
+      "toggleOptions": "הצג/הסתר אפשרויות"
+    },
+    "select": {
+      "placeholder": "בחר אפשרות"
+    },
+    "sidebar": {
+      "label": "ניווט צדדי",
+      "toggle": "הצג/הסתר סרגל צד",
+      "expand": "הרחב סרגל צד",
+      "collapse": "כווץ סרגל צד",
+      "resize": "שנה גודל סרגל צד"
+    },
+    "table": {
+      "caption": "טבלת נתונים",
+      "sortAscending": "ממוין בסדר עולה",
+      "sortDescending": "ממוין בסדר יורד",
+      "sortNone": "לא ממוין",
+      "sortBy": "מיין לפי {column}",
+      "selectAllRows": "בחר את כל השורות",
+      "selectRow": "בחר שורה {row}",
+      "resizeColumn": "שנה גודל עמודה {column}",
+      "columnResized": "רוחב עמודה {column} הוא {width} פיקסלים",
+      "empty": "אין שורות להצגה",
+      "selectedAnnouncement": "נבחרו {count} מתוך {total} שורות"
+    },
+    "drag": {
+      "instructions": "לחץ על רווח או Enter להרמה, השתמש בחיצים להזזה, רווח או Enter להנחה, או Escape לביטול.",
+      "lifted": "הורם {item}. מיקום {position}.",
+      "moved": "הוזז {item} למיקום {position}.",
+      "dropped": "הונח {item} במיקום {position}.",
+      "cancelled": "הזזת {item} בוטלה. הוחזר למיקום ההתחלתי."
+    },
+    "selection": {
+      "toggledOn": "{item} נבחר",
+      "toggledOff": "הבחירה של {item} בוטלה",
+      "rangeSelected": "נבחרו {count} פריטים",
+      "allSelected": "כל {count} הפריטים נבחרו",
+      "cleared": "הבחירה נוקתה"
+    },
+    "validation": {
+      "summaryTitle": "אנא תקן {count} שגיאות אימות",
+      "valueMissing": "שדה זה הוא חובה",
+      "typeMismatch": "אנא הזן ערך תקין",
+      "patternMismatch": "הערך אינו תואם לפורמט הנדרש",
+      "tooShort": "הערך קצר מדי",
+      "tooLong": "הערך ארוך מדי",
+      "rangeUnderflow": "הערך נמוך מהמינימום המותר",
+      "rangeOverflow": "הערך חורג מהמקסימום המותר",
+      "stepMismatch": "אנא הזן ערך צעד תקין",
+      "valid": "תקין",
+      "validating": "מאמת..."
+    },
+    "code": {
+      "digitLabel": "תו {index} מתוך {total}",
+      "groupLabel": "קוד אימות"
+    },
+    "media": {
+      "play": "נגן",
+      "pause": "השהה",
+      "mute": "השתק",
+      "unmute": "בטל השתקה",
+      "fullscreen": "מסך מלא",
+      "exitFullscreen": "צא ממסך מלא",
+      "seek": "חפש מיקום",
+      "volume": "עוצמת שמע",
+      "settings": "הגדרות ניגון",
+      "speed": "מהירות ניגון",
+      "quality": "איכות",
+      "captions": "כתוביות",
+      "pip": "תמונה בתוך תמונה",
+      "resizePip": "גרור לשינוי גודל תמונה בתוך תמונה"
+    },
+    "swipe": {
+      "actionsLabel": "פעולות החלקה",
+      "openActions": "חשוף פעולות"
+    },
+    "radialMenu": {
+      "label": "תפריט רדיאלי",
+      "close": "סגור תפריט"
+    },
+    "dock": {
+      "label": "ניווט עגינה"
+    },
+    "questionnaire": {
+      "previous": "הקודם",
+      "next": "הבא",
+      "skip": "דלג",
+      "submit": "שלח",
+      "progress": "שלב {current} מתוך {total}"
+    },
+    "toast": {
+      "regionLabel": "התראות קופצות",
+      "expand": "הרחב התראות",
+      "collapse": "כווץ התראות"
+    },
+    "colorSelector": {
+      "label": "בוחר צבע",
+      "customColor": "צבע מותאם אישית"
+    },
+    "iconSelector": {
+      "label": "בוחר סמלים",
+      "searchPlaceholder": "חפש סמלים...",
+      "empty": "לא נמצאו סמלים"
+    },
+    "imageCropper": {
+      "label": "חותך תמונות",
+      "zoom": "תקריב",
+      "rotate": "סובב",
+      "reset": "אפס חיתוך"
+    }
+  }
+}

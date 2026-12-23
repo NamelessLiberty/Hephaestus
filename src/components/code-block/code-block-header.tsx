@@ -17,9 +17,9 @@ export function CodeBlockHeader({ className, ...props }: CodeBlockHeaderProps) {
     <div
       data-slot="code-block-header"
       className={cn(
-        "min-w-0 gap-2 px-4 py-2.5 flex shrink-0 items-center border-b border-(--border) text-(--color-grey-vibrant)",
+        "min-w-0 gap-2 px-4 py-2.5 flex shrink-0 items-center border-b border-border text-grey",
         "group-data-[size=s]/code-block:px-3 group-data-[size=s]/code-block:py-2",
-        "group-data-[variant=destructive]/code-block:text-(--color-negative-vibrant)",
+        "group-data-[variant=destructive]/code-block:text-negative",
         className
       )}
       {...props}

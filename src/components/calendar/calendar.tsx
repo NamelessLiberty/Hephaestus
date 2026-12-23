@@ -45,11 +45,11 @@ export type CalendarCaptionLayout = "label" | "dropdown"
  */
 export type CalendarEffect = "none" | "frost" | "blur"
 
-const calendarVariants = cva("p-3 w-fit rounded-(--radius-md) border border-(--border) bg-(--surface) text-(--foreground) shadow-(--shadow-sm) select-none", {
+const calendarVariants = cva("p-3 w-fit rounded-(--radius-md) border border-border bg-surface text-foreground shadow-(--shadow-sm) select-none", {
   variants: {
     effect: {
       none: "",
-      frost: "border border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+      frost: "border border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
       blur: "bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
     },
   },
@@ -205,15 +205,15 @@ function CalendarDayCell({ day, monthDate, today, mode, selected, showOutsideDay
       data-today={isToday ? "true" : undefined}
       className={cn(
         "size-8 text-xs font-medium relative flex cursor-pointer items-center justify-center rounded-(--radius-sm) transition-colors outline-none",
-        "hover:bg-(--accent) hover:text-(--accent-foreground) focus-visible:shadow-(--focus-ring)",
+        "hover:bg-accent hover:text-accent-foreground focus-visible:shadow-(--focus-ring)",
         "disabled:pointer-events-none disabled:opacity-35",
-        isOutside && "text-(--color-grey-vibrant) opacity-55",
-        isToday && !isSelected && "border border-(--color-primary-vibrant)/60 text-(--foreground)",
-        isInRange && "rounded-none bg-[color-mix(in_srgb,var(--color-primary-vibrant)_20%,transparent)]",
+        isOutside && "text-grey opacity-55",
+        isToday && !isSelected && "border border-primary/60 text-foreground",
+        isInRange && "rounded-none bg-[color-mix(in_srgb,var(--primary)_20%,transparent)]",
         isRangeStart && "rounded-s-(--radius-sm) rounded-e-none",
         isRangeEnd && "rounded-s-none rounded-e-(--radius-sm)",
         isRangeStart && isRangeEnd && "rounded-(--radius-sm)",
-        isSelected && "text-white bg-(--color-primary-vibrant) hover:bg-(--color-primary-vibrant)"
+        isSelected && "text-white bg-primary hover:bg-primary"
       )}
     >
       {day.getDate()}
@@ -327,7 +327,7 @@ function CalendarMonthPanel({
 
       <div className="gap-1 grid grid-cols-7 text-center">
         {weekdays.map((wd) => (
-          <div key={wd} className="size-8 font-medium flex items-center justify-center text-[11px] text-(--color-grey-vibrant)">
+          <div key={wd} className="size-8 font-medium flex items-center justify-center text-[11px] text-grey">
             {wd}
           </div>
         ))}

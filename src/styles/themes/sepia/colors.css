@@ -1,0 +1,82 @@
+.sepia,
+[data-theme="sepia"] {
+  color-scheme: light;
+
+  /* Warm Paper Sepia Palette (WCAG AA tuned on #f4efe6) */
+  --amber: #8a4b08;
+  --black: #2b2118;
+  --blue: #1f5582;
+  --blue-grey: #574f47;
+  --brown: #6e4526;
+  --cyan: #18636b;
+  --dark-blue: #194266;
+  --dark-green: #2c612e;
+  --dark-grey: #4d4035;
+  --dark-purple: #5c3778;
+  --deep-orange: #9a3e0d;
+  --deep-purple: #5c3778;
+  --green: #2d662f;
+  --grey: #5b4d40;
+  --indigo: #394b8c;
+  --light-blue: #1f5e8a;
+  --light-green: #386b27;
+  --light-grey: #756657;
+  --lime: #476818;
+  --orange: #9a3e0d;
+  --pink: #8c2d5c;
+  --purple: #643980;
+  --red: #99221d;
+  --teal: #18636b;
+  --white: #faf6ee;
+  --yellow: #7a5204;
+  --coral: #9a342a;
+  --crimson: #8f1d28;
+  --emerald: #1d6644;
+  --gold: #7d5306;
+  --magenta: #8c2d5c;
+  --mint: #18636b;
+  --navy: #1f4266;
+  --rose: #8f2d3e;
+  --silver: #5b4d40;
+  --sky: #1a5d7c;
+  --slate: #574f47;
+  --violet: #5a3885;
+
+  --primary: #6e3f1c; /* Warm Saddle Ink */
+  --secondary: #2d662f; /* Botanical Green */
+  --neutral: var(--grey);
+  --dim: #e2d9c8;
+  --important: var(--orange);
+  --positive: var(--green);
+  --warning: var(--amber);
+  --negative: var(--red);
+  --info: var(--blue);
+
+  --eleuthia: #9a3e0d;
+  --borealis: #1f5582;
+  --akaromi: #8c2d5c;
+  --kiroshi: #18636b;
+  --tesseract: #2d662f;
+  --apertune: #99221d;
+  --reliquary: #643980;
+  --spica: #1a5d7c;
+  --astra: #9a3e0d;
+  --amadeus: #18636b;
+  --vex: #99221d;
+  --nyxis: #1d6644;
+
+  --state-created: var(--indigo);
+  --state-initial: var(--teal);
+  --state-active: var(--blue);
+  --state-final: var(--green);
+  --state-alternative: var(--purple);
+  --state-problem: var(--orange);
+  --state-passive: var(--blue-grey);
+  --state-failed: var(--red);
+  --state-cancelled: var(--grey);
+
+  --priority-ultra: var(--red);
+  --priority-high: var(--orange);
+  --priority-medium: var(--yellow);
+  --priority-low: var(--green);
+}

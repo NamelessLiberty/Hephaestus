@@ -14,13 +14,13 @@ export type InputGroupAddonAlign = "inline-start" | "inline-end" | "block-start"
 /**
  * Class-variance-authority definition for {@link InputGroupAddon}.
  */
-export const inputGroupAddonVariants = cva("gap-1.5 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 flex shrink-0 cursor-text items-center justify-center text-(--color-grey-vibrant) select-none", {
+export const inputGroupAddonVariants = cva("gap-1.5 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 flex shrink-0 cursor-text items-center justify-center text-grey select-none", {
   variants: {
     align: {
       "inline-start": "ps-2.5 has-[>button]:ps-1 order-first",
       "inline-end": "pe-2.5 has-[>button]:pe-1 order-last",
-      "block-start": "px-3 py-1.5 order-first w-full justify-start border-b border-(--border)",
-      "block-end": "px-3 py-1.5 order-last w-full justify-start border-t border-(--border)",
+      "block-start": "px-3 py-1.5 order-first w-full justify-start border-b border-border",
+      "block-end": "px-3 py-1.5 order-last w-full justify-start border-t border-border",
     },
   },
   defaultVariants: {

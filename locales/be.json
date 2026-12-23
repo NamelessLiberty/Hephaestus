@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Закрыць",
+      "cancel": "Скасаваць",
+      "confirm": "Пацвердзіць",
+      "clear": "Ачысціць",
+      "search": "Пошук",
+      "loading": "Загрузка",
+      "retry": "Паўтарыць",
+      "empty": "Няма элементаў",
+      "error": "Нешта пайшло не так",
+      "previous": "Назад",
+      "next": "Далей",
+      "more": "Яшчэ",
+      "selectedCount": "Выбрана: {count}",
+      "required": "Абавязкова",
+      "optional": "Неабавязкова",
+      "showPassword": "Паказаць пароль",
+      "hidePassword": "Схаваць пароль",
+      "copy": "Капіяваць",
+      "copied": "Скапіявана",
+      "copyFailed": "Не ўдалося скапіяваць"
+    },
+    "dialog": {
+      "close": "Закрыць дыялог"
+    },
+    "sheet": {
+      "close": "Закрыць панэль"
+    },
+    "drawer": {
+      "close": "Закрыць шуфляду",
+      "dragHandle": "Перацягніце, каб змяніць памер або закрыць"
+    },
+    "alert": {
+      "dismiss": "Закрыць апавяшчэнне",
+      "notificationsRegion": "Апавяшчэнні"
+    },
+    "breadcrumb": {
+      "label": "Навігацыйны ланцужок",
+      "morePages": "Больш старонак"
+    },
+    "pagination": {
+      "label": "Пагінацыя",
+      "previous": "Перайсці на папярэднюю старонку",
+      "next": "Перайсці на наступную старонку",
+      "page": "Старонка {page}",
+      "morePages": "Больш старонак"
+    },
+    "carousel": {
+      "label": "Карусель",
+      "previousSlide": "Папярэдні слайд",
+      "nextSlide": "Наступны слайд",
+      "slideOf": "Слайд {current} з {total}",
+      "goToSlide": "Перайсці да слайда {index}"
+    },
+    "calendar": {
+      "previousMonth": "Папярэдні месяц",
+      "nextMonth": "Наступны месяц",
+      "selectMonth": "Выбраць месяц",
+      "selectYear": "Выбраць год",
+      "today": "Сёння"
+    },
+    "command": {
+      "title": "Палітра каманд",
+      "description": "Пошук каманды для выканання",
+      "placeholder": "Увядзіце каманду або пошук...",
+      "empty": "Нічога не знойдзена"
+    },
+    "combobox": {
+      "placeholder": "Выберыце варыянт...",
+      "empty": "Варыянты не знойдзены",
+      "removeItem": "Выдаліць {label}",
+      "toggleOptions": "Пераключыць варыянты"
+    },
+    "select": {
+      "placeholder": "Выберыце варыянт"
+    },
+    "sidebar": {
+      "label": "Бакавая навігацыя",
+      "toggle": "Пераключыць бакавую панэль",
+      "expand": "Разгарнуць бакавую панэль",
+      "collapse": "Згарнуць бакавую панэль",
+      "resize": "Змяніць памер бакавой панэлі"
+    },
+    "table": {
+      "caption": "Табліца даных",
+      "sortAscending": "Адсартавана па ўзрастанні",
+      "sortDescending": "Адсартавана па змяншэнні",
+      "sortNone": "Не адсартавана",
+      "sortBy": "Сартаваць па {column}",
+      "selectAllRows": "Выбраць усе радкі",
+      "selectRow": "Выбраць радок {row}",
+      "resizeColumn": "Змяніць памер слупка {column}",
+      "columnResized": "Шырыня слупка {column} — {width} пікселяў",
+      "empty": "Няма радкоў для адлюстравання",
+      "selectedAnnouncement": "Выбрана {count} з {total} радкоў"
+    },
+    "drag": {
+      "instructions": "Націсніце Прабел або Enter, каб падняць, выкарыстоўвайце стрэлкі для перамяшчэння, Прабел або Enter для размяшчэння або Escape для скасавання.",
+      "lifted": "Паднята: {item}. Пазіцыя {position}.",
+      "moved": "{item} перамешчана на {position}.",
+      "dropped": "{item} размешчана на {position}.",
+      "cancelled": "Перамяшчэнне {item} скасавана. Вярнулася ў пачатковую пазіцыю."
+    },
+    "selection": {
+      "toggledOn": "{item} выбрана",
+      "toggledOff": "Выбар з {item} зняты",
+      "rangeSelected": "Выбрана {count} элементаў",
+      "allSelected": "Выбраны ўсе {count} элементаў",
+      "cleared": "Выбар ачышчаны"
+    },
+    "validation": {
+      "summaryTitle": "Калі ласка, выпраўце {count} памылак праверкі",
+      "valueMissing": "Гэта поле абавязковае",
+      "typeMismatch": "Калі ласка, увядзіце карэктнае значэнне",
+      "patternMismatch": "Значэнне не адпавядае патрабаванаму фармату",
+      "tooShort": "Значэнне занадта кароткае",
+      "tooLong": "Значэнне занадта доўгае",
+      "rangeUnderflow": "Значэнне меншае за дапушчальны мінімум",
+      "rangeOverflow": "Значэнне перавышае дапушчальны максімум",
+      "stepMismatch": "Калі ласка, увядзіце карэктны крок",
+      "valid": "Карэктна",
+      "validating": "Праверка..."
+    },
+    "code": {
+      "digitLabel": "Сімвал {index} з {total}",
+      "groupLabel": "Код пацвярджэння"
+    },
+    "media": {
+      "play": "Прайграць",
+      "pause": "Паўза",
+      "mute": "Выключыць гук",
+      "unmute": "Уключыць гук",
+      "fullscreen": "На ўвесь экран",
+      "exitFullscreen": "Выйсці з поўнаэкраннага рэжыму",
+      "seek": "Пераматаць да пазіцыі",
+      "volume": "Гучнасць",
+      "settings": "Налады прайгравання",
+      "speed": "Хуткасць прайгравання",
+      "quality": "Якасць",
+      "captions": "Субцітры",
+      "pip": "Карцінка ў карцінцы",
+      "resizePip": "Перацягніце, каб змяніць памер карцінкі ў карцінцы"
+    },
+    "swipe": {
+      "actionsLabel": "Дзеянні правядзеннем",
+      "openActions": "Паказаць дзеянні"
+    },
+    "radialMenu": {
+      "label": "Радыяльнае меню",
+      "close": "Закрыць меню"
+    },
+    "dock": {
+      "label": "Панэль навігацыі"
+    },
+    "questionnaire": {
+      "previous": "Назад",
+      "next": "Далей",
+      "skip": "Прапусціць",
+      "submit": "Адправіць",
+      "progress": "Крок {current} з {total}"
+    },
+    "toast": {
+      "regionLabel": "Усплывальныя апавяшчэнні",
+      "expand": "Разгарнуць апавяшчэнні",
+      "collapse": "Згарнуць апавяшчэнні"
+    },
+    "colorSelector": {
+      "label": "Выбар колеру",
+      "customColor": "Карыстальніцкі колер"
+    },
+    "iconSelector": {
+      "label": "Выбар значка",
+      "searchPlaceholder": "Пошук значкоў...",
+      "empty": "Значкі не знойдзены"
+    },
+    "imageCropper": {
+      "label": "Абрэзка выявы",
+      "zoom": "Маштаб",
+      "rotate": "Павярнуць",
+      "reset": "Скінуць абрэзку"
+    }
+  }
+}

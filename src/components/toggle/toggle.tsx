@@ -26,26 +26,25 @@ export type ToggleEffect = "none" | "frost" | "blur"
  */
 export const toggleVariants = cva(
   [
-    "group/toggle relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--radius-md) border border-transparent",
-    "bg-clip-padding font-medium whitespace-nowrap select-none transition-all duration-150",
+    "group/toggle pressable touch-target relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--radius-md) border border-transparent",
+    "bg-clip-padding font-medium whitespace-nowrap select-none transition-all duration-150 motion-reduce:transition-none",
     "focus-visible:outline-none focus-visible:shadow-(--focus-ring)",
-    "active:translate-y-px",
     "disabled:pointer-events-none disabled:opacity-50",
-    "aria-invalid:border-(--color-negative-vibrant) aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)]",
+    "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--destructive)_25%,transparent)]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ].join(" "),
   {
     variants: {
       variant: {
-        default: "bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent) hover:text-(--foreground) data-[state=on]:bg-(--accent) data-[state=on]:text-(--foreground)",
+        default: "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent hover:text-foreground data-[state=on]:bg-accent data-[state=on]:text-foreground",
         outline:
-          "border-(--border) bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent) hover:text-(--foreground) data-[state=on]:border-(--color-primary-vibrant) data-[state=on]:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_14%,transparent)] data-[state=on]:text-(--foreground)",
+          "border-border bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent hover:text-foreground data-[state=on]:border-primary data-[state=on]:bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] data-[state=on]:text-foreground",
         primary:
-          "data-[state=on]:text-white bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent) hover:text-(--foreground) data-[state=on]:bg-(--toggle-bg) data-[state=on]:[--toggle-bg:var(--color-primary-vibrant)]",
+          "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent hover:text-foreground data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-primary-foreground data-[state=on]:[--toggle-bg:var(--primary)]",
         secondary:
-          "bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent) hover:text-(--foreground) data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-[#09090b] data-[state=on]:[--toggle-bg:var(--color-secondary-vibrant)]",
-        dim: "bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent) hover:text-(--foreground) data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-(--foreground) data-[state=on]:[--toggle-bg:var(--color-dim-vibrant)]",
-        ghost: "bg-(--toggle-bg) text-(--color-grey-vibrant) [--toggle-bg:transparent] hover:bg-(--accent)/70 hover:text-(--foreground) data-[state=on]:bg-(--accent) data-[state=on]:text-(--foreground)",
+          "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent hover:text-foreground data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-secondary-foreground data-[state=on]:[--toggle-bg:var(--secondary)]",
+        dim: "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent hover:text-foreground data-[state=on]:bg-(--toggle-bg) data-[state=on]:text-foreground data-[state=on]:[--toggle-bg:var(--muted)]",
+        ghost: "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-accent/70 hover:text-foreground data-[state=on]:bg-accent data-[state=on]:text-foreground",
       },
       size: {
         xs: "h-6 min-w-6 gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
@@ -56,9 +55,8 @@ export const toggleVariants = cva(
       },
       effect: {
         none: "",
-        frost:
-          "border border-(--frost-border) bg-(--frost-bg)! text-(--foreground)! shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))] data-[state=on]:bg-(--frost-bg)! data-[state=on]:text-(--foreground)!",
-        blur: "bg-[color-mix(in_srgb,var(--toggle-bg)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+        frost: "frost",
+        blur: "frost",
       },
       iconOnly: {
         true: "px-0",

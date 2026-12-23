@@ -65,15 +65,15 @@ export const richLinkVariants = cva(
   [
     "group/rich-link relative flex w-full min-w-0 overflow-hidden rounded-(--radius-md) border text-start no-underline transition-all duration-150 outline-none",
     "focus-visible:shadow-(--focus-ring)",
-    "hover:border-[color-mix(in_srgb,var(--color-primary-vibrant)_45%,var(--border))]",
+    "hover:border-[color-mix(in_srgb,var(--primary)_45%,var(--border))]",
   ].join(" "),
   {
     variants: {
       variant: {
-        default: "border-(--border) bg-(--surface) text-(--foreground) shadow-(--shadow-sm) hover:bg-[color-mix(in_srgb,var(--surface)_92%,var(--foreground)_8%)]",
-        outline: "border-(--border) bg-transparent text-(--foreground) hover:bg-(--accent)/50",
-        filled: "border-transparent bg-(--accent) text-(--foreground) hover:bg-[color-mix(in_srgb,var(--accent)_88%,var(--foreground)_12%)]",
-        compact: "border-(--border) bg-(--surface) text-(--foreground) hover:bg-(--accent)/40",
+        default: "border-border bg-surface text-foreground shadow-(--shadow-sm) hover:bg-[color-mix(in_srgb,var(--surface)_92%,var(--foreground)_8%)]",
+        outline: "border-border bg-transparent text-foreground hover:bg-accent/50",
+        filled: "border-transparent bg-accent text-foreground hover:bg-[color-mix(in_srgb,var(--accent)_88%,var(--foreground)_12%)]",
+        compact: "border-border bg-surface text-foreground hover:bg-accent/40",
       },
       layout: {
         horizontal: "sm:flex-row sm:items-stretch flex-col",
@@ -81,7 +81,7 @@ export const richLinkVariants = cva(
       },
       effect: {
         none: "",
-        frost: "border border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+        frost: "border border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
         blur: "bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
       },
     },
@@ -225,7 +225,7 @@ function RichLinkMedia({ image, title, imagePosition, imageRatio, className }: {
   const customAspectStyle = imageRatio !== "auto" && imageRatio !== "image" ? { aspectRatio: imageRatio } : undefined
 
   return (
-    <div data-slot="rich-link-image" style={customAspectStyle} className={cn("relative overflow-hidden bg-(--accent)", className, imageRatio !== "auto" && "sm:h-auto h-auto")}>
+    <div data-slot="rich-link-image" style={customAspectStyle} className={cn("relative overflow-hidden bg-accent", className, imageRatio !== "auto" && "sm:h-auto h-auto")}>
       {image !== undefined ? (
         <Image
           src={image}
@@ -237,7 +237,7 @@ function RichLinkMedia({ image, title, imagePosition, imageRatio, className }: {
           className={cn(isNaturalImage ? "block h-auto w-full object-contain" : "size-full object-cover", !isNaturalImage && IMAGE_POSITION_CLASSES[imagePosition])}
         />
       ) : (
-        <div className="p-4 text-xs flex size-full items-center justify-center text-(--foreground)/75">{title}</div>
+        <div className="p-4 text-xs flex size-full items-center justify-center text-foreground/75">{title}</div>
       )}
     </div>
   )
@@ -245,7 +245,7 @@ function RichLinkMedia({ image, title, imagePosition, imageRatio, className }: {
 
 function RichLinkFooterMeta({ favicon, siteName, openExternal }: { favicon?: string; siteName: string; openExternal: boolean }) {
   return (
-    <div data-slot="rich-link-meta" className="gap-1.5 text-xs flex items-center text-(--foreground)/75">
+    <div data-slot="rich-link-meta" className="gap-1.5 text-xs flex items-center text-foreground/75">
       {favicon !== undefined ? <Image src={favicon} alt="" width={16} height={16} unoptimized className="size-3.5 rounded-xs shrink-0 object-contain" /> : <IconWorld className="size-3.5 shrink-0" aria-hidden="true" />}
       <span className="truncate">{siteName}</span>
       {openExternal ? <IconExternalLink className="size-3.5 ms-auto shrink-0 opacity-75 transition-opacity group-hover/rich-link:opacity-100" aria-hidden="true" /> : null}
@@ -258,7 +258,7 @@ function RichLinkDescription({ description, showTooltip }: { description?: strin
     return null
   }
   const node = (
-    <p data-slot="rich-link-description" className="text-xs leading-relaxed text-(--foreground)/80">
+    <p data-slot="rich-link-description" className="text-xs leading-relaxed text-foreground/80">
       {description}
     </p>
   )
@@ -322,7 +322,7 @@ function RichLinkBody({
 
       <div data-slot="rich-link-content" className="min-w-0 gap-3 p-4 flex flex-1 flex-col justify-between">
         <div className="space-y-1.5">
-          <div data-slot="rich-link-title" className="text-sm font-semibold font-heading text-(--foreground) group-hover/rich-link:text-(--color-primary-vibrant)">
+          <div data-slot="rich-link-title" className="text-sm font-semibold font-heading text-foreground group-hover/rich-link:text-primary">
             {title}
           </div>
           <RichLinkDescription description={description} showTooltip={showDescriptionTooltip} />

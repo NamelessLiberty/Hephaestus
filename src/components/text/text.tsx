@@ -37,15 +37,15 @@ export type TextAlign = "start" | "center" | "end"
 export const textVariants = cva("leading-relaxed transition-colors", {
   variants: {
     variant: {
-      default: "text-(--foreground)",
-      muted: "text-(--foreground)/75",
-      dim: "text-(--color-grey-vibrant)",
-      primary: "text-(--color-primary-vibrant)",
-      secondary: "text-(--color-secondary-vibrant)",
-      positive: "text-(--color-positive-vibrant)",
-      warning: "text-(--color-warning-vibrant)",
-      destructive: "text-(--color-negative-vibrant)",
-      info: "text-(--color-info-vibrant)",
+      default: "text-foreground",
+      muted: "text-foreground/75",
+      dim: "text-grey",
+      primary: "text-primary",
+      secondary: "text-secondary",
+      positive: "text-positive",
+      warning: "text-warning",
+      destructive: "text-negative",
+      info: "text-info",
     },
     size: {
       xs: "text-xs",
@@ -86,7 +86,7 @@ export type TextProps = React.HTMLAttributes<HTMLElement> &
   VariantProps<typeof textVariants> & {
     /** Semantic HTML tag to render. Defaults to `"p"`. */
     as?: TextElement
-    /** Color tone. Defaults to `"default"` (`text-(--foreground)`). */
+    /** Color tone. Defaults to `"default"` (`text-foreground`). */
     variant?: TextVariant
     /** Font size preset. Defaults to `"s"`. */
     size?: TextSize
@@ -110,8 +110,8 @@ export function Text({ as = "p", variant = "default", size = "s", weight = "norm
       data-variant={variant}
       className={cn(
         textVariants({ variant, size, weight, align, truncate }),
-        as === "code" && "px-1.5 py-0.5 rounded-(--radius-sm) bg-(--accent) font-mono text-[0.9em]",
-        as === "blockquote" && "ps-4 border-s-2 border-(--border) text-(--foreground)/80 italic",
+        as === "code" && "px-1.5 py-0.5 rounded-(--radius-sm) bg-accent font-mono text-[0.9em]",
+        as === "blockquote" && "ps-4 border-s-2 border-border text-foreground/80 italic",
         className
       )}
       {...props}

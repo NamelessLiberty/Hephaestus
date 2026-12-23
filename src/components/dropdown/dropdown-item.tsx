@@ -20,9 +20,9 @@ export const dropdownItemVariants = cva(
     variants: {
       variant: {
         default:
-          "text-(--foreground) hover:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_16%,transparent)] hover:text-(--color-primary-vibrant) focus-visible:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_16%,transparent)] focus-visible:text-(--color-primary-vibrant)",
+          "text-foreground hover:bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] hover:text-primary focus-visible:bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] focus-visible:text-primary",
         destructive:
-          "text-(--color-negative-vibrant) hover:bg-[color-mix(in_srgb,var(--color-negative-vibrant)_14%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--color-negative-vibrant)_14%,transparent)]",
+          "text-negative hover:bg-[color-mix(in_srgb,var(--negative)_14%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--negative)_14%,transparent)]",
       },
       inset: {
         true: "ps-7",

@@ -1,0 +1,82 @@
+.catppuccin-mocha,
+[data-theme="catppuccin-mocha"] {
+  color-scheme: dark;
+
+  /* Catppuccin Mocha Base Palette (WCAG AA tuned on #1e1e2e) */
+  --amber: #f9e2af;
+  --black: #11111b;
+  --blue: #89b4fa;
+  --blue-grey: #9399b2;
+  --brown: #d4a68e;
+  --cyan: #94e2d5;
+  --dark-blue: #74a5f7;
+  --dark-green: #8ad68a;
+  --dark-grey: #585b70;
+  --dark-purple: #b4befe;
+  --deep-orange: #fab387;
+  --deep-purple: #cba6f7;
+  --green: #a6e3a1;
+  --grey: #a6adc8;
+  --indigo: #b4befe;
+  --light-blue: #89dceb;
+  --light-green: #a6e3a1;
+  --light-grey: #bac2de;
+  --lime: #c4e89c;
+  --orange: #fab387;
+  --pink: #f5c2e7;
+  --purple: #cba6f7;
+  --red: #f38ba8;
+  --teal: #94e2d5;
+  --white: #cdd6f4;
+  --yellow: #f9e2af;
+  --coral: #eba0ac;
+  --crimson: #f38ba8;
+  --emerald: #a6e3a1;
+  --gold: #f9e2af;
+  --magenta: #f5c2e7;
+  --mint: #94e2d5;
+  --navy: #7c9ae8;
+  --rose: #f2cdcd;
+  --silver: #bac2de;
+  --sky: #89dceb;
+  --slate: #9399b2;
+  --violet: #b4befe;
+
+  --primary: #cba6f7; /* Mauve */
+  --secondary: #a6e3a1; /* Green */
+  --neutral: var(--grey);
+  --dim: var(--dark-grey);
+  --important: var(--orange);
+  --positive: var(--green);
+  --warning: var(--yellow);
+  --negative: var(--red);
+  --info: var(--blue);
+
+  --eleuthia: #fab387;
+  --borealis: #89b4fa;
+  --akaromi: #f5c2e7;
+  --kiroshi: #94e2d5;
+  --tesseract: #a6e3a1;
+  --apertune: #f38ba8;
+  --reliquary: #cba6f7;
+  --spica: #89dceb;
+  --astra: #fab387;
+  --amadeus: #94e2d5;
+  --vex: #f38ba8;
+  --nyxis: #a6e3a1;
+
+  --state-created: var(--indigo);
+  --state-initial: var(--teal);
+  --state-active: var(--blue);
+  --state-final: var(--green);
+  --state-alternative: var(--purple);
+  --state-problem: var(--orange);
+  --state-passive: var(--blue-grey);
+  --state-failed: var(--red);
+  --state-cancelled: var(--grey);
+
+  --priority-ultra: var(--red);
+  --priority-high: var(--orange);
+  --priority-medium: var(--yellow);
+  --priority-low: var(--green);
+}

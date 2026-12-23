@@ -28,9 +28,9 @@ export function SidebarMenu({ className, effect = "frost", ...props }: SidebarMe
       data-slot="sidebar-menu"
       className={cn(
         "min-w-0 gap-1 p-1.5 flex w-full flex-col rounded-(--radius-lg) border transition-colors",
-        effect === "frost" && "border-(--frost-border) bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-        effect === "blur" && "border-(--border) bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
-        effect === "none" && "border-(--border)/60 bg-(--background)/50",
+        effect === "frost" && "border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+        effect === "blur" && "border-border bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+        effect === "none" && "border-border/60 bg-background/50",
         "group-data-[collapsible=icon]/sidebar:p-1 group-data-[collapsible=icon]/sidebar:items-center",
         className
       )}
@@ -54,10 +54,10 @@ export function SidebarMenuItem({ className, ...props }: SidebarMenuItemProps) {
 export const sidebarMenuButtonVariants = cva(
   [
     "flex w-full cursor-pointer items-center gap-2.5 rounded-(--radius-md) px-2.5 py-2 text-start text-sm font-medium transition-colors duration-150 outline-none",
-    "text-(--foreground) hover:bg-(--accent) hover:text-(--foreground)",
+    "text-foreground hover:bg-accent hover:text-foreground",
     "focus-visible:shadow-(--focus-ring)",
     "disabled:pointer-events-none disabled:opacity-50",
-    "data-[active=true]:bg-[color-mix(in_srgb,var(--color-primary-vibrant)_14%,transparent)] data-[active=true]:font-semibold data-[active=true]:text-(--color-primary-vibrant)",
+    "data-[active=true]:bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] data-[active=true]:font-semibold data-[active=true]:text-primary",
     "group-data-[collapsible=icon]/sidebar:size-9 group-data-[collapsible=icon]/sidebar:justify-center group-data-[collapsible=icon]/sidebar:p-0",
     "[&_svg]:size-4 [&_svg]:shrink-0",
   ].join(" "),

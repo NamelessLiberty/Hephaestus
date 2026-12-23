@@ -41,7 +41,7 @@ export function DropdownRadioItem({ className, value, keepOpen = false, onClick,
       className={cn(dropdownItemVariants({ variant: "default" }), "ps-7", className)}
       {...props}
     >
-      <span className="start-2 size-4 pointer-events-none absolute flex items-center justify-center">{isSelected ? <IconCircleFilled className="size-2 text-(--color-primary-vibrant)" /> : null}</span>
+      <span className="start-2 size-4 pointer-events-none absolute flex items-center justify-center">{isSelected ? <IconCircleFilled className="size-2 text-primary" /> : null}</span>
       {children}
     </button>
   )

@@ -2,38 +2,69 @@
 
 .amoled,
 [data-theme="amoled"] {
-  --background: oklch(0 0 0);
+  /* Core Surfaces & Text */
+  --background: #000000;
   --foreground: oklch(0.985 0 0);
-  --surface: oklch(0.141 0.0044 285.8);
+  --surface: #111111;
   --surface-foreground: oklch(0.985 0 0);
-  --accent: oklch(0.21 0.0059 285.9);
+  --accent: oklch(0.22 0 0);
   --accent-foreground: oklch(0.985 0 0);
-  --accent-color: oklch(0.52 0.2417 326.2);
-  --border: oklch(1 0 0 / 0.08);
+  --accent-color: oklch(0.71 0.17 28); /* Triadic Coral #DC6050 adapted for AMOLED (7.58:1) */
+  --muted: oklch(0.16 0 0);
+  --muted-foreground: oklch(0.71 0 0);
+  --primary-foreground: #000000;
+  --secondary-foreground: #000000;
+  --destructive: var(--negative);
+  --destructive-foreground: #000000;
+  --positive-foreground: #000000;
+  --warning-foreground: #000000;
+  --info-foreground: #000000;
 
-  /* Effects: Frost / Glass */
-  --frost-bg: oklch(0.124 0.008 285.2 / 0.48);
-  --frost-border: oklch(1 0 0 / 0.07);
-  --frost-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.08);
-  --alert-frost-tint: 16%;
+  /* Borders (UI boundary >= 3:1) */
+  --border: oklch(1 0 0 / 0.36);
+  --border-subtle: oklch(1 0 0 / 0.14);
+  --border-strong: oklch(1 0 0 / 0.6);
 
-  /* Effects: Elevation Shadows */
+  /* Frost / Glass */
+  --frost-bg: oklch(0.11 0 0 / 0.82);
+  --frost-bg-heavy: oklch(0.08 0 0 / 0.92);
+  --frost-bg-solid: #0f0f0f;
+  --frost-border: oklch(1 0 0 / 0.22);
+  --frost-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.12);
+  --frost-scrim: oklch(0 0 0 / 0.68);
+  --frost-shadow: 0 20px 44px -6px oklch(0 0 0 / 0.85), 0 6px 14px -2px oklch(0 0 0 / 0.65);
+  --alert-frost-tint: 18%;
+
+  /* Elevation Shadows */
   --shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 0.8);
   --shadow-md: 0 6px 18px 0 oklch(0 0 0 / 0.85);
   --shadow-lg: 0 12px 30px 0 oklch(0 0 0 / 0.92);
 
-  /* Effects: Focus Ring */
-  --ring-color: var(--color-primary-vibrant);
+  /* Focus Ring */
+  --ring-color: oklch(0.74 0.16 281.3);
 
   /* Charts */
-  --chart-1: oklch(0.81 0.1193 313);
-  --chart-2: oklch(0.73 0.1984 312.8);
-  --chart-3: oklch(0.609 0.3034 312.9);
-  --chart-4: oklch(0.467 0.2176 313.3);
-  --chart-5: oklch(0.349 0.1296 312.9);
+  --chart-1: oklch(0.84 0.1 281.3);
+  --chart-2: oklch(0.74 0.15 281.3);
+  --chart-3: var(--primary);
+  --chart-4: oklch(0.54 0.2 282);
+  --chart-5: oklch(0.42 0.16 282);
 
   /* Scrollbar */
   --scrollbar-track: transparent;
-  --scrollbar-thumb: oklch(0.985 0 0 / 0.22);
-  --scrollbar-thumb-hover: oklch(0.985 0 0 / 0.4);
+  --scrollbar-thumb: oklch(1 0 0 / 0.28);
+  --scrollbar-thumb-hover: oklch(1 0 0 / 0.48);
+}
+
+@media (prefers-contrast: more) {
+  .amoled,
+  [data-theme="amoled"] {
+    --border: oklch(1 0 0 / 0.78);
+    --border-subtle: oklch(1 0 0 / 0.5);
+    --frost-bg: var(--frost-bg-solid);
+    --frost-bg-heavy: var(--frost-bg-solid);
+    --frost-border: oklch(1 0 0 / 0.8);
+    --muted-foreground: oklch(0.92 0 0);
+    --ring-color: oklch(0.84 0.14 281.3);
+  }
 }

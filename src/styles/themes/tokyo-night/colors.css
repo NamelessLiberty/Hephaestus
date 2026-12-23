@@ -1,0 +1,82 @@
+.tokyo-night,
+[data-theme="tokyo-night"] {
+  color-scheme: dark;
+
+  /* Tokyo Night Palette (WCAG AA tuned on #1a1b26) */
+  --amber: #e0af68;
+  --black: #15161e;
+  --blue: #7aa2f7;
+  --blue-grey: #8b95b8;
+  --brown: #c9a07b;
+  --cyan: #7dcfff;
+  --dark-blue: #6a92eb;
+  --dark-green: #80b359;
+  --dark-grey: #565f89;
+  --dark-purple: #9d7cd8;
+  --deep-orange: #ff9e64;
+  --deep-purple: #bb9af7;
+  --green: #9ece6a;
+  --grey: #9aa5ce;
+  --indigo: #7aa2f7;
+  --light-blue: #7dcfff;
+  --light-green: #9ece6a;
+  --light-grey: #a9b1d6;
+  --lime: #b1da7d;
+  --orange: #ff9e64;
+  --pink: #f7768e;
+  --purple: #bb9af7;
+  --red: #f7768e;
+  --teal: #73daca;
+  --white: #c0caf5;
+  --yellow: #e0af68;
+  --coral: #f78c6c;
+  --crimson: #f7768e;
+  --emerald: #73daca;
+  --gold: #e0af68;
+  --magenta: #bb9af7;
+  --mint: #73daca;
+  --navy: #6a92eb;
+  --rose: #f7768e;
+  --silver: #a9b1d6;
+  --sky: #7dcfff;
+  --slate: #8b95b8;
+  --violet: #bb9af7;
+
+  --primary: #7aa2f7; /* Tokyo Blue */
+  --secondary: #9ece6a; /* Tokyo Green */
+  --neutral: var(--grey);
+  --dim: var(--dark-grey);
+  --important: var(--orange);
+  --positive: var(--green);
+  --warning: var(--amber);
+  --negative: var(--red);
+  --info: var(--cyan);
+
+  --eleuthia: #e0af68;
+  --borealis: #7aa2f7;
+  --akaromi: #f7768e;
+  --kiroshi: #7dcfff;
+  --tesseract: #9ece6a;
+  --apertune: #f7768e;
+  --reliquary: #bb9af7;
+  --spica: #7dcfff;
+  --astra: #ff9e64;
+  --amadeus: #73daca;
+  --vex: #f7768e;
+  --nyxis: #73daca;
+
+  --state-created: var(--indigo);
+  --state-initial: var(--teal);
+  --state-active: var(--blue);
+  --state-final: var(--green);
+  --state-alternative: var(--purple);
+  --state-problem: var(--orange);
+  --state-passive: var(--blue-grey);
+  --state-failed: var(--red);
+  --state-cancelled: var(--grey);
+
+  --priority-ultra: var(--red);
+  --priority-high: var(--orange);
+  --priority-medium: var(--yellow);
+  --priority-low: var(--green);
+}

@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Sulje",
+      "cancel": "Peruuta",
+      "confirm": "Vahvista",
+      "clear": "Tyhjennä",
+      "search": "Hae",
+      "loading": "Ladataan",
+      "retry": "Yritä uudelleen",
+      "empty": "Ei kohteita",
+      "error": "Jokin meni pieleen",
+      "previous": "Edellinen",
+      "next": "Seuraava",
+      "more": "Lisää",
+      "selectedCount": "{count} valittu",
+      "required": "Pakollinen",
+      "optional": "Valinnainen",
+      "showPassword": "Näytä salasana",
+      "hidePassword": "Piilota salasana",
+      "copy": "Kopioi",
+      "copied": "Kopioitu",
+      "copyFailed": "Kopiointi epäonnistui"
+    },
+    "dialog": {
+      "close": "Sulje valintaikkuna"
+    },
+    "sheet": {
+      "close": "Sulje paneeli"
+    },
+    "drawer": {
+      "close": "Sulje vetolaatikko",
+      "dragHandle": "Vedä muuttaaksesi kokoa tai sulkeaksesi"
+    },
+    "alert": {
+      "dismiss": "Hylkää ilmoitus",
+      "notificationsRegion": "Ilmoitukset"
+    },
+    "breadcrumb": {
+      "label": "Murupolku",
+      "morePages": "Lisää sivuja"
+    },
+    "pagination": {
+      "label": "Sivutus",
+      "previous": "Siirry edelliselle sivulle",
+      "next": "Siirry seuraavalle sivulle",
+      "page": "Sivu {page}",
+      "morePages": "Lisää sivuja"
+    },
+    "carousel": {
+      "label": "Karuselli",
+      "previousSlide": "Edellinen dia",
+      "nextSlide": "Seuraava dia",
+      "slideOf": "Dia {current} / {total}",
+      "goToSlide": "Siirry diaan {index}"
+    },
+    "calendar": {
+      "previousMonth": "Edellinen kuukausi",
+      "nextMonth": "Seuraava kuukausi",
+      "selectMonth": "Valitse kuukausi",
+      "selectYear": "Valitse vuosi",
+      "today": "Tänään"
+    },
+    "command": {
+      "title": "Komentovalikko",
+      "description": "Hae suoritettava komento",
+      "placeholder": "Kirjoita komento tai hae...",
+      "empty": "Tuloksia ei löytynyt"
+    },
+    "combobox": {
+      "placeholder": "Valitse vaihtoehto...",
+      "empty": "Vaihtoehtoja ei löytynyt",
+      "removeItem": "Poista {label}",
+      "toggleOptions": "Näytä tai piilota vaihtoehdot"
+    },
+    "select": {
+      "placeholder": "Valitse vaihtoehto"
+    },
+    "sidebar": {
+      "label": "Sivupalkin navigaatio",
+      "toggle": "Vaihda sivupalkin tilaa",
+      "expand": "Laajenna sivupalkki",
+      "collapse": "Tiivistä sivupalkki",
+      "resize": "Muuta sivupalkin leveyttä"
+    },
+    "table": {
+      "caption": "Tietotaulukko",
+      "sortAscending": "Lajiteltu nousevasti",
+      "sortDescending": "Lajiteltu laskevasti",
+      "sortNone": "Ei lajiteltu",
+      "sortBy": "Lajittele sarakkeen {column} mukaan",
+      "selectAllRows": "Valitse kaikki rivit",
+      "selectRow": "Valitse rivi {row}",
+      "resizeColumn": "Muuta sarakkeen {column} leveyttä",
+      "columnResized": "Sarakkeen {column} leveys {width} pikseliä",
+      "empty": "Ei näytettäviä rivejä",
+      "selectedAnnouncement": "{count} / {total} riviä valittu"
+    },
+    "drag": {
+      "instructions": "Paina välilyöntiä tai Enteriä nostaaksesi, siirrä nuolinäppäimillä, pudota painamalla välilyöntiä tai Enteriä tai peruuta Esc-näppäimellä.",
+      "lifted": "Nostettu {item}. Sijainti {position}.",
+      "moved": "Siirretty {item} sijaintiin {position}.",
+      "dropped": "Pudotettu {item} sijaintiin {position}.",
+      "cancelled": "Kohteen {item} siirto peruutettu. Palautettu alkusijaintiin."
+    },
+    "selection": {
+      "toggledOn": "{item} valittu",
+      "toggledOff": "{item} poistettu valinnasta",
+      "rangeSelected": "Valittu {count} kohdetta",
+      "allSelected": "Kaikki {count} kohdetta valittu",
+      "cleared": "Valinta tyhjennetty"
+    },
+    "validation": {
+      "summaryTitle": "Korjaa {count} tarkistusvirhettä",
+      "valueMissing": "Tämä kenttä on pakollinen",
+      "typeMismatch": "Anna kelvollinen arvo",
+      "patternMismatch": "Arvo ei vastaa vaadittua muotoa",
+      "tooShort": "Arvo on liian lyhyt",
+      "tooLong": "Arvo on liian pitkä",
+      "rangeUnderflow": "Arvo on alle sallitun minimin",
+      "rangeOverflow": "Arvo ylittää sallitun maksimin",
+      "stepMismatch": "Anna kelvollinen askelarvo",
+      "valid": "Kelvollinen",
+      "validating": "Tarkistetaan..."
+    },
+    "code": {
+      "digitLabel": "Merkki {index} / {total}",
+      "groupLabel": "Vahvistuskoodi"
+    },
+    "media": {
+      "play": "Toista",
+      "pause": "Tauko",
+      "mute": "Mykistä",
+      "unmute": "Poista mykistys",
+      "fullscreen": "Koko näyttö",
+      "exitFullscreen": "Poistu koko näytöstä",
+      "seek": "Hae sijainti",
+      "volume": "Äänenvoimakkuus",
+      "settings": "Toistoasetukset",
+      "speed": "Toistonopeus",
+      "quality": "Laatu",
+      "captions": "Tekstitykset",
+      "pip": "Kuva kuvassa",
+      "resizePip": "Vedä muuttaaksesi kuva kuvassa -kokoa"
+    },
+    "swipe": {
+      "actionsLabel": "Pyyhkäisytoiminnot",
+      "openActions": "Näytä toiminnot"
+    },
+    "radialMenu": {
+      "label": "Säteittäisvalikko",
+      "close": "Sulje valikko"
+    },
+    "dock": {
+      "label": "Telakkanavigaatio"
+    },
+    "questionnaire": {
+      "previous": "Edellinen",
+      "next": "Seuraava",
+      "skip": "Ohita",
+      "submit": "Lähetä",
+      "progress": "Vaihe {current} / {total}"
+    },
+    "toast": {
+      "regionLabel": "Ponnahdusilmoitukset",
+      "expand": "Laajenna ilmoitukset",
+      "collapse": "Tiivistä ilmoitukset"
+    },
+    "colorSelector": {
+      "label": "Värivalitsin",
+      "customColor": "Mukautettu väri"
+    },
+    "iconSelector": {
+      "label": "Kuvakevalitsin",
+      "searchPlaceholder": "Hae kuvakkeita...",
+      "empty": "Kuvakkeita ei löytynyt"
+    },
+    "imageCropper": {
+      "label": "Kuvan rajaus",
+      "zoom": "Zoomaa",
+      "rotate": "Kierrä",
+      "reset": "Nollaa rajaus"
+    }
+  }
+}

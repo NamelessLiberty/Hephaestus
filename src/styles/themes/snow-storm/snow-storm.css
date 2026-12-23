@@ -1,0 +1,61 @@
+@import "./colors.css";
+
+.snow-storm,
+[data-theme="snow-storm"] {
+  --background: #eceff4;
+  --foreground: #2e3440;
+  --surface: #e5e9f0;
+  --surface-foreground: #2e3440;
+  --accent: #d8dee9;
+  --accent-foreground: #2e3440;
+  --accent-color: #a03e1d; /* Deep Aurora Orange */
+  --muted: #e5e9f0;
+  --muted-foreground: #4c566a;
+  --primary-foreground: #f8fafc;
+  --secondary-foreground: #f8fafc;
+  --destructive: var(--negative);
+  --destructive-foreground: #f8fafc;
+  --positive-foreground: #f8fafc;
+  --warning-foreground: #f8fafc;
+  --info-foreground: #f8fafc;
+
+  --border: #768196;
+  --border-subtle: rgb(46 52 64 / 0.16);
+  --border-strong: #4c566a;
+
+  --frost-bg: rgb(236 239 244 / 0.85);
+  --frost-bg-heavy: rgb(229 233 240 / 0.94);
+  --frost-bg-solid: #e5e9f0;
+  --frost-border: rgb(46 52 64 / 0.24);
+  --frost-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.85);
+  --frost-scrim: rgb(46 52 64 / 0.28);
+  --frost-shadow: 0 16px 36px -6px rgb(46 52 64 / 0.2), 0 4px 12px -2px rgb(46 52 64 / 0.1);
+  --alert-frost-tint: 18%;
+
+  --shadow-sm: 0 1px 3px 0 rgb(46 52 64 / 0.12);
+  --shadow-md: 0 6px 16px -2px rgb(46 52 64 / 0.16);
+  --shadow-lg: 0 16px 32px -4px rgb(46 52 64 / 0.22);
+
+  --ring-color: #2e5d8f;
+
+  --chart-1: #246874;
+  --chart-2: #2e5d8f;
+  --chart-3: #39558a;
+  --chart-4: #316e41;
+  --chart-5: #a03e1d;
+
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgb(46 52 64 / 0.28);
+  --scrollbar-thumb-hover: rgb(46 52 64 / 0.46);
+}
+
+@media (prefers-contrast: more) {
+  .snow-storm,
+  [data-theme="snow-storm"] {
+    --border: #3b4252;
+    --frost-bg: var(--frost-bg-solid);
+    --frost-bg-heavy: var(--frost-bg-solid);
+    --frost-border: #2e3440;
+    --muted-foreground: #2e3440;
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Sluiten",
+      "cancel": "Annuleren",
+      "confirm": "Bevestigen",
+      "clear": "Wissen",
+      "search": "Zoeken",
+      "loading": "Laden",
+      "retry": "Opnieuw proberen",
+      "empty": "Geen items",
+      "error": "Er is iets misgegaan",
+      "previous": "Vorige",
+      "next": "Volgende",
+      "more": "Meer",
+      "selectedCount": "{count} geselecteerd",
+      "required": "Verplicht",
+      "optional": "Optioneel",
+      "showPassword": "Wachtwoord tonen",
+      "hidePassword": "Wachtwoord verbergen",
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd",
+      "copyFailed": "Kopiëren mislukt"
+    },
+    "dialog": {
+      "close": "Dialoog sluiten"
+    },
+    "sheet": {
+      "close": "Paneel sluiten"
+    },
+    "drawer": {
+      "close": "Lade sluiten",
+      "dragHandle": "Sleep om formaat te wijzigen of te sluiten"
+    },
+    "alert": {
+      "dismiss": "Melding sluiten",
+      "notificationsRegion": "Meldingen"
+    },
+    "breadcrumb": {
+      "label": "Kruimelpad",
+      "morePages": "Meer pagina's"
+    },
+    "pagination": {
+      "label": "Paginering",
+      "previous": "Ga naar vorige pagina",
+      "next": "Ga naar volgende pagina",
+      "page": "Pagina {page}",
+      "morePages": "Meer pagina's"
+    },
+    "carousel": {
+      "label": "Carrousel",
+      "previousSlide": "Vorige dia",
+      "nextSlide": "Volgende dia",
+      "slideOf": "Dia {current} van {total}",
+      "goToSlide": "Ga naar dia {index}"
+    },
+    "calendar": {
+      "previousMonth": "Vorige maand",
+      "nextMonth": "Volgende maand",
+      "selectMonth": "Maand selecteren",
+      "selectYear": "Jaar selecteren",
+      "today": "Vandaag"
+    },
+    "command": {
+      "title": "Opdrachtenpalet",
+      "description": "Zoek een opdracht om uit te voeren",
+      "placeholder": "Typ een opdracht of zoek...",
+      "empty": "Geen resultaten gevonden"
+    },
+    "combobox": {
+      "placeholder": "Selecteer optie...",
+      "empty": "Geen opties gevonden",
+      "removeItem": "{label} verwijderen",
+      "toggleOptions": "Opties tonen/verbergen"
+    },
+    "select": {
+      "placeholder": "Selecteer een optie"
+    },
+    "sidebar": {
+      "label": "Zijbalknavigatie",
+      "toggle": "Zijbalk in-/uitschakelen",
+      "expand": "Zijbalk uitvouwen",
+      "collapse": "Zijbalk samenvouwen",
+      "resize": "Zijbalk schalen"
+    },
+    "table": {
+      "caption": "Gegevenstabel",
+      "sortAscending": "Oplopend gesorteerd",
+      "sortDescending": "Aflopend gesorteerd",
+      "sortNone": "Niet gesorteerd",
+      "sortBy": "Sorteren op {column}",
+      "selectAllRows": "Alle rijen selecteren",
+      "selectRow": "Rij {row} selecteren",
+      "resizeColumn": "Kolom {column} schalen",
+      "columnResized": "Breedte kolom {column} {width} pixels",
+      "empty": "Geen rijen om weer te geven",
+      "selectedAnnouncement": "{count} van {total} rijen geselecteerd"
+    },
+    "drag": {
+      "instructions": "Druk op Spatie of Enter om op te pakken, gebruik de pijltjestoetsen om te verplaatsen, druk op Spatie of Enter om neer te zetten, of Escape om te annuleren.",
+      "lifted": "{item} opgepakt. Positie {position}.",
+      "moved": "{item} verplaatst naar {position}.",
+      "dropped": "{item} neergezet op {position}.",
+      "cancelled": "Verplaatsen van {item} geannuleerd. Teruggekeerd naar beginpositie."
+    },
+    "selection": {
+      "toggledOn": "{item} geselecteerd",
+      "toggledOff": "{item} gedeselecteerd",
+      "rangeSelected": "{count} items geselecteerd",
+      "allSelected": "Alle {count} items geselecteerd",
+      "cleared": "Selectie gewist"
+    },
+    "validation": {
+      "summaryTitle": "Los {count} validatiefouten op",
+      "valueMissing": "Dit veld is verplicht",
+      "typeMismatch": "Voer een geldige waarde in",
+      "patternMismatch": "Waarde komt niet overeen met het vereiste formaat",
+      "tooShort": "Waarde is te kort",
+      "tooLong": "Waarde is te lang",
+      "rangeUnderflow": "Waarde ligt onder het toegestane minimum",
+      "rangeOverflow": "Waarde overschrijdt het toegestane maximum",
+      "stepMismatch": "Voer een geldige stapwaarde in",
+      "valid": "Geldig",
+      "validating": "Valideren..."
+    },
+    "code": {
+      "digitLabel": "Teken {index} van {total}",
+      "groupLabel": "Verificatiecode"
+    },
+    "media": {
+      "play": "Afspelen",
+      "pause": "Pauzeren",
+      "mute": "Dempen",
+      "unmute": "Dempen opheffen",
+      "fullscreen": "Volledig scherm",
+      "exitFullscreen": "Volledig scherm verlaten",
+      "seek": "Positie zoeken",
+      "volume": "Volume",
+      "settings": "Afspeelinstellingen",
+      "speed": "Afspeelsnelheid",
+      "quality": "Kwaliteit",
+      "captions": "Ondertiteling",
+      "pip": "Beeld-in-beeld",
+      "resizePip": "Sleep om beeld-in-beeld te schalen"
+    },
+    "swipe": {
+      "actionsLabel": "Veegacties",
+      "openActions": "Acties tonen"
+    },
+    "radialMenu": {
+      "label": "Radiaal menu",
+      "close": "Menu sluiten"
+    },
+    "dock": {
+      "label": "Docknavigatie"
+    },
+    "questionnaire": {
+      "previous": "Vorige",
+      "next": "Volgende",
+      "skip": "Overslaan",
+      "submit": "Verzenden",
+      "progress": "Stap {current} van {total}"
+    },
+    "toast": {
+      "regionLabel": "Toastmeldingen",
+      "expand": "Meldingen uitvouwen",
+      "collapse": "Meldingen samenvouwen"
+    },
+    "colorSelector": {
+      "label": "Kleurenkiezer",
+      "customColor": "Aangepaste kleur"
+    },
+    "iconSelector": {
+      "label": "Pictogramkiezer",
+      "searchPlaceholder": "Pictogrammen zoeken...",
+      "empty": "Geen pictogrammen gevonden"
+    },
+    "imageCropper": {
+      "label": "Afbeelding bijsnijden",
+      "zoom": "Zoomen",
+      "rotate": "Draaien",
+      "reset": "Bijsnijden herstellen"
+    }
+  }
+}

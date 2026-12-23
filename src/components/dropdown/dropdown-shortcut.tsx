@@ -13,5 +13,5 @@ export type DropdownShortcutProps = React.ComponentPropsWithoutRef<"span">
  * Keyboard shortcut hint aligned to the inline end of a {@link DropdownItem}.
  */
 export function DropdownShortcut({ className, ...props }: DropdownShortcutProps) {
-  return <span data-slot="dropdown-shortcut" className={cn("tracking-widest ms-auto font-mono text-[11px] text-(--color-grey-vibrant)", className)} {...props} />
+  return <span data-slot="dropdown-shortcut" className={cn("tracking-widest ms-auto font-mono text-[11px] text-grey", className)} {...props} />
 }

@@ -336,7 +336,7 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="gap-0 p-0 sm:max-w-3xl md:max-w-4xl w-[95vw] max-w-[95vw] overflow-hidden">
         <DialogHeader className="p-5 pb-3">
-          <DialogTitle className="text-base font-bold text-(--foreground)">{title}</DialogTitle>
+          <DialogTitle className="text-base font-bold text-foreground">{title}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4 px-5">
@@ -348,7 +348,7 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
             onTouchMove={handleTouchMove}
             onTouchEnd={() => setIsDragging(false)}
             onWheel={handleWheel}
-            className="h-80 rounded-2xl bg-black/95 sm:h-96 md:h-105 relative isolate flex w-full cursor-grab items-center justify-center overflow-hidden border border-(--border) select-none active:cursor-grabbing"
+            className="h-80 rounded-2xl bg-black/95 sm:h-96 md:h-105 relative isolate flex w-full cursor-grab items-center justify-center overflow-hidden border border-border select-none active:cursor-grabbing"
           >
             {imageSrc && (
               <NextImage
@@ -388,12 +388,12 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
           </div>
 
           {/* Transformation Action Buttons Bar */}
-          <div className="gap-2 rounded-2xl p-1.5 sm:grid-cols-4 grid grid-cols-2 border border-(--border) bg-(--background)/50">
-            <Button type="button" variant="ghost" size="s" startIcon={<IconRotate className="size-4" />} onClick={() => handleRotate(-QUARTER_TURN_DEG)} className="text-(--color-grey-vibrant) hover:text-(--foreground)">
+          <div className="gap-2 rounded-2xl p-1.5 sm:grid-cols-4 grid grid-cols-2 border border-border bg-background/50">
+            <Button type="button" variant="ghost" size="s" startIcon={<IconRotate className="size-4" />} onClick={() => handleRotate(-QUARTER_TURN_DEG)} className="text-grey hover:text-foreground">
               Rotate Left
             </Button>
 
-            <Button type="button" variant="ghost" size="s" startIcon={<IconRotateClockwise className="size-4" />} onClick={() => handleRotate(QUARTER_TURN_DEG)} className="text-(--color-grey-vibrant) hover:text-(--foreground)">
+            <Button type="button" variant="ghost" size="s" startIcon={<IconRotateClockwise className="size-4" />} onClick={() => handleRotate(QUARTER_TURN_DEG)} className="text-grey hover:text-foreground">
               Rotate Right
             </Button>
 
@@ -403,7 +403,7 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
               size="s"
               startIcon={<IconFlipHorizontal className="size-4" />}
               onClick={() => setFlipH((prev) => !prev)}
-              className={cn(!flipH && "text-(--color-grey-vibrant) hover:text-(--foreground)")}
+              className={cn(!flipH && "text-grey hover:text-foreground")}
             >
               Flip H
             </Button>
@@ -414,25 +414,25 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
               size="s"
               startIcon={<IconFlipVertical className="size-4" />}
               onClick={() => setFlipV((prev) => !prev)}
-              className={cn(!flipV && "text-(--color-grey-vibrant) hover:text-(--foreground)")}
+              className={cn(!flipV && "text-grey hover:text-foreground")}
             >
               Flip V
             </Button>
           </div>
 
           {/* Zoom Slider Control */}
-          <div className="gap-3 rounded-2xl px-3.5 py-2 flex items-center border border-(--border) bg-(--background)/40">
-            <IconPhoto className="size-4 shrink-0 text-(--color-grey-vibrant)" />
+          <div className="gap-3 rounded-2xl px-3.5 py-2 flex items-center border border-border bg-background/40">
+            <IconPhoto className="size-4 shrink-0 text-grey" />
             <Slider aria-label="Zoom" min={MIN_ZOOM} max={MAX_ZOOM} step={ZOOM_STEP} value={zoom} onValueChange={([next]) => handleZoomChange(next ?? MIN_ZOOM)} className="flex-1" />
-            <IconPhoto className="size-5 shrink-0 text-(--color-grey-vibrant)" />
+            <IconPhoto className="size-5 shrink-0 text-grey" />
 
-            <Button type="button" variant="ghost" size="xs" iconOnly onClick={handleReset} title="Reset transformations" aria-label="Reset transformations" className="text-(--color-grey-vibrant) hover:text-(--foreground)">
+            <Button type="button" variant="ghost" size="xs" iconOnly onClick={handleReset} title="Reset transformations" aria-label="Reset transformations" className="text-grey hover:text-foreground">
               <IconRotate2 className="size-4" />
             </Button>
           </div>
         </div>
 
-        <DialogFooter className="mt-4 p-5 pt-3 border-t border-(--border)">
+        <DialogFooter className="mt-4 p-5 pt-3 border-t border-border">
           <Button type="button" variant="outline" size="s" disabled={isProcessing} onClick={() => onOpenChange(false)}>
             Cancel
           </Button>

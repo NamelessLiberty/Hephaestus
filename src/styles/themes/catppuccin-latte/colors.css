@@ -1,0 +1,82 @@
+.catppuccin-latte,
+[data-theme="catppuccin-latte"] {
+  color-scheme: light;
+
+  /* Catppuccin Latte Base Palette (WCAG AA tuned on #eff1f5) */
+  --amber: #7d4702;
+  --black: #4c4f69;
+  --blue: #1b56c4;
+  --blue-grey: #575b75;
+  --brown: #8c563a;
+  --cyan: #146a74;
+  --dark-blue: #16449e;
+  --dark-green: #2c741e;
+  --dark-grey: #4c4f69;
+  --dark-purple: #642cb8;
+  --deep-orange: #b54508;
+  --deep-purple: #642cb8;
+  --green: #1e6211;
+  --grey: #575b75;
+  --indigo: #4654b8;
+  --light-blue: #046894;
+  --light-green: #2d761e;
+  --light-grey: #6c6f85;
+  --lime: #3d7514;
+  --orange: #b54508;
+  --pink: #a62b7e;
+  --purple: #702ec2;
+  --red: #b50c30;
+  --teal: #146a74;
+  --white: #eff1f5;
+  --yellow: #8f5c06;
+  --coral: #b53445;
+  --crimson: #a80d2c;
+  --emerald: #1f734a;
+  --gold: #8c5a06;
+  --magenta: #a62b7e;
+  --mint: #146a74;
+  --navy: #16449e;
+  --rose: #9d4147;
+  --silver: #5c5f77;
+  --sky: #046894;
+  --slate: #575b75;
+  --violet: #5f2ec2;
+
+  --primary: #702ec2; /* Mauve (AA on #eff1f5) */
+  --secondary: #2d761e; /* Green (AA on #eff1f5) */
+  --neutral: var(--grey);
+  --dim: #dce0e8;
+  --important: var(--orange);
+  --positive: var(--green);
+  --warning: var(--amber);
+  --negative: var(--red);
+  --info: var(--blue);
+
+  --eleuthia: #b54508;
+  --borealis: #1b56c4;
+  --akaromi: #a62b7e;
+  --kiroshi: #146a74;
+  --tesseract: #2d761e;
+  --apertune: #b50c30;
+  --reliquary: #702ec2;
+  --spica: #046894;
+  --astra: #b54508;
+  --amadeus: #146a74;
+  --vex: #b50c30;
+  --nyxis: #1f734a;
+
+  --state-created: var(--indigo);
+  --state-initial: var(--teal);
+  --state-active: var(--blue);
+  --state-final: var(--green);
+  --state-alternative: var(--purple);
+  --state-problem: var(--orange);
+  --state-passive: var(--blue-grey);
+  --state-failed: var(--red);
+  --state-cancelled: var(--grey);
+
+  --priority-ultra: var(--red);
+  --priority-high: var(--orange);
+  --priority-medium: var(--yellow);
+  --priority-low: var(--green);
+}

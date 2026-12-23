@@ -20,13 +20,13 @@ export type AvatarBadgePosition = "bottom-end" | "top-end" | "bottom-start" | "t
 /**
  * Class-variance-authority definition for {@link AvatarBadge}.
  */
-export const avatarBadgeVariants = cva("absolute z-30 inline-flex items-center justify-center rounded-full ring-2 ring-(--background) select-none [&_svg]:pointer-events-none [&_svg]:shrink-0", {
+export const avatarBadgeVariants = cva("absolute z-30 inline-flex items-center justify-center rounded-full ring-2 ring-background select-none [&_svg]:pointer-events-none [&_svg]:shrink-0", {
   variants: {
     status: {
-      online: "text-white bg-(--color-positive-vibrant)",
-      away: "bg-(--color-warning-vibrant) text-[#09090b]",
-      busy: "text-white bg-(--color-negative-vibrant)",
-      offline: "bg-(--background) text-(--color-grey-vibrant)",
+      online: "bg-positive text-positive-foreground",
+      away: "bg-warning text-warning-foreground",
+      busy: "bg-destructive text-destructive-foreground",
+      offline: "bg-background text-muted-foreground",
     },
     position: {
       "bottom-end": "-end-0.5 -bottom-0.5",
@@ -89,7 +89,7 @@ export function AvatarBadge({ className, status = "online", position = "bottom-e
   const { size } = useAvatar()
 
   return (
-    <span data-slot="avatar-badge" data-status={status} className={cn(avatarBadgeVariants({ status, position, size }), className)} {...props}>
+    <span role="status" data-slot="avatar-badge" data-status={status} className={cn(avatarBadgeVariants({ status, position, size }), className)} {...props}>
       {children ?? DEFAULT_STATUS_GLYPHS[status]}
     </span>
   )

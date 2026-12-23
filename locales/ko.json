@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "닫기",
+      "cancel": "취소",
+      "confirm": "확인",
+      "clear": "지우기",
+      "search": "검색",
+      "loading": "불러오는 중",
+      "retry": "다시 시도",
+      "empty": "항목이 없습니다",
+      "error": "문제가 발생했습니다",
+      "previous": "이전",
+      "next": "다음",
+      "more": "더 보기",
+      "selectedCount": "{count}개 선택됨",
+      "required": "필수",
+      "optional": "선택",
+      "showPassword": "비밀번호 표시",
+      "hidePassword": "비밀번호 숨기기",
+      "copy": "복사",
+      "copied": "복사됨",
+      "copyFailed": "복사 실패"
+    },
+    "dialog": {
+      "close": "대화상자 닫기"
+    },
+    "sheet": {
+      "close": "시트 닫기"
+    },
+    "drawer": {
+      "close": "서랍 닫기",
+      "dragHandle": "드래그하여 크기 조절 또는 닫기"
+    },
+    "alert": {
+      "dismiss": "알림 닫기",
+      "notificationsRegion": "알림"
+    },
+    "breadcrumb": {
+      "label": "이동 경로",
+      "morePages": "더 많은 페이지"
+    },
+    "pagination": {
+      "label": "페이지 매김",
+      "previous": "이전 페이지로 이동",
+      "next": "다음 페이지로 이동",
+      "page": "{page}페이지",
+      "morePages": "더 많은 페이지"
+    },
+    "carousel": {
+      "label": "캐러셀",
+      "previousSlide": "이전 슬라이드",
+      "nextSlide": "다음 슬라이드",
+      "slideOf": "슬라이드 {current} / {total}",
+      "goToSlide": "{index}번 슬라이드로 이동"
+    },
+    "calendar": {
+      "previousMonth": "이전 달",
+      "nextMonth": "다음 달",
+      "selectMonth": "월 선택",
+      "selectYear": "연도 선택",
+      "today": "오늘"
+    },
+    "command": {
+      "title": "명령 팔레트",
+      "description": "실행할 명령 검색",
+      "placeholder": "명령어를 입력하거나 검색하세요...",
+      "empty": "검색 결과가 없습니다"
+    },
+    "combobox": {
+      "placeholder": "옵션 선택...",
+      "empty": "옵션을 찾을 수 없습니다",
+      "removeItem": "{label} 제거",
+      "toggleOptions": "옵션 전환"
+    },
+    "select": {
+      "placeholder": "옵션을 선택하세요"
+    },
+    "sidebar": {
+      "label": "사이드바 탐색",
+      "toggle": "사이드바 전환",
+      "expand": "사이드바 펼치기",
+      "collapse": "사이드바 접기",
+      "resize": "사이드바 크기 조절"
+    },
+    "table": {
+      "caption": "데이터 테이블",
+      "sortAscending": "오름차순 정렬됨",
+      "sortDescending": "내림차순 정렬됨",
+      "sortNone": "정렬 안 됨",
+      "sortBy": "{column} 기준 정렬",
+      "selectAllRows": "모든 행 선택",
+      "selectRow": "{row}행 선택",
+      "resizeColumn": "{column} 열 크기 조절",
+      "columnResized": "{column} 열 너비 {width}픽셀",
+      "empty": "표시할 행이 없습니다",
+      "selectedAnnouncement": "{total}개 행 중 {count}개 선택됨"
+    },
+    "drag": {
+      "instructions": "Space 또는 Enter 키를 눌러 집고, 화살표 키로 이동하고, Space 또는 Enter 키로 놓거나 Escape 키로 취소하세요.",
+      "lifted": "{item} 집음. 위치 {position}.",
+      "moved": "{item}을(를) {position}(으)로 이동함.",
+      "dropped": "{item}을(를) {position}에 놓음.",
+      "cancelled": "{item} 이동이 취소되었습니다. 원래 위치로 돌아갔습니다."
+    },
+    "selection": {
+      "toggledOn": "{item} 선택됨",
+      "toggledOff": "{item} 선택 해제됨",
+      "rangeSelected": "{count}개 항목 선택됨",
+      "allSelected": "전체 {count}개 항목 선택됨",
+      "cleared": "선택 해제됨"
+    },
+    "validation": {
+      "summaryTitle": "유효성 검사 오류 {count}개를 수정하세요",
+      "valueMissing": "필수 입력 항목입니다",
+      "typeMismatch": "올바른 값을 입력하세요",
+      "patternMismatch": "요구되는 형식과 일치하지 않습니다",
+      "tooShort": "값이 너무 짧습니다",
+      "tooLong": "값이 너무 깁니다",
+      "rangeUnderflow": "허용된 최솟값보다 작습니다",
+      "rangeOverflow": "허용된 최댓값을 초과했습니다",
+      "stepMismatch": "올바른 단계 값을 입력하세요",
+      "valid": "유효함",
+      "validating": "확인 중..."
+    },
+    "code": {
+      "digitLabel": "{total}자 중 {index}번째 문자",
+      "groupLabel": "인증 코드"
+    },
+    "media": {
+      "play": "재생",
+      "pause": "일시정지",
+      "mute": "음소거",
+      "unmute": "음소거 해제",
+      "fullscreen": "전체 화면",
+      "exitFullscreen": "전체 화면 종료",
+      "seek": "위치 탐색",
+      "volume": "음량",
+      "settings": "재생 설정",
+      "speed": "재생 속도",
+      "quality": "화질",
+      "captions": "자막",
+      "pip": "화면 속 화면",
+      "resizePip": "드래그하여 화면 속 화면 크기 조절"
+    },
+    "swipe": {
+      "actionsLabel": "스와이프 작업",
+      "openActions": "작업 표시"
+    },
+    "radialMenu": {
+      "label": "방사형 메뉴",
+      "close": "메뉴 닫기"
+    },
+    "dock": {
+      "label": "도크 탐색"
+    },
+    "questionnaire": {
+      "previous": "이전",
+      "next": "다음",
+      "skip": "건너뛰기",
+      "submit": "제출",
+      "progress": "{total}단계 중 {current}단계"
+    },
+    "toast": {
+      "regionLabel": "토스트 알림",
+      "expand": "알림 펼치기",
+      "collapse": "알림 접기"
+    },
+    "colorSelector": {
+      "label": "색상 선택기",
+      "customColor": "사용자 지정 색상"
+    },
+    "iconSelector": {
+      "label": "아이콘 선택기",
+      "searchPlaceholder": "아이콘 검색...",
+      "empty": "아이콘을 찾을 수 없습니다"
+    },
+    "imageCropper": {
+      "label": "이미지 자르기",
+      "zoom": "확대/축소",
+      "rotate": "회전",
+      "reset": "자르기 초기화"
+    }
+  }
+}

@@ -226,7 +226,7 @@ function CardGroupHeader({ title, subtitle, titlePosition, orientation, showCont
   const titleNode =
     title || subtitle ? (
       <div className="min-w-0 gap-0.5 flex flex-col">
-        {title && <h2 className="text-lg font-bold tracking-tight truncate font-heading text-(--foreground)">{title}</h2>}
+        {title && <h2 className="text-lg font-bold tracking-tight truncate font-heading text-foreground">{title}</h2>}
         {subtitle && (
           <Text as="p" size="s" variant="dim" className="truncate">
             {subtitle}

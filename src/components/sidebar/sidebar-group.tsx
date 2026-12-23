@@ -28,7 +28,7 @@ export function SidebarGroupLabel({ className, ...props }: SidebarGroupLabelProp
   return (
     <div
       data-slot="sidebar-group-label"
-      className={cn("px-2 py-1 font-semibold tracking-wider flex items-center justify-between text-[11px] text-(--color-grey-vibrant) uppercase select-none", "group-data-[collapsible=icon]/sidebar:hidden", className)}
+      className={cn("px-2 py-1 font-semibold tracking-wider flex items-center justify-between text-[11px] text-grey uppercase select-none", "group-data-[collapsible=icon]/sidebar:hidden", className)}
       {...props}
     />
   )

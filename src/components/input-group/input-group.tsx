@@ -13,15 +13,15 @@ import type { InputGroupEffect, InputGroupSize } from "./input-group-context"
  */
 export const inputGroupVariants = cva(
   [
-    "group/input-group relative flex w-full min-w-0 items-center rounded-(--radius-md) border border-(--border) bg-(--surface) bg-clip-padding",
+    "group/input-group relative flex w-full min-w-0 items-center rounded-(--radius-md) border border-border bg-surface bg-clip-padding",
     "transition-[color,background-color,border-color,box-shadow] duration-150 outline-none",
-    "has-[[data-slot=input-group-control]:focus]:border-(--color-primary-vibrant) has-[[data-slot=input-group-control][data-keyboard-focus=true]]:ring-2 has-[[data-slot=input-group-control][data-keyboard-focus=true]]:ring-[color-mix(in_srgb,var(--color-primary-vibrant)_25%,transparent)]",
-    "has-[[data-slot=input-group-control][aria-invalid=true]:not(:focus)]:border-(--color-negative-vibrant) has-[[data-slot=input-group-control][aria-invalid=true]:not(:focus)]:ring-2 has-[[data-slot=input-group-control][aria-invalid=true]:not(:focus)]:ring-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)]",
+    "has-[[data-slot=input-group-control]:focus]:border-primary has-[[data-slot=input-group-control][data-keyboard-focus=true]]:ring-2 has-[[data-slot=input-group-control][data-keyboard-focus=true]]:ring-[color-mix(in_srgb,var(--primary)_25%,transparent)]",
+    "has-[[data-slot=input-group-control][aria-invalid=true]:not(:focus)]:border-negative has-[[data-slot=input-group-control][aria-invalid=true]:not(:focus)]:ring-2 has-[[data-slot=input-group-control][aria-invalid=true]:not(:focus)]:ring-[color-mix(in_srgb,var(--negative)_25%,transparent)]",
     "has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:items-stretch",
     "has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:items-stretch",
     "has-[>textarea]:h-auto",
     "data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50",
-    "data-[invalid=true]:not(:focus-within):border-(--color-negative-vibrant) data-[invalid=true]:not(:focus-within):ring-2 data-[invalid=true]:not(:focus-within):ring-[color-mix(in_srgb,var(--color-negative-vibrant)_25%,transparent)]",
+    "data-[invalid=true]:not(:focus-within):border-negative data-[invalid=true]:not(:focus-within):ring-2 data-[invalid=true]:not(:focus-within):ring-[color-mix(in_srgb,var(--negative)_25%,transparent)]",
   ].join(" "),
   {
     variants: {

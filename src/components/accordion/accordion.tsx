@@ -8,13 +8,12 @@ import { cn } from "../../lib/utils"
 interface AccordionContextValue {
   openValues: string[]
   toggleValue: (value: string) => void
+  baseId: string
+  rootRef: React.RefObject<HTMLDivElement | null>
 }
 
 const AccordionContext = React.createContext<AccordionContextValue | null>(null)
-const AccordionItemContext = React.createContext<{
-  value: string
-  isOpen: boolean
-} | null>(null)
+const AccordionItemContext = React.createContext<{ value: string; isOpen: boolean; triggerId: string; panelId: string } | null>(null)
 
 export interface AccordionProps extends React.HTMLAttributes<HTMLDivElement> {
   type?: "single" | "multiple"
@@ -29,21 +28,23 @@ function toArray(val: string | string[] | undefined): string[] {
   return Array.isArray(val) ? val : [val]
 }
 
-export function Accordion({ type = "single", value, defaultValue, onValueChange, collapsible = true, className, children, ...props }: AccordionProps) {
+/**
+ * WAI-ARIA APG compliant Accordion with `aria-controls`, `aria-labelledby`,
+ * `role="region"`, and ArrowDown/ArrowUp/Home/End keyboard navigation.
+ */
+export function Accordion({ type = "single", value, defaultValue, onValueChange, collapsible = true, className, children, onKeyDown, ...props }: AccordionProps) {
   const [internal, setInternal] = React.useState<string[]>(() => toArray(defaultValue))
   const isControlled = value !== undefined
   const openValues = isControlled ? toArray(value) : internal
+  const baseId = React.useId()
+  const rootRef = React.useRef<HTMLDivElement>(null)
 
   const toggleValue = React.useCallback(
     (itemValue: string) => {
       const exists = openValues.includes(itemValue)
       let next: string[]
       if (type === "single") {
-        if (exists) {
-          next = collapsible ? [] : openValues
-        } else {
-          next = [itemValue]
-        }
+        next = exists ? (collapsible ? [] : openValues) : [itemValue]
       } else {
         next = exists ? openValues.filter((v) => v !== itemValue) : [...openValues, itemValue]
       }
@@ -53,9 +54,30 @@ export function Accordion({ type = "single", value, defaultValue, onValueChange,
     [collapsible, isControlled, onValueChange, openValues, type]
   )
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(e)
+    const triggers = Array.from(rootRef.current?.querySelectorAll<HTMLButtonElement>('[data-slot="accordion-trigger"]:not([disabled])') ?? [])
+    if (triggers.length === 0) return
+    const idx = triggers.indexOf(document.activeElement as HTMLButtonElement)
+    if (idx === -1) return
+    if (e.key === "ArrowDown") {
+      e.preventDefault()
+      triggers[(idx + 1) % triggers.length]?.focus()
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault()
+      triggers[(idx - 1 + triggers.length) % triggers.length]?.focus()
+    } else if (e.key === "Home") {
+      e.preventDefault()
+      triggers[0]?.focus()
+    } else if (e.key === "End") {
+      e.preventDefault()
+      triggers[triggers.length - 1]?.focus()
+    }
+  }
+
   return (
-    <AccordionContext.Provider value={{ openValues, toggleValue }}>
-      <div data-slot="accordion" className={cn("flex w-full flex-col divide-y divide-(--border)", className)} {...props}>
+    <AccordionContext.Provider value={{ openValues, toggleValue, baseId, rootRef }}>
+      <div ref={rootRef} data-slot="accordion" onKeyDown={handleKeyDown} className={cn("flex w-full flex-col divide-y divide-border-subtle", className)} {...props}>
         {children}
       </div>
     </AccordionContext.Provider>
@@ -69,8 +91,10 @@ export interface AccordionItemProps extends React.HTMLAttributes<HTMLDivElement>
 export function AccordionItem({ value, className, children, ...props }: AccordionItemProps) {
   const ctx = React.useContext(AccordionContext)
   const isOpen = ctx?.openValues.includes(value) ?? false
+  const triggerId = `${ctx?.baseId ?? "acc"}-trigger-${value}`
+  const panelId = `${ctx?.baseId ?? "acc"}-panel-${value}`
   return (
-    <AccordionItemContext.Provider value={{ value, isOpen }}>
+    <AccordionItemContext.Provider value={{ value, isOpen, triggerId, panelId }}>
       <div data-slot="accordion-item" data-state={isOpen ? "open" : "closed"} className={cn("py-1", className)} {...props}>
         {children}
       </div>
@@ -85,23 +109,27 @@ export function AccordionTrigger({ className, children, onClick, ...props }: Acc
   const item = React.useContext(AccordionItemContext)
 
   return (
-    <button
-      type="button"
-      data-slot="accordion-trigger"
-      aria-expanded={item?.isOpen ?? false}
-      onClick={(e) => {
-        if (item) ctx?.toggleValue(item.value)
-        onClick?.(e)
-      }}
-      className={cn(
-        "gap-3 py-2.5 text-sm font-medium flex w-full items-center justify-between text-start text-(--foreground) transition-colors hover:text-(--color-primary-vibrant) focus-visible:shadow-(--focus-ring) focus-visible:outline-none",
-        className
-      )}
-      {...props}
-    >
-      <span className="flex-1">{children}</span>
-      <IconChevronDown className={cn("size-4 shrink-0 text-(--color-grey-vibrant) transition-transform duration-150", item?.isOpen && "rotate-180")} />
-    </button>
+    <h3 className="m-0 flex">
+      <button
+        type="button"
+        id={item?.triggerId}
+        data-slot="accordion-trigger"
+        aria-expanded={item?.isOpen ?? false}
+        aria-controls={item?.panelId}
+        onClick={(e) => {
+          if (item) ctx?.toggleValue(item.value)
+          onClick?.(e)
+        }}
+        className={cn(
+          "touch-target flex w-full items-center justify-between gap-3 rounded-(--radius-xs) py-3 text-start text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:shadow-(--focus-ring) focus-visible:outline-none",
+          className
+        )}
+        {...props}
+      >
+        <span className="flex-1">{children}</span>
+        <IconChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none", item?.isOpen && "rotate-180")} aria-hidden="true" />
+      </button>
+    </h3>
   )
 }
 
@@ -111,7 +139,7 @@ export function AccordionContent({ className, children, ...props }: AccordionCon
   const item = React.useContext(AccordionItemContext)
   if (!item?.isOpen) return null
   return (
-    <div data-slot="accordion-content" className={cn("pb-3 text-xs leading-relaxed text-(--color-grey-vibrant)", className)} {...props}>
+    <div id={item.panelId} role="region" aria-labelledby={item.triggerId} data-slot="accordion-content" className={cn("pb-3 text-sm leading-relaxed text-muted-foreground", className)} {...props}>
       {children}
     </div>
   )

@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "بستن",
+      "cancel": "لغو",
+      "confirm": "تأیید",
+      "clear": "پاک کردن",
+      "search": "جستجو",
+      "loading": "در حال بارگذاری",
+      "retry": "تلاش مجدد",
+      "empty": "موردی وجود ندارد",
+      "error": "مشکلی پیش آمد",
+      "previous": "قبلی",
+      "next": "بعدی",
+      "more": "بیشتر",
+      "selectedCount": "{count} مورد انتخاب شده",
+      "required": "الزامی",
+      "optional": "اختیاری",
+      "showPassword": "نمایش رمز عبور",
+      "hidePassword": "پنهان کردن رمز عبور",
+      "copy": "کپی",
+      "copied": "کپی شد",
+      "copyFailed": "کپی ناموفق بود"
+    },
+    "dialog": {
+      "close": "بستن پنجره"
+    },
+    "sheet": {
+      "close": "بستن پنل"
+    },
+    "drawer": {
+      "close": "بستن کشو",
+      "dragHandle": "برای تغییر اندازه یا بستن بکشید"
+    },
+    "alert": {
+      "dismiss": "بستن هشدار",
+      "notificationsRegion": "اعلان‌ها"
+    },
+    "breadcrumb": {
+      "label": "مسیر راهنما",
+      "morePages": "صفحات بیشتر"
+    },
+    "pagination": {
+      "label": "صفحه‌بندی",
+      "previous": "رفتن به صفحه قبلی",
+      "next": "رفتن به صفحه بعدی",
+      "page": "صفحه {page}",
+      "morePages": "صفحات بیشتر"
+    },
+    "carousel": {
+      "label": "اسلایدر",
+      "previousSlide": "اسلاید قبلی",
+      "nextSlide": "اسلاید بعدی",
+      "slideOf": "اسلاید {current} از {total}",
+      "goToSlide": "رفتن به اسلاید {index}"
+    },
+    "calendar": {
+      "previousMonth": "ماه قبل",
+      "nextMonth": "ماه بعد",
+      "selectMonth": "انتخاب ماه",
+      "selectYear": "انتخاب سال",
+      "today": "امروز"
+    },
+    "command": {
+      "title": "پالت فرمان",
+      "description": "جستجوی فرمان برای اجرا",
+      "placeholder": "فرمانی بنویسید یا جستجو کنید...",
+      "empty": "نتیجه‌ای یافت نشد"
+    },
+    "combobox": {
+      "placeholder": "گزینه‌ای را انتخاب کنید...",
+      "empty": "گزینه‌ای یافت نشد",
+      "removeItem": "حذف {label}",
+      "toggleOptions": "تغییر وضعیت گزینه‌ها"
+    },
+    "select": {
+      "placeholder": "یک گزینه انتخاب کنید"
+    },
+    "sidebar": {
+      "label": "ناوبری کناری",
+      "toggle": "تغییر وضعیت نوار کناری",
+      "expand": "باز کردن نوار کناری",
+      "collapse": "بستن نوار کناری",
+      "resize": "تغییر اندازه نوار کناری"
+    },
+    "table": {
+      "caption": "جدول داده‌ها",
+      "sortAscending": "مرتب‌سازی صعودی",
+      "sortDescending": "مرتب‌سازی نزولی",
+      "sortNone": "بدون مرتب‌سازی",
+      "sortBy": "مرتب‌سازی بر اساس {column}",
+      "selectAllRows": "انتخاب همه ردیف‌ها",
+      "selectRow": "انتخاب ردیف {row}",
+      "resizeColumn": "تغییر اندازه ستون {column}",
+      "columnResized": "عرض ستون {column} برابر {width} پیکسل",
+      "empty": "ردیفی برای نمایش وجود ندارد",
+      "selectedAnnouncement": "{count} از {total} ردیف انتخاب شده"
+    },
+    "drag": {
+      "instructions": "برای برداشتن Space یا Enter را فشار دهید، برای جابجایی از کلیدهای جهت‌نما استفاده کنید، برای رها کردن Space یا Enter را بزنید یا برای لغو Escape را فشار دهید.",
+      "lifted": "{item} برداشته شد. موقعیت {position}.",
+      "moved": "{item} به {position} منتقل شد.",
+      "dropped": "{item} در {position} رها شد.",
+      "cancelled": "جابجایی {item} لغو شد. به موقعیت اولیه بازگشت."
+    },
+    "selection": {
+      "toggledOn": "{item} انتخاب شد",
+      "toggledOff": "انتخاب {item} لغو شد",
+      "rangeSelected": "{count} مورد انتخاب شد",
+      "allSelected": "همه {count} مورد انتخاب شدند",
+      "cleared": "انتخاب پاک شد"
+    },
+    "validation": {
+      "summaryTitle": "لطفاً {count} خطای اعتبارسنجی را برطرف کنید",
+      "valueMissing": "این فیلد الزامی است",
+      "typeMismatch": "لطفاً مقدار معتبری وارد کنید",
+      "patternMismatch": "مقدار با قالب مورد نیاز مطابقت ندارد",
+      "tooShort": "مقدار خیلی کوتاه است",
+      "tooLong": "مقدار خیلی طولانی است",
+      "rangeUnderflow": "مقدار کمتر از حداقل مجاز است",
+      "rangeOverflow": "مقدار بیشتر از حداکثر مجاز است",
+      "stepMismatch": "لطفاً مقدار گام معتبری وارد کنید",
+      "valid": "معتبر",
+      "validating": "در حال اعتبارسنجی..."
+    },
+    "code": {
+      "digitLabel": "نویسه {index} از {total}",
+      "groupLabel": "کد تأیید"
+    },
+    "media": {
+      "play": "پخش",
+      "pause": "توقف",
+      "mute": "بی‌صدا",
+      "unmute": "باصدا",
+      "fullscreen": "تمام‌صفحه",
+      "exitFullscreen": "خروج از تمام‌صفحه",
+      "seek": "جستجوی موقعیت",
+      "volume": "بلندی صدا",
+      "settings": "تنظیمات پخش",
+      "speed": "سرعت پخش",
+      "quality": "کیفیت",
+      "captions": "زیرنویس",
+      "pip": "تصویر در تصویر",
+      "resizePip": "برای تغییر اندازه تصویر در تصویر بکشید"
+    },
+    "swipe": {
+      "actionsLabel": "عملیات کشیدن",
+      "openActions": "نمایش عملیات"
+    },
+    "radialMenu": {
+      "label": "منوی شعاعی",
+      "close": "بستن منو"
+    },
+    "dock": {
+      "label": "ناوبری داک"
+    },
+    "questionnaire": {
+      "previous": "قبلی",
+      "next": "بعدی",
+      "skip": "رد شدن",
+      "submit": "ارسال",
+      "progress": "مرحله {current} از {total}"
+    },
+    "toast": {
+      "regionLabel": "اعلان‌های فوری",
+      "expand": "باز کردن اعلان‌ها",
+      "collapse": "جمع کردن اعلان‌ها"
+    },
+    "colorSelector": {
+      "label": "انتخابگر رنگ",
+      "customColor": "رنگ سفارشی"
+    },
+    "iconSelector": {
+      "label": "انتخابگر آیکون",
+      "searchPlaceholder": "جستجوی آیکون‌ها...",
+      "empty": "آیکونی یافت نشد"
+    },
+    "imageCropper": {
+      "label": "برش تصویر",
+      "zoom": "بزرگ‌نمایی",
+      "rotate": "چرخش",
+      "reset": "بازنشانی برش"
+    }
+  }
+}

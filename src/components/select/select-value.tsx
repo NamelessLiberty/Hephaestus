@@ -22,7 +22,7 @@ export function SelectValue({ className, placeholder = "Select an option...", ch
   const resolvedLabel = !hasValue ? null : Array.isArray(value) ? value.map((v) => labels[v] ?? v).join(", ") : typeof value === "string" ? (labels[value] ?? value) : null
 
   return (
-    <span data-slot="select-value" data-placeholder={hasValue ? undefined : "true"} className={cn("flex-1 truncate text-start", !hasValue && "text-(--color-grey-vibrant)", className)} {...props}>
+    <span data-slot="select-value" data-placeholder={hasValue ? undefined : "true"} className={cn("flex-1 truncate text-start", !hasValue && "text-grey", className)} {...props}>
       {children ?? (hasValue ? resolvedLabel : placeholder)}
     </span>
   )

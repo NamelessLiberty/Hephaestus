@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Zatvori",
+      "cancel": "Otkaži",
+      "confirm": "Potvrdi",
+      "clear": "Očisti",
+      "search": "Pretraži",
+      "loading": "Učitavanje",
+      "retry": "Pokušaj ponovo",
+      "empty": "Nema stavki",
+      "error": "Nešto je pošlo po zlu",
+      "previous": "Prethodno",
+      "next": "Sledeće",
+      "more": "Više",
+      "selectedCount": "Izabrano: {count}",
+      "required": "Obavezno",
+      "optional": "Opciono",
+      "showPassword": "Prikaži lozinku",
+      "hidePassword": "Sakrij lozinku",
+      "copy": "Kopiraj",
+      "copied": "Kopirano",
+      "copyFailed": "Kopiranje nije uspelo"
+    },
+    "dialog": {
+      "close": "Zatvori dijalog"
+    },
+    "sheet": {
+      "close": "Zatvori panel"
+    },
+    "drawer": {
+      "close": "Zatvori fioku",
+      "dragHandle": "Prevucite za promenu veličine ili zatvaranje"
+    },
+    "alert": {
+      "dismiss": "Odbaci obaveštenje",
+      "notificationsRegion": "Obaveštenja"
+    },
+    "breadcrumb": {
+      "label": "Putanja navigacije",
+      "morePages": "Više stranica"
+    },
+    "pagination": {
+      "label": "Paginacija",
+      "previous": "Idi na prethodnu stranicu",
+      "next": "Idi na sledeću stranicu",
+      "page": "Stranica {page}",
+      "morePages": "Više stranica"
+    },
+    "carousel": {
+      "label": "Karusel",
+      "previousSlide": "Prethodni slajd",
+      "nextSlide": "Sledeći slajd",
+      "slideOf": "Slajd {current} od {total}",
+      "goToSlide": "Idi na slajd {index}"
+    },
+    "calendar": {
+      "previousMonth": "Prethodni mesec",
+      "nextMonth": "Sledeći mesec",
+      "selectMonth": "Izaberi mesec",
+      "selectYear": "Izaberi godinu",
+      "today": "Danas"
+    },
+    "command": {
+      "title": "Paleta komandi",
+      "description": "Pretražite komandu za pokretanje",
+      "placeholder": "Unesite komandu ili pretražite...",
+      "empty": "Nema pronađenih rezultata"
+    },
+    "combobox": {
+      "placeholder": "Izaberite opciju...",
+      "empty": "Nema pronađenih opcija",
+      "removeItem": "Ukloni {label}",
+      "toggleOptions": "Prikaži/sakrij opcije"
+    },
+    "select": {
+      "placeholder": "Izaberite opciju"
+    },
+    "sidebar": {
+      "label": "Bočna navigacija",
+      "toggle": "Prikaži/sakrij bočnu traku",
+      "expand": "Proširi bočnu traku",
+      "collapse": "Skupi bočnu traku",
+      "resize": "Promeni veličinu bočne trake"
+    },
+    "table": {
+      "caption": "Tabela podataka",
+      "sortAscending": "Sortirano rastuće",
+      "sortDescending": "Sortirano opadajuće",
+      "sortNone": "Nije sortirano",
+      "sortBy": "Sortiraj po {column}",
+      "selectAllRows": "Izaberi sve redove",
+      "selectRow": "Izaberi red {row}",
+      "resizeColumn": "Promeni širinu kolone {column}",
+      "columnResized": "Širina kolone {column}: {width} piksela",
+      "empty": "Nema redova za prikaz",
+      "selectedAnnouncement": "Izabrano {count} od {total} redova"
+    },
+    "drag": {
+      "instructions": "Pritisnite Space ili Enter za podizanje, strelice za pomeranje, Space ili Enter za spuštanje, ili Escape za otkazivanje.",
+      "lifted": "Podignuto: {item}. Pozicija {position}.",
+      "moved": "{item} pomereno na {position}.",
+      "dropped": "{item} spušteno na {position}.",
+      "cancelled": "Pomeranje {item} otkazano. Vraćeno na početnu poziciju."
+    },
+    "selection": {
+      "toggledOn": "{item} izabrano",
+      "toggledOff": "{item} poništeno",
+      "rangeSelected": "Izabrano {count} stavki",
+      "allSelected": "Sve {count} stavke izabrane",
+      "cleared": "Izbor očišćen"
+    },
+    "validation": {
+      "summaryTitle": "Ispravite {count} grešaka validacije",
+      "valueMissing": "Ovo polje je obavezno",
+      "typeMismatch": "Unesite ispravnu vrednost",
+      "patternMismatch": "Vrednost ne odgovara traženom formatu",
+      "tooShort": "Vrednost je prekratka",
+      "tooLong": "Vrednost je predugačka",
+      "rangeUnderflow": "Vrednost je ispod dozvoljenog minimuma",
+      "rangeOverflow": "Vrednost prelazi dozvoljeni maksimum",
+      "stepMismatch": "Unesite ispravnu vrednost koraka",
+      "valid": "Ispravno",
+      "validating": "Provera..."
+    },
+    "code": {
+      "digitLabel": "Znak {index} od {total}",
+      "groupLabel": "Verifikacioni kod"
+    },
+    "media": {
+      "play": "Pusti",
+      "pause": "Pauziraj",
+      "mute": "Isključi zvuk",
+      "unmute": "Uključi zvuk",
+      "fullscreen": "Ceo ekran",
+      "exitFullscreen": "Izađi iz celog ekrana",
+      "seek": "Traži poziciju",
+      "volume": "Jačina zvuka",
+      "settings": "Podešavanja reprodukcije",
+      "speed": "Brzina reprodukcije",
+      "quality": "Kvalitet",
+      "captions": "Titlovi",
+      "pip": "Slika u slici",
+      "resizePip": "Prevucite za promenu veličine slike u slici"
+    },
+    "swipe": {
+      "actionsLabel": "Radnje prevlačenjem",
+      "openActions": "Prikaži radnje"
+    },
+    "radialMenu": {
+      "label": "Radijalni meni",
+      "close": "Zatvori meni"
+    },
+    "dock": {
+      "label": "Dok navigacija"
+    },
+    "questionnaire": {
+      "previous": "Prethodno",
+      "next": "Sledeće",
+      "skip": "Preskoči",
+      "submit": "Pošalji",
+      "progress": "Korak {current} od {total}"
+    },
+    "toast": {
+      "regionLabel": "Toast obaveštenja",
+      "expand": "Proširi obaveštenja",
+      "collapse": "Skupi obaveštenja"
+    },
+    "colorSelector": {
+      "label": "Birač boja",
+      "customColor": "Prilagođena boja"
+    },
+    "iconSelector": {
+      "label": "Birač ikona",
+      "searchPlaceholder": "Pretraži ikone...",
+      "empty": "Nema pronađenih ikona"
+    },
+    "imageCropper": {
+      "label": "Isecanje slike",
+      "zoom": "Zumiranje",
+      "rotate": "Rotiraj",
+      "reset": "Resetuj isecanje"
+    }
+  }
+}

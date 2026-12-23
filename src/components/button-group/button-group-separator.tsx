@@ -14,17 +14,17 @@ import type { SeparatorProps } from "../separator/separator"
 export type ButtonGroupSeparatorLength = "full" | "partial"
 
 const FILLED_CONTAINER_BG: Partial<Record<ButtonVariant, string>> = {
-  primary: "bg-(--color-primary-vibrant)",
-  secondary: "bg-(--color-secondary-vibrant)",
-  dim: "bg-(--color-dim-vibrant)",
-  destructive: "bg-[color-mix(in_srgb,var(--color-negative-vibrant)_14%,transparent)]",
+  primary: "bg-primary",
+  secondary: "bg-secondary",
+  dim: "bg-dim",
+  destructive: "bg-[color-mix(in_srgb,var(--negative)_14%,transparent)]",
 }
 
 const FILLED_SEPARATOR_COLOR: Partial<Record<ButtonVariant, string>> = {
   primary: "[--separator-color:rgba(255,255,255,0.28)]",
   secondary: "[--separator-color:rgba(9,9,11,0.2)]",
   dim: "[--separator-color:color-mix(in_srgb,var(--foreground)_22%,transparent)]",
-  destructive: "[--separator-color:color-mix(in_srgb,var(--color-negative-vibrant)_35%,transparent)]",
+  destructive: "[--separator-color:color-mix(in_srgb,var(--negative)_35%,transparent)]",
 }
 
 /**
@@ -69,7 +69,7 @@ export function ButtonGroupSeparator({ className, orientation = "vertical", leng
   const containerBg = isFilled && groupVariant ? FILLED_CONTAINER_BG[groupVariant] : undefined
   const separatorColor = isFilled && groupVariant ? FILLED_SEPARATOR_COLOR[groupVariant] : undefined
 
-  const edgeBorderClass = isVertical ? cn("border-x-0 border-y", isOutline ? "border-(--border)" : "border-transparent") : cn("border-x border-y-0", isOutline ? "border-(--border)" : "border-transparent")
+  const edgeBorderClass = isVertical ? cn("border-x-0 border-y", isOutline ? "border-border" : "border-transparent") : cn("border-x border-y-0", isOutline ? "border-border" : "border-transparent")
 
   return (
     <div

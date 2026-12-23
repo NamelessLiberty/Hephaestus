@@ -41,7 +41,7 @@ export function DropdownCheckboxItem({ className, checked = false, onCheckedChan
       className={cn(dropdownItemVariants({ variant: "default" }), "ps-7", className)}
       {...props}
     >
-      <span className="start-2 size-4 pointer-events-none absolute flex items-center justify-center">{checked ? <IconCheck className="size-3.5 text-(--color-primary-vibrant)" /> : null}</span>
+      <span className="start-2 size-4 pointer-events-none absolute flex items-center justify-center">{checked ? <IconCheck className="size-3.5 text-primary" /> : null}</span>
       {children}
     </button>
   )

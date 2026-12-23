@@ -1,0 +1,189 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "关脱",
+      "cancel": "取消",
+      "confirm": "确认",
+      "clear": "清脱",
+      "search": "寻",
+      "loading": "加载中",
+      "retry": "再试一记",
+      "empty": "呒没项目",
+      "error": "出了点毛病",
+      "previous": "上一个",
+      "next": "下一个",
+      "more": "更多",
+      "selectedCount": "选了 {count} 项",
+      "required": "必填",
+      "optional": "选填",
+      "showPassword": "显示密码",
+      "hidePassword": "藏起密码",
+      "copy": "复制",
+      "copied": "复制好了",
+      "copyFailed": "复制失败"
+    },
+    "dialog": {
+      "close": "关脱对话框"
+    },
+    "sheet": {
+      "close": "关脱工作表"
+    },
+    "drawer": {
+      "close": "关脱抽屉",
+      "dragHandle": "拖曳来调整大细或者关脱"
+    },
+    "alert": {
+      "dismiss": "关脱提醒",
+      "notificationsRegion": "通知"
+    },
+    "breadcrumb": {
+      "label": "导航路径",
+      "morePages": "更多页面"
+    },
+    "pagination": {
+      "label": "分页",
+      "previous": "到上一页",
+      "next": "到下一页",
+      "page": "第 {page} 页",
+      "morePages": "更多页面"
+    },
+    "carousel": {
+      "label": "轮播",
+      "previousSlide": "上一张幻灯片",
+      "nextSlide": "下一张幻灯片",
+      "slideOf": "第 {current} 张，共 {total} 张",
+      "goToSlide": "到第 {index} 张幻灯片"
+    },
+    "calendar": {
+      "previousMonth": "上个月",
+      "nextMonth": "下个月",
+      "selectMonth": "选月份",
+      "selectYear": "选年份",
+      "today": "今朝"
+    },
+    "command": {
+      "title": "命令面板",
+      "description": "寻要运行个命令",
+      "placeholder": "输入命令或者寻...",
+      "empty": "寻勿着结果"
+    },
+    "combobox": {
+      "placeholder": "选选项...",
+      "empty": "寻勿着选项",
+      "removeItem": "拿脱 {label}",
+      "toggleOptions": "切换选项"
+    },
+    "select": {
+      "placeholder": "选一个选项"
+    },
+    "sidebar": {
+      "label": "侧边栏导航",
+      "toggle": "切换侧边栏",
+      "expand": "展开侧边栏",
+      "collapse": "收起侧边栏",
+      "resize": "调整侧边栏大细"
+    },
+    "table": {
+      "caption": "数据表",
+      "sortAscending": "按升序排好",
+      "sortDescending": "按降序排好",
+      "sortNone": "未排序",
+      "sortBy": "按 {column} 排序",
+      "selectAllRows": "全选所有行",
+      "selectRow": "选第 {row} 行",
+      "resizeColumn": "调整 {column} 列宽",
+      "columnResized": "{column} 列宽 {width} 像素",
+      "empty": "呒没好显示个行",
+      "selectedAnnouncement": "选了 {count} 行，共 {total} 行"
+    },
+    "drag": {
+      "instructions": "按空格或者回车拎起来，用方向键移动，按空格或者回车放落去，或者按 Esc 取消。",
+      "lifted": "拎起了 {item}。位置 {position}。",
+      "moved": "拿 {item} 移到 {position}。",
+      "dropped": "拿 {item} 放勒 {position}。",
+      "cancelled": "取消移动 {item}。回到原来位置。"
+    },
+    "selection": {
+      "toggledOn": "选了 {item}",
+      "toggledOff": "取消选 {item}",
+      "rangeSelected": "选了 {count} 项",
+      "allSelected": "全选了 {count} 项",
+      "cleared": "清脱了选择"
+    },
+    "validation": {
+      "summaryTitle": "请改好 {count} 个验证错误",
+      "valueMissing": "迭一栏是必填个",
+      "typeMismatch": "请输入有效个值",
+      "patternMismatch": "值勿符合需要个格式",
+      "tooShort": "值忒短",
+      "tooLong": "值忒长",
+      "rangeUnderflow": "值低于允许个最小值",
+      "rangeOverflow": "值超过允许个最大值",
+      "stepMismatch": "请输入有效个步长值",
+      "valid": "有效",
+      "validating": "验证中..."
+    },
+    "code": {
+      "digitLabel": "第 {index} 个字符，共 {total} 个",
+      "groupLabel": "验证码"
+    },
+    "media": {
+      "play": "播放",
+      "pause": "暂停",
+      "mute": "静音",
+      "unmute": "取消静音",
+      "fullscreen": "进入全屏",
+      "exitFullscreen": "退出全屏",
+      "seek": "跳转位置",
+      "volume": "音量",
+      "settings": "播放设置",
+      "speed": "播放速度",
+      "quality": "画质",
+      "captions": "字幕",
+      "pip": "画中画",
+      "resizePip": "拖曳来调整画中画大细"
+    },
+    "swipe": {
+      "actionsLabel": "滑动操作",
+      "openActions": "显示操作"
+    },
+    "radialMenu": {
+      "label": "环形菜单",
+      "close": "关脱菜单"
+    },
+    "dock": {
+      "label": "程序坞导航"
+    },
+    "questionnaire": {
+      "previous": "上一步",
+      "next": "下一步",
+      "skip": "跳过",
+      "submit": "提交",
+      "progress": "第 {current} 步，共 {total} 步"
+    },
+    "toast": {
+      "regionLabel": "弹出通知",
+      "expand": "展开通知",
+      "collapse": "收起通知"
+    },
+    "colorSelector": {
+      "label": "颜色选择器",
+      "customColor": "自定义颜色"
+    },
+    "iconSelector": {
+      "label": "图标选择器",
+      "searchPlaceholder": "寻图标...",
+      "empty": "寻勿着图标"
+    },
+    "imageCropper": {
+      "label": "图片裁剪器",
+      "zoom": "缩放",
+      "rotate": "旋转",
+      "reset": "重置裁剪"
+    },
+    "languageSelector": {
+      "language": "语言",
+      "variant": "方言 / 地区"
+    }
+  }
+}

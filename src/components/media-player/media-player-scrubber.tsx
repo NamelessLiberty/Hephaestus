@@ -3,6 +3,7 @@
 import React, { useCallback, useRef, useState } from "react"
 import { formatMediaTime, useMediaPlayer } from "./media-player-root"
 import { PERCENT_MAX } from "./constants"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { cn } from "../../lib/utils"
 
 export interface MediaPlayerScrubberProps {
@@ -11,6 +12,7 @@ export interface MediaPlayerScrubberProps {
 
 export function MediaPlayerScrubber({ className }: MediaPlayerScrubberProps) {
   const { state, durationOverride, chapters, seekTo } = useMediaPlayer()
+  const { t, isRtl } = useHephaestusI18n()
   const trackRef = useRef<HTMLDivElement>(null)
   const [hoverPercent, setHoverPercent] = useState<number | null>(null)
 
@@ -36,10 +38,29 @@ export function MediaPlayerScrubber({ className }: MediaPlayerScrubberProps) {
       ref={trackRef}
       role="slider"
       tabIndex={0}
-      aria-label="Seek timeline"
+      aria-label={t("media.seek")}
       aria-valuemin={0}
       aria-valuemax={Math.round(duration)}
       aria-valuenow={Math.round(state.currentTime)}
+      onKeyDown={(e) => {
+        if (duration <= 0) return
+        const step = e.shiftKey ? 30 : 5
+        const fwd = isRtl ? "ArrowLeft" : "ArrowRight"
+        const bwd = isRtl ? "ArrowRight" : "ArrowLeft"
+        if (e.key === fwd || e.key === "ArrowUp") {
+          e.preventDefault()
+          seekTo(Math.min(duration, state.currentTime + step))
+        } else if (e.key === bwd || e.key === "ArrowDown") {
+          e.preventDefault()
+          seekTo(Math.max(0, state.currentTime - step))
+        } else if (e.key === "Home") {
+          e.preventDefault()
+          seekTo(0)
+        } else if (e.key === "End") {
+          e.preventDefault()
+          seekTo(duration)
+        }
+      }}
       onMouseMove={(e) => {
         const { pct } = getTimeFromClientX(e.clientX)
         setHoverPercent(pct)
@@ -53,24 +74,24 @@ export function MediaPlayerScrubber({ className }: MediaPlayerScrubberProps) {
       className={cn("group h-5 relative flex w-full cursor-pointer items-center", className)}
     >
       {hoverPercent !== null && hoverTime !== null && (
-        <div className="-top-9 border-white/15 bg-black/90 px-2 py-1 text-xs font-medium text-white backdrop-blur pointer-events-none absolute -translate-x-1/2 rounded-md border shadow-lg" style={{ left: `${hoverPercent}%` }}>
-          <span>{formatMediaTime(hoverTime)}</span>
-          {hoverChapter ? <span className="ml-1.5 text-white/70">· {hoverChapter.title}</span> : null}
+        <div className="frost pointer-events-none absolute -top-9 -translate-x-1/2 rounded-(--radius-sm) px-2 py-1 text-xs font-medium text-foreground" style={{ insetInlineStart: `${hoverPercent}%` }}>
+          <span className="tabular-nums">{formatMediaTime(hoverTime)}</span>
+          {hoverChapter ? <span className="ms-1.5 text-muted-foreground">· {hoverChapter.title}</span> : null}
         </div>
       )}
 
-      <div className="h-1.5 bg-white/20 group-hover:h-2 relative w-full overflow-hidden rounded-full transition-all">
-        <div className="inset-y-0 left-0 bg-white/35 absolute transition-all" style={{ width: `${bufferedPct}%` }} />
-        <div className="inset-y-0 left-0 bg-primary absolute transition-all" style={{ width: `${progressPct}%` }} />
+      <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-white/20 transition-all group-hover:h-2">
+        <div className="absolute inset-y-0 start-0 bg-white/35 transition-all" style={{ width: `${bufferedPct}%` }} />
+        <div className="absolute inset-y-0 start-0 bg-primary transition-all" style={{ width: `${progressPct}%` }} />
         {duration > 0 &&
           chapters.map((ch, idx) => {
             const leftPct = (ch.startSec / duration) * PERCENT_MAX
             if (leftPct <= 0 || leftPct >= PERCENT_MAX) return null
-            return <div key={`${ch.title}-${idx}`} className="inset-y-0 w-0.5 bg-black/70 absolute" style={{ left: `${leftPct}%` }} />
+            return <div key={`${ch.title}-${idx}`} className="absolute inset-y-0 w-0.5 bg-black/70" style={{ insetInlineStart: `${leftPct}%` }} />
           })}
       </div>
 
-      <div className="size-3.5 bg-white shadow pointer-events-none absolute -translate-x-1/2 rounded-full transition-transform group-hover:scale-110" style={{ left: `${progressPct}%` }} />
+      <div className="pointer-events-none absolute size-3.5 -translate-x-1/2 rounded-full bg-white shadow transition-transform group-hover:scale-110" style={{ insetInlineStart: `${progressPct}%` }} />
     </div>
   )
 }

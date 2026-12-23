@@ -1,0 +1,189 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Rufe",
+      "cancel": "Soke",
+      "confirm": "Tabbatar",
+      "clear": "Share",
+      "search": "Nema",
+      "loading": "Ana lodawa",
+      "retry": "Sake gwadawa",
+      "empty": "Babu abubuwa",
+      "error": "Wani abu ya goce",
+      "previous": "Na baya",
+      "next": "Na gaba",
+      "more": "Ƙari",
+      "selectedCount": "An zaɓi {count}",
+      "required": "Ana buƙata",
+      "optional": "Na zaɓi",
+      "showPassword": "Nuna kalmar sirri",
+      "hidePassword": "Ɓoye kalmar sirri",
+      "copy": "Kwafi",
+      "copied": "An kwafi",
+      "copyFailed": "An kasa kwafawa"
+    },
+    "dialog": {
+      "close": "Rufe taga"
+    },
+    "sheet": {
+      "close": "Rufe takarda"
+    },
+    "drawer": {
+      "close": "Rufe aljihu",
+      "dragHandle": "Ja don sake girma ko rufewa"
+    },
+    "alert": {
+      "dismiss": "Rufe faɗakarwa",
+      "notificationsRegion": "Sanarwa"
+    },
+    "breadcrumb": {
+      "label": "Hanyar bibiya",
+      "morePages": "Ƙarin shafuka"
+    },
+    "pagination": {
+      "label": "Rarraba shafuka",
+      "previous": "Je shafin baya",
+      "next": "Je shafin gaba",
+      "page": "Shafi na {page}",
+      "morePages": "Ƙarin shafuka"
+    },
+    "carousel": {
+      "label": "Silayidi mai juyawa",
+      "previousSlide": "Silayidi na baya",
+      "nextSlide": "Silayidi na gaba",
+      "slideOf": "Silayidi {current} cikin {total}",
+      "goToSlide": "Je silayidi {index}"
+    },
+    "calendar": {
+      "previousMonth": "Watan baya",
+      "nextMonth": "Watan gaba",
+      "selectMonth": "Zaɓi wata",
+      "selectYear": "Zaɓi shekara",
+      "today": "Yau"
+    },
+    "command": {
+      "title": "Falet ɗin umarni",
+      "description": "Nemo umarni don gudanarwa",
+      "placeholder": "Rubuta umarni ko nema...",
+      "empty": "Ba a sami sakamako ba"
+    },
+    "combobox": {
+      "placeholder": "Zaɓi zaɓi...",
+      "empty": "Ba a sami zaɓuɓɓuka ba",
+      "removeItem": "Cire {label}",
+      "toggleOptions": "Juya zaɓuɓɓuka"
+    },
+    "select": {
+      "placeholder": "Zaɓi zaɓi guda"
+    },
+    "sidebar": {
+      "label": "Kewayawar gefe",
+      "toggle": "Juya sandar gefe",
+      "expand": "Faɗaɗa sandar gefe",
+      "collapse": "Ninke sandar gefe",
+      "resize": "Sake girman sandar gefe"
+    },
+    "table": {
+      "caption": "Teburin bayanai",
+      "sortAscending": "An jera zuwa sama",
+      "sortDescending": "An jera zuwa ƙasa",
+      "sortNone": "Ba a jera ba",
+      "sortBy": "Jera ta {column}",
+      "selectAllRows": "Zaɓi duk layuka",
+      "selectRow": "Zaɓi layin {row}",
+      "resizeColumn": "Sake girman ginshiƙin {column}",
+      "columnResized": "Faɗin ginshiƙin {column} piksel {width}",
+      "empty": "Babu layukan da za a nuna",
+      "selectedAnnouncement": "An zaɓi layuka {count} cikin {total}"
+    },
+    "drag": {
+      "instructions": "Danna Space ko Enter don ɗagawa, yi amfani da maɓallan kibiya don motsawa, danna Space ko Enter don ajiyewa, ko Escape don sokewa.",
+      "lifted": "An ɗaga {item}. Matsayi {position}.",
+      "moved": "An motsa {item} zuwa matsayi {position}.",
+      "dropped": "An ajiye {item} a matsayi {position}.",
+      "cancelled": "An soke motsa {item}. Ya koma matsayin farko."
+    },
+    "selection": {
+      "toggledOn": "An zaɓi {item}",
+      "toggledOff": "An cire zaɓin {item}",
+      "rangeSelected": "An zaɓi abubuwa {count}",
+      "allSelected": "An zaɓi duk abubuwa {count}",
+      "cleared": "An share zaɓi"
+    },
+    "validation": {
+      "summaryTitle": "Da fatan za a gyara kuskuren tabbatarwa {count}",
+      "valueMissing": "Ana buƙatar wannan filin",
+      "typeMismatch": "Da fatan za a shigar da ƙima mai inganci",
+      "patternMismatch": "Ƙimar ba ta dace da tsarin da ake buƙata ba",
+      "tooShort": "Ƙimar ta yi gajarta da yawa",
+      "tooLong": "Ƙimar ta yi tsawo da yawa",
+      "rangeUnderflow": "Ƙimar ta yi ƙasa da mafi ƙarancin da aka yarda",
+      "rangeOverflow": "Ƙimar ta wuce mafi girman da aka yarda",
+      "stepMismatch": "Da fatan za a shigar da ƙimar mataki mai inganci",
+      "valid": "Ingantacce",
+      "validating": "Ana tabbatarwa..."
+    },
+    "code": {
+      "digitLabel": "Harafi {index} cikin {total}",
+      "groupLabel": "Lambar tabbatarwa"
+    },
+    "media": {
+      "play": "Kunna",
+      "pause": "Dakata",
+      "mute": "Kashe sauti",
+      "unmute": "Kunna sauti",
+      "fullscreen": "Cikakken allo",
+      "exitFullscreen": "Fita daga cikakken allo",
+      "seek": "Nemi wuri",
+      "volume": "Ƙarar sauti",
+      "settings": "Saitunan kunnawa",
+      "speed": "Saurin kunnawa",
+      "quality": "Inganci",
+      "captions": "Rubutun ƙasa",
+      "pip": "Hoto cikin hoto",
+      "resizePip": "Ja don sake girman hoto cikin hoto"
+    },
+    "swipe": {
+      "actionsLabel": "Ayyukan shafawa",
+      "openActions": "Nuna ayyuka"
+    },
+    "radialMenu": {
+      "label": "Menu mai da'ira",
+      "close": "Rufe menu"
+    },
+    "dock": {
+      "label": "Kewayawar dock"
+    },
+    "questionnaire": {
+      "previous": "Na baya",
+      "next": "Na gaba",
+      "skip": "Tsallake",
+      "submit": "Aika",
+      "progress": "Mataki {current} cikin {total}"
+    },
+    "toast": {
+      "regionLabel": "Sanarwar toast",
+      "expand": "Faɗaɗa sanarwa",
+      "collapse": "Ninke sanarwa"
+    },
+    "colorSelector": {
+      "label": "Mai zaɓin launi",
+      "customColor": "Launi na musamman"
+    },
+    "iconSelector": {
+      "label": "Mai zaɓin alama",
+      "searchPlaceholder": "Nemi alamomi...",
+      "empty": "Ba a sami alamomi ba"
+    },
+    "imageCropper": {
+      "label": "Mai yanke hoto",
+      "zoom": "Zuƙowa",
+      "rotate": "Juya",
+      "reset": "Sake saita yankewa"
+    },
+    "languageSelector": {
+      "language": "Harshe",
+      "variant": "Yare / Yanki"
+    }
+  }
+}

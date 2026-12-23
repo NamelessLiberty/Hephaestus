@@ -1,0 +1,189 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Tutup",
+      "cancel": "Batal",
+      "confirm": "Konfirmasi",
+      "clear": "Resiki",
+      "search": "Golek",
+      "loading": "Lagi ngemot",
+      "retry": "Coba maneh",
+      "empty": "Ora ana item",
+      "error": "Ana sing salah",
+      "previous": "Sadurunge",
+      "next": "Sabanjure",
+      "more": "Liyane",
+      "selectedCount": "{count} dipilih",
+      "required": "Wajib diisi",
+      "optional": "Opsional",
+      "showPassword": "Tuduhake sandhi",
+      "hidePassword": "Dhelikake sandhi",
+      "copy": "Salin",
+      "copied": "Disalin",
+      "copyFailed": "Gagal nyalin"
+    },
+    "dialog": {
+      "close": "Tutup dialog"
+    },
+    "sheet": {
+      "close": "Tutup lembar"
+    },
+    "drawer": {
+      "close": "Tutup laci",
+      "dragHandle": "Seret kanggo ngowahi ukuran utawa nutup"
+    },
+    "alert": {
+      "dismiss": "Tutup tandha",
+      "notificationsRegion": "Notifikasi"
+    },
+    "breadcrumb": {
+      "label": "Jejak navigasi",
+      "morePages": "Kaca liyane"
+    },
+    "pagination": {
+      "label": "Paginasi",
+      "previous": "Menyang kaca sadurunge",
+      "next": "Menyang kaca sabanjure",
+      "page": "Kaca {page}",
+      "morePages": "Kaca liyane"
+    },
+    "carousel": {
+      "label": "Karosel",
+      "previousSlide": "Slide sadurunge",
+      "nextSlide": "Slide sabanjure",
+      "slideOf": "Slide {current} saka {total}",
+      "goToSlide": "Menyang slide {index}"
+    },
+    "calendar": {
+      "previousMonth": "Sasi sadurunge",
+      "nextMonth": "Sasi sabanjure",
+      "selectMonth": "Pilih sasi",
+      "selectYear": "Pilih taun",
+      "today": "Dina iki"
+    },
+    "command": {
+      "title": "Palet printah",
+      "description": "Golek printah kanggo dijalankake",
+      "placeholder": "Ketik printah utawa golek...",
+      "empty": "Ora ana asil"
+    },
+    "combobox": {
+      "placeholder": "Pilih opsi...",
+      "empty": "Ora ana opsi",
+      "removeItem": "Busak {label}",
+      "toggleOptions": "Owahi opsi"
+    },
+    "select": {
+      "placeholder": "Pilih salah siji opsi"
+    },
+    "sidebar": {
+      "label": "Navigasi bilah samping",
+      "toggle": "Owahi bilah samping",
+      "expand": "Jembarake bilah samping",
+      "collapse": "Ciutake bilah samping",
+      "resize": "Owahi ukuran bilah samping"
+    },
+    "table": {
+      "caption": "Tabel data",
+      "sortAscending": "Diurutake munggah",
+      "sortDescending": "Diurutake mudhun",
+      "sortNone": "Ora diurutake",
+      "sortBy": "Urutake miturut {column}",
+      "selectAllRows": "Pilih kabeh baris",
+      "selectRow": "Pilih baris {row}",
+      "resizeColumn": "Owahi ukuran kolom {column}",
+      "columnResized": "Jembar kolom {column} {width} piksel",
+      "empty": "Ora ana baris kanggo ditampilake",
+      "selectedAnnouncement": "{count} saka {total} baris dipilih"
+    },
+    "drag": {
+      "instructions": "Pencet Space utawa Enter kanggo njupuk, gunakake tombol panah kanggo mindhah, pencet Space utawa Enter kanggo nyelehake, utawa Escape kanggo batal.",
+      "lifted": "{item} dijupuk. Posisi {position}.",
+      "moved": "{item} dipindhah menyang posisi {position}.",
+      "dropped": "{item} diselehake ing posisi {position}.",
+      "cancelled": "Mindhah {item} dibatalake. Bali menyang posisi wiwitan."
+    },
+    "selection": {
+      "toggledOn": "{item} dipilih",
+      "toggledOff": "{item} ora dipilih",
+      "rangeSelected": "{count} item dipilih",
+      "allSelected": "Kabeh {count} item dipilih",
+      "cleared": "Pilihan diresiki"
+    },
+    "validation": {
+      "summaryTitle": "Mangga dandani {count} kesalahan validasi",
+      "valueMissing": "Kolom iki wajib diisi",
+      "typeMismatch": "Mangga lebokake nilai sing bener",
+      "patternMismatch": "Nilai ora cocog karo format sing dibutuhake",
+      "tooShort": "Nilai kecendhaken",
+      "tooLong": "Nilai kedawan",
+      "rangeUnderflow": "Nilai kurang saka wates minimal sing diidini",
+      "rangeOverflow": "Nilai ngluwihi wates maksimal sing diidini",
+      "stepMismatch": "Mangga lebokake nilai langkah sing bener",
+      "valid": "Sah",
+      "validating": "Lagi mriksa..."
+    },
+    "code": {
+      "digitLabel": "Karakter {index} saka {total}",
+      "groupLabel": "Kode verifikasi"
+    },
+    "media": {
+      "play": "Puter",
+      "pause": "Mandheg",
+      "mute": "Bisu",
+      "unmute": "Uripake swara",
+      "fullscreen": "Layar kebak",
+      "exitFullscreen": "Metu saka layar kebak",
+      "seek": "Golek posisi",
+      "volume": "Swara",
+      "settings": "Setelan puter",
+      "speed": "Kacepetan puter",
+      "quality": "Kualitas",
+      "captions": "Teks",
+      "pip": "Gambar ing gambar",
+      "resizePip": "Seret kanggo ngowahi ukuran gambar ing gambar"
+    },
+    "swipe": {
+      "actionsLabel": "Tindakan geser",
+      "openActions": "Tuduhake tindakan"
+    },
+    "radialMenu": {
+      "label": "Menu radial",
+      "close": "Tutup menu"
+    },
+    "dock": {
+      "label": "Navigasi dock"
+    },
+    "questionnaire": {
+      "previous": "Sadurunge",
+      "next": "Sabanjure",
+      "skip": "Liwati",
+      "submit": "Kirim",
+      "progress": "Langkah {current} saka {total}"
+    },
+    "toast": {
+      "regionLabel": "Notifikasi toast",
+      "expand": "Jembarake notifikasi",
+      "collapse": "Ciutake notifikasi"
+    },
+    "colorSelector": {
+      "label": "Pamilih werna",
+      "customColor": "Werna khusus"
+    },
+    "iconSelector": {
+      "label": "Pamilih ikon",
+      "searchPlaceholder": "Golek ikon...",
+      "empty": "Ora ana ikon"
+    },
+    "imageCropper": {
+      "label": "Pemotong gambar",
+      "zoom": "Gedhekake",
+      "rotate": "Puter",
+      "reset": "Setel maneh potongan"
+    },
+    "languageSelector": {
+      "language": "Basa",
+      "variant": "Dhialèk / Wilayah"
+    }
+  }
+}

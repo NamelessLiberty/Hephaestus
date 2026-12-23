@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Закрыть",
+      "cancel": "Отмена",
+      "confirm": "Подтвердить",
+      "clear": "Очистить",
+      "search": "Поиск",
+      "loading": "Загрузка",
+      "retry": "Повторить",
+      "empty": "Нет элементов",
+      "error": "Что-то пошло не так",
+      "previous": "Назад",
+      "next": "Далее",
+      "more": "Ещё",
+      "selectedCount": "Выбрано: {count}",
+      "required": "Обязательно",
+      "optional": "Необязательно",
+      "showPassword": "Показать пароль",
+      "hidePassword": "Скрыть пароль",
+      "copy": "Копировать",
+      "copied": "Скопировано",
+      "copyFailed": "Не удалось скопировать"
+    },
+    "dialog": {
+      "close": "Закрыть диалог"
+    },
+    "sheet": {
+      "close": "Закрыть панель"
+    },
+    "drawer": {
+      "close": "Закрыть ящик",
+      "dragHandle": "Перетащите для изменения размера или закрытия"
+    },
+    "alert": {
+      "dismiss": "Закрыть уведомление",
+      "notificationsRegion": "Уведомления"
+    },
+    "breadcrumb": {
+      "label": "Хлебные крошки",
+      "morePages": "Больше страниц"
+    },
+    "pagination": {
+      "label": "Пагинация",
+      "previous": "Перейти на предыдущую страницу",
+      "next": "Перейти на следующую страницу",
+      "page": "Страница {page}",
+      "morePages": "Больше страниц"
+    },
+    "carousel": {
+      "label": "Карусель",
+      "previousSlide": "Предыдущий слайд",
+      "nextSlide": "Следующий слайд",
+      "slideOf": "Слайд {current} из {total}",
+      "goToSlide": "Перейти к слайду {index}"
+    },
+    "calendar": {
+      "previousMonth": "Предыдущий месяц",
+      "nextMonth": "Следующий месяц",
+      "selectMonth": "Выбрать месяц",
+      "selectYear": "Выбрать год",
+      "today": "Сегодня"
+    },
+    "command": {
+      "title": "Палитра команд",
+      "description": "Поиск команды для выполнения",
+      "placeholder": "Введите команду или поиск...",
+      "empty": "Результаты не найдены"
+    },
+    "combobox": {
+      "placeholder": "Выберите вариант...",
+      "empty": "Варианты не найдены",
+      "removeItem": "Удалить {label}",
+      "toggleOptions": "Переключить варианты"
+    },
+    "select": {
+      "placeholder": "Выберите вариант"
+    },
+    "sidebar": {
+      "label": "Боковая навигация",
+      "toggle": "Переключить боковую панель",
+      "expand": "Развернуть боковую панель",
+      "collapse": "Свернуть боковую панель",
+      "resize": "Изменить размер боковой панели"
+    },
+    "table": {
+      "caption": "Таблица данных",
+      "sortAscending": "Отсортировано по возрастанию",
+      "sortDescending": "Отсортировано по убыванию",
+      "sortNone": "Не отсортировано",
+      "sortBy": "Сортировать по {column}",
+      "selectAllRows": "Выбрать все строки",
+      "selectRow": "Выбрать строку {row}",
+      "resizeColumn": "Изменить ширину столбца {column}",
+      "columnResized": "Ширина столбца {column}: {width} пикселей",
+      "empty": "Нет строк для отображения",
+      "selectedAnnouncement": "Выбрано {count} из {total} строк"
+    },
+    "drag": {
+      "instructions": "Нажмите Пробел или Enter, чтобы поднять, используйте стрелки для перемещения, нажмите Пробел или Enter для размещения или Escape для отмены.",
+      "lifted": "Поднято: {item}. Позиция {position}.",
+      "moved": "{item} перемещено на {position}.",
+      "dropped": "{item} размещено на {position}.",
+      "cancelled": "Перемещение {item} отменено. Возвращено в исходную позицию."
+    },
+    "selection": {
+      "toggledOn": "{item} выбрано",
+      "toggledOff": "Выбор {item} снят",
+      "rangeSelected": "Выбрано {count} элементов",
+      "allSelected": "Выбраны все {count} элементов",
+      "cleared": "Выбор очищен"
+    },
+    "validation": {
+      "summaryTitle": "Пожалуйста, исправьте {count} ошибок проверки",
+      "valueMissing": "Это поле обязательно для заполнения",
+      "typeMismatch": "Пожалуйста, введите корректное значение",
+      "patternMismatch": "Значение не соответствует требуемому формату",
+      "tooShort": "Значение слишком короткое",
+      "tooLong": "Значение слишком длинное",
+      "rangeUnderflow": "Значение меньше допустимого минимума",
+      "rangeOverflow": "Значение превышает допустимый максимум",
+      "stepMismatch": "Пожалуйста, введите корректный шаг",
+      "valid": "Корректно",
+      "validating": "Проверка..."
+    },
+    "code": {
+      "digitLabel": "Символ {index} из {total}",
+      "groupLabel": "Код подтверждения"
+    },
+    "media": {
+      "play": "Воспроизвести",
+      "pause": "Пауза",
+      "mute": "Выключить звук",
+      "unmute": "Включить звук",
+      "fullscreen": "На весь экран",
+      "exitFullscreen": "Выйти из полноэкранного режима",
+      "seek": "Перемотать к позиции",
+      "volume": "Громкость",
+      "settings": "Настройки воспроизведения",
+      "speed": "Скорость воспроизведения",
+      "quality": "Качество",
+      "captions": "Субтитры",
+      "pip": "Картинка в картинке",
+      "resizePip": "Перетащите для изменения размера картинки в картинке"
+    },
+    "swipe": {
+      "actionsLabel": "Действия смахиванием",
+      "openActions": "Показать действия"
+    },
+    "radialMenu": {
+      "label": "Радиальное меню",
+      "close": "Закрыть меню"
+    },
+    "dock": {
+      "label": "Панель навигации"
+    },
+    "questionnaire": {
+      "previous": "Назад",
+      "next": "Далее",
+      "skip": "Пропустить",
+      "submit": "Отправить",
+      "progress": "Шаг {current} из {total}"
+    },
+    "toast": {
+      "regionLabel": "Всплывающие уведомления",
+      "expand": "Развернуть уведомления",
+      "collapse": "Свернуть уведомления"
+    },
+    "colorSelector": {
+      "label": "Выбор цвета",
+      "customColor": "Пользовательский цвет"
+    },
+    "iconSelector": {
+      "label": "Выбор значка",
+      "searchPlaceholder": "Поиск значков...",
+      "empty": "Значки не найдены"
+    },
+    "imageCropper": {
+      "label": "Обрезка изображения",
+      "zoom": "Масштаб",
+      "rotate": "Повернуть",
+      "reset": "Сбросить обрезку"
+    }
+  }
+}

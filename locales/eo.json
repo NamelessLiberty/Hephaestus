@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Fermi",
+      "cancel": "Nuligi",
+      "confirm": "Konfirmi",
+      "clear": "Viŝi",
+      "search": "Serĉi",
+      "loading": "Ŝargante",
+      "retry": "Reprovi",
+      "empty": "Neniuj eroj",
+      "error": "Io misfunkciis",
+      "previous": "Antaŭa",
+      "next": "Sekva",
+      "more": "Pli",
+      "selectedCount": "{count} elektitaj",
+      "required": "Postulata",
+      "optional": "Nedeviga",
+      "showPassword": "Montri pasvorton",
+      "hidePassword": "Kaŝi pasvorton",
+      "copy": "Kopii",
+      "copied": "Kopiita",
+      "copyFailed": "Malsukcesis kopii"
+    },
+    "dialog": {
+      "close": "Fermi dialogon"
+    },
+    "sheet": {
+      "close": "Fermi folion"
+    },
+    "drawer": {
+      "close": "Fermi tirkeston",
+      "dragHandle": "Trenu por regrandigi aŭ fermi"
+    },
+    "alert": {
+      "dismiss": "Fermi averton",
+      "notificationsRegion": "Sciigoj"
+    },
+    "breadcrumb": {
+      "label": "Paneroj",
+      "morePages": "Pli da paĝoj"
+    },
+    "pagination": {
+      "label": "Paĝigo",
+      "previous": "Iri al antaŭa paĝo",
+      "next": "Iri al sekva paĝo",
+      "page": "Paĝo {page}",
+      "morePages": "Pli da paĝoj"
+    },
+    "carousel": {
+      "label": "Karuselo",
+      "previousSlide": "Antaŭa lumbildo",
+      "nextSlide": "Sekva lumbildo",
+      "slideOf": "Lumbildo {current} el {total}",
+      "goToSlide": "Iri al lumbildo {index}"
+    },
+    "calendar": {
+      "previousMonth": "Antaŭa monato",
+      "nextMonth": "Sekva monato",
+      "selectMonth": "Elekti monaton",
+      "selectYear": "Elekti jaron",
+      "today": "Hodiaŭ"
+    },
+    "command": {
+      "title": "Komanda paletro",
+      "description": "Serĉi komandon por ruli",
+      "placeholder": "Tajpu komandon aŭ serĉu...",
+      "empty": "Neniuj rezultoj trovitaj"
+    },
+    "combobox": {
+      "placeholder": "Elekti opcion...",
+      "empty": "Neniuj opcioj trovitaj",
+      "removeItem": "Forigi {label}",
+      "toggleOptions": "Baskuligi opciojn"
+    },
+    "select": {
+      "placeholder": "Elektu opcion"
+    },
+    "sidebar": {
+      "label": "Flanka navigado",
+      "toggle": "Baskuligi flankpanelon",
+      "expand": "Etendi flankpanelon",
+      "collapse": "Maletendi flankpanelon",
+      "resize": "Regrandigi flankpanelon"
+    },
+    "table": {
+      "caption": "Datumtabelo",
+      "sortAscending": "Ordige kreskante",
+      "sortDescending": "Ordige malkreskante",
+      "sortNone": "Ne ordigita",
+      "sortBy": "Ordigi laŭ {column}",
+      "selectAllRows": "Elekti ĉiujn vicojn",
+      "selectRow": "Elekti vicon {row}",
+      "resizeColumn": "Regrandigi kolumnon {column}",
+      "columnResized": "Larĝo de kolumno {column}: {width} pikseloj",
+      "empty": "Neniuj vicoj por montri",
+      "selectedAnnouncement": "{count} el {total} vicoj elektitaj"
+    },
+    "drag": {
+      "instructions": "Premu Spacon aŭ Enen por preni, uzu sagojn por movi, Spacon aŭ Enen por demeti, aŭ Eskapon por nuligi.",
+      "lifted": "Prenis {item}. Pozicio {position}.",
+      "moved": "Movis {item} al {position}.",
+      "dropped": "Demetis {item} ĉe {position}.",
+      "cancelled": "Movado de {item} nuligita. Revenis al komenca pozicio."
+    },
+    "selection": {
+      "toggledOn": "{item} elektita",
+      "toggledOff": "{item} malelektita",
+      "rangeSelected": "Elektis {count} erojn",
+      "allSelected": "Ĉiuj {count} eroj elektitaj",
+      "cleared": "Elekto viŝita"
+    },
+    "validation": {
+      "summaryTitle": "Bonvolu korekti {count} validigajn erarojn",
+      "valueMissing": "Ĉi tiu kampo estas postulata",
+      "typeMismatch": "Bonvolu enigi validan valoron",
+      "patternMismatch": "Valoro ne kongruas kun la postulata formato",
+      "tooShort": "Valoro estas tro mallonga",
+      "tooLong": "Valoro estas tro longa",
+      "rangeUnderflow": "Valoro estas sub la permesita minimumo",
+      "rangeOverflow": "Valoro superas la permesitan maksimumon",
+      "stepMismatch": "Bonvolu enigi validan paŝvaloron",
+      "valid": "Valida",
+      "validating": "Validigante..."
+    },
+    "code": {
+      "digitLabel": "Signo {index} el {total}",
+      "groupLabel": "Konfirmkodo"
+    },
+    "media": {
+      "play": "Ludi",
+      "pause": "Paŭzigi",
+      "mute": "Silentigi",
+      "unmute": "Malsilentigi",
+      "fullscreen": "Plenekrane",
+      "exitFullscreen": "Eliri plenekranon",
+      "seek": "Serĉi pozicion",
+      "volume": "Laŭteco",
+      "settings": "Agordoj de legado",
+      "speed": "Rapido de legado",
+      "quality": "Kvalito",
+      "captions": "Subtekstoj",
+      "pip": "Bildo en bildo",
+      "resizePip": "Trenu por regrandigi bildon en bildo"
+    },
+    "swipe": {
+      "actionsLabel": "Ŝovaj agoj",
+      "openActions": "Malkaŝi agojn"
+    },
+    "radialMenu": {
+      "label": "Radia menuo",
+      "close": "Fermi menuon"
+    },
+    "dock": {
+      "label": "Doka navigado"
+    },
+    "questionnaire": {
+      "previous": "Antaŭa",
+      "next": "Sekva",
+      "skip": "Preterpasi",
+      "submit": "Sendi",
+      "progress": "Paŝo {current} el {total}"
+    },
+    "toast": {
+      "regionLabel": "Ŝprucosciigoj",
+      "expand": "Etendi sciigojn",
+      "collapse": "Maletendi sciigojn"
+    },
+    "colorSelector": {
+      "label": "Kolorelektilo",
+      "customColor": "Propra koloro"
+    },
+    "iconSelector": {
+      "label": "Ikonelektilo",
+      "searchPlaceholder": "Serĉi ikonojn...",
+      "empty": "Neniuj ikonoj trovitaj"
+    },
+    "imageCropper": {
+      "label": "Bildstucilo",
+      "zoom": "Zomi",
+      "rotate": "Rotacii",
+      "reset": "Restarigi stucadon"
+    }
+  }
+}

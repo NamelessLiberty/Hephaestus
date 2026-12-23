@@ -79,7 +79,7 @@ export function ToggleGroupItem({ value, variant, size, className, children, onC
           variant: variant ?? ctx?.variant ?? "outline",
           size: size ?? ctx?.size ?? "s",
         }),
-        pressed && "bg-(--accent) text-(--foreground)",
+        pressed && "bg-accent text-foreground",
         className
       )}
       {...props}

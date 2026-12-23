@@ -27,7 +27,7 @@ export function DialogDescription({ className, children, ref, ...props }: Dialog
   const { descriptionId } = useDialog()
 
   return (
-    <p ref={ref} id={descriptionId} data-slot="dialog-description" className={cn("text-sm leading-relaxed text-start text-(--color-grey-vibrant)", className)} {...props}>
+    <p ref={ref} id={descriptionId} data-slot="dialog-description" className={cn("text-sm leading-relaxed text-start text-grey", className)} {...props}>
       {children}
     </p>
   )

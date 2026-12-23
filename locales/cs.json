@@ -1,0 +1,185 @@
+{
+  "hephaestus": {
+    "common": {
+      "close": "Zavřít",
+      "cancel": "Zrušit",
+      "confirm": "Potvrdit",
+      "clear": "Vymazat",
+      "search": "Hledat",
+      "loading": "Načítání",
+      "retry": "Zkusit znovu",
+      "empty": "Žádné položky",
+      "error": "Něco se pokazilo",
+      "previous": "Předchozí",
+      "next": "Další",
+      "more": "Více",
+      "selectedCount": "Vybráno: {count}",
+      "required": "Povinné",
+      "optional": "Volitelné",
+      "showPassword": "Zobrazit heslo",
+      "hidePassword": "Skrýt heslo",
+      "copy": "Kopírovat",
+      "copied": "Zkopírováno",
+      "copyFailed": "Kopírování selhalo"
+    },
+    "dialog": {
+      "close": "Zavřít dialog"
+    },
+    "sheet": {
+      "close": "Zavřít panel"
+    },
+    "drawer": {
+      "close": "Zavřít zásuvku",
+      "dragHandle": "Přetažením změníte velikost nebo zavřete"
+    },
+    "alert": {
+      "dismiss": "Zavřít upozornění",
+      "notificationsRegion": "Oznámení"
+    },
+    "breadcrumb": {
+      "label": "Drobečková navigace",
+      "morePages": "Další stránky"
+    },
+    "pagination": {
+      "label": "Stránkování",
+      "previous": "Předchozí stránka",
+      "next": "Další stránka",
+      "page": "Stránka {page}",
+      "morePages": "Další stránky"
+    },
+    "command": {
+      "title": "Paleta příkazů",
+      "description": "Vyhledejte příkaz",
+      "placeholder": "Zadejte příkaz nebo hledejte...",
+      "empty": "Žádné výsledky"
+    },
+    "combobox": {
+      "placeholder": "Vyberte možnost...",
+      "empty": "Žádné možnosti",
+      "removeItem": "Odebrat {label}",
+      "toggleOptions": "Přepnout možnosti"
+    },
+    "select": {
+      "placeholder": "Vyberte možnost"
+    },
+    "table": {
+      "caption": "Datová tabulka",
+      "sortAscending": "Seřazeno vzestupně",
+      "sortDescending": "Seřazeno sestupně",
+      "sortNone": "Neseřazeno",
+      "sortBy": "Seřadit podle {column}",
+      "selectAllRows": "Vybrat všechny řádky",
+      "selectRow": "Vybrat řádek {row}",
+      "resizeColumn": "Změnit šířku sloupce {column}",
+      "columnResized": "Šířka sloupce {column} je {width} pixelů",
+      "empty": "Žádné řádky k zobrazení",
+      "selectedAnnouncement": "Vybráno {count} z {total} řádků"
+    },
+    "drag": {
+      "instructions": "Stiskněte Mezerník nebo Enter pro uchopení, šipkami přesuňte, Mezerníkem nebo Enterem pusťte, Esc zruší.",
+      "lifted": "Uchopeno: {item}. Pozice {position}.",
+      "moved": "Přesunuto: {item} na {position}.",
+      "dropped": "Puštěno: {item} na {position}.",
+      "cancelled": "Přesun {item} zrušen."
+    },
+    "selection": {
+      "toggledOn": "{item} vybráno",
+      "toggledOff": "{item} odebráno z výběru",
+      "rangeSelected": "Vybráno {count} položek",
+      "allSelected": "Vybrány všechny položky ({count})",
+      "cleared": "Výběr vymazán"
+    },
+    "validation": {
+      "summaryTitle": "Opravte prosím {count} chyb",
+      "valueMissing": "Toto pole je povinné",
+      "typeMismatch": "Zadejte platnou hodnotu",
+      "patternMismatch": "Hodnota neodpovídá požadovanému formátu",
+      "tooShort": "Hodnota je příliš krátká",
+      "tooLong": "Hodnota je příliš dlouhá",
+      "rangeUnderflow": "Hodnota je pod minimem",
+      "rangeOverflow": "Hodnota překračuje maximum",
+      "stepMismatch": "Zadejte platnou hodnotu kroku",
+      "valid": "Platné",
+      "validating": "Ověřování..."
+    },
+    "media": {
+      "play": "Přehrát",
+      "pause": "Pozastavit",
+      "mute": "Ztlumit",
+      "unmute": "Zrušit ztlumení",
+      "fullscreen": "Celá obrazovka",
+      "exitFullscreen": "Ukončit celou obrazovku",
+      "seek": "Posunout v čase",
+      "volume": "Hlasitost",
+      "settings": "Nastavení přehrávání",
+      "speed": "Rychlost přehrávání",
+      "quality": "Kvalita",
+      "captions": "Titulky",
+      "pip": "Obraz v obraze",
+      "resizePip": "Přetažením změníte velikost obrazu v obraze"
+    },
+    "radialMenu": {
+      "label": "Kruhová nabídka",
+      "close": "Zavřít nabídku"
+    },
+    "toast": {
+      "regionLabel": "Oznámení",
+      "expand": "Rozbalit oznámení",
+      "collapse": "Sbalit oznámení"
+    },
+    "carousel": {
+      "label": "Karusel",
+      "previousSlide": "Předchozí snímek",
+      "nextSlide": "Další snímek",
+      "slideOf": "Snímek {current} z {total}",
+      "goToSlide": "Přejít na snímek {index}"
+    },
+    "calendar": {
+      "previousMonth": "Předchozí měsíc",
+      "nextMonth": "Další měsíc",
+      "selectMonth": "Vybrat měsíc",
+      "selectYear": "Vybrat rok",
+      "today": "Dnes"
+    },
+    "sidebar": {
+      "label": "Boční navigace",
+      "toggle": "Přepnout boční panel",
+      "expand": "Rozbalit boční panel",
+      "collapse": "Sbalit boční panel",
+      "resize": "Změnit šířku bočního panelu"
+    },
+    "code": {
+      "digitLabel": "Znak {index} z {total}",
+      "groupLabel": "Ověřovací kód"
+    },
+    "swipe": {
+      "actionsLabel": "Akce přejetím",
+      "openActions": "Zobrazit akce"
+    },
+    "dock": {
+      "label": "Navigační lišta"
+    },
+    "questionnaire": {
+      "previous": "Předchozí",
+      "next": "Další",
+      "skip": "Přeskočit",
+      "submit": "Odeslat",
+      "progress": "Krok {current} z {total}"
+    },
+    "colorSelector": {
+      "label": "Výběr barvy",
+      "customColor": "Vlastní barva"
+    },
+    "iconSelector": {
+      "label": "Výběr ikony",
+      "searchPlaceholder": "Hledat ikony...",
+      "empty": "Nenalezeny žádné ikony"
+    },
+    "imageCropper": {
+      "label": "Ořez obrázku",
+      "zoom": "Přiblížení",
+      "rotate": "Otočit",
+      "reset": "Obnovit ořez"
+    }
+  }
+}

@@ -60,16 +60,16 @@ export function IconSelector({ value, onValueChange, placeholder = "Search icons
   return (
     <div data-slot="icon-selector" className={cn("space-y-2", className)} {...props}>
       <div className="relative flex items-center">
-        <IconSearch className="start-2.5 size-3.5 pointer-events-none absolute text-(--color-grey-vibrant)" />
+        <IconSearch className="start-2.5 size-3.5 pointer-events-none absolute text-grey" />
         <Input size="s" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={placeholder} className="ps-8 pe-7" />
         {query && (
-          <button type="button" onClick={() => setQuery("")} aria-label="Clear icon search" className="end-2 size-4 absolute flex cursor-pointer items-center justify-center text-(--color-grey-vibrant) hover:text-(--foreground)">
+          <button type="button" onClick={() => setQuery("")} aria-label="Clear icon search" className="end-2 size-4 absolute flex cursor-pointer items-center justify-center text-grey hover:text-foreground">
             <IconX className="size-3.5" />
           </button>
         )}
       </div>
 
-      <div className="no-scrollbar max-h-28 gap-1 rounded-xl p-1.5 flex flex-wrap items-center overflow-y-auto border border-(--border) bg-(--surface)/40">
+      <div className="no-scrollbar max-h-28 gap-1 rounded-xl p-1.5 flex flex-wrap items-center overflow-y-auto border border-border bg-surface/40">
         {filteredExtra.map((item) => {
           const isSelected = value === item.id
           return (
@@ -81,7 +81,7 @@ export function IconSelector({ value, onValueChange, placeholder = "Search icons
               aria-label={item.label}
               className={cn(
                 "size-7 flex cursor-pointer items-center justify-center rounded-lg border transition-colors",
-                isSelected ? "border-(--color-primary-vibrant)/60 bg-(--color-primary-vibrant)/15 text-(--color-primary-vibrant)" : "border-(--border)/50 bg-(--background)/40 text-(--color-grey-vibrant) hover:text-(--foreground)"
+                isSelected ? "border-primary/60 bg-primary/15 text-primary" : "border-border/50 bg-background/40 text-grey hover:text-foreground"
               )}
             >
               {item.render("size-4")}
@@ -100,15 +100,15 @@ export function IconSelector({ value, onValueChange, placeholder = "Search icons
               aria-label={entry.label}
               className={cn(
                 "size-7 flex cursor-pointer items-center justify-center rounded-lg border transition-colors",
-                isSelected ? "border-(--color-primary-vibrant)/60 bg-(--color-primary-vibrant)/15 text-(--color-primary-vibrant)" : "border-(--border)/50 bg-(--background)/40 text-(--color-grey-vibrant) hover:text-(--foreground)"
+                isSelected ? "border-primary/60 bg-primary/15 text-primary" : "border-border/50 bg-background/40 text-grey hover:text-foreground"
               )}
             >
-              <LazyIcon name={entry.name} className="size-4" fallback={<span className="size-3.5 animate-pulse rounded bg-(--accent)" />} />
+              <LazyIcon name={entry.name} className="size-4" fallback={<span className="size-3.5 animate-pulse rounded bg-accent" />} />
             </button>
           )
         })}
 
-        {filteredExtra.length === 0 && filteredIcons.length === 0 && <div className="py-2 text-xs w-full text-center text-(--color-grey-vibrant)">No matching icons</div>}
+        {filteredExtra.length === 0 && filteredIcons.length === 0 && <div className="py-2 text-xs w-full text-center text-grey">No matching icons</div>}
       </div>
     </div>
   )

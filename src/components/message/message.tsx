@@ -31,11 +31,11 @@ export function MessageContent({ className, ...props }: MessageContentProps) {
 export type MessageHeaderProps = React.HTMLAttributes<HTMLDivElement>
 
 export function MessageHeader({ className, ...props }: MessageHeaderProps) {
-  return <div data-slot="message-header" className={cn("gap-2 text-xs flex items-center text-(--color-grey-vibrant)", className)} {...props} />
+  return <div data-slot="message-header" className={cn("gap-2 text-xs flex items-center text-grey", className)} {...props} />
 }
 
 export type MessageFooterProps = React.HTMLAttributes<HTMLDivElement>
 
 export function MessageFooter({ className, ...props }: MessageFooterProps) {
-  return <div data-slot="message-footer" className={cn("gap-2 flex items-center text-[11px] text-(--color-grey-vibrant)", className)} {...props} />
+  return <div data-slot="message-footer" className={cn("gap-2 flex items-center text-[11px] text-grey", className)} {...props} />
 }

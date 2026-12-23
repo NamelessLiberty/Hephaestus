@@ -7,6 +7,7 @@ import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
 import { useDeviceType } from "../../hooks/use-device-type"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { Alert } from "../alert/alert"
 import { AlertBody } from "../alert/alert-body"
 import { AlertBusContext, sortAlertBusItems } from "./alert-bus-context"
@@ -100,12 +101,12 @@ function renderBusAlert(item: AlertBusRecord, onDismiss: (record: AlertBusRecord
   )
 }
 
-function CloseAllAlertsButton({ visible, count, onClearAll }: { visible: boolean; count: number; onClearAll: () => void }) {
+function CloseAllAlertsButton({ visible, count, onClearAll, label }: { visible: boolean; count: number; onClearAll: () => void; label: string }) {
   return (
-    <div className={cn("ease-out grid w-full transition-[grid-template-rows,opacity] duration-300", visible ? "pointer-events-auto grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0")}>
-      <div className="pt-1 flex justify-end overflow-hidden">
-        <Button size="xs" variant="outline" effect="frost" startIcon={<IconX />} onClick={onClearAll}>
-          Close all ({count})
+    <div className={cn("grid w-full transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none", visible ? "pointer-events-auto grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0")}>
+      <div className="flex justify-end overflow-hidden pt-1">
+        <Button size="xs" variant="outline" effect="frost" startIcon={<IconX aria-hidden="true" />} onClick={onClearAll}>
+          {label} ({count})
         </Button>
       </div>
     </div>
@@ -181,6 +182,7 @@ export function AlertBus({
   ...props
 }: AlertBusProps) {
   const ctx = React.useContext(AlertBusContext)
+  const { t } = useHephaestusI18n()
   const deviceType = useDeviceType()
   const resolvedPosition: AlertBusPosition = deviceType === "phone" ? "top-center" : position
   const { isExpanded, handleMouseEnter, handleMouseLeave, resetExpanded } = useHoverExpand(onMouseEnter, onMouseLeave)
@@ -217,6 +219,9 @@ export function AlertBus({
   return (
     <div
       ref={ref}
+      role="region"
+      aria-label={props["aria-label"] ?? t("alert.notificationsRegion")}
+      aria-live="polite"
       data-slot="alert-bus"
       data-position={resolvedPosition}
       data-expanded={isExpanded}
@@ -229,15 +234,15 @@ export function AlertBus({
         limit={maxVisible}
         disabled={!isExpanded}
         scrollbar={scrollbar}
-        className={cn("ease-out pointer-events-auto transition-[margin,max-height] duration-300", stackBottomMargin)}
-        contentClassName={cn("gap-2 ease-out relative transition-[gap] duration-300", !isExpanded && "gap-0")}
+        className={cn("pointer-events-auto transition-[margin,max-height] duration-300 ease-out motion-reduce:transition-none", stackBottomMargin)}
+        contentClassName={cn("relative gap-2 transition-[gap] duration-300 ease-out motion-reduce:transition-none", !isExpanded && "gap-0")}
       >
         {sortedAlerts.map((item, index) => (
           <div
             key={item.id}
             className={cn(
-              "alert-enter ease-out w-full shrink-0 snap-start transition-[transform,opacity,padding] duration-300",
-              isExpanded ? "translate-y-0 ps-0 relative z-10 opacity-100" : (STACK_LAYER_CLASSES[index] ?? STACK_HIDDEN_CLASS)
+              "alert-enter w-full shrink-0 snap-start transition-[transform,opacity,padding] duration-300 ease-out motion-reduce:transition-none",
+              isExpanded ? "relative z-10 translate-y-0 ps-0 opacity-100" : (STACK_LAYER_CLASSES[index] ?? STACK_HIDDEN_CLASS)
             )}
           >
             {renderBusAlert(item, handleDismiss)}
@@ -245,7 +250,7 @@ export function AlertBus({
         ))}
       </ScrollContainer>
 
-      <CloseAllAlertsButton visible={showCloseAll} count={sortedAlerts.length} onClearAll={handleClearAll} />
+      <CloseAllAlertsButton visible={showCloseAll} count={sortedAlerts.length} onClearAll={handleClearAll} label={t("common.close")} />
     </div>
   )
 }

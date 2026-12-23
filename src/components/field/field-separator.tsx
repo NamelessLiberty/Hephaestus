@@ -21,7 +21,7 @@ export function FieldSeparator({ children, className, ...props }: FieldSeparator
     <div data-slot="field-separator" data-content={children !== undefined ? "true" : undefined} className={cn("-my-1 h-5 text-xs relative flex items-center", className)} {...props}>
       <Separator className="w-full" />
       {children !== undefined && children !== null ? (
-        <span data-slot="field-separator-content" className="px-2 absolute start-1/2 -translate-x-1/2 bg-(--surface) text-(--color-grey-vibrant) rtl:translate-x-1/2">
+        <span data-slot="field-separator-content" className="px-2 absolute start-1/2 -translate-x-1/2 bg-surface text-grey rtl:translate-x-1/2">
           {children}
         </span>
       ) : null}
