@@ -19,14 +19,14 @@
   --warning-foreground: #f8fafc;
   --info-foreground: #f8fafc;
 
-  --border: #768196;
-  --border-subtle: rgb(46 52 64 / 0.16);
-  --border-strong: #4c566a;
+  --border: rgb(46 52 64 / 0.12);
+  --border-subtle: rgb(46 52 64 / 0.06);
+  --border-strong: rgb(46 52 64 / 0.24);
 
   --frost-bg: rgb(236 239 244 / 0.85);
   --frost-bg-heavy: rgb(229 233 240 / 0.94);
   --frost-bg-solid: #e5e9f0;
-  --frost-border: rgb(46 52 64 / 0.24);
+  --frost-border: rgb(46 52 64 / 0.12);
   --frost-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.85);
   --frost-scrim: rgb(46 52 64 / 0.28);
   --frost-shadow: 0 16px 36px -6px rgb(46 52 64 / 0.2), 0 4px 12px -2px rgb(46 52 64 / 0.1);
