@@ -12,21 +12,27 @@ import type { AlertContextValue } from "./alert-context"
 import { Button } from "../button/button"
 
 /**
+ * Priority severity levels supported by {@link Alert}.
+ */
+export type AlertPriority = "none" | PriorityColor
+
+/**
  * Class-variance-authority definition for {@link Alert}.
  */
 export const alertVariants = cva(
-  "gap-2.5 p-3 relative flex w-full items-center overflow-hidden rounded-(--radius-md) border bg-[color-mix(in_oklch,var(--frost-bg),var(--alert-accent)_var(--alert-frost-tint,22%))] text-start text-foreground shadow-(--frost-highlight) backdrop-blur-(--frost-blur) backdrop-saturate-(--frost-saturate) transition-[opacity,transform,box-shadow,border-color] duration-150 has-[[data-slot=alert-controls]]:items-start has-[[data-slot=alert-header]+[data-slot=alert-body]]:items-start",
+  "gap-2.5 p-3 relative flex w-full items-center overflow-hidden rounded-(--radius-md) border bg-(--frost-bg) text-start text-foreground shadow-(--frost-highlight) backdrop-blur-(--frost-blur) backdrop-saturate-(--frost-saturate) transition-[opacity,transform,box-shadow,border-color] duration-150 has-[[data-slot=alert-controls]]:items-start has-[[data-slot=alert-header]+[data-slot=alert-body]]:items-start",
   {
     variants: {
       priority: {
-        low: "border-(--alert-accent) [--alert-accent:var(--color-priority-low-vibrant)]",
-        medium: "border-(--alert-accent) [--alert-accent:var(--color-priority-medium-vibrant)]",
-        high: "border-(--alert-accent) [--alert-accent:var(--color-priority-high-vibrant)]",
-        ultra: "border-(--alert-accent) [--alert-accent:var(--color-priority-ultra-vibrant)]",
+        none: "border-(--frost-border) bg-(--frost-bg) [--alert-accent:var(--foreground)]",
+        low: "border-(--alert-accent) bg-[color-mix(in_oklch,var(--frost-bg),var(--alert-accent)_var(--alert-frost-tint,22%))] [--alert-accent:var(--color-priority-low-vibrant)]",
+        medium: "border-(--alert-accent) bg-[color-mix(in_oklch,var(--frost-bg),var(--alert-accent)_var(--alert-frost-tint,22%))] [--alert-accent:var(--color-priority-medium-vibrant)]",
+        high: "border-(--alert-accent) bg-[color-mix(in_oklch,var(--frost-bg),var(--alert-accent)_var(--alert-frost-tint,22%))] [--alert-accent:var(--color-priority-high-vibrant)]",
+        ultra: "border-(--alert-accent) bg-[color-mix(in_oklch,var(--frost-bg),var(--alert-accent)_var(--alert-frost-tint,22%))] [--alert-accent:var(--color-priority-ultra-vibrant)]",
       },
     },
     defaultVariants: {
-      priority: "low",
+      priority: "none",
     },
   }
 )
@@ -35,8 +41,8 @@ export const alertVariants = cva(
  * Props for {@link Alert}.
  */
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof alertVariants> {
-  /** Priority severity controlling vibrant color tokens, ARIA role, and default icon. Defaults to `"low"`. */
-  priority?: PriorityColor
+  /** Priority severity controlling vibrant color tokens, ARIA role, and default icon. Defaults to `"none"`. */
+  priority?: AlertPriority
   /** Auto-dismiss timeout in milliseconds. Omit or pass `<= 0` for persistent alerts. */
   duration?: number
   /** Callback invoked when the alert is dismissed manually or after `duration` elapses. */
@@ -112,7 +118,7 @@ function AlertCloseButton({ closeLabel, onDismiss }: { closeLabel: string; onDis
  */
 export function Alert({
   className,
-  priority = "low",
+  priority = "none",
   duration,
   onClose,
   closable,

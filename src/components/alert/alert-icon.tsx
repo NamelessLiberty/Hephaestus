@@ -4,10 +4,11 @@ import * as React from "react"
 import { IconAlertCircle, IconAlertTriangle, IconFlame, IconInfoCircle } from "../../icons"
 
 import { cn } from "../../lib/utils"
-import type { PriorityColor } from "../../types"
+import type { AlertPriority } from "./alert"
 import { useAlert } from "./alert-context"
 
-const DEFAULT_PRIORITY_ICONS: Record<PriorityColor, React.ReactNode> = {
+const DEFAULT_PRIORITY_ICONS: Record<AlertPriority, React.ReactNode> = {
+  none: <IconInfoCircle className="size-3.5" aria-hidden="true" />,
   low: <IconInfoCircle className="size-3.5" aria-hidden="true" />,
   medium: <IconAlertTriangle className="size-3.5" aria-hidden="true" />,
   high: <IconAlertCircle className="size-3.5" aria-hidden="true" />,
@@ -19,7 +20,7 @@ const DEFAULT_PRIORITY_ICONS: Record<PriorityColor, React.ReactNode> = {
  */
 export interface AlertIconProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Override the priority inherited from {@link Alert}. */
-  priority?: PriorityColor
+  priority?: AlertPriority
   /** Visual container style: `"soft"` renders a subtle translucent badge; `"plain"` renders bare icon. Defaults to `"soft"`. */
   appearance?: "soft" | "plain"
   /** Optional custom icon or component replacing the default priority icon. */
@@ -42,7 +43,7 @@ export interface AlertIconProps extends React.HTMLAttributes<HTMLDivElement> {
  */
 export function AlertIcon({ className, priority: priorityProp, appearance = "soft", children, ref, ...props }: AlertIconProps) {
   const alert = useAlert()
-  const priority = priorityProp ?? alert?.priority ?? "low"
+  const priority = priorityProp ?? alert?.priority ?? "none"
 
   return (
     <div

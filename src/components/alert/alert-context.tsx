@@ -2,14 +2,14 @@
 
 import * as React from "react"
 
-import type { PriorityColor } from "../../types"
+import type { AlertPriority } from "./alert"
 
 /**
  * Shared context state provided by {@link Alert} to its subcomponents.
  */
 export interface AlertContextValue {
   /** Active priority level controlling color tokens and default icon. */
-  priority: PriorityColor
+  priority: AlertPriority
   /** Auto-dismiss duration in milliseconds, if configured and not overridden by actions. */
   duration?: number
   /** Whether the auto-dismiss countdown is currently paused. */

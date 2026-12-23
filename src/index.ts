@@ -1,6 +1,6 @@
 export { cn } from "./lib/utils"
 export { Alert, alertVariants } from "./components/alert/alert"
-export type { AlertProps } from "./components/alert/alert"
+export type { AlertPriority, AlertProps } from "./components/alert/alert"
 export { AlertBody } from "./components/alert/alert-body"
 export type { AlertBodyProps } from "./components/alert/alert-body"
 export { AlertBus, alertBusVariants } from "./components/alert-bus/alert-bus"

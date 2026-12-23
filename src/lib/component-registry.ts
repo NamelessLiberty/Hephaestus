@@ -1570,8 +1570,8 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
         name: "priority",
         label: "Priority",
         kind: "enum",
-        options: PRIORITIES,
-        defaultValue: "low",
+        options: ["none", ...PRIORITIES],
+        defaultValue: "none",
       },
       {
         name: "closable",
@@ -1580,7 +1580,7 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
         defaultValue: false,
       },
     ],
-    defaultProps: { priority: "low" },
+    defaultProps: { priority: "none" },
     defaultChildren: [
       { type: "AlertHeader", children: ["Note"] },
       { type: "AlertBody", children: ["Important information for readers."] },

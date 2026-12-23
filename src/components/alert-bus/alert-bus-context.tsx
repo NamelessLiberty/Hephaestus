@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import type { PriorityColor } from "../../types"
+import type { AlertPriority } from "../alert/alert"
 
 /**
  * Viewport or container anchor positions supported by {@link AlertBus}.
@@ -15,8 +15,8 @@ export type AlertBusPosition = "top-left" | "top-center" | "top-right" | "middle
 export interface AlertBusInput {
   /** Optional stable identifier; auto-generated when omitted. */
   id?: string
-  /** Priority severity used for styling and sorting (higher priority renders on top). Defaults to `"low"`. */
-  priority?: PriorityColor
+  /** Priority severity used for styling and sorting (higher priority renders on top). Defaults to `"none"`. */
+  priority?: AlertPriority
   /** Auto-dismiss timeout in milliseconds. */
   duration?: number
   /** Whether the close icon button is shown. Defaults to `true`. */
@@ -40,7 +40,7 @@ export interface AlertBusRecord extends AlertBusInput {
   /** Unique identifier for this alert entry. */
   id: string
   /** Resolved priority severity. */
-  priority: PriorityColor
+  priority: AlertPriority
   /** Monotonic insertion sequence used to preserve FIFO order within the same priority. */
   sequence: number
 }
@@ -61,11 +61,12 @@ export interface AlertBusContextValue {
   clearAlerts: () => void
 }
 
-const PRIORITY_RANK: Record<PriorityColor, number> = {
+const PRIORITY_RANK: Record<AlertPriority, number> = {
   ultra: 4,
   high: 3,
   medium: 2,
   low: 1,
+  none: 0,
 }
 
 /**
@@ -128,7 +129,7 @@ export function AlertBusProvider({ children }: AlertBusProviderProps) {
     const record: AlertBusRecord = {
       ...input,
       id,
-      priority: input.priority ?? "low",
+      priority: input.priority ?? "none",
       closable: input.closable ?? true,
       sequence,
     }
