@@ -49,7 +49,6 @@ export const buttonVariants = cva(
       effect: {
         none: "",
         frost: "frost hover:bg-accent!",
-        blur: "frost",
         shimmer: "",
       },
       iconOnly: {
@@ -186,7 +185,7 @@ function renderButtonContent({
 
 /**
  * Versatile button component supporting 8 visual variants, 5 sizes, 5 radius tokens,
- * surface/animation effects (`frost`, `blur`, `shimmer`), loading state, icon slots,
+ * surface/animation effects (`frost`, `shimmer`), loading state, icon slots,
  * and automatic `<a>` rendering when `href` is supplied.
  *
  * @example

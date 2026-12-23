@@ -12,7 +12,7 @@ import { useHephaestusI18n } from "../../providers/language-provider"
 /**
  * Supported surface effects for {@link RadialMenu}.
  */
-export type RadialMenuEffect = "none" | "frost" | "blur"
+export type RadialMenuEffect = "none" | "frost"
 
 /**
  * Single item rendered along the {@link RadialMenu} semi-circle orbit.
@@ -40,7 +40,6 @@ export const radialMenuVariants = cva("frost pointer-events-auto transition-all 
     effect: {
       none: "frost",
       frost: "frost",
-      blur: "frost",
     },
   },
   defaultVariants: {

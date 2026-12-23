@@ -20,7 +20,7 @@ export type AlertPriority = "none" | PriorityColor
  * Class-variance-authority definition for {@link Alert}.
  */
 export const alertVariants = cva(
-  "gap-2.5 p-3 relative flex w-full items-center overflow-hidden rounded-(--radius-md) border bg-(--frost-bg) text-start text-foreground shadow-(--frost-highlight) backdrop-blur-(--frost-blur) backdrop-saturate-(--frost-saturate) transition-[opacity,transform,box-shadow,border-color] duration-150 has-[[data-slot=alert-controls]]:items-start has-[[data-slot=alert-header]+[data-slot=alert-body]]:items-start",
+  "gap-2.5 p-3 relative flex w-full items-center overflow-hidden rounded-(--radius-md) border bg-(--frost-bg) text-start text-foreground backdrop-blur-(--frost-blur) backdrop-saturate-(--frost-saturate) transition-[opacity,transform,box-shadow,border-color] duration-150 has-[[data-slot=alert-controls]]:items-start has-[[data-slot=alert-header]+[data-slot=alert-body]]:items-start",
   {
     variants: {
       priority: {

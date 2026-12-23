@@ -25,8 +25,7 @@ export const dockVariants = cva("gap-1 p-1.5 pointer-events-auto flex items-cent
   variants: {
     effect: {
       none: "border-border bg-surface text-foreground",
-      frost: "border-frost-border bg-(--frost-bg) text-foreground shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-      blur: "border-border bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] text-foreground [backdrop-filter:blur(var(--blur-med))]",
+      frost: "border-frost-border bg-(--frost-bg) text-foreground [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
     },
   },
   defaultVariants: {

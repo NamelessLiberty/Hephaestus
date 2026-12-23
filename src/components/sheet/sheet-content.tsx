@@ -31,7 +31,6 @@ export const sheetContentVariants = cva(
       size: { s: "", m: "", l: "", xl: "", full: "" },
       effect: {
         frost: "frost-heavy",
-        blur: "frost",
         none: "frost-heavy",
       },
       variant: {

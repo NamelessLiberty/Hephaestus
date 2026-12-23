@@ -20,7 +20,7 @@ export type InputSize = "xs" | "s" | "m" | "l" | "xl"
 /**
  * Supported surface effects for {@link Input}.
  */
-export type InputEffect = "none" | "frost" | "blur"
+export type InputEffect = "none" | "frost"
 
 /**
  * Class-variance-authority definition for {@link Input}.
@@ -51,8 +51,7 @@ export const inputVariants = cva(
       },
       effect: {
         none: "",
-        frost: "border-0 bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-        blur: "bg-[color-mix(in_srgb,var(--input-bg)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+        frost: "border-0 bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
       },
     },
     defaultVariants: {

@@ -28,7 +28,6 @@ export const dialogContentVariants = cva(
       },
       effect: {
         frost: "frost-heavy",
-        blur: "frost",
         none: "frost-heavy",
       },
     },

@@ -413,7 +413,7 @@ export const COMPONENT_CATEGORIES: ReadonlyArray<{
 const TEXT_VARIANTS = ["default", "muted", "dim", "primary", "secondary", "positive", "warning", "destructive", "info"] as const
 const TEXT_ALIGNS = ["start", "center", "end"] as const
 const SURFACE_VARIANTS = ["default", "outline", "filled", "ghost"] as const
-const EFFECTS = ["none", "frost", "blur"] as const
+const EFFECTS = ["none", "frost"] as const
 const SIZES_SML = ["s", "m", "l"] as const
 const SIZES_XS_XL = ["xs", "s", "m", "l", "xl"] as const
 const BUTTON_VARIANTS = ["primary", "secondary", "outline", "dim", "ghost", "link", "icon", "destructive"] as const

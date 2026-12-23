@@ -44,9 +44,9 @@
   --blur-med: 18px;
   --blur-high: 28px;
 
-  /* Frost Material Parameters (unmistakable Apple frosted glass) */
-  --frost-blur: var(--blur-med);
-  --frost-saturate: 195%;
+  /* Frost Material Parameters (creamy translucent glass, no inner top border line) */
+  --frost-blur: 24px;
+  --frost-saturate: 165%;
 
   /* Focus Ring */
   --ring-offset: 2px;
@@ -87,7 +87,7 @@ html {
   background-color: var(--frost-bg);
   color: var(--foreground);
   border: 1px solid var(--frost-border);
-  box-shadow: var(--frost-highlight), var(--frost-shadow);
+  box-shadow: var(--frost-shadow);
   backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
   -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
 }
@@ -96,7 +96,7 @@ html {
   background-color: var(--frost-bg-heavy);
   color: var(--foreground);
   border: 1px solid var(--frost-border);
-  box-shadow: var(--frost-highlight), var(--frost-shadow);
+  box-shadow: var(--frost-shadow);
   backdrop-filter: blur(var(--blur-high)) saturate(var(--frost-saturate));
   -webkit-backdrop-filter: blur(var(--blur-high)) saturate(var(--frost-saturate));
 }

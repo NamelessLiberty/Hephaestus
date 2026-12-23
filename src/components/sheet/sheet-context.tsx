@@ -15,7 +15,7 @@ export type SheetSize = "s" | "m" | "l" | "xl" | "full"
 /**
  * Supported surface effects for {@link SheetContent}.
  */
-export type SheetEffect = "none" | "frost" | "blur"
+export type SheetEffect = "none" | "frost"
 
 /**
  * Context value shared between {@link Sheet} and its subcomponents.

@@ -23,12 +23,12 @@
   --border-subtle: rgb(43 33 24 / 0.045);
   --border-strong: rgb(43 33 24 / 0.19);
 
-  --frost-bg: rgb(244 239 230 / 0.58);
-  --frost-bg-heavy: rgb(235 227 213 / 0.7);
+  --frost-bg: rgb(244 239 230 / 0.44);
+  --frost-bg-heavy: rgb(235 227 213 / 0.56);
   --frost-bg-solid: #ebe3d5;
-  --frost-border: rgb(43 33 24 / 0.11);
-  --frost-highlight: inset 0 1px 0 0 rgb(255 252 245 / 0.9);
-  --frost-scrim: rgb(43 33 24 / 0.16);
+  --frost-border: rgb(43 33 24 / 0.09);
+  --frost-highlight: none;
+  --frost-scrim: rgb(43 33 24 / 0.14);
   --frost-shadow: 0 16px 36px -6px rgb(43 33 24 / 0.2), 0 4px 12px -2px rgb(43 33 24 / 0.1);
   --alert-frost-tint: 18%;
 

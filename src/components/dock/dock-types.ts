@@ -3,7 +3,7 @@ import type * as React from "react"
 /**
  * Supported surface effects for {@link Dock}.
  */
-export type DockEffect = "none" | "frost" | "blur"
+export type DockEffect = "none" | "frost"
 
 /**
  * Vertical edge placement for {@link Dock}.

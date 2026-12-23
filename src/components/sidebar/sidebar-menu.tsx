@@ -16,7 +16,7 @@ import { TooltipTrigger } from "../tooltip/tooltip-trigger"
  */
 export type SidebarMenuProps = React.ComponentPropsWithoutRef<"ul"> & {
   /** Surface effect for the menu section container. Defaults to `"frost"`. */
-  effect?: "none" | "frost" | "blur"
+  effect?: "none" | "frost"
 }
 
 /**
@@ -28,8 +28,7 @@ export function SidebarMenu({ className, effect = "frost", ...props }: SidebarMe
       data-slot="sidebar-menu"
       className={cn(
         "min-w-0 gap-1 p-1.5 flex w-full flex-col rounded-(--radius-lg) border transition-colors",
-        effect === "frost" && "border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-        effect === "blur" && "border-border bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+        effect === "frost" && "border-frost-border bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
         effect === "none" && "border-border/60 bg-background/50",
         "group-data-[collapsible=icon]/sidebar:p-1 group-data-[collapsible=icon]/sidebar:items-center",
         className

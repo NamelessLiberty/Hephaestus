@@ -32,8 +32,7 @@ export const inputGroupVariants = cva(
       },
       effect: {
         none: "",
-        frost: "border-0 bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-        blur: "bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+        frost: "border-0 bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
       },
     },
     defaultVariants: {

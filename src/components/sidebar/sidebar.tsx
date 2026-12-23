@@ -13,7 +13,7 @@ import { SheetContent } from "../sheet/sheet-content"
 /**
  * Supported surface effects for {@link Sidebar}.
  */
-export type SidebarEffect = "none" | "frost" | "blur"
+export type SidebarEffect = "none" | "frost"
 
 /**
  * Class-variance-authority definition for {@link Sidebar}.
@@ -27,8 +27,7 @@ export const sidebarSurfaceVariants = cva("flex flex-col border-border bg-surfac
     },
     effect: {
       none: "",
-      frost: "border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-      blur: "bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+      frost: "border-frost-border bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
     },
   },
   defaultVariants: {

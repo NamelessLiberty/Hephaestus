@@ -19,7 +19,7 @@ export type CodeBlockSize = "s" | "m" | "l"
 /**
  * Supported surface effects for {@link CodeBlock}.
  */
-export type CodeBlockEffect = "none" | "frost" | "blur"
+export type CodeBlockEffect = "none" | "frost"
 
 /**
  * Class-variance-authority definition for {@link CodeBlock}.
@@ -41,8 +41,7 @@ export const codeBlockVariants = cva(
       },
       effect: {
         none: "",
-        frost: "border border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-        blur: "bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+        frost: "border border-frost-border bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
       },
     },
     defaultVariants: {

@@ -142,7 +142,7 @@ export function ProfileBanner({
                     <div className="text-xl font-black sm:text-2xl flex size-full items-center justify-center bg-primary/15 font-heading text-primary uppercase select-none">{initial}</div>
                   )}
                   {avatarBadge && (
-                    <Badge variant="dim" size="xs" effect="blur" className="top-1.5 start-1.5 gap-1.5 pointer-events-none absolute z-10 border border-border/60">
+                    <Badge variant="dim" size="xs" effect="frost" className="top-1.5 start-1.5 gap-1.5 pointer-events-none absolute z-10 border border-border/60">
                       <span className="size-1.5 rounded-full bg-positive" />
                       {avatarBadge}
                     </Badge>

@@ -46,14 +46,13 @@ export type CalendarCaptionLayout = "label" | "dropdown"
 /**
  * Supported surface effects for {@link Calendar}.
  */
-export type CalendarEffect = "none" | "frost" | "blur"
+export type CalendarEffect = "none" | "frost"
 
 const calendarVariants = cva("p-3 w-fit rounded-(--radius-md) border border-border bg-surface text-foreground shadow-(--shadow-sm) select-none", {
   variants: {
     effect: {
       none: "",
-      frost: "border border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-      blur: "bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+      frost: "border border-frost-border bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
     },
   },
   defaultVariants: {

@@ -20,7 +20,7 @@ export type TextareaSize = "s" | "m" | "l"
 /**
  * Supported surface effects for {@link Textarea}.
  */
-export type TextareaEffect = "none" | "frost" | "blur"
+export type TextareaEffect = "none" | "frost"
 
 /**
  * Supported resize behaviors for {@link Textarea}.
@@ -53,8 +53,7 @@ export const textareaVariants = cva(
       },
       effect: {
         none: "",
-        frost: "border border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-        blur: "bg-[color-mix(in_srgb,var(--textarea-bg)_60%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+        frost: "border border-frost-border bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
       },
       resize: {
         none: "resize-none",

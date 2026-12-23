@@ -19,7 +19,7 @@ export type ToggleSize = "xs" | "s" | "m" | "l" | "xl"
 /**
  * Supported surface effects for {@link Toggle}.
  */
-export type ToggleEffect = "none" | "frost" | "blur"
+export type ToggleEffect = "none" | "frost"
 
 /**
  * Class-variance-authority definition for {@link Toggle}.
@@ -56,7 +56,6 @@ export const toggleVariants = cva(
       effect: {
         none: "",
         frost: "frost",
-        blur: "frost",
       },
       iconOnly: {
         true: "px-0",

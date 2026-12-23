@@ -20,7 +20,7 @@ export type CollapsibleSize = "s" | "m" | "l"
 /**
  * Supported surface effects for {@link Collapsible}.
  */
-export type CollapsibleEffect = "none" | "frost" | "blur"
+export type CollapsibleEffect = "none" | "frost"
 
 /**
  * Class-variance-authority definition for {@link Collapsible}.
@@ -40,8 +40,7 @@ export const collapsibleVariants = cva("group/collapsible flex flex-col rounded-
     },
     effect: {
       none: "",
-      frost: "border border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-      blur: "bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+      frost: "border border-frost-border bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
     },
   },
   compoundVariants: [
@@ -50,7 +49,7 @@ export const collapsibleVariants = cva("group/collapsible flex flex-col rounded-
       className: "gap-(--collapsible-gap) p-(--collapsible-padding)",
     },
     {
-      effect: ["frost", "blur"],
+      effect: "frost",
       className: "gap-(--collapsible-gap) p-(--collapsible-padding)",
     },
   ],

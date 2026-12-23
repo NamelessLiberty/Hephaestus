@@ -10,7 +10,7 @@ export type DialogSize = "xs" | "s" | "m" | "l" | "xl"
 /**
  * Surface effect options supported by {@link DialogContent}.
  */
-export type DialogEffect = "none" | "frost" | "blur"
+export type DialogEffect = "none" | "frost"
 
 /**
  * Shared state provided by {@link Dialog} to its subcomponents.

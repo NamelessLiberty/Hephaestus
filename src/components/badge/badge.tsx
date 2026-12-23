@@ -22,7 +22,7 @@ export type BadgeSize = "xs" | "s" | "m" | "l"
 /**
  * Supported surface effects for {@link Badge}.
  */
-export type BadgeEffect = "none" | "frost" | "blur"
+export type BadgeEffect = "none" | "frost"
 
 /**
  * Class-variance-authority definition for {@link Badge}.
@@ -56,7 +56,6 @@ export const badgeVariants = cva(
       effect: {
         none: "",
         frost: "frost",
-        blur: "frost",
       },
     },
     defaultVariants: {

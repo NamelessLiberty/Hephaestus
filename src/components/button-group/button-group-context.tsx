@@ -15,7 +15,7 @@ export type ButtonVariant = "outline" | "primary" | "secondary" | "dim" | "ghost
 /**
  * Supported visual effect tokens for {@link Button}.
  */
-export type ButtonEffect = "none" | "frost" | "blur" | "shimmer"
+export type ButtonEffect = "none" | "frost" | "shimmer"
 
 /**
  * Shared configuration propagated from {@link ButtonGroup} to nested {@link Button} instances.

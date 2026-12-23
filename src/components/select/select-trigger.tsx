@@ -14,7 +14,7 @@ import type { SelectSize } from "./select-context"
  */
 export const selectTriggerVariants = cva(
   [
-    "flex w-full cursor-pointer items-center justify-between gap-2 rounded-(--radius-md) border-0 bg-(--frost-bg) bg-clip-padding shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+    "flex w-full cursor-pointer items-center justify-between gap-2 rounded-(--radius-md) border-0 bg-(--frost-bg) bg-clip-padding [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
     "text-start text-foreground whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-150 outline-none select-none",
     "hover:bg-accent/50",
     "focus-visible:border-primary focus-visible:shadow-(--focus-ring)",

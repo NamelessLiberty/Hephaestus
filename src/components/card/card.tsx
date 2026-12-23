@@ -19,7 +19,7 @@ export type CardVariant = "default" | "outline" | "filled" | "ghost"
 /**
  * Supported surface effects for {@link Card}.
  */
-export type CardEffect = "none" | "frost" | "blur"
+export type CardEffect = "none" | "frost"
 
 /**
  * Class-variance-authority definition for {@link Card}.
@@ -41,8 +41,7 @@ export const cardVariants = cva(
       },
       effect: {
         none: "",
-        frost: "border border-frost-border bg-(--frost-bg) shadow-(--frost-highlight) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
-        blur: "bg-[color-mix(in_srgb,var(--surface)_65%,transparent)] [backdrop-filter:blur(var(--blur-med))]",
+        frost: "border border-frost-border bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
       },
     },
     defaultVariants: {

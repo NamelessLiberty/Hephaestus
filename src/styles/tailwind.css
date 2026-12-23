@@ -138,7 +138,7 @@
 @utility bg-frost {
   background-color: var(--frost-bg);
   border: 1px solid var(--frost-border);
-  box-shadow: var(--frost-highlight), var(--frost-shadow);
+  box-shadow: var(--frost-shadow);
   backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
   -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
 }

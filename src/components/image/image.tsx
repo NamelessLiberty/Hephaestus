@@ -88,7 +88,7 @@ export function Image({ src, alt = "", aspectRatio = "2/3", fit = "cover", round
         </div>
       )}
       {badge ? (
-        <Badge variant={badgeVariant} size="xs" effect="blur" className={cn("tracking-wide pointer-events-none absolute z-10 uppercase", IMAGE_BADGE_POSITION_CLASSES[badgePosition])}>
+        <Badge variant={badgeVariant} size="xs" effect="frost" className={cn("tracking-wide pointer-events-none absolute z-10 uppercase", IMAGE_BADGE_POSITION_CLASSES[badgePosition])}>
           {badge}
         </Badge>
       ) : null}

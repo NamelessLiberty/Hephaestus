@@ -10,7 +10,7 @@ export type InputGroupSize = "s" | "m" | "l"
 /**
  * Supported surface effects for {@link InputGroup}.
  */
-export type InputGroupEffect = "none" | "frost" | "blur"
+export type InputGroupEffect = "none" | "frost"
 
 /**
  * Context value shared by {@link InputGroup} with its addon and control children.
