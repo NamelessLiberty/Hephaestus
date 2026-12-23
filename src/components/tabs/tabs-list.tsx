@@ -11,12 +11,12 @@ import type { TabsSize, TabsVariant } from "./tabs-context"
 /**
  * Class-variance-authority definition for {@link TabsList}.
  */
-export const tabsListVariants = cva("group/tabs-list inline-flex items-center text-grey select-none", {
+export const tabsListVariants = cva("group/tabs-list inline-flex items-center text-muted-foreground select-none", {
   variants: {
     variant: {
-      default: "p-1 gap-1 rounded-(--radius-md) border border-border bg-surface",
-      line: "gap-1 pb-0 group-data-[orientation=vertical]/tabs:pe-1 border-b border-border bg-transparent group-data-[orientation=vertical]/tabs:border-e group-data-[orientation=vertical]/tabs:border-b-0",
-      pill: "gap-1 bg-transparent",
+      default: "gap-2 pb-0 group-data-[orientation=vertical]/tabs:pe-2 border-b border-border-subtle bg-transparent group-data-[orientation=vertical]/tabs:border-e group-data-[orientation=vertical]/tabs:border-b-0",
+      line: "gap-2 pb-0 group-data-[orientation=vertical]/tabs:pe-2 border-b border-border-subtle bg-transparent group-data-[orientation=vertical]/tabs:border-e group-data-[orientation=vertical]/tabs:border-b-0",
+      pill: "p-1 gap-1 rounded-full bg-(--surface-well)",
     },
     orientation: {
       horizontal: "flex-row",

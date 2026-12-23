@@ -8,12 +8,10 @@ import { useInputCode } from "./input-code-context"
 
 const codeSlotVariants = cva(
   [
-    "relative flex items-center justify-center border-y border-e border-border bg-surface font-mono font-medium text-foreground",
-    "first:rounded-s-(--radius-md) last:rounded-e-(--radius-md)",
+    "relative flex items-center justify-center rounded-(--radius-md) border border-transparent bg-(--surface-well) font-mono font-semibold text-foreground",
     "transition-[border-color,box-shadow,background-color] duration-150 outline-none select-none",
-    "first:border-s",
-    "data-[active=true]:z-10 data-[active=true]:border-primary data-[keyboard-focus=true]:ring-2 data-[keyboard-focus=true]:ring-[color-mix(in_srgb,var(--primary)_25%,transparent)]",
-    "aria-invalid:border-negative data-[active=true]:aria-invalid:ring-2 data-[active=true]:aria-invalid:ring-[color-mix(in_srgb,var(--negative)_25%,transparent)]",
+    "data-[active=true]:z-10 data-[active=true]:border-primary/70 data-[active=true]:bg-surface data-[active=true]:shadow-[0_0_0_3px_color-mix(in_srgb,var(--primary)_18%,transparent)]",
+    "aria-invalid:border-negative data-[active=true]:aria-invalid:shadow-[0_0_0_3px_color-mix(in_srgb,var(--negative)_18%,transparent)]",
   ].join(" "),
   {
     variants: {

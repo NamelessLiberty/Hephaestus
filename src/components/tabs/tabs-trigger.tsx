@@ -22,9 +22,11 @@ const tabsTriggerVariants = cva(
   {
     variants: {
       variant: {
-        default: "rounded-(--radius-sm) data-[state=active]:bg-accent data-[state=active]:text-foreground data-[state=active]:shadow-(--shadow-sm)",
-        line: "rounded-(--radius-sm) pb-2 after:absolute after:bg-primary after:opacity-0 after:transition-opacity data-[state=active]:text-foreground data-[state=active]:after:opacity-100 group-data-[orientation=horizontal]/tabs:after:inset-x-1 group-data-[orientation=horizontal]/tabs:after:bottom-0 group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-1 group-data-[orientation=vertical]/tabs:after:end-0 group-data-[orientation=vertical]/tabs:after:w-0.5",
-        pill: "rounded-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
+        default:
+          "rounded-t-(--radius-xs) pb-2.5 after:absolute after:rounded-full after:bg-primary after:opacity-0 after:transition-all after:duration-200 data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:after:opacity-100 group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-0 group-data-[orientation=horizontal]/tabs:after:h-[2.5px] group-data-[orientation=vertical]/tabs:after:inset-y-1 group-data-[orientation=vertical]/tabs:after:end-0 group-data-[orientation=vertical]/tabs:after:w-[2.5px]",
+        line:
+          "rounded-t-(--radius-xs) pb-2.5 after:absolute after:rounded-full after:bg-primary after:opacity-0 after:transition-all after:duration-200 data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:after:opacity-100 group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-0 group-data-[orientation=horizontal]/tabs:after:h-[2.5px] group-data-[orientation=vertical]/tabs:after:inset-y-1 group-data-[orientation=vertical]/tabs:after:end-0 group-data-[orientation=vertical]/tabs:after:w-[2.5px]",
+        pill: "rounded-full data-[state=active]:bg-surface data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-(--shadow-sm)",
       },
       size: {
         s: "h-7 px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5",

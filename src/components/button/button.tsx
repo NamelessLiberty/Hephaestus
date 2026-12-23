@@ -29,13 +29,16 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-(--btn-bg) text-primary-foreground [--btn-bg:var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_88%,var(--foreground)_12%)] data-[active=true]:bg-[color-mix(in_srgb,var(--primary)_80%,var(--foreground)_20%)]",
-        secondary: "bg-(--btn-bg) text-secondary-foreground [--btn-bg:var(--secondary)] hover:bg-[color-mix(in_srgb,var(--secondary)_88%,var(--foreground)_12%)] data-[active=true]:bg-[color-mix(in_srgb,var(--secondary)_80%,var(--foreground)_20%)]",
-        outline: "border-border bg-(--btn-bg) text-foreground [--btn-bg:transparent] hover:bg-accent hover:text-accent-foreground data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
-        dim: "bg-(--btn-bg) text-foreground [--btn-bg:var(--muted)] hover:bg-accent data-[active=true]:bg-accent",
-        ghost: "bg-(--btn-bg) text-foreground [--btn-bg:transparent] hover:bg-accent hover:text-accent-foreground data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
-        link: "bg-(--btn-bg) text-primary underline-offset-4 [--btn-bg:transparent] hover:underline",
-        icon: "bg-(--btn-bg) text-foreground [--btn-bg:transparent] hover:bg-accent hover:text-accent-foreground data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
+        primary:
+          "bg-(--btn-bg) bg-(image:--btn-sheen) text-primary-foreground shadow-(--shadow-sm) [--btn-bg:var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_90%,var(--foreground)_10%)] hover:shadow-(--shadow-md) data-[active=true]:bg-[color-mix(in_srgb,var(--primary)_82%,var(--foreground)_18%)]",
+        secondary:
+          "bg-(--btn-bg) bg-(image:--btn-sheen) text-secondary-foreground shadow-(--shadow-sm) [--btn-bg:var(--secondary)] hover:bg-[color-mix(in_srgb,var(--secondary)_90%,var(--foreground)_10%)] hover:shadow-(--shadow-md) data-[active=true]:bg-[color-mix(in_srgb,var(--secondary)_82%,var(--foreground)_18%)]",
+        outline:
+          "border-border bg-(--btn-bg) text-foreground [--btn-bg:color-mix(in_srgb,var(--foreground)_3.5%,transparent)] hover:border-border-strong hover:bg-(--surface-well-hover) data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
+        dim: "bg-(--btn-bg) text-foreground [--btn-bg:var(--surface-well)] hover:bg-(--surface-well-hover) data-[active=true]:bg-accent",
+        ghost: "bg-(--btn-bg) text-foreground [--btn-bg:transparent] hover:bg-(--surface-well-hover) data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
+        link: "bg-(--btn-bg) text-primary underline decoration-primary/40 underline-offset-4 [--btn-bg:transparent] hover:decoration-primary",
+        icon: "rounded-full bg-(--btn-bg) text-foreground [--btn-bg:transparent] hover:bg-(--surface-well-hover) data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
         destructive:
           "bg-(--btn-bg) text-destructive [--btn-bg:color-mix(in_srgb,var(--destructive)_14%,transparent)] hover:bg-[color-mix(in_srgb,var(--destructive)_24%,transparent)] focus-visible:ring-destructive data-[active=true]:bg-[color-mix(in_srgb,var(--destructive)_30%,transparent)]",
       },

@@ -99,8 +99,8 @@ export function MultiSelectList({ options, selectedKeys, defaultSelectedKeys, on
               <span
                 aria-hidden="true"
                 className={cn(
-                  "flex size-4 shrink-0 items-center justify-center rounded-(--radius-xs) border transition-colors",
-                  selected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"
+                  "flex size-4.5 shrink-0 items-center justify-center rounded-[6px] border-0 transition-all",
+                  selected ? "bg-primary text-primary-foreground shadow-(--shadow-sm)" : "bg-(--surface-well-control)"
                 )}
               >
                 {selected ? <IconCheck className="size-3" /> : null}

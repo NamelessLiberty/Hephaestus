@@ -33,27 +33,27 @@ export type TextareaResize = "none" | "vertical" | "horizontal" | "both"
 export const textareaVariants = cva(
   [
     "flex min-h-20 w-full min-w-0 rounded-(--radius-md) border bg-clip-padding text-start text-foreground transition-[color,background-color,border-color,box-shadow] duration-150 outline-none",
-    "placeholder:text-grey",
-    "focus:border-primary data-[keyboard-focus=true]:ring-2 data-[keyboard-focus=true]:ring-[color-mix(in_srgb,var(--primary)_25%,transparent)]",
+    "placeholder:text-muted-foreground",
+    "focus:bg-surface focus:border-primary/70 focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--primary)_18%,transparent)]",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:border-negative aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--negative)_25%,transparent)]",
+    "aria-invalid:border-negative aria-invalid:shadow-[0_0_0_3px_color-mix(in_srgb,var(--negative)_18%,transparent)]",
   ].join(" "),
   {
     variants: {
       variant: {
-        default: "border-border bg-(--textarea-bg) [--textarea-bg:var(--surface)]",
-        outline: "border-border bg-(--textarea-bg) [--textarea-bg:transparent]",
-        filled: "border-transparent bg-(--textarea-bg) [--textarea-bg:var(--accent)]",
-        ghost: "border-transparent bg-(--textarea-bg) [--textarea-bg:transparent] hover:bg-accent/50",
+        default: "border-transparent bg-(--textarea-bg) [--textarea-bg:var(--surface-well)] hover:bg-(--surface-well-hover)",
+        outline: "border-border bg-(--textarea-bg) [--textarea-bg:transparent] hover:border-border-strong",
+        filled: "border-transparent bg-(--textarea-bg) [--textarea-bg:var(--surface-well-control)]",
+        ghost: "border-transparent bg-(--textarea-bg) [--textarea-bg:transparent] hover:bg-(--surface-well)",
       },
       size: {
-        s: "min-h-16 px-2.5 py-1.5 text-xs",
-        m: "min-h-20 px-3 py-2 text-sm",
-        l: "min-h-24 px-3.5 py-2.5 text-base",
+        s: "min-h-16 px-3 py-2 text-xs",
+        m: "min-h-20 px-3.5 py-2.5 text-sm",
+        l: "min-h-24 px-4 py-3 text-base",
       },
       effect: {
         none: "",
-        frost: "border border-frost-border bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+        frost: "frost",
       },
       resize: {
         none: "resize-none",

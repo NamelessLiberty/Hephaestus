@@ -121,13 +121,21 @@ export function AccordionTrigger({ className, children, onClick, ...props }: Acc
           onClick?.(e)
         }}
         className={cn(
-          "touch-target flex w-full items-center justify-between gap-3 rounded-(--radius-xs) py-3 text-start text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:shadow-(--focus-ring) focus-visible:outline-none",
+          "touch-target group/acc-trigger flex w-full items-center justify-between gap-3 rounded-(--radius-sm) py-3.5 text-start text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:shadow-(--focus-ring) focus-visible:outline-none",
           className
         )}
         {...props}
       >
         <span className="flex-1">{children}</span>
-        <IconChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none", item?.isOpen && "rotate-180")} aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className={cn(
+            "flex size-7 shrink-0 items-center justify-center rounded-full bg-(--surface-well) text-muted-foreground transition-all duration-200 group-hover/acc-trigger:bg-(--surface-well-hover) group-hover/acc-trigger:text-foreground",
+            item?.isOpen && "rotate-180 bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] text-primary"
+          )}
+        >
+          <IconChevronDown className="size-3.5" />
+        </span>
       </button>
     </h3>
   )

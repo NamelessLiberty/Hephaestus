@@ -29,8 +29,8 @@ export type BadgeEffect = "none" | "frost"
  */
 export const badgeVariants = cva(
   [
-    "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-(--radius-md) border border-transparent",
-    "bg-clip-padding font-medium whitespace-nowrap select-none transition-all duration-150",
+    "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-full border border-transparent",
+    "bg-clip-padding font-semibold tracking-[0.025em] whitespace-nowrap select-none transition-all duration-150",
     "focus-visible:outline-none focus-visible:shadow-(--focus-ring)",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ].join(" "),
@@ -39,9 +39,9 @@ export const badgeVariants = cva(
       variant: {
         primary: "bg-(--badge-bg) text-primary-foreground [--badge-bg:var(--primary)]",
         secondary: "bg-(--badge-bg) text-secondary-foreground [--badge-bg:var(--secondary)]",
-        outline: "border-border bg-(--badge-bg) text-foreground [--badge-bg:transparent]",
-        dim: "bg-(--badge-bg) text-foreground [--badge-bg:var(--muted)]",
-        ghost: "bg-(--badge-bg) text-muted-foreground [--badge-bg:transparent] hover:bg-accent hover:text-foreground",
+        outline: "border-border-strong bg-(--badge-bg) text-foreground [--badge-bg:transparent]",
+        dim: "bg-(--badge-bg) text-foreground [--badge-bg:var(--surface-well)]",
+        ghost: "bg-(--badge-bg) text-muted-foreground [--badge-bg:transparent] hover:bg-(--surface-well-hover) hover:text-foreground",
         destructive: "bg-(--badge-bg) text-destructive [--badge-bg:color-mix(in_srgb,var(--destructive)_16%,transparent)]",
         positive: "bg-(--badge-bg) text-positive [--badge-bg:color-mix(in_srgb,var(--positive)_16%,transparent)]",
         warning: "bg-(--badge-bg) text-warning [--badge-bg:color-mix(in_srgb,var(--warning)_18%,transparent)]",

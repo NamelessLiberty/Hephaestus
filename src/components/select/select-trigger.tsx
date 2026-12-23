@@ -14,19 +14,19 @@ import type { SelectSize } from "./select-context"
  */
 export const selectTriggerVariants = cva(
   [
-    "flex w-full cursor-pointer items-center justify-between gap-2 rounded-(--radius-md) border-0 bg-(--frost-bg) bg-clip-padding [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+    "flex w-full cursor-pointer items-center justify-between gap-2 rounded-(--radius-md) border border-transparent bg-(--surface-well) bg-clip-padding",
     "text-start text-foreground whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-150 outline-none select-none",
-    "hover:bg-accent/50",
-    "focus-visible:border-primary focus-visible:shadow-(--focus-ring)",
+    "hover:bg-(--surface-well-hover)",
+    "focus-visible:bg-surface focus-visible:border-primary/70 focus-visible:shadow-(--focus-ring)",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:border-negative aria-invalid:ring-2 aria-invalid:ring-[color-mix(in_srgb,var(--negative)_25%,transparent)]",
+    "aria-invalid:border-negative aria-invalid:shadow-[0_0_0_3px_color-mix(in_srgb,var(--negative)_18%,transparent)]",
   ].join(" "),
   {
     variants: {
       size: {
-        s: "h-7 px-2.5 text-xs",
-        m: "h-8 px-3 text-sm",
-        l: "h-10 px-3.5 text-sm",
+        s: "h-7 px-3 text-xs",
+        m: "h-9 px-3.5 text-sm",
+        l: "h-10.5 px-4 text-sm",
       },
     },
     defaultVariants: {

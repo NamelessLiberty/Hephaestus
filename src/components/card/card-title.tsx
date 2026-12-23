@@ -13,5 +13,5 @@ export type CardTitleProps = React.ComponentPropsWithoutRef<"div">
  * Primary heading text rendered inside a {@link CardHeader}.
  */
 export function CardTitle({ className, ...props }: CardTitleProps) {
-  return <div data-slot="card-title" className={cn("text-base leading-snug font-semibold text-start font-heading text-foreground", className)} {...props} />
+  return <div data-slot="card-title" className={cn("text-[1.0625rem] leading-snug font-semibold tracking-[-0.02em] text-start font-heading text-foreground", className)} {...props} />
 }

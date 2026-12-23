@@ -20,13 +20,13 @@ export type PaginationLinkProps = Omit<ButtonProps, "variant"> & {
 export function PaginationLink({ className, isActive = false, size = "m", iconOnly = true, ...props }: PaginationLinkProps) {
   return (
     <Button
-      variant={isActive ? "outline" : "ghost"}
+      variant={isActive ? "primary" : "ghost"}
       size={size}
       iconOnly={iconOnly}
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive ? "true" : undefined}
-      className={cn(isActive && "border-primary text-foreground", className)}
+      className={cn("rounded-full", className)}
       {...(props as ButtonProps)}
     />
   )

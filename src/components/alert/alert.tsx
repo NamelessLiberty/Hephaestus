@@ -20,15 +20,15 @@ export type AlertPriority = "none" | PriorityColor
  * Class-variance-authority definition for {@link Alert}.
  */
 export const alertVariants = cva(
-  "gap-2.5 p-3 relative flex w-full items-center overflow-hidden rounded-(--radius-md) border bg-(--frost-bg) text-start text-foreground backdrop-blur-(--frost-blur) backdrop-saturate-(--frost-saturate) transition-[opacity,transform,box-shadow,border-color] duration-150 has-[[data-slot=alert-controls]]:items-start has-[[data-slot=alert-header]+[data-slot=alert-body]]:items-start",
+  "frost gap-3 px-4 py-3.5 relative flex w-full items-center overflow-hidden rounded-(--radius-md) border-0 border-s-[3px] text-start text-foreground transition-[opacity,transform,box-shadow,border-color] duration-150 has-[[data-slot=alert-controls]]:items-start has-[[data-slot=alert-header]+[data-slot=alert-body]]:items-start",
   {
     variants: {
       priority: {
-        none: "border-frost-border bg-(--frost-bg) [--alert-accent:var(--foreground)]",
-        low: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--priority-low)]",
-        medium: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--priority-medium)]",
-        high: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--priority-high)]",
-        ultra: "border-(--alert-accent) bg-(--frost-bg) [--alert-accent:var(--priority-ultra)]",
+        none: "border-s-foreground/40 [--alert-accent:var(--foreground)]",
+        low: "border-s-(--alert-accent) [--alert-accent:var(--priority-low)]",
+        medium: "border-s-(--alert-accent) [--alert-accent:var(--priority-medium)]",
+        high: "border-s-(--alert-accent) [--alert-accent:var(--priority-high)]",
+        ultra: "border-s-(--alert-accent) [--alert-accent:var(--priority-ultra)]",
       },
     },
     defaultVariants: {

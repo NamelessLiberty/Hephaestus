@@ -48,6 +48,13 @@
   --frost-blur: 24px;
   --frost-saturate: 165%;
 
+  /* Forged Atelier Tonal Depth Tokens (recessed wells & sculpted surfaces, zero wireframe boxes) */
+  --surface-well: color-mix(in srgb, var(--foreground) 5.5%, var(--surface));
+  --surface-well-hover: color-mix(in srgb, var(--foreground) 9%, var(--surface));
+  --surface-well-control: color-mix(in srgb, var(--foreground) 14%, var(--surface));
+  --btn-sheen: linear-gradient(180deg, oklch(1 0 0 / 0.14) 0%, oklch(1 0 0 / 0) 60%);
+  --shadow-surface: 0 2px 6px -1px oklch(0 0 0 / 0.06), 0 12px 28px -12px oklch(0 0 0 / 0.14);
+
   /* Focus Ring */
   --ring-offset: 2px;
   --focus-ring: 0 0 0 var(--ring-offset) var(--background), 0 0 0 calc(var(--ring-offset) + 2px) var(--ring-color);

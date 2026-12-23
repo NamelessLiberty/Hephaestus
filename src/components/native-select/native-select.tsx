@@ -14,7 +14,7 @@ export function NativeSelect({ className, size = "default", ...props }: NativeSe
         data-slot="native-select"
         data-size={size}
         className={cn(
-          "touch-target h-9 w-full min-w-0 appearance-none rounded-(--radius-md) border border-border bg-surface px-3 pe-8 text-sm text-foreground transition-colors outline-none select-none focus-visible:border-primary focus-visible:shadow-(--focus-ring) aria-invalid:border-destructive disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[size=sm]:h-8",
+          "touch-target h-9 w-full min-w-0 appearance-none rounded-(--radius-md) border border-transparent bg-(--surface-well) px-3.5 pe-8 text-sm text-foreground transition-[background-color,border-color,box-shadow] outline-none select-none hover:bg-(--surface-well-hover) focus-visible:bg-surface focus-visible:border-primary/70 focus-visible:shadow-(--focus-ring) aria-invalid:border-destructive disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[size=sm]:h-8",
           className
         )}
         {...props}

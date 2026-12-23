@@ -28,30 +28,30 @@ export type InputEffect = "none" | "frost"
 export const inputVariants = cva(
   [
     "w-full min-w-0 rounded-(--radius-md) border bg-clip-padding text-foreground transition-[color,background-color,border-color,box-shadow] duration-150 outline-none",
-    "placeholder:text-grey",
+    "placeholder:text-muted-foreground",
     "file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-foreground file:me-2",
-    "focus:border-primary data-[keyboard-focus=true]:ring-2 data-[keyboard-focus=true]:ring-[color-mix(in_srgb,var(--primary)_25%,transparent)]",
+    "focus:bg-surface focus:border-primary/70 focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--primary)_18%,transparent)]",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:not(:focus):border-negative aria-invalid:not(:focus):ring-2 aria-invalid:not(:focus):ring-[color-mix(in_srgb,var(--negative)_25%,transparent)]",
+    "aria-invalid:not(:focus):border-negative aria-invalid:not(:focus):shadow-[0_0_0_3px_color-mix(in_srgb,var(--negative)_18%,transparent)]",
   ].join(" "),
   {
     variants: {
       variant: {
-        default: "border-border bg-(--input-bg) [--input-bg:var(--surface)]",
-        outline: "border-border bg-(--input-bg) [--input-bg:transparent]",
-        filled: "border-transparent bg-(--input-bg) [--input-bg:var(--accent)]",
-        ghost: "border-transparent bg-(--input-bg) [--input-bg:transparent] hover:bg-accent/50",
+        default: "border-transparent bg-(--input-bg) [--input-bg:var(--surface-well)] hover:bg-(--surface-well-hover)",
+        outline: "border-border bg-(--input-bg) [--input-bg:transparent] hover:border-border-strong",
+        filled: "border-transparent bg-(--input-bg) [--input-bg:var(--surface-well-control)]",
+        ghost: "border-transparent bg-(--input-bg) [--input-bg:transparent] hover:bg-(--surface-well)",
       },
       size: {
         xs: "h-6 px-2 text-xs file:h-4 file:text-xs",
         s: "h-7 px-2.5 text-xs file:h-5 file:text-xs",
-        m: "h-8 px-3 text-sm file:h-6 file:text-sm",
-        l: "h-10 px-3.5 text-sm file:h-7 file:text-sm",
-        xl: "h-12 px-4 text-base file:h-8 file:text-base",
+        m: "h-9 px-3.5 text-sm file:h-6 file:text-sm",
+        l: "h-10.5 px-4 text-sm file:h-7 file:text-sm",
+        xl: "h-12 px-4.5 text-base file:h-8 file:text-base",
       },
       effect: {
         none: "",
-        frost: "border-0 bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+        frost: "frost",
       },
     },
     defaultVariants: {

@@ -180,11 +180,11 @@ export function DataTable<T extends Record<string, unknown>>({
   const someSelected = !allSelected && rowIds.some((id) => selection.isSelected(id))
 
   return (
-    <div data-slot="data-table-wrapper" className={cn("scrollbar relative w-full overflow-x-auto rounded-(--radius-md) border border-border bg-surface", className)}>
+    <div data-slot="data-table-wrapper" className={cn("scrollbar relative w-full overflow-x-auto rounded-(--radius-lg) bg-surface shadow-(--shadow-surface)", className)}>
       <LiveRegion />
       <table ref={tableRef} role={selectable ? "grid" : undefined} data-slot="data-table" aria-multiselectable={selectable || undefined} className="w-full table-fixed border-collapse text-start text-sm text-foreground">
         <caption className="sr-only">{caption ?? t("table.caption")}</caption>
-        <thead className="sticky top-0 z-10 border-b border-border bg-surface">
+        <thead className="sticky top-0 z-10 bg-(--surface-well) text-[11px] font-semibold tracking-[0.06em] uppercase text-muted-foreground">
           <tr role={selectable ? "row" : undefined}>
             {selectable ? (
               <th scope="col" role="columnheader" className="w-12 px-3 py-2.5 text-center">
@@ -203,8 +203,8 @@ export function DataTable<T extends Record<string, unknown>>({
                     }
                   }}
                   className={cn(
-                    "touch-target mx-auto inline-flex size-5 items-center justify-center rounded-(--radius-xs) border transition-colors",
-                    allSelected || someSelected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"
+                    "touch-target mx-auto inline-flex size-5 items-center justify-center rounded-[7px] border-0 transition-all",
+                    allSelected || someSelected ? "bg-primary text-primary-foreground shadow-(--shadow-sm)" : "bg-(--surface-well-control)"
                   )}
                 >
                   {allSelected || someSelected ? <IconCheck className="size-3.5" aria-hidden="true" /> : null}
@@ -232,7 +232,7 @@ export function DataTable<T extends Record<string, unknown>>({
                   data-column-key={col.key}
                   style={{ width: `${colWidth}px` }}
                   className={cn(
-                    "relative select-none px-3 py-2.5 font-semibold text-foreground",
+                    "relative select-none px-3.5 py-3 font-semibold text-muted-foreground",
                     col.align === "center" ? "text-center" : col.align === "end" ? "text-end" : "text-start"
                   )}
                 >
@@ -362,8 +362,8 @@ export function DataTable<T extends Record<string, unknown>>({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "mx-auto inline-flex size-4 items-center justify-center rounded-(--radius-xs) border",
-                          selected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"
+                          "mx-auto inline-flex size-4.5 items-center justify-center rounded-[6px] border-0 transition-all",
+                          selected ? "bg-primary text-primary-foreground" : "bg-(--surface-well-control)"
                         )}
                       >
                         {selected ? <IconCheck className="size-3" /> : null}

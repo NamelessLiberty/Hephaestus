@@ -9,7 +9,7 @@ export function Kbd({ className, ...props }: KbdProps) {
     <kbd
       data-slot="kbd"
       className={cn(
-        "h-5 min-w-5 gap-1 px-1 text-xs font-medium [&_svg:not([class*='size-'])]:size-3 pointer-events-none inline-flex w-fit items-center justify-center rounded-(--radius-sm) border border-border bg-accent font-sans text-grey select-none",
+        "h-5.5 min-w-5.5 gap-1 px-1.5 text-[11px] font-semibold [&_svg:not([class*='size-'])]:size-3 pointer-events-none inline-flex w-fit items-center justify-center rounded-(--radius-xs) border border-border border-b-2 border-b-border-strong bg-surface font-mono text-foreground shadow-(--shadow-sm) select-none",
         className
       )}
       {...props}

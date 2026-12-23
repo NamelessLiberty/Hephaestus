@@ -25,23 +25,23 @@ export type CardEffect = "none" | "frost"
  * Class-variance-authority definition for {@link Card}.
  */
 export const cardVariants = cva(
-  ["group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--radius-md) py-(--card-spacing)", "text-sm text-foreground transition-colors duration-150", "has-[>img:first-child]:pt-0"].join(" "),
+  ["group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--radius-lg) py-(--card-spacing)", "text-sm text-foreground transition-[background-color,box-shadow,transform] duration-200", "has-[>img:first-child]:pt-0"].join(" "),
   {
     variants: {
       variant: {
-        default: "border border-border bg-surface shadow-(--shadow-sm)",
+        default: "border border-transparent bg-surface shadow-(--shadow-surface)",
         outline: "border border-border bg-transparent",
-        filled: "border border-transparent bg-accent",
+        filled: "border border-transparent bg-(--surface-well)",
         ghost: "border border-transparent bg-transparent",
       },
       size: {
         s: "[--card-spacing:1rem]",
-        m: "[--card-spacing:1.25rem]",
-        l: "[--card-spacing:1.5rem]",
+        m: "[--card-spacing:1.375rem]",
+        l: "[--card-spacing:1.625rem]",
       },
       effect: {
         none: "",
-        frost: "border border-frost-border bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+        frost: "frost",
       },
     },
     defaultVariants: {

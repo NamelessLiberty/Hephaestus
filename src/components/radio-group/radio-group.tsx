@@ -144,8 +144,10 @@ export function RadioGroupItem({ value, disabled, className, children, onClick, 
       <span
         aria-hidden="true"
         className={cn(
-          "flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors",
-          checked ? "border-primary bg-primary" : "border-border bg-surface"
+          "flex size-5 shrink-0 items-center justify-center rounded-full border-0 transition-all duration-150",
+          checked
+            ? "bg-primary shadow-[0_2px_8px_-2px_color-mix(in_srgb,var(--primary)_55%,transparent)]"
+            : "bg-(--surface-well-control) group-hover/radio:bg-accent"
         )}
       >
         {checked ? <span className="size-2 rounded-full bg-primary-foreground" /> : null}

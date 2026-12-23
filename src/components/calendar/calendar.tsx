@@ -48,11 +48,11 @@ export type CalendarCaptionLayout = "label" | "dropdown"
  */
 export type CalendarEffect = "none" | "frost"
 
-const calendarVariants = cva("p-3 w-fit rounded-(--radius-md) border border-border bg-surface text-foreground shadow-(--shadow-sm) select-none", {
+const calendarVariants = cva("p-4 w-fit rounded-(--radius-lg) bg-surface text-foreground shadow-(--shadow-surface) select-none", {
   variants: {
     effect: {
       none: "",
-      frost: "border border-frost-border bg-(--frost-bg) [backdrop-filter:blur(var(--frost-blur))_saturate(var(--frost-saturate))]",
+      frost: "frost",
     },
   },
   defaultVariants: {
@@ -222,16 +222,16 @@ function CalendarDayCell({ day, monthDate, today, mode, selected, showOutsideDay
       data-selected={isSelected ? "true" : undefined}
       data-today={isToday ? "true" : undefined}
       className={cn(
-        "size-8 text-xs font-medium relative flex cursor-pointer items-center justify-center rounded-(--radius-sm) transition-colors outline-none",
-        "hover:bg-accent hover:text-accent-foreground focus-visible:shadow-(--focus-ring)",
+        "size-8.5 text-xs font-medium relative flex cursor-pointer items-center justify-center rounded-full transition-all outline-none",
+        "hover:bg-(--surface-well-hover) hover:text-foreground focus-visible:shadow-(--focus-ring)",
         "disabled:pointer-events-none disabled:opacity-35",
         isOutside && "text-muted-foreground font-normal",
-        isToday && !isSelected && "border border-primary/60 text-foreground",
-        isInRange && "rounded-none bg-[color-mix(in_srgb,var(--primary)_20%,transparent)]",
-        isRangeStart && "rounded-s-(--radius-sm) rounded-e-none",
-        isRangeEnd && "rounded-s-none rounded-e-(--radius-sm)",
-        isRangeStart && isRangeEnd && "rounded-(--radius-sm)",
-        isSelected && "text-white bg-primary hover:bg-primary"
+        isToday && !isSelected && "ring-1.5 ring-primary/70 font-semibold text-foreground",
+        isInRange && "rounded-none bg-[color-mix(in_srgb,var(--primary)_18%,transparent)]",
+        isRangeStart && "rounded-s-full rounded-e-none",
+        isRangeEnd && "rounded-s-none rounded-e-full",
+        isRangeStart && isRangeEnd && "rounded-full",
+        isSelected && "bg-primary text-primary-foreground shadow-[0_3px_10px_-2px_color-mix(in_srgb,var(--primary)_60%,transparent)] hover:bg-primary"
       )}
     >
       {dayFormatter(day.getDate())}
