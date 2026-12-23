@@ -11,7 +11,7 @@ import type { AvatarImageStatus, AvatarSize } from "./avatar-context"
 /**
  * Class-variance-authority definition for {@link Avatar}.
  */
-export const avatarVariants = cva("group/avatar relative inline-flex shrink-0 items-center justify-center rounded-(--radius-md) bg-(--accent) select-none", {
+export const avatarVariants = cva("group/avatar relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-(--radius-md) bg-(--accent) select-none", {
   variants: {
     size: {
       xs: "size-6 text-[10px]",
