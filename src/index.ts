@@ -643,4 +643,25 @@ export type { AppSidebarProps } from "./components/app-sidebar/app-sidebar"
 
 export * from "./components/media-player"
 
+export { NumberOdometer, numberOdometerVariants } from "./components/number-odometer/number-odometer"
+export type { NumberOdometerProps, NumberOdometerSize } from "./components/number-odometer/number-odometer"
+
+export { TextDecode, textDecodeVariants } from "./components/text-decode/text-decode"
+export type {
+  TextDecodeProps,
+  TextDecodeDirection,
+  TextDecodeTrigger,
+  TextDecodeCharsetPreset,
+  TextDecodeElement,
+} from "./components/text-decode/text-decode"
+
+export { DragLift, DragLiftGroup } from "./components/drag-lift/drag-lift"
+export type { DragLiftProps, DragLiftGroupProps } from "./components/drag-lift/drag-lift"
+
+export { ToastStack, ToastStackItem } from "./components/toast-stack/toast-stack"
+export type { ToastStackProps, ToastStackItemProps, ToastStackDirection } from "./components/toast-stack/toast-stack"
+
+export { SwipeActions } from "./components/swipe-actions/swipe-actions"
+export type { SwipeActionsProps, SwipeAction, SwipeActionTone, SwipeActionsReleaseMode } from "./components/swipe-actions/swipe-actions"
+
 export * from "./icons"

@@ -92,6 +92,7 @@ import { DialogTitle } from "../components/dialog/dialog-title"
 import { DialogTrigger } from "../components/dialog/dialog-trigger"
 import { Dock } from "../components/dock/dock"
 import { DockItem } from "../components/dock/dock-item"
+import { DragLift, DragLiftGroup } from "../components/drag-lift/drag-lift"
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "../components/drawer/drawer"
 import { Dropdown } from "../components/dropdown/dropdown"
 import { DropdownCheckboxItem } from "../components/dropdown/dropdown-checkbox-item"
@@ -143,6 +144,7 @@ import { Marker, MarkerContent, MarkerIcon } from "../components/marker/marker"
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "../components/message/message"
 import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerViewport } from "../components/message-scroller/message-scroller"
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "../components/native-select/native-select"
+import { NumberOdometer } from "../components/number-odometer/number-odometer"
 import { Pagination } from "../components/pagination/pagination"
 import { PaginationContent } from "../components/pagination/pagination-content"
 import { PaginationEllipsis } from "../components/pagination/pagination-ellipsis"
@@ -217,6 +219,9 @@ import { SidebarTrigger } from "../components/sidebar/sidebar-trigger"
 import { Skeleton } from "../components/skeleton/skeleton"
 import { Slider } from "../components/slider/slider"
 import { Spinner } from "../components/spinner/spinner"
+import { SwipeActions } from "../components/swipe-actions/swipe-actions"
+import { TextDecode } from "../components/text-decode/text-decode"
+import { ToastStack, ToastStackItem } from "../components/toast-stack/toast-stack"
 import { Stack } from "../components/stack/stack"
 import { Switch } from "../components/switch/switch"
 import { Tabs } from "../components/tabs/tabs"
@@ -2822,6 +2827,95 @@ export const COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
   simpleSubcomponent("MessageScrollerContent", "MessageScroller Content", "messaging", "MessageScroller", MessageScrollerContent),
   simpleSubcomponent("MessageScrollerItem", "MessageScroller Item", "messaging", "MessageScroller", MessageScrollerItem),
   simpleSubcomponent("MessageScrollerButton", "MessageScroller Button", "messaging", "MessageScroller", MessageScrollerButton),
+
+  // =========================================================================
+  // Micro-interactions
+  // =========================================================================
+  {
+    name: "NumberOdometer",
+    label: "Number Odometer",
+    category: "typography",
+    description: "Mechanical digit counter where each digit wheel rolls smoothly into place",
+    icon: "IconNumbers",
+    component: NumberOdometer,
+    acceptsChildren: false,
+    props: [
+      { name: "value", label: "Value", kind: "number", defaultValue: 1234 },
+      { name: "duration", label: "Duration (ms)", kind: "number", defaultValue: 500 },
+      { name: "stagger", label: "Stagger (ms)", kind: "number", defaultValue: 20 },
+      { name: "animateOnMount", label: "Animate On Mount", kind: "boolean", defaultValue: false },
+      { name: "variant", label: "Variant", kind: "enum", options: TEXT_VARIANTS, defaultValue: "default" },
+      { name: "size", label: "Size", kind: "enum", options: [...SIZES_XS_XL, "2xl", "3xl"], defaultValue: "m" },
+    ],
+  },
+  {
+    name: "TextDecode",
+    label: "Text Decode",
+    category: "typography",
+    description: "Letters scramble through glyphs before resolving smoothly into place",
+    icon: "IconTypography",
+    component: TextDecode,
+    acceptsChildren: true,
+    textContent: true,
+    props: [
+      { name: "text", label: "Text", kind: "string", defaultValue: "Decoded Signal" },
+      { name: "duration", label: "Duration (ms)", kind: "number", defaultValue: 650 },
+      { name: "direction", label: "Direction", kind: "enum", options: ["start", "end", "center", "random"], defaultValue: "start" },
+      { name: "trigger", label: "Trigger", kind: "enum", options: ["mount", "hover", "manual"], defaultValue: "mount" },
+      { name: "replayOnHover", label: "Replay On Hover", kind: "boolean", defaultValue: false },
+      { name: "charsetPreset", label: "Charset", kind: "enum", options: ["alphanumeric", "alpha", "hex", "binary", "symbols"], defaultValue: "alphanumeric" },
+      { name: "variant", label: "Variant", kind: "enum", options: TEXT_VARIANTS, defaultValue: "default" },
+      { name: "size", label: "Size", kind: "enum", options: SIZES_XS_XL, defaultValue: "s" },
+    ],
+  },
+  {
+    name: "DragLift",
+    label: "Drag Lift",
+    category: "display",
+    description: "Interactive card that lifts, grows its shadow, and elevates nearby cards",
+    icon: "IconLayoutCards",
+    component: DragLift,
+    acceptsChildren: true,
+    subcomponents: ["DragLiftGroup"],
+    props: [
+      { name: "variant", label: "Variant", kind: "enum", options: SURFACE_VARIANTS, defaultValue: "default" },
+      { name: "size", label: "Size", kind: "enum", options: SIZES_SML, defaultValue: "m" },
+      { name: "effect", label: "Effect", kind: "enum", options: EFFECTS, defaultValue: "none" },
+      { name: "liftScale", label: "Lift Scale", kind: "number", defaultValue: 1.045 },
+      { name: "snapBack", label: "Snap Back", kind: "boolean", defaultValue: true },
+    ],
+  },
+  simpleSubcomponent("DragLiftGroup", "Drag Lift Group", "layout", "DragLift", DragLiftGroup),
+  {
+    name: "ToastStack",
+    label: "Toast Stack",
+    category: "feedback",
+    description: "Notifications compress into a compact pile and expand smoothly on hover",
+    icon: "IconBell",
+    component: ToastStack,
+    acceptsChildren: true,
+    subcomponents: ["ToastStackItem"],
+    props: [
+      { name: "maxVisible", label: "Max Visible", kind: "number", defaultValue: 3 },
+      { name: "peekOffset", label: "Peek Offset (px)", kind: "number", defaultValue: 10 },
+      { name: "direction", label: "Direction", kind: "enum", options: ["down", "up"], defaultValue: "down" },
+    ],
+  },
+  simpleSubcomponent("ToastStackItem", "Toast Stack Item", "feedback", "ToastStack", ToastStackItem),
+  {
+    name: "SwipeActions",
+    label: "Swipe Actions",
+    category: "inputs",
+    description: "Row slides horizontally while trailing or leading actions stretch behind it",
+    icon: "IconLayoutRows",
+    component: SwipeActions,
+    acceptsChildren: true,
+    props: [
+      { name: "actionWidth", label: "Action Width (px)", kind: "number", defaultValue: 76 },
+      { name: "fullSwipe", label: "Full Swipe", kind: "boolean", defaultValue: true },
+      { name: "releaseMode", label: "Release Mode", kind: "enum", options: ["tray", "stepped"], defaultValue: "tray" },
+    ],
+  },
 ]
 
 export const COMPONENT_REGISTRY_MAP: Record<string, ComponentRegistryEntry> = Object.fromEntries(COMPONENT_REGISTRY.map((entry) => [entry.name, entry]))
