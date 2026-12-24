@@ -20,7 +20,7 @@ import type { IrisData } from "./iris-registry"
 export type IrisSize = "xs" | "s" | "m" | "l" | "xl" | "full"
 
 const irisVariants = cva(
-  "inline-block shrink-0 align-middle text-foreground select-none transition-opacity duration-200 motion-reduce:transition-none",
+  "inline-block shrink-0 align-middle text-iris select-none transition-opacity duration-200 motion-reduce:transition-none",
   {
     variants: {
       size: {
