@@ -11,14 +11,14 @@ import type { AvatarImageStatus, AvatarSize } from "./avatar-context"
 /**
  * Class-variance-authority definition for {@link Avatar}.
  */
-export const avatarVariants = cva("group/avatar relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-(--radius-md) bg-accent select-none", {
+export const avatarVariants = cva("group/avatar relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-accent select-none", {
   variants: {
     size: {
-      xs: "size-6 text-[10px]",
-      s: "size-8 text-xs",
-      m: "size-10 text-sm",
-      l: "size-12 text-base",
-      xl: "size-16 text-lg",
+      xs: "size-6 rounded-(--radius-xs) text-[10px]",
+      s: "size-8 rounded-(--radius-sm) text-xs",
+      m: "size-10 rounded-[10px] text-sm",
+      l: "size-12 rounded-(--radius-md) text-base",
+      xl: "size-16 rounded-(--radius-lg) text-lg",
     },
   },
   defaultVariants: {
@@ -45,7 +45,12 @@ export function Avatar({ className, size = "m", children, ...props }: AvatarProp
 
   return (
     <AvatarContext.Provider value={contextValue}>
-      <div data-slot="avatar" data-size={size} className={cn(avatarVariants({ size }), className)} {...props}>
+      <div
+        data-slot="avatar"
+        data-size={size}
+        className={cn(avatarVariants({ size }), imageStatus === "loaded" && "bg-transparent", className)}
+        {...props}
+      >
         {children}
       </div>
     </AvatarContext.Provider>

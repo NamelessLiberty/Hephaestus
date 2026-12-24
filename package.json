@@ -23,6 +23,8 @@
     "./tailwind.css": "./src/styles/tailwind.css",
     "./styles/*": "./src/styles/*.css",
     "./locales/*": "./locales/*.json",
+    "./flags/*": "./flags/*.json",
+    "./assets/flags/*": "./assets/flags/*",
     "./fonts/*": "./src/fonts/*",
     "./components/*/*": "./src/components/*/*.tsx",
     "./icons": "./src/icons/index.ts",

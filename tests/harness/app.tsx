@@ -66,6 +66,7 @@ import {
   DropdownTrigger,
   Field,
   FieldLabel,
+  Flag,
   Form,
   FormErrorSummary,
   FormFieldError,
@@ -634,6 +635,15 @@ function HarnessApp() {
 
             {/* Intl Number Formats, Numbering Systems & 13 Calendar Systems */}
             <IntlShowcaseSection />
+
+            {/* ISO Country Flags (278 lazy-loaded SVG flags) */}
+            <section data-testid="flag-section" className="flex flex-wrap items-center gap-3" aria-label="Country flags showcase">
+              <Flag code="US" type="rectangle" size="l" data-testid="flag-us-rect" />
+              <Flag code="us" type="rectangle" size="m" decorative />
+              <Flag code="JP" type="square" size="l" data-testid="flag-jp-square" />
+              <Flag code="de" type="circle" size="l" data-testid="flag-de-circle" />
+              <Flag code="ZZ" type="rectangle" size="l" data-testid="flag-zz-missing" />
+            </section>
           </main>
         </TooltipProvider>
       </LanguageProvider>

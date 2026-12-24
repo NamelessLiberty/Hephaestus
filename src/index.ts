@@ -714,6 +714,18 @@ export type {
 export { DragLift, DragLiftGroup } from "./components/drag-lift/drag-lift"
 export type { DragLiftProps, DragLiftGroupProps } from "./components/drag-lift/drag-lift"
 
+export { Flag } from "./components/flag/flag"
+export type { FlagProps, FlagType, FlagSize } from "./components/flag/flag"
+export {
+  FLAG_CODES,
+  getFlagDisplayName,
+  getLoadedFlagData,
+  isSupportedFlagCode,
+  loadFlagData,
+  normalizeFlagCode,
+} from "./components/flag/flag-registry"
+export type { FlagCode, FlagData, FlagSvgVariant } from "./components/flag/flag-registry"
+
 export { ToastStack, ToastStackItem } from "./components/toast-stack/toast-stack"
 export type { ToastStackProps, ToastStackItemProps, ToastStackDirection } from "./components/toast-stack/toast-stack"
 

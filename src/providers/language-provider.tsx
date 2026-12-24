@@ -10,14 +10,17 @@ import {
   loadLocaleMessages,
   lookupDefaultMessage,
   mergeMessages,
+  normalizeLocaleCode,
 } from "../lib/i18n-defaults"
 import { formatHephaestusDate, formatHephaestusNumber } from "../lib/intl-format"
 import type { CalendarSystemId, FormatDateOptions, FormatNumberOptions, NumberFormatStyle, NumberingSystemId } from "../lib/intl-format"
 
 export const DEFAULT_LOCALE = "en"
+const LOCALE_STORAGE_KEY = "hephaestus_locale"
 
 interface HephaestusLocaleContextValue {
   locale: string
+  setLocale: (locale: string) => void
   dir: "ltr" | "rtl"
   isRtl: boolean
   isLoadingMessages: boolean
@@ -32,6 +35,7 @@ interface HephaestusLocaleContextValue {
 
 const HephaestusLocaleContext = React.createContext<HephaestusLocaleContextValue>({
   locale: DEFAULT_LOCALE,
+  setLocale: () => undefined,
   dir: "ltr",
   isRtl: false,
   isLoadingMessages: false,
@@ -45,9 +49,15 @@ const HephaestusLocaleContext = React.createContext<HephaestusLocaleContextValue
 })
 
 export type LanguageProviderProps = React.ComponentProps<typeof NextIntlClientProvider> & {
+  /** Initial uncontrolled locale when `locale` prop is omitted. Defaults to `"en"`. */
+  defaultLocale?: string
+  /** Callback fired when `setLocale()` changes the active locale. */
+  onLocaleChange?: (locale: string) => void
+  /** Persists uncontrolled locale selections in `localStorage`. Defaults to `true`. */
+  persistLocale?: boolean
   /** Optional explicit text direction override. Defaults to locale-derived `"ltr"` or `"rtl"`. */
   dir?: "ltr" | "rtl"
-  /** When true, syncs `document.documentElement.dir` and `.lang` with the active locale. Defaults to `false`. */
+  /** When true, syncs `document.documentElement.dir` and `.lang` with the active locale. Defaults to `false` when controlled, `true` when uncontrolled. */
   syncDocumentDir?: boolean
   /** Lazy-loads `locales/<isoCode>.json` on demand when `locale` changes. Defaults to `true`. */
   autoLoadLocale?: boolean
@@ -69,11 +79,14 @@ export type LanguageProviderProps = React.ComponentProps<typeof NextIntlClientPr
  * number formatting/numbering systems, and 13 calendar systems.
  */
 export function LanguageProvider({
-  locale = DEFAULT_LOCALE,
+  locale: localeProp,
+  defaultLocale = DEFAULT_LOCALE,
+  onLocaleChange,
+  persistLocale = true,
   messages,
   timeZone = "UTC",
   dir,
-  syncDocumentDir = false,
+  syncDocumentDir,
   autoLoadLocale = true,
   numberFormat = "decimal",
   numberingSystem = "latn",
@@ -83,6 +96,48 @@ export function LanguageProvider({
   children,
   ...props
 }: LanguageProviderProps) {
+  const isControlled = localeProp !== undefined
+  const [internalLocale, setInternalLocale] = React.useState(defaultLocale)
+  const locale = isControlled ? localeProp : internalLocale
+  const shouldSyncDoc = syncDocumentDir ?? !isControlled
+
+  React.useEffect(() => {
+    if (isControlled || !persistLocale || typeof window === "undefined") return
+    try {
+      const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY)
+      if (saved) {
+        setInternalLocale(normalizeLocaleCode(saved))
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === LOCALE_STORAGE_KEY && event.newValue) {
+        setInternalLocale(normalizeLocaleCode(event.newValue))
+      }
+    }
+    window.addEventListener("storage", onStorage)
+    return () => window.removeEventListener("storage", onStorage)
+  }, [isControlled, persistLocale])
+
+  const setLocale = React.useCallback(
+    (nextRaw: string) => {
+      const next = normalizeLocaleCode(nextRaw)
+      if (!isControlled) {
+        setInternalLocale(next)
+        if (persistLocale && typeof window !== "undefined") {
+          try {
+            window.localStorage.setItem(LOCALE_STORAGE_KEY, next)
+          } catch {
+            // Ignore storage errors
+          }
+        }
+      }
+      onLocaleChange?.(next)
+    },
+    [isControlled, persistLocale, onLocaleChange]
+  )
+
   const resolvedDir = dir ?? getLocaleDirection(locale)
   const [loadedBundle, setLoadedBundle] = React.useState<Record<string, unknown>>(
     () => getLoadedLocaleMessages(locale) ?? { hephaestus: DEFAULT_HEPHAESTUS_MESSAGES }
@@ -115,10 +170,10 @@ export function LanguageProvider({
   )
 
   React.useEffect(() => {
-    if (!syncDocumentDir || typeof document === "undefined") return
+    if (!shouldSyncDoc || typeof document === "undefined") return
     document.documentElement.dir = resolvedDir
     document.documentElement.lang = locale
-  }, [resolvedDir, locale, syncDocumentDir])
+  }, [resolvedDir, locale, shouldSyncDoc])
 
   const formatNumber = React.useCallback(
     (value: number, overrides?: Omit<FormatNumberOptions, "locale">) =>
@@ -147,6 +202,7 @@ export function LanguageProvider({
   const contextValue = React.useMemo<HephaestusLocaleContextValue>(
     () => ({
       locale,
+      setLocale,
       dir: resolvedDir,
       isRtl: resolvedDir === "rtl",
       isLoadingMessages,
@@ -158,7 +214,7 @@ export function LanguageProvider({
       formatNumber,
       formatDate,
     }),
-    [locale, resolvedDir, isLoadingMessages, numberFormat, numberingSystem, calendarSystem, currency, unit, formatNumber, formatDate]
+    [locale, setLocale, resolvedDir, isLoadingMessages, numberFormat, numberingSystem, calendarSystem, currency, unit, formatNumber, formatDate]
   )
 
   return (
@@ -210,6 +266,7 @@ export function useHephaestusI18n() {
   return {
     t,
     locale,
+    setLocale: ctx.setLocale,
     dir,
     isRtl: dir === "rtl",
     isLoadingMessages: ctx.isLoadingMessages,
