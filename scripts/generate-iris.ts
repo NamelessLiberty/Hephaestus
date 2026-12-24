@@ -16,6 +16,22 @@ function normalizeCode(name: string): string {
     .replace(/-+/g, "-")
 }
 
+function buildSilhouetteLayer(inner: string): string {
+  const gTransform = inner.match(/<g\b[^>]*\btransform="([^"]+)"/i)?.[1]
+  const outerPaths = [...inner.matchAll(/<path\b[^>]*\bd="([^"]+)"/gi)]
+    .map((m) => {
+      const d = m[1] ?? ""
+      const z = d.search(/[zZ]/)
+      return z > 0 ? d.slice(0, z + 1) : d
+    })
+    .filter(Boolean)
+
+  if (outerPaths.length === 0) return ""
+  const pathsMarkup = outerPaths.map((d) => `<path d="${d}"/>`).join("")
+  const transformAttr = gTransform ? ` transform="${gTransform}"` : ""
+  return `<g${transformAttr} fill="var(--iris-fill, #e8e8eb)" stroke="none">${pathsMarkup}</g>`
+}
+
 function parseSvg(raw: string): { viewBox: string; body: string } {
   const cleaned = raw
     .replace(/<\?xml[^>]*\?>/gi, "")
@@ -32,13 +48,16 @@ function parseSvg(raw: string): { viewBox: string; body: string } {
   const inner = (svgMatch[2] ?? "").trim()
   const viewBox = attrs.match(/\bviewBox="([^"]+)"/i)?.[1]?.trim() ?? "0 0 600 800"
 
-  // Replace monochrome black fills with currentColor so Iris adapts to every theme automatically
-  const body = inner
+  const silhouette = buildSilhouetteLayer(inner)
+
+  // Replace monochrome black fills with currentColor so ink stays black via --iris and can tint on states
+  const inkBody = inner
     .replace(/\bfill="#(?:000000|000)"/gi, 'fill="currentColor"')
     .replace(/>\s+</g, "><")
     .replace(/\s{2,}/g, " ")
     .trim()
 
+  const body = `${silhouette}${inkBody}`
   return { viewBox, body }
 }
 

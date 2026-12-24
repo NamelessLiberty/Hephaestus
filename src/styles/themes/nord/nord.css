@@ -22,7 +22,8 @@
   --border: rgb(236 239 244 / 0.08);
   --border-subtle: rgb(236 239 244 / 0.04);
   --border-strong: rgb(236 239 244 / 0.18);
-  --iris: #525c70;
+  --iris: #1e222a;
+  --iris-fill: #e5e9f0;
 
   --frost-bg: rgb(46 52 64 / 0.38);
   --frost-bg-heavy: rgb(36 41 51 / 0.5);

@@ -24,7 +24,8 @@
   --border: oklch(0.1776 0 0 / 0.08);
   --border-subtle: oklch(0.1776 0 0 / 0.045);
   --border-strong: oklch(0.1776 0 0 / 0.18);
-  --iris: #18181b;
+  --iris: #111111;
+  --iris-fill: #f8f8f8;
 
   /* Frost / Glass — clearly translucent frosted glass */
   --frost-bg: oklch(1 0 0 / 0.42);
