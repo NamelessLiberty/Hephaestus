@@ -728,6 +728,18 @@ export {
 } from "./components/flag/flag-registry"
 export type { FlagCode, FlagData, FlagSvgVariant } from "./components/flag/flag-registry"
 
+export { Iris } from "./components/iris/iris"
+export type { IrisProps, IrisSize } from "./components/iris/iris"
+export {
+  IRIS_CODES,
+  getIrisDefaultLabel,
+  getLoadedIrisData,
+  isSupportedIrisCode,
+  loadIrisData,
+  normalizeIrisCode,
+} from "./components/iris/iris-registry"
+export type { IrisCode, IrisData } from "./components/iris/iris-registry"
+
 export { ToastStack, ToastStackItem } from "./components/toast-stack/toast-stack"
 export type { ToastStackProps, ToastStackItemProps, ToastStackDirection } from "./components/toast-stack/toast-stack"
 
