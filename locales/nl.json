@@ -180,6 +180,10 @@
       "zoom": "Zoomen",
       "rotate": "Draaien",
       "reset": "Bijsnijden herstellen"
+    },
+    "languageSelector": {
+      "language": "Taal",
+      "variant": "Dialect / Regio"
     }
   }
 }

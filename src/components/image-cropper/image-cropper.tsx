@@ -4,6 +4,7 @@ import * as React from "react"
 import NextImage from "next/image"
 import { IconFlipHorizontal, IconFlipVertical, IconPhoto, IconRotate, IconRotate2, IconRotateClockwise } from "../../icons"
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { Button } from "../button/button"
 import { Dialog } from "../dialog/dialog"
 import { DialogContent } from "../dialog/dialog-content"
@@ -11,6 +12,9 @@ import { DialogFooter } from "../dialog/dialog-footer"
 import { DialogHeader } from "../dialog/dialog-header"
 import { DialogTitle } from "../dialog/dialog-title"
 import { Slider } from "../slider/slider"
+import { Tooltip } from "../tooltip/tooltip"
+import { TooltipContent } from "../tooltip/tooltip-content"
+import { TooltipTrigger } from "../tooltip/tooltip-trigger"
 
 /**
  * Supported aspect ratio presets for {@link ImageCropper}.
@@ -160,7 +164,9 @@ async function renderCroppedBlob(params: {
  * Interactive modal image cropper supporting pan, zoom, 90-degree rotation,
  * horizontal/vertical flips, and high-resolution WebP export.
  */
-export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "square", title = "Crop Image", onCropComplete }: ImageCropperProps): React.JSX.Element {
+export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "square", title, onCropComplete }: ImageCropperProps): React.JSX.Element {
+  const { t } = useHephaestusI18n()
+  const resolvedTitle = title ?? t("imageCropper.label")
   const [imageSrc, setImageSrc] = React.useState<string | null>(null)
   const [naturalSize, setNaturalSize] = React.useState<Dimensions | null>(null)
   const [cropBoxSize, setCropBoxSize] = React.useState<Dimensions>({
@@ -336,7 +342,7 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="gap-0 p-0 sm:max-w-3xl md:max-w-4xl w-[95vw] max-w-[95vw] overflow-hidden">
         <DialogHeader className="p-5 pb-3">
-          <DialogTitle className="text-base font-bold text-foreground">{title}</DialogTitle>
+          <DialogTitle className="text-base font-bold text-foreground">{resolvedTitle}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4 px-5">
@@ -423,18 +429,23 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
           {/* Zoom Slider Control */}
           <div className="gap-3 rounded-2xl px-3.5 py-2 flex items-center border border-border bg-background/40">
             <IconPhoto className="size-4 shrink-0 text-grey" />
-            <Slider aria-label="Zoom" min={MIN_ZOOM} max={MAX_ZOOM} step={ZOOM_STEP} value={zoom} onValueChange={([next]) => handleZoomChange(next ?? MIN_ZOOM)} className="flex-1" />
+            <Slider aria-label={t("imageCropper.zoom")} min={MIN_ZOOM} max={MAX_ZOOM} step={ZOOM_STEP} value={zoom} onValueChange={([next]) => handleZoomChange(next ?? MIN_ZOOM)} className="flex-1" />
             <IconPhoto className="size-5 shrink-0 text-grey" />
 
-            <Button type="button" variant="ghost" size="xs" iconOnly onClick={handleReset} title="Reset transformations" aria-label="Reset transformations" className="text-grey hover:text-foreground">
-              <IconRotate2 className="size-4" />
-            </Button>
+            <Tooltip>
+              <TooltipTrigger>
+                <Button type="button" variant="ghost" size="xs" iconOnly onClick={handleReset} aria-label={t("imageCropper.reset")} className="text-grey hover:text-foreground">
+                  <IconRotate2 className="size-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>{t("imageCropper.reset")}</TooltipContent>
+            </Tooltip>
           </div>
         </div>
 
         <DialogFooter className="mt-4 p-5 pt-3 border-t border-border">
           <Button type="button" variant="outline" size="s" disabled={isProcessing} onClick={() => onOpenChange(false)}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="button" variant="primary" size="s" loading={isProcessing} loadingText="Saving..." onClick={handleSaveCrop}>
             Save Crop

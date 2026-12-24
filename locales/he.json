@@ -180,6 +180,10 @@
       "zoom": "תקריב",
       "rotate": "סובב",
       "reset": "אפס חיתוך"
+    },
+    "languageSelector": {
+      "language": "שפה",
+      "variant": "ניב / אזור"
     }
   }
 }

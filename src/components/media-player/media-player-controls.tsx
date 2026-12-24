@@ -5,7 +5,11 @@ import { IconAppWindow, IconBroadcast, IconCheck, IconChevronLeft, IconChevronRi
 import { formatMediaTime, useMediaPlayer } from "./media-player-root"
 import { MediaPlayerScrubber } from "./media-player-scrubber"
 import { MS_PER_SECOND, PERCENT_MAX, PLAYBACK_RATES, SKIP_STEP_SECONDS } from "./constants"
+import { Tooltip } from "../tooltip/tooltip"
+import { TooltipContent } from "../tooltip/tooltip-content"
+import { TooltipTrigger } from "../tooltip/tooltip-trigger"
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 
 export interface MediaPlayerControlsProps {
   title?: string
@@ -18,6 +22,7 @@ export interface MediaPlayerControlsProps {
 }
 
 export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCastClick, rightExtra, leftExtra, className }: MediaPlayerControlsProps) {
+  const { t } = useHephaestusI18n()
   const {
     state,
     durationOverride,
@@ -70,16 +75,21 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
       <div className="gap-3 flex items-center">
         <span className="text-xs text-white/90 shrink-0 font-mono">{formatMediaTime(state.currentTime)}</span>
         <MediaPlayerScrubber className="flex-1" />
-        <button type="button" onClick={() => setCountdownMode((v) => !v)} title="Click to toggle remaining / total duration" className="text-xs text-white/90 hover:text-white shrink-0 font-mono">
-          {countdownMode ? `-${formatMediaTime(remainingSec)}` : formatMediaTime(totalDuration)}
-        </button>
+        <Tooltip>
+          <TooltipTrigger>
+            <button type="button" onClick={() => setCountdownMode((v) => !v)} className="text-xs text-white/90 hover:text-white shrink-0 font-mono">
+              {countdownMode ? `-${formatMediaTime(remainingSec)}` : formatMediaTime(totalDuration)}
+            </button>
+          </TooltipTrigger>
+          <TooltipContent>Click to toggle remaining / total duration</TooltipContent>
+        </Tooltip>
       </div>
 
       <div className="gap-2 relative flex items-center justify-between">
         {/* Left: Volume + Ends at */}
         <div className="min-w-0 gap-1.5 flex flex-1 items-center">
           <div className="group/vol gap-1.5 flex items-center">
-            <button type="button" onClick={toggleMute} aria-label={state.muted ? "Unmute" : "Mute"} className="size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg">
+            <button type="button" onClick={toggleMute} aria-label={state.muted ? t("media.unmute") : t("media.mute")} className="size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg">
               {state.muted || state.volume === 0 ? <IconVolumeOff className="size-4" /> : <IconVolume className="size-4" />}
             </button>
             <input
@@ -89,44 +99,52 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
               step={0.05}
               value={state.muted ? 0 : state.volume}
               onChange={(e) => setVolume(Number(e.target.value))}
-              aria-label="Volume"
+              aria-label={t("media.volume")}
               className="h-1 w-16 accent-white sm:block sm:w-20 hidden cursor-pointer"
             />
             {state.volume > 1 && !state.muted && <span className="text-white/80 sm:inline hidden font-mono text-[10px]">{Math.round(state.volume * PERCENT_MAX)}%</span>}
           </div>
 
-          {!title && endsAtStr && <span className="ml-2 text-white/65 sm:inline hidden truncate text-[11px]">Ends at {endsAtStr}</span>}
+          {!title && endsAtStr && <span className="ms-2 text-white/65 sm:inline hidden truncate text-[11px]">Ends at {endsAtStr}</span>}
 
           {leftExtra}
         </div>
 
         {/* Center: Playback Controls */}
         <div className="gap-1.5 flex shrink-0 items-center">
-          <button
-            type="button"
-            onClick={() => skipBy(-SKIP_STEP_SECONDS)}
-            title="Rewind 10s (← / J)"
-            aria-label="Rewind 10 seconds"
-            className="h-8 gap-0.5 px-2 text-xs font-medium text-white/85 hover:bg-white/15 hover:text-white inline-flex items-center rounded-lg"
-          >
-            <IconChevronLeft className="size-4" />
-            <span>10s</span>
-          </button>
+          <Tooltip>
+            <TooltipTrigger>
+              <button
+                type="button"
+                onClick={() => skipBy(-SKIP_STEP_SECONDS)}
+                aria-label="Rewind 10 seconds"
+                className="h-8 gap-0.5 px-2 text-xs font-medium text-white/85 hover:bg-white/15 hover:text-white inline-flex items-center rounded-lg"
+              >
+                <IconChevronLeft className="size-4" />
+                <span>10s</span>
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>Rewind 10s (← / J)</TooltipContent>
+          </Tooltip>
 
-          <button type="button" onClick={togglePlay} aria-label={state.playing ? "Pause" : "Play"} className="size-9 text-white hover:bg-white/15 inline-flex items-center justify-center rounded-lg">
+          <button type="button" onClick={togglePlay} aria-label={state.playing ? t("media.pause") : t("media.play")} className="size-9 text-white hover:bg-white/15 inline-flex items-center justify-center rounded-lg">
             {state.playing ? <IconPlayerPause className="size-5" /> : <IconPlayerPlay className="size-5" />}
           </button>
 
-          <button
-            type="button"
-            onClick={() => skipBy(SKIP_STEP_SECONDS)}
-            title="Forward 10s (→ / L)"
-            aria-label="Forward 10 seconds"
-            className="h-8 gap-0.5 px-2 text-xs font-medium text-white/85 hover:bg-white/15 hover:text-white inline-flex items-center rounded-lg"
-          >
-            <span>10s</span>
-            <IconChevronRight className="size-4" />
-          </button>
+          <Tooltip>
+            <TooltipTrigger>
+              <button
+                type="button"
+                onClick={() => skipBy(SKIP_STEP_SECONDS)}
+                aria-label="Forward 10 seconds"
+                className="h-8 gap-0.5 px-2 text-xs font-medium text-white/85 hover:bg-white/15 hover:text-white inline-flex items-center rounded-lg"
+              >
+                <span>10s</span>
+                <IconChevronRight className="size-4" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>Forward 10s (→ / L)</TooltipContent>
+          </Tooltip>
         </div>
 
         {/* Right Controls */}
@@ -153,47 +171,69 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((m) => (m === "settings" ? "none" : "settings"))}
-            title="Playback Speed"
-            aria-label="Playback Settings"
-            className={cn("size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg", menuOpen === "settings" && "bg-white/20")}
-          >
-            <IconSettings className="size-4" />
-          </button>
+          <Tooltip>
+            <TooltipTrigger>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((m) => (m === "settings" ? "none" : "settings"))}
+                aria-label={t("media.settings")}
+                className={cn("size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg", menuOpen === "settings" && "bg-white/20")}
+              >
+                <IconSettings className="size-4" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>{t("media.speed")}</TooltipContent>
+          </Tooltip>
 
           {onCastClick && (
-            <button type="button" onClick={onCastClick} title="Cast to Device" aria-label="Cast to Device" className="size-8 text-white/85 hover:bg-white/15 hover:text-white inline-flex items-center justify-center rounded-lg">
-              <IconBroadcast className="size-4" />
-            </button>
+            <Tooltip>
+              <TooltipTrigger>
+                <button type="button" onClick={onCastClick} aria-label="Cast to Device" className="size-8 text-white/85 hover:bg-white/15 hover:text-white inline-flex items-center justify-center rounded-lg">
+                  <IconBroadcast className="size-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>Cast to Device</TooltipContent>
+            </Tooltip>
           )}
 
           {onEnterMiniPlayer && (
-            <button
-              type="button"
-              onClick={onEnterMiniPlayer}
-              title="Mini-Player (Floating Corner PiP)"
-              aria-label="Minimize to Floating Mini-Player"
-              className="size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg"
-            >
-              <IconAppWindow className="size-4" />
-            </button>
+            <Tooltip>
+              <TooltipTrigger>
+                <button
+                  type="button"
+                  onClick={onEnterMiniPlayer}
+                  aria-label="Minimize to Floating Mini-Player"
+                  className="size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg"
+                >
+                  <IconAppWindow className="size-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>Mini-Player (Floating Corner PiP)</TooltipContent>
+            </Tooltip>
           )}
 
-          <button
-            type="button"
-            onClick={() => void toggleBrowserPip()}
-            title="OS Picture-in-Picture"
-            aria-label="Picture in Picture"
-            className="size-8 text-white/75 hover:bg-white/15 hover:text-white sm:inline-flex hidden items-center justify-center rounded-lg"
-          >
-            <span className="font-bold tracking-tight text-[10px]">PiP</span>
-          </button>
+          <Tooltip>
+            <TooltipTrigger>
+              <button
+                type="button"
+                onClick={() => void toggleBrowserPip()}
+                aria-label={t("media.pip")}
+                className="size-8 text-white/75 hover:bg-white/15 hover:text-white sm:inline-flex hidden items-center justify-center rounded-lg"
+              >
+                <span className="font-bold tracking-tight text-[10px]">PiP</span>
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>{t("media.pip")}</TooltipContent>
+          </Tooltip>
 
-          <button type="button" onClick={toggleFullscreen} title="Fullscreen (F)" aria-label="Toggle Fullscreen" className="size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg">
-            {isFullscreen ? <IconMinimize className="size-4" /> : <IconMaximize className="size-4" />}
-          </button>
+          <Tooltip>
+            <TooltipTrigger>
+              <button type="button" onClick={toggleFullscreen} aria-label={isFullscreen ? t("media.exitFullscreen") : t("media.fullscreen")} className="size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg">
+                {isFullscreen ? <IconMinimize className="size-4" /> : <IconMaximize className="size-4" />}
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>{isFullscreen ? t("media.exitFullscreen") : t("media.fullscreen")}</TooltipContent>
+          </Tooltip>
         </div>
 
         {/* Settings Popover (Speed + Audio Normalization) */}

@@ -180,6 +180,10 @@
       "zoom": "확대/축소",
       "rotate": "회전",
       "reset": "자르기 초기화"
+    },
+    "languageSelector": {
+      "language": "언어",
+      "variant": "방언 / 지역"
     }
   }
 }

@@ -10,6 +10,7 @@ import {
 import type { SupportedLocale } from "../../lib/i18n-defaults"
 import { cn } from "../../lib/utils"
 import { useHephaestusI18n } from "../../providers/language-provider"
+import { Flag } from "../flag/flag"
 import { NativeSelect, NativeSelectOption } from "../native-select/native-select"
 
 export interface LanguageSelectorProps {
@@ -55,11 +56,16 @@ export function LanguageSelector({
     onValueChange?.(e.target.value as SupportedLocale)
   }
 
+  const activeVariantObj =
+    activeGroup.variants.find((v) => v.code === activeLocale) ?? activeGroup.variants[0]
+  const activeFlagCode = activeVariantObj?.flagCode ?? activeGroup.flagCode
+
   return (
     <div
       data-slot="language-selector"
       className={cn("flex flex-wrap items-center gap-2", className)}
     >
+      <Flag code={activeFlagCode} type="rectangle" size="s" decorative />
       <NativeSelect
         size={size}
         aria-label={languageLabel}
@@ -71,9 +77,7 @@ export function LanguageSelector({
       >
         {LOCALE_GROUPS.map((group) => (
           <NativeSelectOption key={group.id} value={group.id}>
-            {group.nativeLabel === group.label
-              ? group.label
-              : `${group.nativeLabel} (${group.label})`}
+            {group.nativeLabel}
           </NativeSelectOption>
         ))}
       </NativeSelect>

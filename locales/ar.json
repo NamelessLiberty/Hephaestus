@@ -180,6 +180,10 @@
       "zoom": "تكبير",
       "rotate": "تدوير",
       "reset": "إعادة تعيين القص"
+    },
+    "languageSelector": {
+      "language": "اللغة",
+      "variant": "اللهجة / المنطقة"
     }
   }
 }

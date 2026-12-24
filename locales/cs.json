@@ -180,6 +180,10 @@
       "zoom": "Přiblížení",
       "rotate": "Otočit",
       "reset": "Obnovit ořez"
+    },
+    "languageSelector": {
+      "language": "Jazyk",
+      "variant": "Dialekt / Oblast"
     }
   }
 }

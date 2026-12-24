@@ -4,7 +4,11 @@ import * as React from "react"
 import { IconSearch, IconX } from "../../icons"
 import { ICON_REGISTRY, LazyIcon } from "../../icons/registry"
 import type { IconRegistryEntry } from "../../icons/registry"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { Input } from "../input/input"
+import { Tooltip } from "../tooltip/tooltip"
+import { TooltipContent } from "../tooltip/tooltip-content"
+import { TooltipTrigger } from "../tooltip/tooltip-trigger"
 import { cn } from "../../lib/utils"
 
 const DEFAULT_MAX_VISIBLE_ICONS = 36
@@ -20,7 +24,7 @@ export interface IconSelectorProps extends Omit<React.ComponentPropsWithoutRef<"
   value?: string
   /** Callback fired when an icon is selected. */
   onValueChange?: (name: string) => void
-  /** Search input placeholder. Defaults to `"Search icons..."`. */
+  /** Search input placeholder. Defaults to translated `"Search icons..."`. */
   placeholder?: string
   /** Maximum number of registry icons rendered at once to keep lazy loading lightweight. Defaults to `36`. */
   maxVisible?: number
@@ -33,7 +37,8 @@ export interface IconSelectorProps extends Omit<React.ComponentPropsWithoutRef<"
 /**
  * Searchable, lazy-loaded icon picker backed by {@link ICON_REGISTRY}.
  */
-export function IconSelector({ value, onValueChange, placeholder = "Search icons...", maxVisible = DEFAULT_MAX_VISIBLE_ICONS, extraItems = [], icons = ICON_REGISTRY, className, ...props }: IconSelectorProps) {
+export function IconSelector({ value, onValueChange, placeholder, maxVisible = DEFAULT_MAX_VISIBLE_ICONS, extraItems = [], icons = ICON_REGISTRY, className, ...props }: IconSelectorProps) {
+  const { t } = useHephaestusI18n()
   const [query, setQuery] = React.useState("")
 
   const normalizedQuery = query.trim().toLowerCase()
@@ -58,14 +63,19 @@ export function IconSelector({ value, onValueChange, placeholder = "Search icons
   }, [icons, normalizedQuery, maxVisible, value])
 
   return (
-    <div data-slot="icon-selector" className={cn("space-y-2", className)} {...props}>
+    <div data-slot="icon-selector" aria-label={t("iconSelector.label")} className={cn("space-y-2", className)} {...props}>
       <div className="relative flex items-center">
         <IconSearch className="start-2.5 size-3.5 pointer-events-none absolute text-grey" />
-        <Input size="s" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={placeholder} className="ps-8 pe-7" />
+        <Input size="s" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={placeholder ?? t("iconSelector.searchPlaceholder")} className="ps-8 pe-7" />
         {query && (
-          <button type="button" onClick={() => setQuery("")} aria-label="Clear icon search" className="end-2 size-4 absolute flex cursor-pointer items-center justify-center text-grey hover:text-foreground">
-            <IconX className="size-3.5" />
-          </button>
+          <Tooltip>
+            <TooltipTrigger className="end-2 absolute">
+              <button type="button" onClick={() => setQuery("")} aria-label={t("common.clear")} className="size-4 flex cursor-pointer items-center justify-center text-grey hover:text-foreground">
+                <IconX className="size-3.5" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>{t("common.clear")}</TooltipContent>
+          </Tooltip>
         )}
       </div>
 
@@ -73,42 +83,48 @@ export function IconSelector({ value, onValueChange, placeholder = "Search icons
         {filteredExtra.map((item) => {
           const isSelected = value === item.id
           return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onValueChange?.(item.id)}
-              title={item.label}
-              aria-label={item.label}
-              className={cn(
-                "size-7 flex cursor-pointer items-center justify-center rounded-lg border transition-colors",
-                isSelected ? "border-primary/60 bg-primary/15 text-primary" : "border-border/50 bg-background/40 text-grey hover:text-foreground"
-              )}
-            >
-              {item.render("size-4")}
-            </button>
+            <Tooltip key={item.id}>
+              <TooltipTrigger>
+                <button
+                  type="button"
+                  onClick={() => onValueChange?.(item.id)}
+                  aria-label={item.label}
+                  className={cn(
+                    "size-7 flex cursor-pointer items-center justify-center rounded-lg border transition-colors",
+                    isSelected ? "border-primary/60 bg-primary/15 text-primary" : "border-border/50 bg-background/40 text-grey hover:text-foreground"
+                  )}
+                >
+                  {item.render("size-4")}
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>{item.label}</TooltipContent>
+            </Tooltip>
           )
         })}
 
         {filteredIcons.map((entry) => {
           const isSelected = value === entry.name
           return (
-            <button
-              key={entry.name}
-              type="button"
-              onClick={() => onValueChange?.(entry.name)}
-              title={entry.label}
-              aria-label={entry.label}
-              className={cn(
-                "size-7 flex cursor-pointer items-center justify-center rounded-lg border transition-colors",
-                isSelected ? "border-primary/60 bg-primary/15 text-primary" : "border-border/50 bg-background/40 text-grey hover:text-foreground"
-              )}
-            >
-              <LazyIcon name={entry.name} className="size-4" fallback={<span className="size-3.5 animate-pulse rounded bg-accent" />} />
-            </button>
+            <Tooltip key={entry.name}>
+              <TooltipTrigger>
+                <button
+                  type="button"
+                  onClick={() => onValueChange?.(entry.name)}
+                  aria-label={entry.label}
+                  className={cn(
+                    "size-7 flex cursor-pointer items-center justify-center rounded-lg border transition-colors",
+                    isSelected ? "border-primary/60 bg-primary/15 text-primary" : "border-border/50 bg-background/40 text-grey hover:text-foreground"
+                  )}
+                >
+                  <LazyIcon name={entry.name} className="size-4" fallback={<span className="size-3.5 animate-pulse rounded bg-accent" />} />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>{entry.label}</TooltipContent>
+            </Tooltip>
           )
         })}
 
-        {filteredExtra.length === 0 && filteredIcons.length === 0 && <div className="py-2 text-xs w-full text-center text-grey">No matching icons</div>}
+        {filteredExtra.length === 0 && filteredIcons.length === 0 && <div className="py-2 text-xs w-full text-center text-grey">{t("iconSelector.empty")}</div>}
       </div>
     </div>
   )

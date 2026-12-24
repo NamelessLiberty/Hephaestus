@@ -180,6 +180,10 @@
       "zoom": "Thu phóng",
       "rotate": "Xoay",
       "reset": "Đặt lại vùng cắt"
+    },
+    "languageSelector": {
+      "language": "Ngôn ngữ",
+      "variant": "Phương ngữ / Khu vực"
     }
   }
 }

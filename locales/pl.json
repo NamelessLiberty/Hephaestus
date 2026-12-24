@@ -180,6 +180,10 @@
       "zoom": "Powiększenie",
       "rotate": "Obróć",
       "reset": "Resetuj kadrowanie"
+    },
+    "languageSelector": {
+      "language": "Język",
+      "variant": "Dialekt / Region"
     }
   }
 }

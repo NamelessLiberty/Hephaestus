@@ -180,6 +180,10 @@
       "zoom": "Zoom",
       "rotate": "Roter",
       "reset": "Tilbakestill beskjæring"
+    },
+    "languageSelector": {
+      "language": "Språk",
+      "variant": "Dialekt / Region"
     }
   }
 }

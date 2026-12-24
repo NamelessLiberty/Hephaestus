@@ -343,14 +343,14 @@ export function RadialMenu({ open, onOpenChange, items, anchorRef, radius = DEFA
 
           if (item.href) {
             return (
-              <Link key={item.id} href={item.href} role="menuitem" aria-label={item.label} title={item.label} draggable={false} style={itemStyle} onClick={handleItemClick} className={nodeClasses}>
+              <Link key={item.id} href={item.href} role="menuitem" aria-label={item.label} draggable={false} style={itemStyle} onClick={handleItemClick} className={nodeClasses}>
                 {item.icon}
               </Link>
             )
           }
 
           return (
-            <button key={item.id} type="button" role="menuitem" aria-label={item.label} title={item.label} style={itemStyle} onClick={handleItemClick} className={nodeClasses}>
+            <button key={item.id} type="button" role="menuitem" aria-label={item.label} style={itemStyle} onClick={handleItemClick} className={nodeClasses}>
               {item.icon}
             </button>
           )

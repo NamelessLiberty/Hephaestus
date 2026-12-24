@@ -180,6 +180,10 @@
       "zoom": "Zomi",
       "rotate": "Rotacii",
       "reset": "Restarigi stucadon"
+    },
+    "languageSelector": {
+      "language": "Lingvo",
+      "variant": "Dialekto / Regiono"
     }
   }
 }

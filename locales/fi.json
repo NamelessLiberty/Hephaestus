@@ -180,6 +180,10 @@
       "zoom": "Zoomaa",
       "rotate": "Kierrä",
       "reset": "Nollaa rajaus"
+    },
+    "languageSelector": {
+      "language": "Kieli",
+      "variant": "Murre / Alue"
     }
   }
 }

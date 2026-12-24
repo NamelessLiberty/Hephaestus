@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "test:contrast": "bun scripts/verify-contrast.ts",
+    "check:i18n": "bun ../scripts/check-i18n.ts",
     "bump": "bun scripts/bump.ts",
     "update": "bun ../scripts/update.ts --only Hephaestus",
     "update:force": "bun ../scripts/update.ts --only Hephaestus --force",

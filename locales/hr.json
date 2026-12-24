@@ -180,6 +180,10 @@
       "zoom": "Uvećaj",
       "rotate": "Rotiraj",
       "reset": "Poništi obrezivanje"
+    },
+    "languageSelector": {
+      "language": "Jezik",
+      "variant": "Dijalekt / Regija"
     }
   }
 }

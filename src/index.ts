@@ -634,6 +634,8 @@ export type { ThemeProviderProps } from "./providers/theme-provider"
 
 export { LanguageProvider, DEFAULT_LOCALE, getLocaleDirection, useLocaleDirection, useHephaestusI18n, useFormatter, useLocale, useMessages, useNow, useTranslations } from "./providers/language-provider"
 export type { LanguageProviderProps } from "./providers/language-provider"
+export { createNamespaceI18n } from "./providers/namespace-i18n"
+export type { CreateNamespaceI18nOptions } from "./providers/namespace-i18n"
 export { LanguageSelector } from "./components/language-selector/language-selector"
 export type { LanguageSelectorProps } from "./components/language-selector/language-selector"
 export {
@@ -651,7 +653,7 @@ export type {
   FormatNumberOptions,
   FormatDateOptions,
 } from "./lib/intl-format"
-export { DEFAULT_HEPHAESTUS_MESSAGES, LOCALE_GROUPS, SUPPORTED_LOCALES, getLocaleGroup, getLocaleVariantLabel, normalizeLocaleCode, getLoadedLocaleMessages, loadLocaleMessages, mergeMessages, lookupDefaultMessage } from "./lib/i18n-defaults"
+export { DEFAULT_HEPHAESTUS_MESSAGES, LOCALE_GROUPS, SUPPORTED_LOCALES, getLocaleFlagCode, getLocaleGroup, getLocaleVariantLabel, normalizeLocaleCode, getLoadedLocaleMessages, loadLocaleMessages, mergeMessages, lookupDefaultMessage } from "./lib/i18n-defaults"
 export type { HephaestusMessages, LocaleGroup, LocaleVariant, SupportedLocale } from "./lib/i18n-defaults"
 export {
   TAP_HYSTERESIS_PX,

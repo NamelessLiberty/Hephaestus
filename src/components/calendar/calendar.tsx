@@ -319,13 +319,14 @@ function CalendarMonthPanel({
   onSetMonth,
   onPick,
 }: MonthPanelProps) {
+  const { t } = useHephaestusI18n()
   const grid = buildMonthGrid(monthDate, weekStartsOn)
 
   return (
     <div className="space-y-3">
       <div className="gap-2 flex items-center justify-between">
         {monthIdx === 0 ? (
-          <Button variant="icon" size="xs" iconOnly aria-label="Previous month" onClick={onPrev}>
+          <Button variant="icon" size="xs" iconOnly aria-label={t("calendar.previousMonth")} onClick={onPrev}>
             <IconChevronLeft className="rtl:rotate-180" />
           </Button>
         ) : (
@@ -339,7 +340,7 @@ function CalendarMonthPanel({
         )}
 
         {monthIdx === numberOfMonths - 1 ? (
-          <Button variant="icon" size="xs" iconOnly aria-label="Next month" onClick={onNext}>
+          <Button variant="icon" size="xs" iconOnly aria-label={t("calendar.nextMonth")} onClick={onNext}>
             <IconChevronRight className="rtl:rotate-180" />
           </Button>
         ) : (

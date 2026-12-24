@@ -180,6 +180,10 @@
       "zoom": "Маштаб",
       "rotate": "Павярнуць",
       "reset": "Скінуць абрэзку"
+    },
+    "languageSelector": {
+      "language": "Мова",
+      "variant": "Дыялект / Рэгіён"
     }
   }
 }

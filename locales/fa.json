@@ -180,6 +180,10 @@
       "zoom": "بزرگ‌نمایی",
       "rotate": "چرخش",
       "reset": "بازنشانی برش"
+    },
+    "languageSelector": {
+      "language": "زبان",
+      "variant": "گویش / منطقه"
     }
   }
 }

@@ -9,6 +9,9 @@ import { InputGroupButton } from "../input-group/input-group-button"
 import type { InputGroupEffect, InputGroupSize } from "../input-group/input-group-context"
 import { InputGroupInput } from "../input-group/input-group-input"
 import type { InputGroupInputProps } from "../input-group/input-group-input"
+import { Tooltip } from "../tooltip/tooltip"
+import { TooltipContent } from "../tooltip/tooltip-content"
+import { TooltipTrigger } from "../tooltip/tooltip-trigger"
 
 /**
  * Props accepted by {@link PasswordInput}.
@@ -94,18 +97,22 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
       {endAdornment && <InputGroupAddon align="inline-end">{endAdornment}</InputGroupAddon>}
       {showToggle && (
         <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={toggleRevealed}
-            title={isRevealed ? t("common.hidePassword") : t("common.showPassword")}
-            aria-label={isRevealed ? t("common.hidePassword") : t("common.showPassword")}
-            aria-pressed={isRevealed}
-          >
-            {isRevealed ? <IconEyeOff className="size-3.5" aria-hidden="true" /> : <IconEye className="size-3.5" aria-hidden="true" />}
-          </InputGroupButton>
+          <Tooltip>
+            <TooltipTrigger>
+              <InputGroupButton
+                type="button"
+                variant="ghost"
+                size="icon-xs"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={toggleRevealed}
+                aria-label={isRevealed ? t("common.hidePassword") : t("common.showPassword")}
+                aria-pressed={isRevealed}
+              >
+                {isRevealed ? <IconEyeOff className="size-3.5" aria-hidden="true" /> : <IconEye className="size-3.5" aria-hidden="true" />}
+              </InputGroupButton>
+            </TooltipTrigger>
+            <TooltipContent>{isRevealed ? t("common.hidePassword") : t("common.showPassword")}</TooltipContent>
+          </Tooltip>
         </InputGroupAddon>
       )}
     </InputGroup>

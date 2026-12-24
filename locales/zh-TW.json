@@ -180,6 +180,10 @@
       "zoom": "縮放",
       "rotate": "旋轉",
       "reset": "重設裁切"
+    },
+    "languageSelector": {
+      "language": "語言",
+      "variant": "方言 / 地區"
     }
   }
 }

@@ -2,7 +2,11 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import { IconGripVertical, IconMaximize, IconX } from "../../icons"
+import { Tooltip } from "../tooltip/tooltip"
+import { TooltipContent } from "../tooltip/tooltip-content"
+import { TooltipTrigger } from "../tooltip/tooltip-trigger"
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { PIP_CLAMP_EDGE_PX, PIP_CLAMP_TOP_PX, PIP_DEFAULT_HEIGHT, PIP_DEFAULT_WIDTH, PIP_EDGE_PADDING_PX, PIP_MIN_HEIGHT, PIP_MIN_WIDTH, PIP_MIN_X_PX, PIP_MIN_Y_PX, PIP_TOP_BAR_OFFSET_PX } from "./constants"
 
 export interface FloatingPipContainerProps {
@@ -15,6 +19,7 @@ export interface FloatingPipContainerProps {
 }
 
 export function FloatingPipContainer({ title, subtitle, onExpand, onClose, children, className }: FloatingPipContainerProps) {
+  const { t } = useHephaestusI18n()
   const [pos, setPos] = useState<{ x: number; y: number }>(() => {
     if (typeof window === "undefined") {
       return { x: PIP_EDGE_PADDING_PX, y: PIP_EDGE_PADDING_PX }
@@ -125,12 +130,22 @@ export function FloatingPipContainer({ title, subtitle, onExpand, onClose, child
         </div>
 
         <div className="gap-1 flex shrink-0 items-center">
-          <button type="button" onClick={onExpand} title="Expand to Theater" aria-label="Expand player" className="size-6 text-white/80 hover:bg-white/15 hover:text-white inline-flex items-center justify-center rounded-md">
-            <IconMaximize className="size-3.5" />
-          </button>
-          <button type="button" onClick={onClose} title="Close Mini-Player" aria-label="Close Mini-Player" className="size-6 text-white/80 hover:bg-red-500/80 hover:text-white inline-flex items-center justify-center rounded-md">
-            <IconX className="size-3.5" />
-          </button>
+          <Tooltip>
+            <TooltipTrigger>
+              <button type="button" onClick={onExpand} aria-label="Expand player" className="size-6 text-white/80 hover:bg-white/15 hover:text-white inline-flex items-center justify-center rounded-md">
+                <IconMaximize className="size-3.5" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>Expand to Theater</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger>
+              <button type="button" onClick={onClose} aria-label="Close Mini-Player" className="size-6 text-white/80 hover:bg-red-500/80 hover:text-white inline-flex items-center justify-center rounded-md">
+                <IconX className="size-3.5" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>Close Mini-Player</TooltipContent>
+          </Tooltip>
         </div>
       </div>
 
@@ -139,11 +154,16 @@ export function FloatingPipContainer({ title, subtitle, onExpand, onClose, child
         {children}
 
         {/* Bottom-Right Resize Handle */}
-        <div onPointerDown={startResize} title="Drag to resize" className="bottom-0 right-0 size-4 absolute z-40 cursor-nwse-resize">
-          <svg viewBox="0 0 16 16" className="text-white/50 hover:text-white size-full">
-            <path d="M14 6L6 14M14 10L10 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </div>
+        <Tooltip>
+          <TooltipTrigger className="end-0 bottom-0 absolute z-40">
+            <div onPointerDown={startResize} aria-label={t("media.resizePip")} className="size-4 cursor-nwse-resize">
+              <svg viewBox="0 0 16 16" className="text-white/50 hover:text-white size-full">
+                <path d="M14 6L6 14M14 10L10 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </div>
+          </TooltipTrigger>
+          <TooltipContent>{t("media.resizePip")}</TooltipContent>
+        </Tooltip>
       </div>
     </div>
   )

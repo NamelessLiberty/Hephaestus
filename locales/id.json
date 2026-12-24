@@ -180,6 +180,10 @@
       "zoom": "Perbesar",
       "rotate": "Putar",
       "reset": "Reset potongan"
+    },
+    "languageSelector": {
+      "language": "Bahasa",
+      "variant": "Dialek / Wilayah"
     }
   }
 }

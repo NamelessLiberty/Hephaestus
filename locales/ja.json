@@ -180,6 +180,10 @@
       "zoom": "ズーム",
       "rotate": "回転",
       "reset": "トリミングをリセット"
+    },
+    "languageSelector": {
+      "language": "言語",
+      "variant": "方言 / 地域"
     }
   }
 }

@@ -180,6 +180,10 @@
       "zoom": "Zoom",
       "rotate": "Rotate",
       "reset": "Reset crop"
+    },
+    "languageSelector": {
+      "language": "Language",
+      "variant": "Dialect / Region"
     }
   }
 }
