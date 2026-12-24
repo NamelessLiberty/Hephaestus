@@ -34,6 +34,8 @@ export interface PasswordInputProps extends Omit<InputGroupInputProps, "type" | 
   effect?: InputGroupEffect
   /** Visual redaction style when hidden. Defaults to `"pixel"`. */
   maskStyle?: PasswordMaskStyle
+  /** Fixed number of redaction glyphs displayed whenever the password is non-empty (prevents leaking password length). Defaults to `12`. Pass `0` to match actual character length. */
+  fixedMaskLength?: number
   /** Controlled visibility state. */
   revealed?: boolean
   /** Initial uncontrolled visibility state. Defaults to `false`. */
@@ -53,6 +55,7 @@ export interface PasswordInputProps extends Omit<InputGroupInputProps, "type" | 
 }
 
 const MAX_VISIBLE_GLYPHS = 64
+const DEFAULT_FIXED_MASK_LENGTH = 12
 
 const PIXEL_SHAPE_PATHS = [
   // 0: Soft Circle
@@ -105,6 +108,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
     size,
     effect,
     maskStyle = "pixel",
+    fixedMaskLength = DEFAULT_FIXED_MASK_LENGTH,
     revealed: revealedProp,
     defaultRevealed = false,
     onRevealedChange,
@@ -142,7 +146,8 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
   const useCustomMask = !isRevealed && maskStyle !== "dots"
 
   const length = value !== undefined ? String(value).length : uncontrolledLength
-  const visibleCount = Math.min(length, MAX_VISIBLE_GLYPHS)
+  const useFixedMask = fixedMaskLength > 0
+  const visibleCount = length === 0 ? 0 : useFixedMask ? fixedMaskLength : Math.min(length, MAX_VISIBLE_GLYPHS)
 
   const assignRef = React.useCallback(
     (node: HTMLInputElement | null) => {
@@ -181,7 +186,8 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
   const toggleRevealed = () => setRevealedState(!isRevealed)
 
   const showMaskOverlay = useCustomMask && (length > 0 || isFocused)
-  const caretIndex = Math.min(selection.end, visibleCount)
+  const caretIndex = useFixedMask ? visibleCount : Math.min(selection.end, visibleCount)
+  const hasSelection = selection.end > selection.start
   const glyphPaddingClass = size === "s" ? "px-2.5" : size === "l" ? "px-4" : "px-3.5"
 
   return (
@@ -239,8 +245,8 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
           >
             <div className={cn("flex min-w-0 items-center", maskStyle === "bars" ? "gap-1.5" : maskStyle === "pixel" ? "gap-1.5" : "gap-2", visibleCount > 24 && "ms-auto")}>
               {Array.from({ length: visibleCount }, (_, idx) => {
-                const isSelected = selection.end > selection.start && idx >= selection.start && idx < selection.end
-                const showCaretBefore = isFocused && selection.start === selection.end && caretIndex === idx
+                const isSelected = hasSelection && (useFixedMask || (idx >= selection.start && idx < selection.end))
+                const showCaretBefore = !useFixedMask && isFocused && !hasSelection && caretIndex === idx
                 return (
                   <React.Fragment key={idx}>
                     {showCaretBefore && <span className="h-4 w-[1.5px] shrink-0 rounded-full bg-primary motion-safe:animate-[hephaestus-caret-blink_1s_step-end_infinite]" />}
@@ -252,7 +258,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
                   </React.Fragment>
                 )
               })}
-              {isFocused && selection.start === selection.end && caretIndex >= visibleCount && (
+              {isFocused && !hasSelection && (useFixedMask || caretIndex >= visibleCount) && (
                 <span className="h-4 w-[1.5px] shrink-0 rounded-full bg-primary motion-safe:animate-[hephaestus-caret-blink_1s_step-end_infinite]" />
               )}
             </div>
