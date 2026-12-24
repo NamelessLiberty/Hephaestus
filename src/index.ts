@@ -52,7 +52,7 @@ export type { CalendarCaptionLayout, CalendarDateRange, CalendarEffect, Calendar
 export { CopyButton } from "./components/copy-button/copy-button"
 export type { CopyButtonProps } from "./components/copy-button/copy-button"
 export { PasswordInput } from "./components/password-input/password-input"
-export type { PasswordInputProps } from "./components/password-input/password-input"
+export type { PasswordInputProps, PasswordMaskStyle } from "./components/password-input/password-input"
 export { PasswordStrength } from "./components/password-strength/password-strength"
 export type { PasswordStrengthProps, PasswordStrengthRule } from "./components/password-strength/password-strength"
 export { Dialog } from "./components/dialog/dialog"

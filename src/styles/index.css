@@ -461,6 +461,17 @@ html {
   }
 }
 
+@keyframes hephaestus-glyph-pop {
+  from {
+    opacity: 0;
+    scale: 0.35;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
 .animate-caret-blink {
   animation: hephaestus-caret-blink 1.2s ease-out infinite;
 }

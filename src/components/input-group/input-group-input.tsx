@@ -26,7 +26,10 @@ export const InputGroupInput = React.forwardRef<HTMLInputElement, InputGroupInpu
       size={size ?? group?.size ?? "m"}
       disabled={disabled ?? group?.disabled}
       invalid={invalid ?? group?.invalid}
-      className={cn("flex-1 rounded-none border-0 bg-transparent shadow-none hover:bg-transparent focus-visible:shadow-none focus-visible:ring-0 aria-invalid:ring-0 data-[keyboard-focus=true]:ring-0", className)}
+      className={cn(
+        "flex-1 rounded-(--radius-md) border-0 bg-transparent shadow-none hover:border-transparent hover:bg-transparent focus:border-transparent focus:bg-transparent focus-visible:border-transparent focus-visible:bg-transparent focus-visible:shadow-none focus-visible:ring-0 aria-invalid:ring-0 data-[keyboard-focus=true]:ring-0",
+        className
+      )}
       {...props}
     />
   )
