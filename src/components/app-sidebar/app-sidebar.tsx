@@ -43,12 +43,50 @@ function formatBadge(badge: string | number | undefined): string | null {
   return String(badge)
 }
 
-function isRouteActive(pathname: string, href?: string, searchParams?: ReturnType<typeof useSearchParams>): boolean {
+function collectSidebarPaths(items: SidebarItemChild[], out: Set<string>, depth = 0): void {
+  if (depth > MAX_NAV_DEPTH) return
+  for (const item of items) {
+    if (item.href) {
+      const base = item.href.split("?")[0]
+      if (base && base !== "/") out.add(base.replace(/\/+$/, ""))
+    }
+    if (item.children?.length) {
+      collectSidebarPaths(item.children, out, depth + 1)
+    }
+  }
+}
+
+function getAllConfigPaths(config: AppSidebarConfig): Set<string> {
+  const paths = new Set<string>()
+  for (const section of config) {
+    collectSidebarPaths(section.items, paths)
+  }
+  return paths
+}
+
+function isRouteActive(
+  pathname: string,
+  href?: string,
+  searchParams?: ReturnType<typeof useSearchParams>,
+  allPaths?: ReadonlySet<string>
+): boolean {
   if (!href) return false
-  const [targetPath, targetQuery] = href.split("?")
-  if (!targetPath) return false
-  const pathMatch = targetPath === "/" ? pathname === "/" : pathname === targetPath || pathname.startsWith(`${targetPath}/`)
-  if (!pathMatch) return false
+  const [rawTargetPath, targetQuery] = href.split("?")
+  if (!rawTargetPath) return false
+  const targetPath = rawTargetPath === "/" ? "/" : rawTargetPath.replace(/\/+$/, "")
+  const exactMatch = pathname === targetPath
+  const prefixMatch = targetPath !== "/" && pathname.startsWith(`${targetPath}/`)
+  if (!exactMatch && !prefixMatch) return false
+
+  // If only prefix-matched, yield to any more specific sidebar link that also matches pathname.
+  if (!exactMatch && prefixMatch && allPaths) {
+    for (const other of allPaths) {
+      if (other.length > targetPath.length && (pathname === other || pathname.startsWith(`${other}/`))) {
+        return false
+      }
+    }
+  }
+
   if (!targetQuery || !searchParams) return true
   const expected = new URLSearchParams(targetQuery)
   for (const [k, v] of expected.entries()) {
@@ -57,11 +95,18 @@ function isRouteActive(pathname: string, href?: string, searchParams?: ReturnTyp
   return true
 }
 
-function hasActiveDescendant(item: SidebarItemChild, pathname: string, searchParams: ReturnType<typeof useSearchParams>, maxDepth = MAX_NAV_DEPTH, depth = 1): boolean {
+function hasActiveDescendant(
+  item: SidebarItemChild,
+  pathname: string,
+  searchParams: ReturnType<typeof useSearchParams>,
+  allPaths: ReadonlySet<string>,
+  maxDepth = MAX_NAV_DEPTH,
+  depth = 1
+): boolean {
   if (depth > maxDepth || !item.children) return false
   for (const child of item.children) {
-    if (child.isActive !== undefined ? child.isActive : isRouteActive(pathname, child.href, searchParams)) return true
-    if (hasActiveDescendant(child, pathname, searchParams, maxDepth, depth + 1)) return true
+    if (child.isActive !== undefined ? child.isActive : isRouteActive(pathname, child.href, searchParams, allPaths)) return true
+    if (hasActiveDescendant(child, pathname, searchParams, allPaths, maxDepth, depth + 1)) return true
   }
   return false
 }
@@ -70,13 +115,14 @@ function renderHorizontalSubDropdowns(
   children: SidebarItemChild[],
   pathname: string,
   searchParams: ReturnType<typeof useSearchParams>,
+  allPaths: ReadonlySet<string>,
   onNavigate: (child: SidebarItemChild) => void,
   depth = 2
 ): React.ReactNode {
   return children.map((child, idx) => {
-    const isSubActive = child.isActive !== undefined ? child.isActive : isRouteActive(pathname, child.href, searchParams)
+    const isSubActive = child.isActive !== undefined ? child.isActive : isRouteActive(pathname, child.href, searchParams, allPaths)
     const nested = depth < MAX_NAV_DEPTH && child.children?.length ? child.children : undefined
-    const isDescActive = !!nested && hasActiveDescendant(child, pathname, searchParams, MAX_NAV_DEPTH, depth + 1)
+    const isDescActive = !!nested && hasActiveDescendant(child, pathname, searchParams, allPaths, MAX_NAV_DEPTH, depth + 1)
 
     if (nested) {
       return (
@@ -96,7 +142,7 @@ function renderHorizontalSubDropdowns(
                 </span>
               </DropdownItem>
             ) : null}
-            {renderHorizontalSubDropdowns(nested, pathname, searchParams, onNavigate, depth + 1)}
+            {renderHorizontalSubDropdowns(nested, pathname, searchParams, allPaths, onNavigate, depth + 1)}
           </DropdownSubContent>
         </DropdownSub>
       )
@@ -120,6 +166,7 @@ function renderVerticalSubMenu(
   parentKey: string,
   pathname: string,
   searchParams: ReturnType<typeof useSearchParams>,
+  allPaths: ReadonlySet<string>,
   openItems: Record<string, boolean>,
   toggleItem: (key: string) => void,
   onNavClick: (e: React.MouseEvent, item: SidebarItemChild) => void,
@@ -130,9 +177,9 @@ function renderVerticalSubMenu(
       {children.map((child, idx) => {
         if (child.component) return <SidebarMenuItem key={idx}>{child.component}</SidebarMenuItem>
         const subKey = `${parentKey}:${child.dataKey ?? child.label}:${idx}`
-        const isActive = child.isActive !== undefined ? child.isActive : isRouteActive(pathname, child.href, searchParams)
+        const isActive = child.isActive !== undefined ? child.isActive : isRouteActive(pathname, child.href, searchParams, allPaths)
         const nested = depth < MAX_NAV_DEPTH && child.children?.length ? child.children : undefined
-        const isDescActive = !!nested && hasActiveDescendant(child, pathname, searchParams, MAX_NAV_DEPTH, depth + 1)
+        const isDescActive = !!nested && hasActiveDescendant(child, pathname, searchParams, allPaths, MAX_NAV_DEPTH, depth + 1)
         const isOpen = openItems[subKey] !== undefined ? openItems[subKey] : isDescActive
         const badgeText = formatBadge(child.badge)
 
@@ -147,7 +194,7 @@ function renderVerticalSubMenu(
               {badgeText ? <Badge variant="secondary">{badgeText}</Badge> : null}
               {nested ? <IconChevronDown className={cn("size-3.5 transition-transform", isOpen && "rotate-180")} /> : null}
             </SidebarMenuButton>
-            {nested && isOpen ? renderVerticalSubMenu(nested, subKey, pathname, searchParams, openItems, toggleItem, onNavClick, depth + 1) : null}
+            {nested && isOpen ? renderVerticalSubMenu(nested, subKey, pathname, searchParams, allPaths, openItems, toggleItem, onNavClick, depth + 1) : null}
           </SidebarMenuItem>
         )
       })}
@@ -174,6 +221,7 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
   const router = useRouter()
   const { isMobile } = useSidebar()
   const [openItems, setOpenItems] = React.useState<Record<string, boolean>>({})
+  const allPaths = React.useMemo(() => getAllConfigPaths(config), [config])
 
   const toggleItem = React.useCallback((key: string) => {
     setOpenItems((prev) => ({ ...prev, [key]: !prev[key] }))
@@ -210,9 +258,9 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
                       </div>
                     )
                   }
-                  const isActive = item.isActive !== undefined ? item.isActive : isRouteActive(pathname, item.href, searchParams)
+                  const isActive = item.isActive !== undefined ? item.isActive : isRouteActive(pathname, item.href, searchParams, allPaths)
                   const hasChildren = Boolean(item.children?.length)
-                  const isChildActive = hasChildren && hasActiveDescendant(item, pathname, searchParams)
+                  const isChildActive = hasChildren && hasActiveDescendant(item, pathname, searchParams, allPaths)
                   const isPillActive = isActive || isChildActive
                   if (hasChildren && item.children) {
                     return (
@@ -232,7 +280,7 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
                           <IconChevronDown className="size-3.5 opacity-60" />
                         </DropdownTrigger>
                         <DropdownContent side={isBottom ? "top" : "bottom"} align="start" offset={8}>
-                          {renderHorizontalSubDropdowns(item.children, pathname, searchParams, (child) => {
+                          {renderHorizontalSubDropdowns(item.children, pathname, searchParams, allPaths, (child) => {
                             if (child.onClick) {
                               child.onClick({ preventDefault: () => undefined } as unknown as React.MouseEvent)
                             } else if (child.href) {
@@ -287,9 +335,9 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
               {section.items.map((item, iIdx) => {
                 if (item.component) return <SidebarMenuItem key={iIdx}>{item.component}</SidebarMenuItem>
                 const key = `${section.dataKey ?? section.section}:${item.dataKey ?? item.label}:${iIdx}`
-                const isActive = item.isActive !== undefined ? item.isActive : isRouteActive(pathname, item.href, searchParams)
+                const isActive = item.isActive !== undefined ? item.isActive : isRouteActive(pathname, item.href, searchParams, allPaths)
                 const hasChildren = Boolean(item.children?.length)
-                const isDescActive = hasChildren && hasActiveDescendant(item, pathname, searchParams)
+                const isDescActive = hasChildren && hasActiveDescendant(item, pathname, searchParams, allPaths)
                 const isOpen = openItems[key] !== undefined ? openItems[key] : isActive || isDescActive
                 const badgeText = formatBadge(item.badge)
 
@@ -318,7 +366,7 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
                       {hasChildren ? <IconChevronDown className={cn("size-3.5 transition-transform", isOpen && "rotate-180")} /> : null}
                     </SidebarMenuButton>
                     {hasChildren && item.children && isOpen
-                      ? renderVerticalSubMenu(item.children, key, pathname, searchParams, openItems, toggleItem, handleNavClick)
+                      ? renderVerticalSubMenu(item.children, key, pathname, searchParams, allPaths, openItems, toggleItem, handleNavClick)
                       : null}
                   </SidebarMenuItem>
                 )
