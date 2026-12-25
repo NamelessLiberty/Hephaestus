@@ -162,6 +162,12 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     loader: () => import("./actions-ui/icon-download").then((m) => m.IconDownload),
   },
   {
+    name: "IconDice",
+    label: "Dice",
+    category: "actions-ui",
+    loader: () => import("./actions-ui/icon-dice").then((m) => m.IconDice),
+  },
+  {
     name: "IconEdit",
     label: "Edit",
     category: "actions-ui",
@@ -250,6 +256,12 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     label: "Key",
     category: "actions-ui",
     loader: () => import("./actions-ui/icon-key").then((m) => m.IconKey),
+  },
+  {
+    name: "IconKeyOff",
+    label: "Key Off",
+    category: "actions-ui",
+    loader: () => import("./actions-ui/icon-key-off").then((m) => m.IconKeyOff),
   },
   {
     name: "IconLayoutCards",

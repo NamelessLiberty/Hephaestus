@@ -602,6 +602,15 @@ export type { RadioGroupProps, RadioGroupItemProps } from "./components/radio-gr
 
 export { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "./components/resizable/resizable"
 
+export { DualPaneLayout } from "./components/dual-pane-layout/dual-pane-layout"
+export type { DualPaneLayoutProps } from "./components/dual-pane-layout/dual-pane-layout"
+
+export { RedactedBlock, RedactionGlyphs } from "./components/redacted-block/redacted-block"
+export type { RedactedBlockProps } from "./components/redacted-block/redacted-block"
+
+export { TokenizedSearch } from "./components/tokenized-search/tokenized-search"
+export type { SearchTokenDefinition, SearchTokenPill, TokenizedSearchProps } from "./components/tokenized-search/tokenized-search"
+
 export { ToggleGroup, ToggleGroupItem } from "./components/toggle-group/toggle-group"
 export type { ToggleGroupProps, ToggleGroupItemProps } from "./components/toggle-group/toggle-group"
 
