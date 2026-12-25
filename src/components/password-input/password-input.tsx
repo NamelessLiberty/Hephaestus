@@ -243,7 +243,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
               glyphPaddingClass
             )}
           >
-            <div className={cn("flex min-w-0 items-center", maskStyle === "bars" ? "gap-1.5" : maskStyle === "pixel" ? "gap-1.5" : "gap-2", visibleCount > 24 && "ms-auto")}>
+            <div className={cn("flex min-w-0 items-center", maskStyle === "bars" ? "gap-1.5" : maskStyle === "pixel" ? "gap-1.5" : "gap-2")}>
               {Array.from({ length: visibleCount }, (_, idx) => {
                 const isSelected = hasSelection && (useFixedMask || (idx >= selection.start && idx < selection.end))
                 const showCaretBefore = !useFixedMask && isFocused && !hasSelection && caretIndex === idx
