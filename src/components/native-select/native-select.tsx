@@ -14,12 +14,12 @@ export function NativeSelect({ className, size = "default", ...props }: NativeSe
         data-slot="native-select"
         data-size={size}
         className={cn(
-          "touch-target h-9 w-full min-w-0 appearance-none rounded-(--radius-md) border border-transparent bg-(--surface-well) px-3.5 pe-8 text-sm text-foreground transition-[background-color,border-color,box-shadow] outline-none select-none hover:bg-(--surface-well-hover) focus-visible:bg-surface focus-visible:border-primary/70 focus-visible:shadow-(--focus-ring) aria-invalid:border-destructive disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[size=sm]:h-8",
+          "touch-target h-9 min-w-0 px-3.5 pe-8 text-sm data-[size=sm]:h-8 w-full appearance-none rounded-(--radius-md) border border-transparent bg-(--surface-well) text-foreground transition-[background-color,border-color,box-shadow] outline-none select-none hover:bg-(--surface-well-hover) focus-visible:border-primary/70 focus-visible:bg-surface focus-visible:shadow-(--focus-ring) disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive",
           className
         )}
         {...props}
       />
-      <IconSelector className="pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" data-slot="native-select-icon" />
+      <IconSelector className="end-2.5 size-4 pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true" data-slot="native-select-icon" />
     </div>
   )
 }

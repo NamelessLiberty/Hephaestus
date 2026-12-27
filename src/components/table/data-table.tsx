@@ -94,10 +94,7 @@ export function DataTable<T extends Record<string, unknown>>({
       if (va === vb) return 0
       if (va === null || va === undefined) return 1
       if (vb === null || vb === undefined) return -1
-      const cmp =
-        typeof va === "number" && typeof vb === "number"
-          ? va - vb
-          : String(va).localeCompare(String(vb), undefined, { numeric: true })
+      const cmp = typeof va === "number" && typeof vb === "number" ? va - vb : String(va).localeCompare(String(vb), undefined, { numeric: true })
       return sortDir === "asc" ? cmp : -cmp
     })
     return copy
@@ -133,12 +130,7 @@ export function DataTable<T extends Record<string, unknown>>({
     }
     setSortKey(nextDir ? col.key : null)
     setSortDir(nextDir)
-    const msg =
-      nextDir === "asc"
-        ? t("table.sortAscending")
-        : nextDir === "desc"
-          ? t("table.sortDescending")
-          : t("table.sortNone")
+    const msg = nextDir === "asc" ? t("table.sortAscending") : nextDir === "desc" ? t("table.sortDescending") : t("table.sortNone")
     announce(`${col.label}: ${msg}`, "polite")
   }
 
@@ -182,9 +174,9 @@ export function DataTable<T extends Record<string, unknown>>({
   return (
     <div data-slot="data-table-wrapper" className={cn("scrollbar relative w-full overflow-x-auto rounded-(--radius-md) bg-surface shadow-(--shadow-surface)", className)}>
       <LiveRegion />
-      <table ref={tableRef} role={selectable ? "grid" : undefined} data-slot="data-table" aria-multiselectable={selectable || undefined} className="w-full table-fixed border-collapse text-start text-sm text-foreground">
+      <table ref={tableRef} role={selectable ? "grid" : undefined} data-slot="data-table" aria-multiselectable={selectable || undefined} className="text-sm w-full table-fixed border-collapse text-start text-foreground">
         <caption className="sr-only">{caption ?? t("table.caption")}</caption>
-        <thead className="sticky top-0 z-10 bg-(--surface-well) text-[11px] font-semibold tracking-[0.06em] uppercase text-muted-foreground">
+        <thead className="top-0 font-semibold sticky z-10 bg-(--surface-well) text-[11px] tracking-[0.06em] text-muted-foreground uppercase">
           <tr role={selectable ? "row" : undefined}>
             {selectable ? (
               <th scope="col" role="columnheader" className="w-12 px-3 py-2.5 text-center">
@@ -203,7 +195,7 @@ export function DataTable<T extends Record<string, unknown>>({
                     }
                   }}
                   className={cn(
-                    "touch-target mx-auto inline-flex size-5 items-center justify-center border-0 transition-[background-color,border-radius,box-shadow] duration-200 ease-(--ease-expressive)",
+                    "touch-target size-5 mx-auto inline-flex items-center justify-center border-0 transition-[background-color,border-radius,box-shadow] duration-200 ease-(--ease-expressive)",
                     allSelected || someSelected ? "rounded-full bg-primary text-primary-foreground shadow-(--shadow-sm)" : "rounded-[7px] bg-(--surface-well-control)"
                   )}
                 >
@@ -215,13 +207,7 @@ export function DataTable<T extends Record<string, unknown>>({
               const colWidth = widths[col.key] ?? col.width ?? DEFAULT_COL_WIDTH
               const min = col.minWidth ?? DEFAULT_MIN_WIDTH
               const max = col.maxWidth ?? DEFAULT_MAX_WIDTH
-              const ariaSort = col.sortable
-                ? sortKey === col.key
-                  ? sortDir === "asc"
-                    ? "ascending"
-                    : "descending"
-                  : "none"
-                : undefined
+              const ariaSort = col.sortable ? (sortKey === col.key ? (sortDir === "asc" ? "ascending" : "descending") : "none") : undefined
 
               return (
                 <th
@@ -231,18 +217,15 @@ export function DataTable<T extends Record<string, unknown>>({
                   aria-sort={ariaSort}
                   data-column-key={col.key}
                   style={{ width: `${colWidth}px` }}
-                  className={cn(
-                    "relative select-none px-3.5 py-3 font-semibold text-muted-foreground",
-                    col.align === "center" ? "text-center" : col.align === "end" ? "text-end" : "text-start"
-                  )}
+                  className={cn("px-3.5 py-3 font-semibold relative text-muted-foreground select-none", col.align === "center" ? "text-center" : col.align === "end" ? "text-end" : "text-start")}
                 >
-                  <div className={cn("flex items-center gap-1.5 overflow-hidden", col.align === "end" && "justify-end", col.align === "center" && "justify-center")}>
+                  <div className={cn("gap-1.5 flex items-center overflow-hidden", col.align === "end" && "justify-end", col.align === "center" && "justify-center")}>
                     {col.sortable ? (
                       <button
                         type="button"
                         onClick={() => handleSort(col)}
                         aria-label={t("table.sortBy", { column: col.label })}
-                        className="inline-flex min-w-0 items-center gap-1 truncate rounded-(--radius-xs) outline-none hover:text-primary focus-visible:shadow-(--focus-ring)"
+                        className="min-w-0 gap-1 inline-flex items-center truncate rounded-(--radius-xs) outline-none hover:text-primary focus-visible:shadow-(--focus-ring)"
                       >
                         <span className="truncate">{col.header}</span>
                         {sortKey === col.key && sortDir === "asc" ? (
@@ -285,7 +268,7 @@ export function DataTable<T extends Record<string, unknown>>({
                           autoFitColumn(col)
                         }
                       }}
-                      className="absolute inset-y-0 end-0 z-20 flex w-2.5 cursor-col-resize touch-none items-center justify-center outline-none hover:bg-[color-mix(in_srgb,var(--primary)_25%,transparent)] focus-visible:bg-primary"
+                      className="inset-y-0 end-0 w-2.5 absolute z-20 flex cursor-col-resize touch-none items-center justify-center outline-none hover:bg-[color-mix(in_srgb,var(--primary)_25%,transparent)] focus-visible:bg-primary"
                     >
                       <span className="h-4 w-px bg-border-strong" aria-hidden="true" />
                     </div>
@@ -299,21 +282,27 @@ export function DataTable<T extends Record<string, unknown>>({
           {isLoading ? (
             Array.from({ length: 4 }).map((_, i) => (
               <tr key={`skeleton-${i}`} aria-busy="true">
-                {selectable ? <td className="px-3 py-3"><Skeleton className="mx-auto size-4" /></td> : null}
+                {selectable ? (
+                  <td className="px-3 py-3">
+                    <Skeleton className="size-4 mx-auto" />
+                  </td>
+                ) : null}
                 {columns.map((col) => (
-                  <td key={col.key} className="px-3 py-3"><Skeleton className="h-4 w-3/4" /></td>
+                  <td key={col.key} className="px-3 py-3">
+                    <Skeleton className="h-4 w-3/4" />
+                  </td>
                 ))}
               </tr>
             ))
           ) : error ? (
             <tr>
-              <td colSpan={columns.length + (selectable ? 1 : 0)} role="alert" className="px-4 py-8 text-center text-sm font-medium text-destructive">
+              <td colSpan={columns.length + (selectable ? 1 : 0)} role="alert" className="px-4 py-8 text-sm font-medium text-center text-destructive">
                 {error}
               </td>
             </tr>
           ) : sortedData.length === 0 ? (
             <tr>
-              <td colSpan={columns.length + (selectable ? 1 : 0)} role="status" className="px-4 py-8 text-center text-sm text-muted-foreground">
+              <td colSpan={columns.length + (selectable ? 1 : 0)} role="status" className="px-4 py-8 text-sm text-center text-muted-foreground">
                 {emptyMessage ?? t("table.empty")}
               </td>
             </tr>
@@ -352,17 +341,14 @@ export function DataTable<T extends Record<string, unknown>>({
                         }
                       : undefined
                   }
-                  className={cn(
-                    "transition-colors outline-none focus-visible:bg-accent hover:bg-muted",
-                    selected && "bg-[color-mix(in_srgb,var(--primary)_12%,transparent)]"
-                  )}
+                  className={cn("transition-colors outline-none hover:bg-muted focus-visible:bg-accent", selected && "bg-[color-mix(in_srgb,var(--primary)_12%,transparent)]")}
                 >
                   {selectable ? (
                     <td role="gridcell" className="px-3 py-2.5 text-center">
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "mx-auto inline-flex size-4.5 items-center justify-center border-0 transition-[background-color,border-radius] duration-200 ease-(--ease-expressive)",
+                          "size-4.5 mx-auto inline-flex items-center justify-center border-0 transition-[background-color,border-radius] duration-200 ease-(--ease-expressive)",
                           selected ? "rounded-full bg-primary text-primary-foreground" : "rounded-[6px] bg-(--surface-well-control)"
                         )}
                       >
@@ -374,11 +360,7 @@ export function DataTable<T extends Record<string, unknown>>({
                     <td
                       key={col.key}
                       role={selectable ? "gridcell" : undefined}
-                      className={cn(
-                        "truncate px-3 py-2.5",
-                        col.numeric && "tabular-nums",
-                        col.align === "center" ? "text-center" : col.align === "end" ? "text-end" : "text-start"
-                      )}
+                      className={cn("px-3 py-2.5 truncate", col.numeric && "tabular-nums", col.align === "center" ? "text-center" : col.align === "end" ? "text-end" : "text-start")}
                     >
                       {col.cell ? col.cell(row, rowIndex) : String(row[col.key] ?? "")}
                     </td>

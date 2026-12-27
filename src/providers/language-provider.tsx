@@ -3,17 +3,10 @@
 import * as React from "react"
 import { NextIntlClientProvider, useFormatter, useLocale, useMessages, useNow, useTimeZone, useTranslations } from "next-intl"
 
-import {
-  DEFAULT_HEPHAESTUS_MESSAGES,
-  getLoadedLocaleMessages,
-  getLocaleDirection,
-  loadLocaleMessages,
-  lookupDefaultMessage,
-  mergeMessages,
-  normalizeLocaleCode,
-} from "../lib/i18n-defaults"
+import { DEFAULT_HEPHAESTUS_MESSAGES, getLoadedLocaleMessages, getLocaleDirection, loadLocaleMessages, lookupDefaultMessage, mergeMessages, normalizeLocaleCode } from "../lib/i18n-defaults"
 import { formatHephaestusDate, formatHephaestusNumber } from "../lib/intl-format"
 import type { CalendarSystemId, FormatDateOptions, FormatNumberOptions, NumberFormatStyle, NumberingSystemId } from "../lib/intl-format"
+import { readSharedPreference, writeSharedCookie } from "../lib/shared-cookie"
 
 export const DEFAULT_LOCALE = "en"
 const LOCALE_STORAGE_KEY = "hephaestus_locale"
@@ -53,7 +46,7 @@ export type LanguageProviderProps = React.ComponentProps<typeof NextIntlClientPr
   defaultLocale?: string
   /** Callback fired when `setLocale()` changes the active locale. */
   onLocaleChange?: (locale: string) => void
-  /** Persists uncontrolled locale selections in `localStorage`. Defaults to `true`. */
+  /** Persists uncontrolled locale selections in a shared cross-app cookie. Defaults to `true`. */
   persistLocale?: boolean
   /** Optional explicit text direction override. Defaults to locale-derived `"ltr"` or `"rtl"`. */
   dir?: "ltr" | "rtl"
@@ -103,21 +96,10 @@ export function LanguageProvider({
 
   React.useEffect(() => {
     if (isControlled || !persistLocale || typeof window === "undefined") return
-    try {
-      const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY)
-      if (saved) {
-        setInternalLocale(normalizeLocaleCode(saved))
-      }
-    } catch {
-      // Ignore storage errors
+    const saved = readSharedPreference(LOCALE_STORAGE_KEY)
+    if (saved) {
+      setInternalLocale(normalizeLocaleCode(saved))
     }
-    const onStorage = (event: StorageEvent) => {
-      if (event.key === LOCALE_STORAGE_KEY && event.newValue) {
-        setInternalLocale(normalizeLocaleCode(event.newValue))
-      }
-    }
-    window.addEventListener("storage", onStorage)
-    return () => window.removeEventListener("storage", onStorage)
   }, [isControlled, persistLocale])
 
   const setLocale = React.useCallback(
@@ -126,11 +108,7 @@ export function LanguageProvider({
       if (!isControlled) {
         setInternalLocale(next)
         if (persistLocale && typeof window !== "undefined") {
-          try {
-            window.localStorage.setItem(LOCALE_STORAGE_KEY, next)
-          } catch {
-            // Ignore storage errors
-          }
+          writeSharedCookie(LOCALE_STORAGE_KEY, next)
         }
       }
       onLocaleChange?.(next)
@@ -139,9 +117,7 @@ export function LanguageProvider({
   )
 
   const resolvedDir = dir ?? getLocaleDirection(locale)
-  const [loadedBundle, setLoadedBundle] = React.useState<Record<string, unknown>>(
-    () => getLoadedLocaleMessages(locale) ?? { hephaestus: DEFAULT_HEPHAESTUS_MESSAGES }
-  )
+  const [loadedBundle, setLoadedBundle] = React.useState<Record<string, unknown>>(() => getLoadedLocaleMessages(locale) ?? { hephaestus: DEFAULT_HEPHAESTUS_MESSAGES })
   const [isLoadingMessages, setIsLoadingMessages] = React.useState(false)
 
   React.useEffect(() => {
@@ -164,10 +140,7 @@ export function LanguageProvider({
     }
   }, [autoLoadLocale, locale])
 
-  const mergedMessages = React.useMemo(
-    () => mergeMessages(loadedBundle, messages as Record<string, unknown> | undefined),
-    [loadedBundle, messages]
-  )
+  const mergedMessages = React.useMemo(() => mergeMessages(loadedBundle, messages as Record<string, unknown> | undefined), [loadedBundle, messages])
 
   React.useEffect(() => {
     if (!shouldSyncDoc || typeof document === "undefined") return
@@ -251,8 +224,7 @@ function useSafeHephaestusTranslator() {
       }
     }
   } catch {
-    return (key: string, values?: TranslateValues): string =>
-      lookupDefaultMessage(key, values as Record<string, string | number>)
+    return (key: string, values?: TranslateValues): string => lookupDefaultMessage(key, values as Record<string, string | number>)
   }
 }
 

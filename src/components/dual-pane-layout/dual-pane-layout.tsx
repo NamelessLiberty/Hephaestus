@@ -160,7 +160,7 @@ export function DualPaneLayout({
   const activeDetail = hasSelection ? detail : (emptyState ?? null)
 
   return (
-    <div data-slot="dual-pane-layout" className={cn("flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden bg-background text-foreground", className)} {...props}>
+    <div data-slot="dual-pane-layout" className={cn("min-h-0 flex h-full w-full flex-1 flex-col overflow-hidden bg-background text-foreground", className)} {...props}>
       {toolbar && (
         <div data-slot="dual-pane-toolbar" className="shrink-0 border-b border-border bg-background">
           {toolbar}
@@ -168,53 +168,36 @@ export function DualPaneLayout({
       )}
 
       {isMobile ? (
-        <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden">
+        <div className="min-h-0 flex w-full flex-1 flex-col overflow-hidden">
           {hasSelection ? (
-            <div data-slot="dual-pane-detail" className={cn("flex min-h-0 w-full flex-1 flex-col overflow-hidden", detailClassName)}>
-              <div ref={detailHeadingRef} tabIndex={-1} className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-2 outline-none">
+            <div data-slot="dual-pane-detail" className={cn("min-h-0 flex w-full flex-1 flex-col overflow-hidden", detailClassName)}>
+              <div ref={detailHeadingRef} tabIndex={-1} className="gap-2 px-3 py-2 flex shrink-0 items-center border-b border-border outline-none">
                 <Button type="button" variant="ghost" size="s" onClick={handleBack} aria-label={backLabel}>
                   <IconArrowLeft className="size-4" aria-hidden="true" />
                   <span>{backLabel}</span>
                 </Button>
-                {mobileDetailTitle && <div className="min-w-0 flex-1 truncate text-sm font-medium">{mobileDetailTitle}</div>}
+                {mobileDetailTitle && <div className="min-w-0 text-sm font-medium flex-1 truncate">{mobileDetailTitle}</div>}
               </div>
               <div className="min-h-0 flex-1 overflow-y-auto">{activeDetail}</div>
             </div>
           ) : (
-            <div data-slot="dual-pane-master" className={cn("flex min-h-0 w-full flex-1 flex-col overflow-y-auto", masterClassName)}>
+            <div data-slot="dual-pane-master" className={cn("min-h-0 flex w-full flex-1 flex-col overflow-y-auto", masterClassName)}>
               {master}
             </div>
           )}
         </div>
       ) : (
-        <ResizablePanelGroup
-          key={hydrated ? "hydrated" : "ssr"}
-          orientation="horizontal"
-          defaultLayout={initialLayout}
-          onLayoutChanged={handleLayoutChanged}
-          className="min-h-0 w-full flex-1 overflow-hidden"
-        >
-          <ResizablePanel
-            id={MASTER_PANEL_ID}
-            defaultSize={`${masterDefaultSize}%`}
-            minSize={`${masterMinSize}%`}
-            maxSize={`${masterMaxSize}%`}
-            className={cn("flex min-h-0 min-w-0 flex-col overflow-hidden bg-background", masterClassName)}
-          >
-            <div data-slot="dual-pane-master" className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <ResizablePanelGroup key={hydrated ? "hydrated" : "ssr"} orientation="horizontal" defaultLayout={initialLayout} onLayoutChanged={handleLayoutChanged} className="min-h-0 w-full flex-1 overflow-hidden">
+          <ResizablePanel id={MASTER_PANEL_ID} defaultSize={`${masterDefaultSize}%`} minSize={`${masterMinSize}%`} maxSize={`${masterMaxSize}%`} className={cn("min-h-0 min-w-0 flex flex-col overflow-hidden bg-background", masterClassName)}>
+            <div data-slot="dual-pane-master" className="min-h-0 flex flex-1 flex-col overflow-y-auto">
               {master}
             </div>
           </ResizablePanel>
 
           <ResizableHandle withHandle aria-label={resizeLabel} />
 
-          <ResizablePanel
-            id={DETAIL_PANEL_ID}
-            defaultSize={`${100 - masterDefaultSize}%`}
-            minSize={`${Math.max(25, 100 - masterMaxSize)}%`}
-            className={cn("flex min-h-0 min-w-0 flex-col overflow-hidden bg-background", detailClassName)}
-          >
-            <div data-slot="dual-pane-detail" className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          <ResizablePanel id={DETAIL_PANEL_ID} defaultSize={`${100 - masterDefaultSize}%`} minSize={`${Math.max(25, 100 - masterMaxSize)}%`} className={cn("min-h-0 min-w-0 flex flex-col overflow-hidden bg-background", detailClassName)}>
+            <div data-slot="dual-pane-detail" className="min-h-0 flex flex-1 flex-col overflow-y-auto">
               {activeDetail}
             </div>
           </ResizablePanel>

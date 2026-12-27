@@ -50,15 +50,9 @@ export function MultiSelectList({ options, selectedKeys, defaultSelectedKeys, on
   })
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="gap-1.5 flex flex-col">
       <LiveRegion />
-      <div
-        role="listbox"
-        aria-label={label}
-        aria-multiselectable="true"
-        data-slot="multi-select-list"
-        className={cn("flex flex-col gap-1 rounded-(--radius-md) border border-border bg-surface p-1.5", className)}
-      >
+      <div role="listbox" aria-label={label} aria-multiselectable="true" data-slot="multi-select-list" className={cn("gap-1 p-1.5 flex flex-col rounded-(--radius-md) border border-border bg-surface", className)}>
         {options.map((opt, idx) => {
           const selected = ms.isSelected(opt.value)
           const isTabStop = ms.activeKey === opt.value || (ms.activeKey === null && idx === 0)
@@ -91,23 +85,23 @@ export function MultiSelectList({ options, selectedKeys, defaultSelectedKeys, on
                 }
               }}
               className={cn(
-                "touch-target pressable flex cursor-pointer items-center gap-2.5 rounded-(--radius-sm) px-3 py-2 text-start text-sm text-foreground outline-none transition-colors select-none focus-visible:shadow-(--focus-ring)",
-                selected ? "bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] font-medium" : "hover:bg-accent",
+                "touch-target pressable gap-2.5 px-3 py-2 text-sm flex cursor-pointer items-center rounded-(--radius-sm) text-start text-foreground transition-colors outline-none select-none focus-visible:shadow-(--focus-ring)",
+                selected ? "font-medium bg-[color-mix(in_srgb,var(--primary)_16%,transparent)]" : "hover:bg-accent",
                 opt.disabled && "cursor-not-allowed opacity-50"
               )}
             >
               <span
                 aria-hidden="true"
                 className={cn(
-                  "flex size-4.5 shrink-0 items-center justify-center border-0 transition-[background-color,border-radius,box-shadow] duration-200 ease-(--ease-expressive)",
+                  "size-4.5 flex shrink-0 items-center justify-center border-0 transition-[background-color,border-radius,box-shadow] duration-200 ease-(--ease-expressive)",
                   selected ? "rounded-full bg-primary text-primary-foreground shadow-(--shadow-sm)" : "rounded-[6px] bg-(--surface-well-control)"
                 )}
               >
                 {selected ? <IconCheck className="size-3" /> : null}
               </span>
-              <span className="flex min-w-0 flex-1 flex-col">
+              <span className="min-w-0 flex flex-1 flex-col">
                 <span className="truncate">{opt.label}</span>
-                {opt.description ? <span className="truncate text-xs text-muted-foreground">{opt.description}</span> : null}
+                {opt.description ? <span className="text-xs truncate text-muted-foreground">{opt.description}</span> : null}
               </span>
             </div>
           )

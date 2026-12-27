@@ -83,8 +83,8 @@ export function Sidebar({ className, position: propPosition, variant = "sidebar"
         className={cn(
           "peer/sidebar group/sidebar",
           sidebarSurfaceVariants({ variant, effect }),
-          "sticky z-40 flex h-14 w-full shrink-0 flex-row items-center justify-between gap-3 px-4 sm:px-6",
-          variant !== "inset" && "border-border/60 bg-background/80 backdrop-blur-xl",
+          "h-14 gap-3 px-4 sm:px-6 sticky z-40 flex w-full shrink-0 flex-row items-center justify-between",
+          variant !== "inset" && "backdrop-blur-xl border-border/60 bg-background/80",
           activePosition === "top" ? (variant === "inset" ? "top-0" : "top-0 border-b") : variant === "inset" ? "bottom-0 order-last" : "bottom-0 order-last border-t",
           className
         )}
@@ -106,7 +106,7 @@ export function Sidebar({ className, position: propPosition, variant = "sidebar"
       data-position={activePosition}
       data-collapsible={isCollapsed ? collapsible : ""}
       data-variant={variant}
-      className={cn("peer/sidebar group/sidebar sticky top-0 h-dvh shrink-0 overflow-hidden", sidebarSurfaceVariants({ variant, effect }), borderEdge, widthClass, isRight && "order-last", className)}
+      className={cn("peer/sidebar group/sidebar top-0 sticky h-dvh shrink-0 overflow-hidden", sidebarSurfaceVariants({ variant, effect }), borderEdge, widthClass, isRight && "order-last", className)}
       {...props}
     >
       {children}

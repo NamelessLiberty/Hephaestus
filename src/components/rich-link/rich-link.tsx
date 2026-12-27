@@ -245,7 +245,7 @@ function RichLinkMedia({ image, title, imagePosition, imageRatio, className }: {
 function RichLinkFooterMeta({ favicon, siteName, openExternal }: { favicon?: string; siteName: string; openExternal: boolean }) {
   return (
     <div data-slot="rich-link-meta" className="gap-1.5 text-xs flex items-center text-foreground/75">
-      {favicon !== undefined ? <Image src={favicon} alt="" width={16} height={16} unoptimized className="size-3.5 rounded-xs shrink-0 object-contain" /> : <IconWorld className="size-3.5 shrink-0" aria-hidden="true" />}
+      {favicon !== undefined ? <Image src={favicon} alt="" width={16} height={16} unoptimized className="size-3.5 shrink-0 rounded-xs object-contain" /> : <IconWorld className="size-3.5 shrink-0" aria-hidden="true" />}
       <span className="truncate">{siteName}</span>
       {openExternal ? <IconExternalLink className="size-3.5 ms-auto shrink-0 opacity-75 transition-opacity group-hover/rich-link:opacity-100" aria-hidden="true" /> : null}
     </div>

@@ -129,18 +129,7 @@ const DEFAULT_TABLE_ROWS = 4
 const DEFAULT_OPTION_COUNT = 6
 
 const SAMPLE_ROLES = ["Architect", "Compiler Lead", "Researcher", "Director", "Designer", "Security Engineer"] as const
-const SAMPLE_NAMES = [
-  "Ada Lovelace",
-  "Grace Hopper",
-  "Alan Turing",
-  "Margaret Hamilton",
-  "Donald Knuth",
-  "Barbara Liskov",
-  "Linus Torvalds",
-  "Radia Perlman",
-  "Tim Berners-Lee",
-  "Frances Allen",
-] as const
+const SAMPLE_NAMES = ["Ada Lovelace", "Grace Hopper", "Alan Turing", "Margaret Hamilton", "Donald Knuth", "Barbara Liskov", "Linus Torvalds", "Radia Perlman", "Tim Berners-Lee", "Frances Allen"] as const
 
 function seededRandom(seed: number) {
   let s = seed >>> 0
@@ -199,14 +188,16 @@ function IntlShowcaseSection() {
   const { locale, numberFormat, numberingSystem, calendarSystem, formatNumber, formatDate } = useHephaestusI18n()
 
   return (
-    <section data-testid="intl-section" className="grid grid-cols-1 gap-6 md:grid-cols-2" aria-label="Intl formatting showcase">
+    <section data-testid="intl-section" className="gap-6 md:grid-cols-2 grid grid-cols-1" aria-label="Intl formatting showcase">
       <Card>
         <CardHeader>
           <CardTitle>Intl Numbers &amp; Calendars</CardTitle>
-          <CardDescription>{locale} · {numberFormat} · {numberingSystem} · {calendarSystem}</CardDescription>
+          <CardDescription>
+            {locale} · {numberFormat} · {numberingSystem} · {calendarSystem}
+          </CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-3 text-xs">
-          <div className="grid grid-cols-2 gap-2" data-testid="intl-formats">
+        <CardContent className="gap-3 text-xs flex flex-col">
+          <div className="gap-2 grid grid-cols-2" data-testid="intl-formats">
             {NUMBER_FORMAT_STYLES.map((style) => (
               <div key={style} data-testid={`intl-format-${style}`}>
                 <span className="text-muted-foreground">{style}: </span>
@@ -214,7 +205,7 @@ function IntlShowcaseSection() {
               </div>
             ))}
           </div>
-          <div className="flex flex-col gap-1" data-testid="intl-numbering">
+          <div className="gap-1 flex flex-col" data-testid="intl-numbering">
             {NUMBERING_SYSTEMS.map((ns) => (
               <div key={ns.id} data-testid={`intl-nu-${ns.id}`}>
                 <span className="text-muted-foreground">{ns.id}: </span>
@@ -222,7 +213,7 @@ function IntlShowcaseSection() {
               </div>
             ))}
           </div>
-          <div className="flex flex-col gap-1" data-testid="intl-calendars">
+          <div className="gap-1 flex flex-col" data-testid="intl-calendars">
             {CALENDAR_SYSTEMS.map((cal) => (
               <div key={cal.id} data-testid={`intl-ca-${cal.id}`}>
                 <span className="text-muted-foreground">{cal.id}: </span>
@@ -271,21 +262,9 @@ function HarnessApp() {
 
   const rows = React.useMemo(() => (tableState === "empty" ? [] : buildRows(rowCount, seed)), [rowCount, seed, tableState])
   const listOptions = React.useMemo(() => buildOptions(optionCount, seed), [optionCount, seed])
-  const selectItems = React.useMemo(
-    () =>
-      optionCount <= DEFAULT_OPTION_COUNT
-        ? ["Dark", "Light", "AMOLED"]
-        : Array.from({ length: optionCount }, (_, i) => `Choice ${i + 1} (${SAMPLE_ROLES[i % SAMPLE_ROLES.length]})`),
-    [optionCount]
-  )
-  const filteredCombobox = React.useMemo(
-    () => selectItems.filter((item) => item.toLowerCase().includes(comboboxQuery.toLowerCase())),
-    [selectItems, comboboxQuery]
-  )
-  const filteredCommands = React.useMemo(
-    () => selectItems.filter((item) => item.toLowerCase().includes(commandQuery.toLowerCase())),
-    [selectItems, commandQuery]
-  )
+  const selectItems = React.useMemo(() => (optionCount <= DEFAULT_OPTION_COUNT ? ["Dark", "Light", "AMOLED"] : Array.from({ length: optionCount }, (_, i) => `Choice ${i + 1} (${SAMPLE_ROLES[i % SAMPLE_ROLES.length]})`)), [optionCount])
+  const filteredCombobox = React.useMemo(() => selectItems.filter((item) => item.toLowerCase().includes(comboboxQuery.toLowerCase())), [selectItems, comboboxQuery])
+  const filteredCommands = React.useMemo(() => selectItems.filter((item) => item.toLowerCase().includes(commandQuery.toLowerCase())), [selectItems, commandQuery])
 
   React.useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -295,49 +274,54 @@ function HarnessApp() {
 
   return (
     <ThemeProvider defaultTheme={theme} forcedTheme={theme}>
-      <LanguageProvider
-        locale={locale}
-        dir={dir}
-        numberFormat={numberFormat}
-        numberingSystem={numberingSystem}
-        calendarSystem={calendarSystem}
-        currency={currency}
-        unit={unit}
-        syncDocumentDir
-      >
+      <LanguageProvider locale={locale} dir={dir} numberFormat={numberFormat} numberingSystem={numberingSystem} calendarSystem={calendarSystem} currency={currency} unit={unit} syncDocumentDir>
         <TooltipProvider>
-          <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 p-4 sm:p-6">
-            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-(--border-subtle) pb-4">
+          <main className="max-w-6xl gap-8 p-4 sm:p-6 mx-auto flex w-full flex-col">
+            <header className="gap-3 pb-4 flex flex-wrap items-center justify-between border-b border-(--border-subtle)">
               <div>
-                <h1 className="type-heading font-heading font-semibold text-(--foreground)">Hephaestus Test Harness</h1>
+                <h1 className="type-heading font-semibold font-heading text-(--foreground)">Hephaestus Test Harness</h1>
                 <p className="text-sm text-(--muted-foreground)">WCAG 2.1 AA · Frost · RTL · Lazy i18n · Fluid Physics</p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Button size="s" variant={theme === "light" ? "primary" : "outline"} onClick={() => setTheme("light")}>Light</Button>
-                <Button size="s" variant={theme === "dark" ? "primary" : "outline"} onClick={() => setTheme("dark")}>Dark</Button>
-                <Button size="s" variant={theme === "amoled" ? "primary" : "outline"} onClick={() => setTheme("amoled")}>AMOLED</Button>
+              <div className="gap-2 flex flex-wrap items-center">
+                <Button size="s" variant={theme === "light" ? "primary" : "outline"} onClick={() => setTheme("light")}>
+                  Light
+                </Button>
+                <Button size="s" variant={theme === "dark" ? "primary" : "outline"} onClick={() => setTheme("dark")}>
+                  Dark
+                </Button>
+                <Button size="s" variant={theme === "amoled" ? "primary" : "outline"} onClick={() => setTheme("amoled")}>
+                  AMOLED
+                </Button>
                 <LanguageSelector value={locale} onValueChange={setLocale} />
               </div>
             </header>
 
             {/* Navigation & Typography */}
-            <section className="flex flex-col gap-4" aria-label="Navigation showcase">
+            <section className="gap-4 flex flex-col" aria-label="Navigation showcase">
               <Breadcrumb>
                 <BreadcrumbList>
-                  <BreadcrumbItem><BreadcrumbLink href="#home">Home</BreadcrumbLink></BreadcrumbItem>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink href="#home">Home</BreadcrumbLink>
+                  </BreadcrumbItem>
                   <BreadcrumbSeparator />
-                  <BreadcrumbItem><BreadcrumbLink href="#components">Components</BreadcrumbLink></BreadcrumbItem>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink href="#components">Components</BreadcrumbLink>
+                  </BreadcrumbItem>
                   <BreadcrumbSeparator />
-                  <BreadcrumbItem><BreadcrumbPage>Audit</BreadcrumbPage></BreadcrumbItem>
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>Audit</BreadcrumbPage>
+                  </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="gap-3 flex flex-wrap items-center">
                 <Button variant="primary">Primary Action</Button>
                 <Button variant="secondary">Secondary</Button>
                 <Button variant="outline">Outline</Button>
                 <Button variant="destructive">Delete</Button>
-                <Button variant="outline" effect="frost">Frost Button</Button>
+                <Button variant="outline" effect="frost">
+                  Frost Button
+                </Button>
                 <Badge variant="primary">Primary</Badge>
                 <Badge variant="positive">Success</Badge>
                 <Badge variant="warning">Warning</Badge>
@@ -351,9 +335,11 @@ function HarnessApp() {
             </section>
 
             {/* Overlays & Frost */}
-            <section className="flex flex-wrap items-center gap-3" aria-label="Overlays showcase">
+            <section className="gap-3 flex flex-wrap items-center" aria-label="Overlays showcase">
               <Dialog>
-                <DialogTrigger variant="outline" data-testid="open-dialog">Open Dialog</DialogTrigger>
+                <DialogTrigger variant="outline" data-testid="open-dialog">
+                  Open Dialog
+                </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
                     <DialogTitle>System Settings</DialogTitle>
@@ -368,7 +354,9 @@ function HarnessApp() {
               </Dialog>
 
               <Sheet>
-                <SheetTrigger variant="outline" data-testid="open-sheet">Open Sheet</SheetTrigger>
+                <SheetTrigger variant="outline" data-testid="open-sheet">
+                  Open Sheet
+                </SheetTrigger>
                 <SheetContent side="right">
                   <SheetHeader>
                     <SheetTitle>Inspector</SheetTitle>
@@ -378,20 +366,27 @@ function HarnessApp() {
               </Sheet>
 
               <Drawer>
-                <DrawerTrigger data-testid="open-drawer" className="touch-target pressable inline-flex h-8 items-center justify-center rounded-(--radius-md) border border-(--border) bg-transparent px-3.5 text-sm font-medium text-(--foreground) hover:bg-(--accent)">Open Drawer</DrawerTrigger>
+                <DrawerTrigger
+                  data-testid="open-drawer"
+                  className="touch-target pressable h-8 px-3.5 text-sm font-medium inline-flex items-center justify-center rounded-(--radius-md) border border-(--border) bg-transparent text-(--foreground) hover:bg-(--accent)"
+                >
+                  Open Drawer
+                </DrawerTrigger>
                 <DrawerContent side="bottom">
                   <DrawerHeader>
                     <DrawerTitle>Quick Actions</DrawerTitle>
                     <DrawerDescription>Drag handle down to dismiss with momentum.</DrawerDescription>
                   </DrawerHeader>
                   <DrawerFooter>
-                    <DrawerClose className="touch-target pressable inline-flex h-8 items-center justify-center rounded-(--radius-md) border border-(--border) px-3.5 text-sm font-medium">Done</DrawerClose>
+                    <DrawerClose className="touch-target pressable h-8 px-3.5 text-sm font-medium inline-flex items-center justify-center rounded-(--radius-md) border border-(--border)">Done</DrawerClose>
                   </DrawerFooter>
                 </DrawerContent>
               </Drawer>
 
               <Dropdown>
-                <DropdownTrigger variant="outline" data-testid="open-dropdown">Dropdown</DropdownTrigger>
+                <DropdownTrigger variant="outline" data-testid="open-dropdown">
+                  Dropdown
+                </DropdownTrigger>
                 <DropdownContent>
                   <DropdownItem>Profile</DropdownItem>
                   <DropdownItem>Settings</DropdownItem>
@@ -400,16 +395,22 @@ function HarnessApp() {
               </Dropdown>
 
               <Select>
-                <SelectTrigger className="w-44" aria-label="Choose theme" data-testid="open-select"><SelectValue placeholder="Choose theme" /></SelectTrigger>
+                <SelectTrigger className="w-44" aria-label="Choose theme" data-testid="open-select">
+                  <SelectValue placeholder="Choose theme" />
+                </SelectTrigger>
                 <SelectContent>
                   {selectItems.map((item) => (
-                    <SelectItem key={item} value={item.toLowerCase().replace(/\s+/g, "-")}>{item}</SelectItem>
+                    <SelectItem key={item} value={item.toLowerCase().replace(/\s+/g, "-")}>
+                      {item}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
 
               <Popover>
-                <PopoverTrigger variant="outline" data-testid="open-popover">Popover</PopoverTrigger>
+                <PopoverTrigger variant="outline" data-testid="open-popover">
+                  Popover
+                </PopoverTrigger>
                 <PopoverContent>
                   <PopoverHeader>
                     <PopoverTitle>Material Info</PopoverTitle>
@@ -420,20 +421,24 @@ function HarnessApp() {
 
               <Tooltip>
                 <TooltipTrigger>
-                  <span data-testid="tooltip-trigger" tabIndex={0} className="inline-flex h-8 items-center rounded-(--radius-md) border border-(--border) px-3 text-sm font-medium">Hover Tooltip</span>
+                  <span data-testid="tooltip-trigger" tabIndex={0} className="h-8 px-3 text-sm font-medium inline-flex items-center rounded-(--radius-md) border border-(--border)">
+                    Hover Tooltip
+                  </span>
                 </TooltipTrigger>
                 <TooltipContent>Frosted tooltip</TooltipContent>
               </Tooltip>
 
               <HoverCard>
                 <HoverCardTrigger>
-                  <button type="button" data-testid="hover-card-trigger" className="rounded-(--radius-sm) px-2 py-1 text-sm underline">Hover Card</button>
+                  <button type="button" data-testid="hover-card-trigger" className="px-2 py-1 text-sm rounded-(--radius-sm) underline">
+                    Hover Card
+                  </button>
                 </HoverCardTrigger>
                 <HoverCardContent>Preview card details over frost glass.</HoverCardContent>
               </HoverCard>
 
               <ContextMenu>
-                <ContextMenuTrigger tabIndex={0} data-testid="context-menu-trigger" className="rounded-(--radius-md) border border-(--border) bg-(--surface) px-3 py-2 text-sm">
+                <ContextMenuTrigger tabIndex={0} data-testid="context-menu-trigger" className="px-3 py-2 text-sm rounded-(--radius-md) border border-(--border) bg-(--surface)">
                   Right-click me
                 </ContextMenuTrigger>
                 <ContextMenuContent>
@@ -443,7 +448,9 @@ function HarnessApp() {
                 </ContextMenuContent>
               </ContextMenu>
 
-              <Button ref={radialAnchorRef} variant="outline" data-testid="open-radial" onClick={() => setRadialOpen((v) => !v)}>Radial Menu</Button>
+              <Button ref={radialAnchorRef} variant="outline" data-testid="open-radial" onClick={() => setRadialOpen((v) => !v)}>
+                Radial Menu
+              </Button>
               <RadialMenu
                 open={radialOpen}
                 onOpenChange={setRadialOpen}
@@ -457,15 +464,19 @@ function HarnessApp() {
             </section>
 
             {/* Combobox & Command */}
-            <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="flex flex-col gap-2">
-                <label htmlFor="demo-combobox" className="text-sm font-medium">Combobox</label>
+            <section className="gap-6 md:grid-cols-2 grid grid-cols-1">
+              <div className="gap-2 flex flex-col">
+                <label htmlFor="demo-combobox" className="text-sm font-medium">
+                  Combobox
+                </label>
                 <Combobox>
                   <ComboboxInput id="demo-combobox" showClear onChange={(e: React.ChangeEvent<HTMLInputElement>) => setComboboxQuery(e.target.value)} />
                   <ComboboxContent>
                     <ComboboxList>
                       {filteredCombobox.map((item) => (
-                        <ComboboxItem key={item} value={item}>{item}</ComboboxItem>
+                        <ComboboxItem key={item} value={item}>
+                          {item}
+                        </ComboboxItem>
                       ))}
                     </ComboboxList>
                     {filteredCombobox.length === 0 ? <ComboboxEmpty /> : null}
@@ -477,7 +488,9 @@ function HarnessApp() {
                 <CommandList>
                   <CommandGroup heading="Suggestions">
                     {filteredCommands.map((item, idx) => (
-                      <CommandItem key={item} selected={idx === 0}>{item}</CommandItem>
+                      <CommandItem key={item} selected={idx === 0}>
+                        {item}
+                      </CommandItem>
                     ))}
                   </CommandGroup>
                 </CommandList>
@@ -486,7 +499,7 @@ function HarnessApp() {
             </section>
 
             {/* Form Validation */}
-            <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <section className="gap-6 md:grid-cols-2 grid grid-cols-1">
               <Card>
                 <CardHeader>
                   <CardTitle>Validated Form</CardTitle>
@@ -527,11 +540,11 @@ function HarnessApp() {
                         <NativeSelectOption value="des">Designer</NativeSelectOption>
                       </NativeSelect>
                     </Field>
-                    <div className="flex items-center gap-4">
-                      <label className="flex items-center gap-2 text-sm">
+                    <div className="gap-4 flex items-center">
+                      <label className="gap-2 text-sm flex items-center">
                         <Checkbox aria-label="Accept terms" /> Accept terms
                       </label>
-                      <label className="flex items-center gap-2 text-sm">
+                      <label className="gap-2 text-sm flex items-center">
                         <Switch aria-label="Email updates" /> Updates
                       </label>
                     </div>
@@ -544,20 +557,26 @@ function HarnessApp() {
                       <RadioGroupItem value="night">Night</RadioGroupItem>
                       <RadioGroupItem value="auto">Auto</RadioGroupItem>
                     </RadioGroup>
-                    <Button type="submit" variant="primary" data-testid="submit-form">Submit</Button>
-                    {submittedEmail ? <p role="status" data-testid="form-success" className="text-sm font-medium text-(--positive)">Submitted: {submittedEmail}</p> : null}
+                    <Button type="submit" variant="primary" data-testid="submit-form">
+                      Submit
+                    </Button>
+                    {submittedEmail ? (
+                      <p role="status" data-testid="form-success" className="text-sm font-medium text-(--positive)">
+                        Submitted: {submittedEmail}
+                      </p>
+                    ) : null}
                   </Form>
                 </CardContent>
               </Card>
 
-              <div className="flex flex-col gap-6">
+              <div className="gap-6 flex flex-col">
                 <Card>
                   <CardHeader>
                     <CardTitle>Multi-Select List</CardTitle>
                     <CardDescription>Space, Ctrl+Click, Shift+Arrow, Ctrl+A, Escape.</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <div className="max-h-72 overflow-y-auto scrollbar scrollbar-thin">
+                    <div className="max-h-72 scrollbar scrollbar-thin overflow-y-auto">
                       <MultiSelectList label="Engineering items" options={listOptions} />
                     </div>
                   </CardContent>
@@ -579,14 +598,18 @@ function HarnessApp() {
                     <TabsTrigger value="t1">Overview</TabsTrigger>
                     <TabsTrigger value="t2">Accessibility</TabsTrigger>
                   </TabsList>
-                  <TabsContent value="t1"><p className="pt-2 text-sm text-(--muted-foreground)">Overview tab content.</p></TabsContent>
-                  <TabsContent value="t2"><p className="pt-2 text-sm text-(--muted-foreground)">WCAG 2.1 AA tab content.</p></TabsContent>
+                  <TabsContent value="t1">
+                    <p className="pt-2 text-sm text-(--muted-foreground)">Overview tab content.</p>
+                  </TabsContent>
+                  <TabsContent value="t2">
+                    <p className="pt-2 text-sm text-(--muted-foreground)">WCAG 2.1 AA tab content.</p>
+                  </TabsContent>
                 </Tabs>
               </div>
             </section>
 
             {/* DataTable with Sorting, Multi-Select, and Column Resizing */}
-            <section className="flex flex-col gap-2">
+            <section className="gap-2 flex flex-col">
               <h2 className="text-lg font-semibold">Data Table</h2>
               <div className="max-h-96 overflow-y-auto">
                 <DataTable
@@ -605,7 +628,7 @@ function HarnessApp() {
             </section>
 
             {/* Accessible Drag & Drop, Swipe Actions & Toast Stack */}
-            <section className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <section className="gap-6 md:grid-cols-3 grid grid-cols-1">
               <DragLiftGroup data-testid="drag-section">
                 <DragLift dragLabel="Alpha card" snapBack={false} data-testid="drag-card" onDropPosition={() => setDragDropCount((c) => c + 1)}>
                   <p className="text-sm font-medium">Draggable Card</p>
@@ -620,9 +643,11 @@ function HarnessApp() {
                 leftActions={[{ id: "archive", label: "Archive", tone: "positive", icon: <IconArchive className="size-4" />, onAction: () => setLastSwipe("archive") }]}
                 rightActions={[{ id: "delete", label: "Delete", tone: "destructive", icon: <IconTrash className="size-4" />, onAction: () => setLastSwipe("delete") }]}
               >
-                <div data-testid="swipe-row" className="rounded-(--radius-md) border border-(--border) bg-(--surface) p-4">
+                <div data-testid="swipe-row" className="p-4 rounded-(--radius-md) border border-(--border) bg-(--surface)">
                   <p className="text-sm font-medium">Swipeable Row</p>
-                  <p className="text-xs text-(--muted-foreground)" data-testid="swipe-status">Last action: {lastSwipe}</p>
+                  <p className="text-xs text-(--muted-foreground)" data-testid="swipe-status">
+                    Last action: {lastSwipe}
+                  </p>
                 </div>
               </SwipeActions>
 
@@ -637,7 +662,7 @@ function HarnessApp() {
             <IntlShowcaseSection />
 
             {/* ISO Country Flags (278 lazy-loaded SVG flags) */}
-            <section data-testid="flag-section" className="flex flex-wrap items-center gap-3" aria-label="Country flags showcase">
+            <section data-testid="flag-section" className="gap-3 flex flex-wrap items-center" aria-label="Country flags showcase">
               <Flag code="US" type="rectangle" size="l" data-testid="flag-us-rect" />
               <Flag code="us" type="rectangle" size="m" decorative />
               <Flag code="JP" type="square" size="l" data-testid="flag-jp-square" />

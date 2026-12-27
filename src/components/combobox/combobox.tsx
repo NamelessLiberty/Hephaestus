@@ -103,7 +103,7 @@ export function ComboboxTrigger({ className, children, onClick, ...props }: Reac
         ctx?.setOpen(!ctx.open)
         onClick?.(e)
       }}
-      className={cn("touch-target inline-flex items-center justify-center [&_svg:not([class*='size-'])]:size-4", className)}
+      className={cn("touch-target [&_svg:not([class*='size-'])]:size-4 inline-flex items-center justify-center", className)}
       {...props}
     >
       {children ?? <IconChevronDown className="size-4 text-muted-foreground" />}
@@ -199,11 +199,7 @@ export function ComboboxContent({ className, children, ...props }: React.HTMLAtt
   const ctx = React.useContext(ComboboxContext)
   if (!ctx?.open) return null
   return (
-    <div
-      data-slot="combobox-content"
-      className={cn("frost materialize-enter absolute start-0 top-full z-50 mt-1.5 w-full overflow-hidden rounded-(--radius-md)", className)}
-      {...props}
-    >
+    <div data-slot="combobox-content" className={cn("frost materialize-enter start-0 mt-1.5 absolute top-full z-50 w-full overflow-hidden rounded-(--radius-md)", className)} {...props}>
       {children}
     </div>
   )
@@ -211,24 +207,10 @@ export function ComboboxContent({ className, children, ...props }: React.HTMLAtt
 
 export function ComboboxList({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   const ctx = React.useContext(ComboboxContext)
-  return (
-    <div
-      id={ctx?.listboxId}
-      role="listbox"
-      data-slot="combobox-list"
-      className={cn("scrollbar scrollbar-thin scroll-edge-fade-y max-h-60 overflow-y-auto p-1", className)}
-      {...props}
-    />
-  )
+  return <div id={ctx?.listboxId} role="listbox" data-slot="combobox-list" className={cn("scrollbar scroll-edge-fade-y max-h-60 p-1 scrollbar-thin overflow-y-auto", className)} {...props} />
 }
 
-export function ComboboxItem({
-  value,
-  className,
-  children,
-  onClick,
-  ...props
-}: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "value"> & { value?: string }) {
+export function ComboboxItem({ value, className, children, onClick, ...props }: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "value"> & { value?: string }) {
   const ctx = React.useContext(ComboboxContext)
   const selected = value !== undefined && ctx?.value === value
   return (
@@ -247,7 +229,7 @@ export function ComboboxItem({
         onClick?.(e)
       }}
       className={cn(
-        "touch-target flex w-full items-center justify-between gap-2 rounded-(--radius-sm) px-2.5 py-2 text-start text-sm text-foreground outline-none transition-colors hover:bg-accent focus-visible:bg-accent data-[selected=true]:bg-accent",
+        "touch-target gap-2 px-2.5 py-2 text-sm flex w-full items-center justify-between rounded-(--radius-sm) text-start text-foreground transition-colors outline-none hover:bg-accent focus-visible:bg-accent data-[selected=true]:bg-accent",
         className
       )}
       {...props}
@@ -273,7 +255,7 @@ export function ComboboxCollection({ children }: { children?: React.ReactNode })
 export function ComboboxEmpty({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   const { t } = useHephaestusI18n()
   return (
-    <div role="status" data-slot="combobox-empty" className={cn("text-vibrant-muted py-4 text-center text-sm", className)} {...props}>
+    <div role="status" data-slot="combobox-empty" className={cn("text-vibrant-muted py-4 text-sm text-center", className)} {...props}>
       {children ?? t("combobox.empty")}
     </div>
   )
@@ -284,13 +266,13 @@ export function ComboboxSeparator({ className, ...props }: React.HTMLAttributes<
 }
 
 export function ComboboxChips({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div data-slot="combobox-chips" className={cn("flex min-h-9 flex-wrap items-center gap-1 rounded-(--radius-md) border border-border bg-surface px-2 py-1 text-sm", className)} {...props} />
+  return <div data-slot="combobox-chips" className={cn("min-h-9 gap-1 px-2 py-1 text-sm flex flex-wrap items-center rounded-(--radius-md) border border-border bg-surface", className)} {...props} />
 }
 
 export function ComboboxChip({ className, children, onRemove, ...props }: React.HTMLAttributes<HTMLSpanElement> & { onRemove?: () => void }) {
   const { t } = useHephaestusI18n()
   return (
-    <span data-slot="combobox-chip" className={cn("inline-flex items-center gap-1 rounded-(--radius-sm) bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground", className)} {...props}>
+    <span data-slot="combobox-chip" className={cn("gap-1 px-2 py-0.5 text-xs font-medium inline-flex items-center rounded-(--radius-sm) bg-accent text-accent-foreground", className)} {...props}>
       {children}
       {onRemove ? (
         <Button type="button" variant="ghost" size="xs" iconOnly aria-label={t("combobox.removeItem", { label: typeof children === "string" ? children : "" })} className="size-4 p-0" onClick={onRemove}>
@@ -302,9 +284,9 @@ export function ComboboxChip({ className, children, onRemove, ...props }: React.
 }
 
 export function ComboboxChipList({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div data-slot="combobox-chip-list" className={cn("flex flex-wrap gap-1", className)} {...props} />
+  return <div data-slot="combobox-chip-list" className={cn("gap-1 flex flex-wrap", className)} {...props} />
 }
 
 export function ComboboxChipsInput({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input data-slot="combobox-chips-input" className={cn("min-w-16 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground", className)} {...props} />
+  return <input data-slot="combobox-chips-input" className={cn("min-w-16 text-sm flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground", className)} {...props} />
 }

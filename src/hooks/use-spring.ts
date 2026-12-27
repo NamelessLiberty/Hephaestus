@@ -20,13 +20,7 @@ export interface UseSpringOptions extends SpringParams {
  * Automatically snaps/cross-fades when `prefers-reduced-motion: reduce` is active.
  */
 export function useSpring(options: UseSpringOptions = {}) {
-  const {
-    initialValue = 0,
-    damping = SPRING_DEFAULT_DAMPING,
-    response = SPRING_DEFAULT_RESPONSE,
-    onUpdate,
-    onRest,
-  } = options
+  const { initialValue = 0, damping = SPRING_DEFAULT_DAMPING, response = SPRING_DEFAULT_RESPONSE, onUpdate, onRest } = options
 
   const { reducedMotion } = useMediaPreferences()
   const stateRef = React.useRef({ value: initialValue, velocity: 0 })

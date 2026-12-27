@@ -54,17 +54,7 @@ function createPillId(key: string): string {
  * Each parameter renders as a two-segment joined pill: darker left key segment + lighter editable value segment,
  * highlighted with a crisp blue focus border when active.
  */
-export function TokenizedSearch({
-  tokens,
-  pills,
-  onPillsChange,
-  text,
-  onTextChange,
-  placeholder = "Search...",
-  ariaLabel = "Search",
-  className,
-  id,
-}: TokenizedSearchProps) {
+export function TokenizedSearch({ tokens, pills, onPillsChange, text, onTextChange, placeholder = "Search...", ariaLabel = "Search", className, id }: TokenizedSearchProps) {
   const inputRef = React.useRef<HTMLInputElement>(null)
   const pillRefs = React.useRef<Map<string, HTMLInputElement>>(new Map())
   const containerRef = React.useRef<HTMLDivElement>(null)
@@ -232,7 +222,7 @@ export function TokenizedSearch({
         onClick={(e) => {
           if (e.target === e.currentTarget) inputRef.current?.focus()
         }}
-        className="flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-lg border border-border bg-muted/40 px-2.5 py-1 text-sm transition-colors focus-within:border-primary"
+        className="min-h-9 gap-1.5 px-2.5 py-1 text-sm flex w-full flex-wrap items-center rounded-lg border border-border bg-muted/40 transition-colors focus-within:border-primary"
       >
         <IconSearch className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
 
@@ -244,15 +234,10 @@ export function TokenizedSearch({
               key={pill.id}
               data-slot="search-token-pill"
               data-focused={isFocused ? "true" : undefined}
-              className={cn(
-                "inline-flex max-w-full items-stretch overflow-hidden rounded-md border text-xs transition-colors",
-                isFocused ? "border-info ring-1 ring-info/40" : "border-border"
-              )}
+              className={cn("text-xs inline-flex max-w-full items-stretch overflow-hidden rounded-md border transition-colors", isFocused ? "border-info ring-1 ring-info/40" : "border-border")}
             >
-              <span className="flex shrink-0 items-center bg-muted px-2 py-0.5 font-mono font-medium text-foreground">
-                {def?.label ?? pill.key}
-              </span>
-              <span className="flex min-w-0 items-center bg-accent/60 px-1.5 py-0.5">
+              <span className="px-2 py-0.5 font-medium flex shrink-0 items-center bg-muted font-mono text-foreground">{def?.label ?? pill.key}</span>
+              <span className="min-w-0 px-1.5 py-0.5 flex items-center bg-accent/60">
                 <input
                   ref={(node) => {
                     if (node) pillRefs.current.set(pill.id, node)
@@ -263,7 +248,7 @@ export function TokenizedSearch({
                   placeholder={def?.placeholder ?? "..."}
                   aria-label={`${def?.label ?? pill.key} filter value`}
                   style={{ width: `${Math.max(4, (pill.value.length || (def?.placeholder?.length ?? 3)) + 1)}ch` }}
-                  className="max-w-44 bg-transparent text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
+                  className="max-w-44 text-xs bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none"
                   onFocus={() => {
                     setFocusedPillId(pill.id)
                     setMenuOpen(false)
@@ -276,7 +261,7 @@ export function TokenizedSearch({
                   type="button"
                   onClick={() => removePill(pill.id, "input")}
                   aria-label={`Remove ${def?.label ?? pill.key} filter`}
-                  className="ms-1 rounded-sm p-0.5 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                  className="ms-1 p-0.5 rounded-sm text-muted-foreground hover:text-foreground focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   <IconX className="size-3" aria-hidden="true" />
                 </button>
@@ -296,7 +281,7 @@ export function TokenizedSearch({
           aria-label={ariaLabel}
           value={text}
           placeholder={pills.length === 0 ? placeholder : "Add filter or search..."}
-          className="min-w-28 flex-1 bg-transparent py-0.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+          className="min-w-28 py-0.5 text-sm flex-1 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none"
           onFocus={() => {
             setFocusedPillId(null)
             setMenuOpen(true)
@@ -314,7 +299,7 @@ export function TokenizedSearch({
               inputRef.current?.focus()
             }}
             aria-label="Clear search"
-            className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+            className="rounded p-0.5 shrink-0 text-muted-foreground hover:text-foreground focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
           >
             <IconX className="size-3.5" aria-hidden="true" />
           </button>
@@ -322,12 +307,7 @@ export function TokenizedSearch({
       </div>
 
       {menuOpen && matchingTokens.length > 0 && (
-        <ul
-          id={listboxId}
-          role="listbox"
-          aria-label="Search filters"
-          className="absolute start-0 end-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md"
-        >
+        <ul id={listboxId} role="listbox" aria-label="Search filters" className="start-0 end-0 mt-1 max-h-56 bg-popover p-1 text-popover-foreground absolute top-full z-30 overflow-y-auto rounded-lg border border-border shadow-md">
           {matchingTokens.map((token, idx) => (
             <li
               key={token.key}
@@ -338,12 +318,9 @@ export function TokenizedSearch({
                 addPill(token, "", Boolean(text.trim()))
               }}
               onMouseEnter={() => setActiveOptionIdx(idx)}
-              className={cn(
-                "flex cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-xs",
-                idx === activeOptionIdx ? "bg-accent text-accent-foreground" : "text-foreground"
-              )}
+              className={cn("gap-2 px-2.5 py-1.5 text-xs flex cursor-pointer items-center justify-between rounded-md", idx === activeOptionIdx ? "bg-accent text-accent-foreground" : "text-foreground")}
             >
-              <span className="font-mono font-semibold">{token.key}:</span>
+              <span className="font-semibold font-mono">{token.key}:</span>
               <span className="flex-1 truncate text-muted-foreground">{token.description ?? token.label}</span>
             </li>
           ))}

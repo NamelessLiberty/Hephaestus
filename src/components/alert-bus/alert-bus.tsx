@@ -103,8 +103,10 @@ function renderBusAlert(item: AlertBusRecord, onDismiss: (record: AlertBusRecord
 
 function CloseAllAlertsButton({ visible, count, onClearAll, label }: { visible: boolean; count: number; onClearAll: () => void; label: string }) {
   return (
-    <div className={cn("grid w-full transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none", visible ? "pointer-events-auto grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0")}>
-      <div className="flex justify-end overflow-hidden pt-1">
+    <div
+      className={cn("ease-out grid w-full transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none", visible ? "pointer-events-auto grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0")}
+    >
+      <div className="pt-1 flex justify-end overflow-hidden">
         <Button size="xs" variant="outline" effect="frost" startIcon={<IconX aria-hidden="true" />} onClick={onClearAll}>
           {label} ({count})
         </Button>
@@ -234,15 +236,15 @@ export function AlertBus({
         limit={maxVisible}
         disabled={!isExpanded}
         scrollbar={scrollbar}
-        className={cn("pointer-events-auto transition-[margin,max-height] duration-300 ease-out motion-reduce:transition-none", stackBottomMargin)}
-        contentClassName={cn("relative gap-2 transition-[gap] duration-300 ease-out motion-reduce:transition-none", !isExpanded && "gap-0")}
+        className={cn("ease-out pointer-events-auto transition-[margin,max-height] duration-300 motion-reduce:transition-none", stackBottomMargin)}
+        contentClassName={cn("gap-2 ease-out relative transition-[gap] duration-300 motion-reduce:transition-none", !isExpanded && "gap-0")}
       >
         {sortedAlerts.map((item, index) => (
           <div
             key={item.id}
             className={cn(
-              "alert-enter w-full shrink-0 snap-start transition-[transform,opacity,padding] duration-300 ease-out motion-reduce:transition-none",
-              isExpanded ? "relative z-10 translate-y-0 ps-0 opacity-100" : (STACK_LAYER_CLASSES[index] ?? STACK_HIDDEN_CLASS)
+              "alert-enter ease-out w-full shrink-0 snap-start transition-[transform,opacity,padding] duration-300 motion-reduce:transition-none",
+              isExpanded ? "translate-y-0 ps-0 relative z-10 opacity-100" : (STACK_LAYER_CLASSES[index] ?? STACK_HIDDEN_CLASS)
             )}
           >
             {renderBusAlert(item, handleDismiss)}

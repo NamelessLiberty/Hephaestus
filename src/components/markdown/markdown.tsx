@@ -98,9 +98,7 @@ function extractTextContent(node: React.ReactNode): string {
 function createHeadingComponents(): Partial<Components> {
   return {
     h1: ({ className, ...props }) => <h1 data-slot="markdown-h1" className={cn("mt-6 mb-3 pb-1.5 leading-tight font-bold tracking-tight border-b border-border font-heading text-[1.65em] text-foreground", className)} {...props} />,
-    h2: ({ className, ...props }) => (
-      <h2 data-slot="markdown-h2" className={cn("mt-5 mb-2.5 pb-1 leading-snug font-semibold tracking-tight border-b border-border/60 font-heading text-[1.35em] text-foreground", className)} {...props} />
-    ),
+    h2: ({ className, ...props }) => <h2 data-slot="markdown-h2" className={cn("mt-5 mb-2.5 pb-1 leading-snug font-semibold tracking-tight border-b border-border/60 font-heading text-[1.35em] text-foreground", className)} {...props} />,
     h3: ({ className, ...props }) => <h3 data-slot="markdown-h3" className={cn("mt-4 mb-2 leading-snug font-semibold font-heading text-[1.15em] text-foreground", className)} {...props} />,
     h4: ({ className, ...props }) => <h4 data-slot="markdown-h4" className={cn("mt-3.5 mb-1.5 leading-snug font-semibold font-heading text-[1.05em] text-foreground", className)} {...props} />,
     h5: ({ className, ...props }) => <h5 data-slot="markdown-h5" className={cn("mt-3 mb-1 leading-snug font-semibold text-[0.95em] text-foreground", className)} {...props} />,
@@ -204,11 +202,7 @@ function createInlineAndBlockComponents(): Partial<Components> {
     em: ({ className, ...props }) => <em data-slot="markdown-em" className={cn("italic", className)} {...props} />,
     del: ({ className, ...props }) => <del data-slot="markdown-del" className={cn("text-grey line-through", className)} {...props} />,
     blockquote: ({ className, ...props }) => (
-      <blockquote
-        data-slot="markdown-blockquote"
-        className={cn("my-3 px-3.5 py-2 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 rounded-e-(--radius-sm) border-s-2 border-primary/60 bg-accent/40 text-foreground/85", className)}
-        {...props}
-      />
+      <blockquote data-slot="markdown-blockquote" className={cn("my-3 px-3.5 py-2 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 rounded-e-(--radius-sm) border-s-2 border-primary/60 bg-accent/40 text-foreground/85", className)} {...props} />
     ),
     ul: ({ className, ...props }) => <ul data-slot="markdown-ul" className={cn("my-2.5 space-y-1 ps-5 [&>li:has(>input[type=checkbox])]:-ms-5 list-disc [&>li:has(>input[type=checkbox])]:list-none", className)} {...props} />,
     ol: ({ className, ...props }) => <ol data-slot="markdown-ol" className={cn("my-2.5 space-y-1 ps-5 list-decimal", className)} {...props} />,
@@ -222,7 +216,7 @@ function createInlineAndBlockComponents(): Partial<Components> {
             checked={Boolean(checked)}
             disabled
             readOnly
-            className={cn("me-2 size-3.5 rounded-xs inline-block translate-y-[2px] border border-border accent-primary", className)}
+            className={cn("me-2 size-3.5 inline-block translate-y-[2px] rounded-xs border border-border accent-primary", className)}
             {...props}
           />
         )

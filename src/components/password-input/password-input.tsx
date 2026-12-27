@@ -78,10 +78,7 @@ function PixelMaskGlyph({ index, selected }: { index: number; selected: boolean 
     <svg
       viewBox="0 0 16 16"
       aria-hidden="true"
-      className={cn(
-        "size-[10px] shrink-0 fill-current transition-[transform,color] duration-150 motion-safe:animate-[hephaestus-glyph-pop_160ms_var(--ease-expressive)]",
-        selected ? "scale-110 text-primary" : "text-foreground/90"
-      )}
+      className={cn("size-[10px] shrink-0 fill-current transition-[transform,color] duration-150 motion-safe:animate-[hephaestus-glyph-pop_160ms_var(--ease-expressive)]", selected ? "scale-110 text-primary" : "text-foreground/90")}
     >
       <path d={d} />
     </svg>
@@ -91,7 +88,7 @@ function PixelMaskGlyph({ index, selected }: { index: number; selected: boolean 
 function getMaskGlyphClass(maskStyle: Exclude<PasswordMaskStyle, "dots" | "pixel">, selected: boolean): string {
   const color = selected ? "bg-primary scale-110" : "bg-foreground/90"
   if (maskStyle === "bars") {
-    return cn("h-[3px] w-2.5 shrink-0 rounded-full transition-[transform,background-color] duration-150", color)
+    return cn("w-2.5 h-[3px] shrink-0 rounded-full transition-[transform,background-color] duration-150", color)
   }
   if (maskStyle === "blocks") {
     return cn("size-[7px] shrink-0 rounded-[2px] transition-[transform,background-color] duration-150", color)
@@ -136,9 +133,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
   const innerRef = React.useRef<HTMLInputElement | null>(null)
   const [internalRevealed, setInternalRevealed] = React.useState(defaultRevealed)
   const [isFocused, setIsFocused] = React.useState(false)
-  const [uncontrolledLength, setUncontrolledLength] = React.useState(() =>
-    defaultValue !== undefined ? String(defaultValue).length : 0
-  )
+  const [uncontrolledLength, setUncontrolledLength] = React.useState(() => (defaultValue !== undefined ? String(defaultValue).length : 0))
   const [selection, setSelection] = React.useState<{ start: number; end: number }>({ start: 0, end: 0 })
 
   const isControlled = revealedProp !== undefined
@@ -164,17 +159,20 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
     [forwardedRef, value]
   )
 
-  const syncSelection = React.useCallback((el: HTMLInputElement | null) => {
-    if (!el) return
-    const nextLen = el.value.length
-    setSelection({
-      start: Math.min(el.selectionStart ?? nextLen, nextLen),
-      end: Math.min(el.selectionEnd ?? nextLen, nextLen),
-    })
-    if (value === undefined) {
-      setUncontrolledLength(nextLen)
-    }
-  }, [value])
+  const syncSelection = React.useCallback(
+    (el: HTMLInputElement | null) => {
+      if (!el) return
+      const nextLen = el.value.length
+      setSelection({
+        start: Math.min(el.selectionStart ?? nextLen, nextLen),
+        end: Math.min(el.selectionEnd ?? nextLen, nextLen),
+      })
+      if (value === undefined) {
+        setUncontrolledLength(nextLen)
+      }
+    },
+    [value]
+  )
 
   const setRevealedState = (next: boolean) => {
     if (!isControlled) {
@@ -194,17 +192,13 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
     <InputGroup size={size} effect={effect} disabled={disabled} invalid={invalid} className={groupClassName}>
       {startAdornment && <InputGroupAddon align="inline-start">{startAdornment}</InputGroupAddon>}
 
-      <div className="relative flex min-w-0 flex-1 items-center">
+      <div className="min-w-0 relative flex flex-1 items-center">
         <InputGroupInput
           ref={assignRef}
           type={isRevealed ? "text" : "password"}
           value={value}
           defaultValue={defaultValue}
-          className={cn(
-            useCustomMask && length > 0 && "text-transparent caret-transparent selection:bg-transparent selection:text-transparent",
-            useCustomMask && length === 0 && "caret-transparent",
-            className
-          )}
+          className={cn(useCustomMask && length > 0 && "text-transparent caret-transparent selection:bg-transparent selection:text-transparent", useCustomMask && length === 0 && "caret-transparent", className)}
           onFocus={(e) => {
             setIsFocused(true)
             syncSelection(e.currentTarget)
@@ -236,31 +230,19 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
         />
 
         {showMaskOverlay && (
-          <div
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute inset-0 flex items-center overflow-hidden select-none",
-              glyphPaddingClass
-            )}
-          >
-            <div className={cn("flex min-w-0 items-center", maskStyle === "bars" ? "gap-1.5" : maskStyle === "pixel" ? "gap-1.5" : "gap-2")}>
+          <div aria-hidden="true" className={cn("inset-0 pointer-events-none absolute flex items-center overflow-hidden select-none", glyphPaddingClass)}>
+            <div className={cn("min-w-0 flex items-center", maskStyle === "bars" ? "gap-1.5" : maskStyle === "pixel" ? "gap-1.5" : "gap-2")}>
               {Array.from({ length: visibleCount }, (_, idx) => {
                 const isSelected = hasSelection && (useFixedMask || (idx >= selection.start && idx < selection.end))
                 const showCaretBefore = !useFixedMask && isFocused && !hasSelection && caretIndex === idx
                 return (
                   <React.Fragment key={idx}>
                     {showCaretBefore && <span className="h-4 w-[1.5px] shrink-0 rounded-full bg-primary motion-safe:animate-[hephaestus-caret-blink_1s_step-end_infinite]" />}
-                    {maskStyle === "pixel" ? (
-                      <PixelMaskGlyph index={idx} selected={isSelected} />
-                    ) : (
-                      <span className={cn(getMaskGlyphClass(maskStyle, isSelected), "motion-safe:animate-[hephaestus-glyph-pop_140ms_var(--ease-spring)]")} />
-                    )}
+                    {maskStyle === "pixel" ? <PixelMaskGlyph index={idx} selected={isSelected} /> : <span className={cn(getMaskGlyphClass(maskStyle, isSelected), "motion-safe:animate-[hephaestus-glyph-pop_140ms_var(--ease-spring)]")} />}
                   </React.Fragment>
                 )
               })}
-              {isFocused && !hasSelection && (useFixedMask || caretIndex >= visibleCount) && (
-                <span className="h-4 w-[1.5px] shrink-0 rounded-full bg-primary motion-safe:animate-[hephaestus-caret-blink_1s_step-end_infinite]" />
-              )}
+              {isFocused && !hasSelection && (useFixedMask || caretIndex >= visibleCount) && <span className="h-4 w-[1.5px] shrink-0 rounded-full bg-primary motion-safe:animate-[hephaestus-caret-blink_1s_step-end_infinite]" />}
             </div>
           </div>
         )}

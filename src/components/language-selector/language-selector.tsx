@@ -2,11 +2,7 @@
 
 import * as React from "react"
 
-import {
-  LOCALE_GROUPS,
-  getLocaleGroup,
-  normalizeLocaleCode,
-} from "../../lib/i18n-defaults"
+import { LOCALE_GROUPS, getLocaleGroup, normalizeLocaleCode } from "../../lib/i18n-defaults"
 import type { SupportedLocale } from "../../lib/i18n-defaults"
 import { cn } from "../../lib/utils"
 import { useHephaestusI18n } from "../../providers/language-provider"
@@ -29,18 +25,12 @@ export interface LanguageSelectorProps {
  * The secondary dialect/region dropdown is shown only when the selected language
  * group contains more than one variant (e.g. English, Chinese, Arabic).
  */
-export function LanguageSelector({
-  value,
-  onValueChange,
-  size = "sm",
-  className,
-}: LanguageSelectorProps) {
+export function LanguageSelector({ value, onValueChange, size = "sm", className }: LanguageSelectorProps) {
   const { t, locale } = useHephaestusI18n()
   const activeLocale = normalizeLocaleCode(value ?? locale)
   const activeGroup = getLocaleGroup(activeLocale)
   const hasVariants = activeGroup.variants.length > 1
-  const activeVariant =
-    activeGroup.variants.find((v) => v.code === activeLocale)?.code ?? activeGroup.defaultLocale
+  const activeVariant = activeGroup.variants.find((v) => v.code === activeLocale)?.code ?? activeGroup.defaultLocale
 
   const languageLabel = t("languageSelector.language")
   const variantLabel = t("languageSelector.variant")
@@ -56,25 +46,13 @@ export function LanguageSelector({
     onValueChange?.(e.target.value as SupportedLocale)
   }
 
-  const activeVariantObj =
-    activeGroup.variants.find((v) => v.code === activeLocale) ?? activeGroup.variants[0]
+  const activeVariantObj = activeGroup.variants.find((v) => v.code === activeLocale) ?? activeGroup.variants[0]
   const activeFlagCode = activeVariantObj?.flagCode ?? activeGroup.flagCode
 
   return (
-    <div
-      data-slot="language-selector"
-      className={cn("flex flex-wrap items-center gap-2", className)}
-    >
+    <div data-slot="language-selector" className={cn("gap-2 flex flex-wrap items-center", className)}>
       <Flag code={activeFlagCode} type="rectangle" size="s" decorative />
-      <NativeSelect
-        size={size}
-        aria-label={languageLabel}
-        data-slot="language-selector-language"
-        data-testid="language-select"
-        className="max-w-44"
-        value={activeGroup.id}
-        onChange={handleGroupChange}
-      >
+      <NativeSelect size={size} aria-label={languageLabel} data-slot="language-selector-language" data-testid="language-select" className="max-w-44" value={activeGroup.id} onChange={handleGroupChange}>
         {LOCALE_GROUPS.map((group) => (
           <NativeSelectOption key={group.id} value={group.id}>
             {group.nativeLabel}
@@ -83,15 +61,7 @@ export function LanguageSelector({
       </NativeSelect>
 
       {hasVariants ? (
-        <NativeSelect
-          size={size}
-          aria-label={variantLabel}
-          data-slot="language-selector-variant"
-          data-testid="variant-select"
-          className="max-w-48"
-          value={activeVariant}
-          onChange={handleVariantChange}
-        >
+        <NativeSelect size={size} aria-label={variantLabel} data-slot="language-selector-variant" data-testid="variant-select" className="max-w-48" value={activeVariant} onChange={handleVariantChange}>
           {activeGroup.variants.map((variant) => (
             <NativeSelectOption key={variant.code} value={variant.code}>
               {variant.label}

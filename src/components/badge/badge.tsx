@@ -48,7 +48,7 @@ export const badgeVariants = cva(
         info: "bg-(--badge-bg) text-info [--badge-bg:color-mix(in_srgb,var(--info)_16%,transparent)]",
       },
       size: {
-        xs: "h-4 px-1.5 text-[10px] [&_svg:not([class*='size-'])]:size-2.5",
+        xs: "h-4 px-1.5 [&_svg:not([class*='size-'])]:size-2.5 text-[10px]",
         s: "h-5 px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
         m: "h-6 px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5",
         l: "h-7 px-3 text-sm [&_svg:not([class*='size-'])]:size-4",

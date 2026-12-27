@@ -117,7 +117,7 @@ export function TabsList({ className, variant = "default", size = "m", fullWidth
           variant === "pill" ? (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 rounded-(--radius-sm) bg-surface shadow-(--shadow-sm) transition-[transform,width,height] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
+              className="top-0 left-0 pointer-events-none absolute rounded-(--radius-sm) bg-surface shadow-(--shadow-sm) transition-[transform,width,height] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
               style={{
                 width: `${indicator.width}px`,
                 height: `${indicator.height}px`,
@@ -127,7 +127,7 @@ export function TabsList({ className, variant = "default", size = "m", fullWidth
           ) : orientation === "horizontal" ? (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-0 h-[3px] rounded-full bg-primary transition-[transform,width] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
+              className="bottom-0 left-0 pointer-events-none absolute h-[3px] rounded-full bg-primary transition-[transform,width] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
               style={{
                 width: `${indicator.width}px`,
                 transform: `translate3d(${indicator.left}px, 0, 0)`,
@@ -136,7 +136,7 @@ export function TabsList({ className, variant = "default", size = "m", fullWidth
           ) : (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute end-0 top-0 w-[3px] rounded-full bg-primary transition-[transform,height] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
+              className="end-0 top-0 pointer-events-none absolute w-[3px] rounded-full bg-primary transition-[transform,height] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
               style={{
                 height: `${indicator.height}px`,
                 transform: `translate3d(0, ${indicator.top}px, 0)`,

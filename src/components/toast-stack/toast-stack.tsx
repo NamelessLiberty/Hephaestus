@@ -53,15 +53,7 @@ export interface ToastStackItemProps extends React.HTMLAttributes<HTMLDivElement
  */
 export function ToastStackItem({ effect = "frost", className, children, ...props }: ToastStackItemProps) {
   return (
-    <div
-      data-slot="toast-stack-item"
-      className={cn(
-        "w-full rounded-(--radius-md) p-3 text-sm text-foreground",
-        effect === "frost" ? "frost" : "frost",
-        className
-      )}
-      {...props}
-    >
+    <div data-slot="toast-stack-item" className={cn("p-3 text-sm w-full rounded-(--radius-md) text-foreground", effect === "frost" ? "frost" : "frost", className)} {...props}>
       {children}
     </div>
   )
@@ -196,13 +188,10 @@ export function ToastStack({
       onFocus={handleFocus}
       onBlur={handleBlur}
       style={style}
-      className={cn("flex w-full max-w-sm flex-col", className)}
+      className={cn("max-w-sm flex w-full flex-col", className)}
       {...props}
     >
-      <div
-        className="relative w-full transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-        style={{ height: `${isExpanded ? expandedHeight : collapsedHeight}px` }}
-      >
+      <div className="relative w-full transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none" style={{ height: `${isExpanded ? expandedHeight : collapsedHeight}px` }}>
         {items.map((child, index) => {
           const itemHeight = resolvedHeights[index] ?? frontHeight
           const clampedLayer = Math.min(index, maxVisible - 1)
@@ -246,10 +235,7 @@ export function ToastStack({
                 transitionTimingFunction: "var(--ease-spring)",
                 transitionDelay: isExpanded ? `${Math.min(index, MAX_STAGGER_INDEX) * STAGGER_STEP_MS}ms` : "0ms",
               }}
-              className={cn(
-                "absolute inset-x-0 top-0 will-change-transform motion-reduce:transition-none",
-                hiddenInPile && "pointer-events-none"
-              )}
+              className={cn("inset-x-0 top-0 absolute will-change-transform motion-reduce:transition-none", hiddenInPile && "pointer-events-none")}
             >
               {child}
             </div>
@@ -258,13 +244,8 @@ export function ToastStack({
       </div>
 
       {onClearAll && count > 1 ? (
-        <div
-          className={cn(
-            "grid transition-[grid-template-rows,opacity] duration-250 ease-out",
-            isExpanded ? "pointer-events-auto grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
-          )}
-        >
-          <div className="flex justify-end overflow-hidden pt-2">
+        <div className={cn("ease-out grid transition-[grid-template-rows,opacity] duration-250", isExpanded ? "pointer-events-auto grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0")}>
+          <div className="pt-2 flex justify-end overflow-hidden">
             <Button type="button" size="xs" variant="outline" effect="frost" startIcon={<IconX aria-hidden="true" />} onClick={onClearAll}>
               {t("common.clear")} ({count})
             </Button>

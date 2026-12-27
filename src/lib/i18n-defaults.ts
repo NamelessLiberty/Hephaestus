@@ -221,9 +221,7 @@ export const LOCALE_GROUPS: readonly LocaleGroup[] = [
   { id: "sr", label: "Serbian", nativeLabel: "Српски", flagCode: "rs", defaultLocale: "sr", variants: [{ code: "sr", label: "Serbian", nativeLabel: "Српски", flagCode: "rs" }] },
 ] as const
 
-const CANONICAL_LOCALE_MAP = new Map<string, SupportedLocale>(
-  SUPPORTED_LOCALES.map((code) => [code.toLowerCase(), code])
-)
+const CANONICAL_LOCALE_MAP = new Map<string, SupportedLocale>(SUPPORTED_LOCALES.map((code) => [code.toLowerCase(), code]))
 
 const LOCALE_ALIASES: Record<string, SupportedLocale> = {
   no: "nb",
@@ -341,10 +339,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value)
 }
 
-export function mergeMessages(
-  base: Record<string, unknown>,
-  override?: Record<string, unknown>
-): Record<string, unknown> {
+export function mergeMessages(base: Record<string, unknown>, override?: Record<string, unknown>): Record<string, unknown> {
   if (!override) return { ...base }
   const result: Record<string, unknown> = { ...base }
   for (const [key, value] of Object.entries(override)) {

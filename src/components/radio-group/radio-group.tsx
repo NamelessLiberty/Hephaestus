@@ -31,19 +31,7 @@ export interface RadioGroupProps extends React.HTMLAttributes<HTMLDivElement> {
  * WAI-ARIA APG compliant RadioGroup with roving `tabIndex`, arrow-key navigation
  * (respecting RTL in horizontal orientation), and form validation attributes.
  */
-export function RadioGroup({
-  value,
-  defaultValue,
-  onValueChange,
-  name,
-  disabled,
-  invalid,
-  orientation = "vertical",
-  className,
-  children,
-  onKeyDown,
-  ...props
-}: RadioGroupProps) {
+export function RadioGroup({ value, defaultValue, onValueChange, name, disabled, invalid, orientation = "vertical", className, children, onKeyDown, ...props }: RadioGroupProps) {
   const [internal, setInternal] = React.useState(defaultValue)
   const isControlled = value !== undefined
   const current = isControlled ? value : internal
@@ -102,7 +90,7 @@ export function RadioGroup({
         aria-invalid={invalid || undefined}
         data-slot="radio-group"
         onKeyDown={handleKeyDown}
-        className={cn(orientation === "horizontal" ? "flex flex-wrap gap-3" : "grid gap-2.5", className)}
+        className={cn(orientation === "horizontal" ? "gap-3 flex flex-wrap" : "gap-2.5 grid", className)}
         {...props}
       >
         {children}
@@ -136,20 +124,12 @@ export function RadioGroupItem({ value, disabled, className, children, onClick, 
         onClick?.(e)
       }}
       className={cn(
-        "touch-target pressable group/radio inline-flex items-center gap-2 rounded-(--radius-sm) text-start text-sm text-foreground outline-none focus-visible:shadow-(--focus-ring) disabled:cursor-not-allowed disabled:opacity-50",
+        "touch-target pressable group/radio gap-2 text-sm inline-flex items-center rounded-(--radius-sm) text-start text-foreground outline-none focus-visible:shadow-(--focus-ring) disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "flex size-5 shrink-0 items-center justify-center rounded-full border-0 transition-all duration-150",
-          checked
-            ? "bg-primary"
-            : "bg-(--surface-well-control) group-hover/radio:bg-accent"
-        )}
-      >
+      <span aria-hidden="true" className={cn("size-5 flex shrink-0 items-center justify-center rounded-full border-0 transition-all duration-150", checked ? "bg-primary" : "bg-(--surface-well-control) group-hover/radio:bg-accent")}>
         {checked ? <span className="size-2 rounded-full bg-primary-foreground" /> : null}
       </span>
       {children}

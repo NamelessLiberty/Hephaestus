@@ -63,18 +63,7 @@ function getNativeErrorMessage(el: HTMLInputElement | HTMLTextAreaElement | HTML
  * Accessible form container combining native constraint validation, custom sync/async validators,
  * live `aria-invalid` / `aria-errormessage` wiring, an error summary, and focus-first-invalid.
  */
-export function Form({
-  validators,
-  errors: controlledErrors,
-  onValidSubmit,
-  onInvalidSubmit,
-  onSubmit,
-  focusFirstInvalid = true,
-  noValidate = true,
-  className,
-  children,
-  ...props
-}: FormProps) {
+export function Form({ validators, errors: controlledErrors, onValidSubmit, onInvalidSubmit, onSubmit, focusFirstInvalid = true, noValidate = true, className, children, ...props }: FormProps) {
   const { t } = useHephaestusI18n()
   const formId = React.useId()
   const formRef = React.useRef<HTMLFormElement>(null)
@@ -105,10 +94,7 @@ export function Form({
 
   const clearErrors = React.useCallback(() => setInternalErrors({}), [])
 
-  const errorList = React.useMemo<FormValidationError[]>(
-    () => Object.entries(errors).map(([name, message]) => ({ name, message, fieldId: fieldIdsRef.current[name] })),
-    [errors]
-  )
+  const errorList = React.useMemo<FormValidationError[]>(() => Object.entries(errors).map(([name, message]) => ({ name, message, fieldId: fieldIdsRef.current[name] })), [errors])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -180,7 +166,7 @@ export function Form({
 
   return (
     <FormContext.Provider value={{ errors, errorList, setFieldError, clearErrors, isSubmitting, isSubmitted, registerFieldId, getErrorId }}>
-      <form ref={formRef} data-slot="form" noValidate={noValidate} onSubmit={handleSubmit} className={cn("flex flex-col gap-4", className)} {...props}>
+      <form ref={formRef} data-slot="form" noValidate={noValidate} onSubmit={handleSubmit} className={cn("gap-4 flex flex-col", className)} {...props}>
         {children}
       </form>
     </FormContext.Provider>
@@ -203,17 +189,14 @@ export function FormErrorSummary({ className, ...props }: FormErrorSummaryProps)
       role="alert"
       aria-live="assertive"
       data-slot="form-error-summary"
-      className={cn(
-        "flex flex-col gap-2 rounded-(--radius-md) border border-destructive bg-[color-mix(in_srgb,var(--destructive)_10%,var(--surface))] p-3.5 text-sm text-foreground",
-        className
-      )}
+      className={cn("gap-2 p-3.5 text-sm flex flex-col rounded-(--radius-md) border border-destructive bg-[color-mix(in_srgb,var(--destructive)_10%,var(--surface))] text-foreground", className)}
       {...props}
     >
-      <div className="flex items-center gap-2 font-semibold text-destructive">
+      <div className="gap-2 font-semibold flex items-center text-destructive">
         <IconAlertCircle className="size-4 shrink-0" aria-hidden="true" />
         <span>{t("validation.summaryTitle", { count: ctx.errorList.length })}</span>
       </div>
-      <ul className="list-inside list-disc space-y-1 ps-1 text-sm">
+      <ul className="space-y-1 ps-1 text-sm list-inside list-disc">
         {ctx.errorList.map((err) => (
           <li key={err.name}>
             <button
@@ -245,13 +228,7 @@ export function FormFieldError({ name, className, ...props }: FormFieldErrorProp
   const message = ctx?.errors[name]
   if (!message) return null
   return (
-    <p
-      id={ctx.getErrorId(name)}
-      role="alert"
-      data-slot="form-field-error"
-      className={cn("flex items-center gap-1.5 text-xs font-medium text-destructive", className)}
-      {...props}
-    >
+    <p id={ctx.getErrorId(name)} role="alert" data-slot="form-field-error" className={cn("gap-1.5 text-xs font-medium flex items-center text-destructive", className)} {...props}>
       <IconAlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
       <span>{message}</span>
     </p>

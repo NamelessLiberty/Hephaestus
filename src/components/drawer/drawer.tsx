@@ -179,8 +179,8 @@ export function DrawerContent({ side = "bottom", showCloseButton = false, classN
   const transform = dragOffset === 0 ? undefined : isVertical ? `translate3d(0, ${signedOffset}px, 0)` : `translate3d(${signedOffset}px, 0, 0)`
 
   return createPortal(
-    <div data-slot="drawer-portal" data-theme={nearestTheme} className="fixed inset-0 z-50 flex">
-      <div className="fixed inset-0 bg-(--frost-scrim) transition-opacity duration-200 motion-reduce:transition-none" onClick={() => ctx.setOpen(false)} aria-hidden="true" />
+    <div data-slot="drawer-portal" data-theme={nearestTheme} className="inset-0 fixed z-50 flex">
+      <div className="inset-0 fixed bg-(--frost-scrim) transition-opacity duration-200 motion-reduce:transition-none" onClick={() => ctx.setOpen(false)} aria-hidden="true" />
       <div
         ref={panelRef}
         role="dialog"
@@ -194,7 +194,7 @@ export function DrawerContent({ side = "bottom", showCloseButton = false, classN
           transform,
           transition: dragging ? "none" : "transform 280ms var(--ease-spring)",
         }}
-        className={cn("frost-heavy materialize-enter fixed z-50 flex max-h-[85dvh] flex-col p-5 text-foreground outline-none", positionClass, className)}
+        className={cn("frost-heavy materialize-enter p-5 fixed z-50 flex max-h-[85dvh] flex-col text-foreground outline-none", positionClass, className)}
         {...props}
       >
         {isVertical ? (
@@ -205,21 +205,14 @@ export function DrawerContent({ side = "bottom", showCloseButton = false, classN
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
-            className="mx-auto mb-3 flex w-full cursor-grab touch-none justify-center py-1 active:cursor-grabbing"
+            className="mb-3 py-1 mx-auto flex w-full cursor-grab touch-none justify-center active:cursor-grabbing"
           >
             <div className="h-1.5 w-12 rounded-full bg-border-strong" />
           </div>
         ) : null}
         {children}
         {showCloseButton ? (
-          <Button
-            variant="ghost"
-            size="xs"
-            iconOnly
-            aria-label={t("drawer.close")}
-            onClick={() => ctx.setOpen(false)}
-            className="touch-target absolute end-4 top-4 text-muted-foreground hover:text-foreground"
-          >
+          <Button variant="ghost" size="xs" iconOnly aria-label={t("drawer.close")} onClick={() => ctx.setOpen(false)} className="touch-target end-4 top-4 absolute text-muted-foreground hover:text-foreground">
             <IconX aria-hidden="true" />
           </Button>
         ) : null}
@@ -230,11 +223,11 @@ export function DrawerContent({ side = "bottom", showCloseButton = false, classN
 }
 
 export function DrawerHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div data-slot="drawer-header" className={cn("flex flex-col gap-1 text-center sm:text-start", className)} {...props} />
+  return <div data-slot="drawer-header" className={cn("gap-1 sm:text-start flex flex-col text-center", className)} {...props} />
 }
 
 export function DrawerFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div data-slot="drawer-footer" className={cn("mt-auto flex flex-col gap-2 pt-4", className)} {...props} />
+  return <div data-slot="drawer-footer" className={cn("gap-2 pt-4 mt-auto flex flex-col", className)} {...props} />
 }
 
 export function DrawerTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {

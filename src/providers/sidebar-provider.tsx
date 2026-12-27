@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { readSharedPreference, writeSharedCookie } from "../lib/shared-cookie"
 import { cn } from "../lib/utils"
 
 /**
@@ -147,7 +148,7 @@ export type SidebarProviderProps = React.ComponentPropsWithoutRef<"div"> & {
   defaultPosition?: SidebarPosition
   /** Callback invoked when placement edge changes. */
   onPositionChange?: (position: SidebarPosition) => void
-  /** Optional `localStorage` key for persisting sidebar placement. */
+  /** Optional shared cookie key for persisting sidebar placement. */
   storageKey?: string
   /** Initial navigation sections managed via context helpers. */
   initialConfig?: SidebarConfig
@@ -270,13 +271,9 @@ function useSidebarPositionState(controlledPosition: SidebarPosition | undefined
     if (storageKey === undefined || controlledPosition !== undefined) {
       return
     }
-    try {
-      const saved = window.localStorage.getItem(storageKey) as SidebarPosition | null
-      if (saved !== null && VALID_POSITIONS.includes(saved)) {
-        setUncontrolledPosition(saved)
-      }
-    } catch {
-      // Ignore storage access restrictions.
+    const saved = readSharedPreference(storageKey) as SidebarPosition | null
+    if (saved !== null && VALID_POSITIONS.includes(saved)) {
+      setUncontrolledPosition(saved)
     }
   }, [storageKey, controlledPosition])
 
@@ -286,11 +283,7 @@ function useSidebarPositionState(controlledPosition: SidebarPosition | undefined
         setUncontrolledPosition(next)
       }
       if (storageKey !== undefined) {
-        try {
-          window.localStorage.setItem(storageKey, next)
-        } catch {
-          // Ignore storage errors.
-        }
+        writeSharedCookie(storageKey, next)
       }
       onPositionChange?.(next)
     },
@@ -374,11 +367,7 @@ export function SidebarProvider({
         data-slot="sidebar-wrapper"
         data-state={state}
         data-position={position}
-        className={cn(
-          "group/sidebar-wrapper flex min-h-full w-full flex-1 has-[[data-variant=inset]]:bg-surface has-[[data-variant=inset]]:text-foreground",
-          position === "top" || position === "bottom" ? "flex-col" : "flex-row",
-          className
-        )}
+        className={cn("group/sidebar-wrapper flex min-h-full w-full flex-1 has-[[data-variant=inset]]:bg-surface has-[[data-variant=inset]]:text-foreground", position === "top" || position === "bottom" ? "flex-col" : "flex-row", className)}
         {...props}
       >
         {children}

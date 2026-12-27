@@ -647,22 +647,21 @@ export { createNamespaceI18n } from "./providers/namespace-i18n"
 export type { CreateNamespaceI18nOptions } from "./providers/namespace-i18n"
 export { LanguageSelector } from "./components/language-selector/language-selector"
 export type { LanguageSelectorProps } from "./components/language-selector/language-selector"
+export { NUMBER_FORMAT_STYLES, NUMBERING_SYSTEMS, CALENDAR_SYSTEMS, buildIntlLocale, formatHephaestusNumber, formatHephaestusDate } from "./lib/intl-format"
+export type { NumberFormatStyle, NumberingSystemId, CalendarSystemId, FormatNumberOptions, FormatDateOptions } from "./lib/intl-format"
 export {
-  NUMBER_FORMAT_STYLES,
-  NUMBERING_SYSTEMS,
-  CALENDAR_SYSTEMS,
-  buildIntlLocale,
-  formatHephaestusNumber,
-  formatHephaestusDate,
-} from "./lib/intl-format"
-export type {
-  NumberFormatStyle,
-  NumberingSystemId,
-  CalendarSystemId,
-  FormatNumberOptions,
-  FormatDateOptions,
-} from "./lib/intl-format"
-export { DEFAULT_HEPHAESTUS_MESSAGES, LOCALE_GROUPS, SUPPORTED_LOCALES, getLocaleFlagCode, getLocaleGroup, getLocaleVariantLabel, normalizeLocaleCode, getLoadedLocaleMessages, loadLocaleMessages, mergeMessages, lookupDefaultMessage } from "./lib/i18n-defaults"
+  DEFAULT_HEPHAESTUS_MESSAGES,
+  LOCALE_GROUPS,
+  SUPPORTED_LOCALES,
+  getLocaleFlagCode,
+  getLocaleGroup,
+  getLocaleVariantLabel,
+  normalizeLocaleCode,
+  getLoadedLocaleMessages,
+  loadLocaleMessages,
+  mergeMessages,
+  lookupDefaultMessage,
+} from "./lib/i18n-defaults"
 export type { HephaestusMessages, LocaleGroup, LocaleVariant, SupportedLocale } from "./lib/i18n-defaults"
 export {
   TAP_HYSTERESIS_PX,
@@ -714,39 +713,19 @@ export { NumberOdometer, numberOdometerVariants } from "./components/number-odom
 export type { NumberOdometerProps, NumberOdometerSize } from "./components/number-odometer/number-odometer"
 
 export { TextDecode, textDecodeVariants } from "./components/text-decode/text-decode"
-export type {
-  TextDecodeProps,
-  TextDecodeDirection,
-  TextDecodeTrigger,
-  TextDecodeCharsetPreset,
-  TextDecodeElement,
-} from "./components/text-decode/text-decode"
+export type { TextDecodeProps, TextDecodeDirection, TextDecodeTrigger, TextDecodeCharsetPreset, TextDecodeElement } from "./components/text-decode/text-decode"
 
 export { DragLift, DragLiftGroup } from "./components/drag-lift/drag-lift"
 export type { DragLiftProps, DragLiftGroupProps } from "./components/drag-lift/drag-lift"
 
 export { Flag } from "./components/flag/flag"
 export type { FlagProps, FlagType, FlagSize } from "./components/flag/flag"
-export {
-  FLAG_CODES,
-  getFlagDisplayName,
-  getLoadedFlagData,
-  isSupportedFlagCode,
-  loadFlagData,
-  normalizeFlagCode,
-} from "./components/flag/flag-registry"
+export { FLAG_CODES, getFlagDisplayName, getLoadedFlagData, isSupportedFlagCode, loadFlagData, normalizeFlagCode } from "./components/flag/flag-registry"
 export type { FlagCode, FlagData, FlagSvgVariant } from "./components/flag/flag-registry"
 
 export { Iris } from "./components/iris/iris"
 export type { IrisProps, IrisSize } from "./components/iris/iris"
-export {
-  IRIS_CODES,
-  getIrisDefaultLabel,
-  getLoadedIrisData,
-  isSupportedIrisCode,
-  loadIrisData,
-  normalizeIrisCode,
-} from "./components/iris/iris-registry"
+export { IRIS_CODES, getIrisDefaultLabel, getLoadedIrisData, isSupportedIrisCode, loadIrisData, normalizeIrisCode } from "./components/iris/iris-registry"
 export type { IrisCode, IrisData } from "./components/iris/iris-registry"
 
 export { ToastStack, ToastStackItem } from "./components/toast-stack/toast-stack"

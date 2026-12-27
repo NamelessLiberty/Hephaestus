@@ -17,20 +17,17 @@ const DEFAULT_OFFSET = 8
  * Class-variance-authority definition for {@link TooltipContent}.
  * Uses `.frost` translucent glass material consistently across variants.
  */
-export const tooltipContentVariants = cva(
-  "frost materialize-enter pointer-events-none fixed z-[10050] inline-flex w-fit max-w-xs items-center gap-1.5 rounded-(--radius-md) px-3 py-1.5 text-xs font-medium text-foreground",
-  {
-    variants: {
-      variant: {
-        inverted: "frost-heavy font-semibold",
-        default: "frost",
-      },
+export const tooltipContentVariants = cva("frost materialize-enter max-w-xs gap-1.5 px-3 py-1.5 text-xs font-medium pointer-events-none fixed z-[10050] inline-flex w-fit items-center rounded-(--radius-md) text-foreground", {
+  variants: {
+    variant: {
+      inverted: "frost-heavy font-semibold",
+      default: "frost",
     },
-    defaultVariants: {
-      variant: "default",
-    },
-  }
-)
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+})
 
 export type TooltipContentProps = React.ComponentPropsWithoutRef<"div"> &
   VariantProps<typeof tooltipContentVariants> & {

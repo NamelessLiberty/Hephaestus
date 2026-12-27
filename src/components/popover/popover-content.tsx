@@ -16,9 +16,7 @@ const DEFAULT_OFFSET = 8
  * Class-variance-authority definition for {@link PopoverContent}.
  * Always uses the canonical `.frost` translucent glass material.
  */
-export const popoverContentVariants = cva(
-  "frost materialize-enter fixed z-[120] flex w-72 flex-col gap-3 rounded-(--radius-md) p-4 text-sm text-foreground outline-none"
-)
+export const popoverContentVariants = cva("frost materialize-enter w-72 gap-3 p-4 text-sm fixed z-[120] flex flex-col rounded-(--radius-md) text-foreground outline-none")
 
 export type PopoverContentProps = React.ComponentPropsWithoutRef<"div"> & {
   side?: PopoverSide

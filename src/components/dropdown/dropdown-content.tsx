@@ -16,9 +16,7 @@ const DEFAULT_OFFSET = 6
  * Class-variance-authority definition for {@link DropdownContent}.
  * Always uses the canonical `.frost` translucent glass material.
  */
-export const dropdownContentVariants = cva(
-  "frost materialize-enter fixed z-[120] min-w-44 rounded-(--radius-md) p-1 text-foreground outline-none"
-)
+export const dropdownContentVariants = cva("frost materialize-enter min-w-44 p-1 fixed z-[120] rounded-(--radius-md) text-foreground outline-none")
 
 export interface DropdownContentProps extends React.ComponentPropsWithoutRef<"div"> {
   side?: DropdownSide

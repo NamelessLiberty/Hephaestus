@@ -67,10 +67,7 @@ function sanitizeIntlBaseLocale(locale: string): string {
 /**
  * Builds a BCP-47 locale tag with Unicode extension subtags (`-u-nu-` / `-u-ca-`).
  */
-export function buildIntlLocale(
-  locale = "en",
-  options?: { numberingSystem?: NumberingSystemId; calendar?: CalendarSystemId }
-): string {
+export function buildIntlLocale(locale = "en", options?: { numberingSystem?: NumberingSystemId; calendar?: CalendarSystemId }): string {
   const base = sanitizeIntlBaseLocale(locale)
   const parts: string[] = []
   if (options?.calendar) parts.push(`ca-${options.calendar}`)
@@ -83,15 +80,7 @@ export function buildIntlLocale(
  * and explicit numbering system (`latn`, `arab`, `hanidec`, `deva`, `beng`).
  */
 export function formatHephaestusNumber(value: number, options: FormatNumberOptions = {}): string {
-  const {
-    locale = "en",
-    style = "decimal",
-    numberingSystem = "latn",
-    currency = "USD",
-    unit = "kilometer",
-    minimumFractionDigits,
-    maximumFractionDigits,
-  } = options
+  const { locale = "en", style = "decimal", numberingSystem = "latn", currency = "USD", unit = "kilometer", minimumFractionDigits, maximumFractionDigits } = options
 
   const intlLocale = buildIntlLocale(locale, { numberingSystem })
   const fmtOptions: Intl.NumberFormatOptions = {
@@ -123,15 +112,7 @@ export function formatHephaestusNumber(value: number, options: FormatNumberOptio
  * and explicit numbering system (`latn`, `arab`, `hanidec`, `deva`, `beng`).
  */
 export function formatHephaestusDate(date: Date, options: FormatDateOptions = {}): string {
-  const {
-    locale = "en",
-    calendar = "gregory",
-    numberingSystem = "latn",
-    dateStyle,
-    year,
-    month,
-    day,
-  } = options
+  const { locale = "en", calendar = "gregory", numberingSystem = "latn", dateStyle, year, month, day } = options
 
   const intlLocale = buildIntlLocale(locale, { calendar, numberingSystem })
   const fmtOptions: Intl.DateTimeFormatOptions = {

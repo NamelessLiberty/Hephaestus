@@ -36,7 +36,8 @@ export const toggleVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:var(--surface-well)] hover:bg-(--surface-well-hover) hover:text-foreground data-[state=on]:rounded-(--radius-sm) data-[state=on]:bg-primary-container data-[state=on]:text-foreground",
+        default:
+          "bg-(--toggle-bg) text-muted-foreground [--toggle-bg:var(--surface-well)] hover:bg-(--surface-well-hover) hover:text-foreground data-[state=on]:rounded-(--radius-sm) data-[state=on]:bg-primary-container data-[state=on]:text-foreground",
         outline:
           "border-border-strong bg-(--toggle-bg) text-muted-foreground [--toggle-bg:transparent] hover:bg-(--surface-well) hover:text-foreground data-[state=on]:rounded-(--radius-sm) data-[state=on]:border-primary/60 data-[state=on]:bg-primary-container data-[state=on]:text-foreground",
         primary:

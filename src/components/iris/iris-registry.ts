@@ -10,24 +10,17 @@ export interface IrisData {
   body: string
 }
 
-export const IRIS_CODES = [
-  "celebrate",
-  "cover-eyes",
-  "error",
-  "peek",
-  "verify",
-  "welcome",
-] as const
+export const IRIS_CODES = ["celebrate", "cover-eyes", "error", "peek", "verify", "welcome"] as const
 
 export type IrisCode = (typeof IRIS_CODES)[number]
 
 const IRIS_LOADERS: Record<string, () => Promise<{ default: IrisData }>> = {
-  "celebrate": () => import("../../../iris/celebrate.json"),
+  celebrate: () => import("../../../iris/celebrate.json"),
   "cover-eyes": () => import("../../../iris/cover-eyes.json"),
-  "error": () => import("../../../iris/error.json"),
-  "peek": () => import("../../../iris/peek.json"),
-  "verify": () => import("../../../iris/verify.json"),
-  "welcome": () => import("../../../iris/welcome.json"),
+  error: () => import("../../../iris/error.json"),
+  peek: () => import("../../../iris/peek.json"),
+  verify: () => import("../../../iris/verify.json"),
+  welcome: () => import("../../../iris/welcome.json"),
 }
 
 const irisCache = new Map<string, IrisData>()
@@ -79,12 +72,12 @@ export async function loadIrisData(code: string): Promise<IrisData | null> {
 }
 
 const FALLBACK_LABELS: Record<string, string> = {
-  "welcome": "Iris waving hello",
+  welcome: "Iris waving hello",
   "cover-eyes": "Iris covering her eyes",
-  "peek": "Iris peeking playfully",
-  "verify": "Iris presenting a verification key",
-  "celebrate": "Iris celebrating",
-  "error": "Iris startled by an error",
+  peek: "Iris peeking playfully",
+  verify: "Iris presenting a verification key",
+  celebrate: "Iris celebrating",
+  error: "Iris startled by an error",
 }
 
 export function getIrisDefaultLabel(code: string): string {

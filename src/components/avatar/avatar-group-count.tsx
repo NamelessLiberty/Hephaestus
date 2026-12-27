@@ -7,23 +7,20 @@ import type { VariantProps } from "class-variance-authority"
 import { cn } from "../../lib/utils"
 import type { AvatarSize } from "./avatar-context"
 
-const avatarGroupCountVariants = cva(
-  "font-medium relative inline-flex shrink-0 items-center justify-center rounded-(--radius-md) border border-border bg-surface font-mono text-grey ring-2 ring-background select-none",
-  {
-    variants: {
-      size: {
-        xs: "size-6 text-[10px]",
-        s: "size-8 text-xs",
-        m: "size-10 text-xs",
-        l: "size-12 text-sm",
-        xl: "size-16 text-base",
-      },
+const avatarGroupCountVariants = cva("font-medium relative inline-flex shrink-0 items-center justify-center rounded-(--radius-md) border border-border bg-surface font-mono text-grey ring-2 ring-background select-none", {
+  variants: {
+    size: {
+      xs: "size-6 text-[10px]",
+      s: "size-8 text-xs",
+      m: "size-10 text-xs",
+      l: "size-12 text-sm",
+      xl: "size-16 text-base",
     },
-    defaultVariants: {
-      size: "m",
-    },
-  }
-)
+  },
+  defaultVariants: {
+    size: "m",
+  },
+})
 
 /**
  * Props accepted by {@link AvatarGroupCount}.

@@ -6,13 +6,7 @@ import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
 import { useHephaestusI18n } from "../../providers/language-provider"
-import {
-  getFlagDisplayName,
-  getLoadedFlagData,
-  isSupportedFlagCode,
-  loadFlagData,
-  normalizeFlagCode,
-} from "./flag-registry"
+import { getFlagDisplayName, getLoadedFlagData, isSupportedFlagCode, loadFlagData, normalizeFlagCode } from "./flag-registry"
 import type { FlagData } from "./flag-registry"
 
 /**
@@ -25,29 +19,26 @@ export type FlagType = "circle" | "rectangle" | "square"
  */
 export type FlagSize = "xs" | "s" | "m" | "l" | "xl"
 
-const flagVariants = cva(
-  "inline-block shrink-0 overflow-hidden bg-(--surface-well) align-middle ring-1 ring-inset ring-border select-none",
-  {
-    variants: {
-      type: {
-        rectangle: "aspect-[4/3] rounded-(--radius-xs)",
-        square: "aspect-square rounded-(--radius-xs)",
-        circle: "aspect-square rounded-full",
-      },
-      size: {
-        xs: "h-3.5",
-        s: "h-4.5",
-        m: "h-6",
-        l: "h-8",
-        xl: "h-12",
-      },
+const flagVariants = cva("inline-block shrink-0 overflow-hidden bg-(--surface-well) align-middle ring-1 ring-border select-none ring-inset", {
+  variants: {
+    type: {
+      rectangle: "aspect-[4/3] rounded-(--radius-xs)",
+      square: "aspect-square rounded-(--radius-xs)",
+      circle: "aspect-square rounded-full",
     },
-    defaultVariants: {
-      type: "rectangle",
-      size: "m",
+    size: {
+      xs: "h-3.5",
+      s: "h-4.5",
+      m: "h-6",
+      l: "h-8",
+      xl: "h-12",
     },
-  }
-)
+  },
+  defaultVariants: {
+    type: "rectangle",
+    size: "m",
+  },
+})
 
 /**
  * Scopes internal SVG `id` / `url(#...)` / `href="#..."` references per rendered
@@ -78,9 +69,7 @@ function scopeSvgIds(markup: string, prefix: string): string {
 /**
  * Props accepted by {@link Flag}.
  */
-export interface FlagProps
-  extends Omit<React.ComponentPropsWithoutRef<"svg">, "children" | "type">,
-    VariantProps<typeof flagVariants> {
+export interface FlagProps extends Omit<React.ComponentPropsWithoutRef<"svg">, "children" | "type">, VariantProps<typeof flagVariants> {
   /** ISO 3166-1 alpha-2 country code (or subdivision code such as `"gb-sct"`, `"eu"`, `"un"`). Case-insensitive. */
   code: string
   /** Flag geometry. Defaults to `"rectangle"`. */
@@ -97,24 +86,14 @@ export interface FlagProps
  * Crisp lazy-loaded inline SVG country flag component supporting 278 ISO flags
  * across `rectangle` (`4:3`), `square` (`1:1`), and `circle` (`1:1`) shapes.
  */
-export function Flag({
-  code,
-  type = "rectangle",
-  size = "m",
-  label,
-  decorative = false,
-  className,
-  ...props
-}: FlagProps) {
+export function Flag({ code, type = "rectangle", size = "m", label, decorative = false, className, ...props }: FlagProps) {
   const { locale } = useHephaestusI18n()
   const rawId = React.useId()
   const idPrefix = React.useMemo(() => `hf${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`, [rawId])
   const normalized = normalizeFlagCode(code)
   const supported = isSupportedFlagCode(normalized)
 
-  const [data, setData] = React.useState<FlagData | null>(() =>
-    supported ? getLoadedFlagData(normalized) : null
-  )
+  const [data, setData] = React.useState<FlagData | null>(() => (supported ? getLoadedFlagData(normalized) : null))
 
   React.useEffect(() => {
     if (!supported) {
@@ -139,10 +118,7 @@ export function Flag({
   const variant = type === "rectangle" ? data?.["4x3"] : data?.["1x1"]
   const fallbackViewBox = type === "rectangle" ? "0 0 640 480" : "0 0 512 512"
 
-  const scopedMarkup = React.useMemo(
-    () => (variant ? scopeSvgIds(variant.body, idPrefix) : ""),
-    [variant, idPrefix]
-  )
+  const scopedMarkup = React.useMemo(() => (variant ? scopeSvgIds(variant.body, idPrefix) : ""), [variant, idPrefix])
 
   if (!supported) {
     return (
@@ -158,14 +134,7 @@ export function Flag({
         className={cn(flagVariants({ type, size }), className)}
         {...props}
       >
-        <text
-          x="50%"
-          y="54%"
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill="currentColor"
-          className="font-mono font-semibold text-[180px] text-muted-foreground"
-        >
+        <text x="50%" y="54%" textAnchor="middle" dominantBaseline="middle" fill="currentColor" className="font-semibold font-mono text-[180px] text-muted-foreground">
           {normalized.slice(0, 2).toUpperCase()}
         </text>
       </svg>

@@ -34,11 +34,7 @@ export function Command({ className, children, ...props }: CommandProps) {
 
   return (
     <CommandContext.Provider value={{ query, setQuery, listboxId, listRef, activeIndex, setActiveIndex }}>
-      <div
-        data-slot="command"
-        className={cn("frost-heavy flex size-full flex-col overflow-hidden rounded-(--radius-md) text-foreground", className)}
-        {...props}
-      >
+      <div data-slot="command" className={cn("frost-heavy flex size-full flex-col overflow-hidden rounded-(--radius-md) text-foreground", className)} {...props}>
         {children}
       </div>
     </CommandContext.Provider>
@@ -57,7 +53,7 @@ export function CommandDialog({
   const { t } = useHephaestusI18n()
   return (
     <Dialog {...props}>
-      <DialogContent className="overflow-hidden p-0">
+      <DialogContent className="p-0 overflow-hidden">
         <DialogHeader className="sr-only">
           <DialogTitle>{title ?? t("command.title")}</DialogTitle>
           <DialogDescription>{description ?? t("command.description")}</DialogDescription>
@@ -93,7 +89,7 @@ export function CommandInput({ className, value, onChange, onKeyDown, placeholde
   }
 
   return (
-    <div data-slot="command-input-wrapper" className="border-b border-border-subtle p-2">
+    <div data-slot="command-input-wrapper" className="p-2 border-b border-border-subtle">
       <InputGroup className="h-9 border-0 bg-transparent shadow-none">
         <InputGroupAddon align="inline-start">
           <IconSearch className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -112,7 +108,7 @@ export function CommandInput({ className, value, onChange, onKeyDown, placeholde
             ctx?.setActiveIndex(0)
             onChange?.(e)
           }}
-          className={cn("w-full bg-transparent px-2 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50", className)}
+          className={cn("px-2 text-sm w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50", className)}
           {...props}
         />
       </InputGroup>
@@ -122,22 +118,13 @@ export function CommandInput({ className, value, onChange, onKeyDown, placeholde
 
 export function CommandList({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   const ctx = React.useContext(CommandContext)
-  return (
-    <div
-      ref={ctx?.listRef}
-      id={ctx?.listboxId}
-      role="listbox"
-      data-slot="command-list"
-      className={cn("scrollbar scrollbar-thin scroll-edge-fade-y max-h-72 overflow-y-auto p-1", className)}
-      {...props}
-    />
-  )
+  return <div ref={ctx?.listRef} id={ctx?.listboxId} role="listbox" data-slot="command-list" className={cn("scrollbar scroll-edge-fade-y max-h-72 p-1 scrollbar-thin overflow-y-auto", className)} {...props} />
 }
 
 export function CommandEmpty({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   const { t } = useHephaestusI18n()
   return (
-    <div role="presentation" data-slot="command-empty" className={cn("text-vibrant-muted py-6 text-center text-sm", className)} {...props}>
+    <div role="presentation" data-slot="command-empty" className={cn("text-vibrant-muted py-6 text-sm text-center", className)} {...props}>
       {children ?? t("command.empty")}
     </div>
   )
@@ -165,17 +152,17 @@ export function CommandItem({ className, children, selected, ...props }: React.B
       data-slot="command-item"
       data-selected={selected ? "true" : undefined}
       className={cn(
-        "touch-target pressable flex w-full items-center gap-2 rounded-(--radius-sm) px-2.5 py-2 text-start text-sm text-foreground outline-none transition-colors hover:bg-accent focus-visible:bg-accent disabled:pointer-events-none disabled:opacity-50 data-[selected=true]:bg-accent [&_svg:not([class*='size-'])]:size-4",
+        "touch-target pressable gap-2 px-2.5 py-2 text-sm [&_svg:not([class*='size-'])]:size-4 flex w-full items-center rounded-(--radius-sm) text-start text-foreground transition-colors outline-none hover:bg-accent focus-visible:bg-accent disabled:pointer-events-none disabled:opacity-50 data-[selected=true]:bg-accent",
         className
       )}
       {...props}
     >
       {children}
-      {selected ? <IconCheck className="ms-auto size-4 text-primary" aria-hidden="true" /> : null}
+      {selected ? <IconCheck className="size-4 ms-auto text-primary" aria-hidden="true" /> : null}
     </button>
   )
 }
 
 export function CommandShortcut({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
-  return <span data-slot="command-shortcut" className={cn("text-vibrant-muted ms-auto text-xs tracking-widest", className)} {...props} />
+  return <span data-slot="command-shortcut" className={cn("text-vibrant-muted text-xs tracking-widest ms-auto", className)} {...props} />
 }

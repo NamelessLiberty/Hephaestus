@@ -42,15 +42,7 @@ export interface DragLiftGroupProps extends React.HTMLAttributes<HTMLDivElement>
   neighborScale?: number
 }
 
-export function DragLiftGroup({
-  radius = DEFAULT_RADIUS,
-  neighborLift = DEFAULT_NEIGHBOR_LIFT,
-  neighborPush = DEFAULT_NEIGHBOR_PUSH,
-  neighborScale = DEFAULT_NEIGHBOR_SCALE,
-  className,
-  children,
-  ...props
-}: DragLiftGroupProps) {
+export function DragLiftGroup({ radius = DEFAULT_RADIUS, neighborLift = DEFAULT_NEIGHBOR_LIFT, neighborPush = DEFAULT_NEIGHBOR_PUSH, neighborScale = DEFAULT_NEIGHBOR_SCALE, className, children, ...props }: DragLiftGroupProps) {
   const [dragState, setDragState] = React.useState({
     activeId: null as string | null,
     pointerX: 0,
@@ -59,10 +51,7 @@ export function DragLiftGroup({
     dy: 0,
   })
 
-  const value = React.useMemo<DragLiftGroupState>(
-    () => ({ ...dragState, radius, neighborLift, neighborPush, neighborScale, setDragState }),
-    [dragState, radius, neighborLift, neighborPush, neighborScale]
-  )
+  const value = React.useMemo<DragLiftGroupState>(() => ({ ...dragState, radius, neighborLift, neighborPush, neighborScale, setDragState }), [dragState, radius, neighborLift, neighborPush, neighborScale])
 
   return (
     <DragLiftGroupContext.Provider value={value}>
@@ -279,14 +268,12 @@ export function DragLift({
         onKeyDown={handleKeyDown}
         style={{
           transform: computedTransform,
-          transition: isLifted
-            ? "box-shadow 220ms var(--ease-spring)"
-            : "transform 320ms var(--ease-spring), box-shadow 320ms var(--ease-spring)",
+          transition: isLifted ? "box-shadow 220ms var(--ease-spring)" : "transform 320ms var(--ease-spring), box-shadow 320ms var(--ease-spring)",
           ...style,
         }}
         className={cn(
           cardVariants({ variant, size, effect }),
-          "relative touch-none select-none outline-none focus-visible:shadow-(--focus-ring) motion-reduce:transition-none",
+          "relative touch-none outline-none select-none focus-visible:shadow-(--focus-ring) motion-reduce:transition-none",
           isLifted && "z-30 cursor-grabbing shadow-(--frost-shadow) ring-2 ring-(--ring-color)",
           !isLifted && !disabled && "z-10 cursor-grab shadow-(--shadow-sm)",
           disabled && "cursor-default opacity-60",

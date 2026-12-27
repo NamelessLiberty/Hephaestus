@@ -56,28 +56,28 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
       data-player-ui
       onClick={(e) => e.stopPropagation()}
       className={cn(
-        "inset-x-0 bottom-0 gap-2 from-black/90 via-black/55 px-4 pb-3 pt-10 pointer-events-auto absolute z-20 flex flex-col bg-gradient-to-t to-transparent transition-opacity duration-200",
+        "inset-x-0 bottom-0 gap-2 px-4 pb-3 pt-10 pointer-events-auto absolute z-20 flex flex-col bg-gradient-to-t from-black/90 via-black/55 to-transparent transition-opacity duration-200",
         controlsVisible ? "opacity-100" : "pointer-events-none opacity-0",
         className
       )}
     >
       {(title || subtitle) && (
-        <div className="mb-0.5 gap-2 text-xs text-white/80 flex items-baseline justify-between truncate">
+        <div className="mb-0.5 gap-2 text-xs flex items-baseline justify-between truncate text-white/80">
           <div className="min-w-0 gap-2 flex items-baseline truncate">
             {title && <span className="font-semibold text-white">{title}</span>}
-            {subtitle && <span className="text-white/65 truncate">{subtitle}</span>}
+            {subtitle && <span className="truncate text-white/65">{subtitle}</span>}
           </div>
-          {endsAtStr && <span className="text-white/65 shrink-0 text-[11px]">Ends at {endsAtStr}</span>}
+          {endsAtStr && <span className="shrink-0 text-[11px] text-white/65">Ends at {endsAtStr}</span>}
         </div>
       )}
 
       {/* Playbar matching 0:01  [======●--------]  -2:06:00 */}
       <div className="gap-3 flex items-center">
-        <span className="text-xs text-white/90 shrink-0 font-mono">{formatMediaTime(state.currentTime)}</span>
+        <span className="text-xs shrink-0 font-mono text-white/90">{formatMediaTime(state.currentTime)}</span>
         <MediaPlayerScrubber className="flex-1" />
         <Tooltip>
           <TooltipTrigger>
-            <button type="button" onClick={() => setCountdownMode((v) => !v)} className="text-xs text-white/90 hover:text-white shrink-0 font-mono">
+            <button type="button" onClick={() => setCountdownMode((v) => !v)} className="text-xs shrink-0 font-mono text-white/90 hover:text-white">
               {countdownMode ? `-${formatMediaTime(remainingSec)}` : formatMediaTime(totalDuration)}
             </button>
           </TooltipTrigger>
@@ -89,7 +89,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
         {/* Left: Volume + Ends at */}
         <div className="min-w-0 gap-1.5 flex flex-1 items-center">
           <div className="group/vol gap-1.5 flex items-center">
-            <button type="button" onClick={toggleMute} aria-label={state.muted ? t("media.unmute") : t("media.mute")} className="size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg">
+            <button type="button" onClick={toggleMute} aria-label={state.muted ? t("media.unmute") : t("media.mute")} className="size-8 inline-flex items-center justify-center rounded-lg text-white/90 hover:bg-white/15">
               {state.muted || state.volume === 0 ? <IconVolumeOff className="size-4" /> : <IconVolume className="size-4" />}
             </button>
             <input
@@ -100,12 +100,12 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
               value={state.muted ? 0 : state.volume}
               onChange={(e) => setVolume(Number(e.target.value))}
               aria-label={t("media.volume")}
-              className="h-1 w-16 accent-white sm:block sm:w-20 hidden cursor-pointer"
+              className="h-1 w-16 sm:block sm:w-20 hidden cursor-pointer accent-white"
             />
-            {state.volume > 1 && !state.muted && <span className="text-white/80 sm:inline hidden font-mono text-[10px]">{Math.round(state.volume * PERCENT_MAX)}%</span>}
+            {state.volume > 1 && !state.muted && <span className="sm:inline hidden font-mono text-[10px] text-white/80">{Math.round(state.volume * PERCENT_MAX)}%</span>}
           </div>
 
-          {!title && endsAtStr && <span className="ms-2 text-white/65 sm:inline hidden truncate text-[11px]">Ends at {endsAtStr}</span>}
+          {!title && endsAtStr && <span className="ms-2 sm:inline hidden truncate text-[11px] text-white/65">Ends at {endsAtStr}</span>}
 
           {leftExtra}
         </div>
@@ -118,7 +118,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
                 type="button"
                 onClick={() => skipBy(-SKIP_STEP_SECONDS)}
                 aria-label="Rewind 10 seconds"
-                className="h-8 gap-0.5 px-2 text-xs font-medium text-white/85 hover:bg-white/15 hover:text-white inline-flex items-center rounded-lg"
+                className="h-8 gap-0.5 px-2 text-xs font-medium inline-flex items-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white"
               >
                 <IconChevronLeft className="size-4" />
                 <span>10s</span>
@@ -127,7 +127,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
             <TooltipContent>Rewind 10s (← / J)</TooltipContent>
           </Tooltip>
 
-          <button type="button" onClick={togglePlay} aria-label={state.playing ? t("media.pause") : t("media.play")} className="size-9 text-white hover:bg-white/15 inline-flex items-center justify-center rounded-lg">
+          <button type="button" onClick={togglePlay} aria-label={state.playing ? t("media.pause") : t("media.play")} className="size-9 inline-flex items-center justify-center rounded-lg text-white hover:bg-white/15">
             {state.playing ? <IconPlayerPause className="size-5" /> : <IconPlayerPlay className="size-5" />}
           </button>
 
@@ -137,7 +137,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
                 type="button"
                 onClick={() => skipBy(SKIP_STEP_SECONDS)}
                 aria-label="Forward 10 seconds"
-                className="h-8 gap-0.5 px-2 text-xs font-medium text-white/85 hover:bg-white/15 hover:text-white inline-flex items-center rounded-lg"
+                className="h-8 gap-0.5 px-2 text-xs font-medium inline-flex items-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white"
               >
                 <span>10s</span>
                 <IconChevronRight className="size-4" />
@@ -155,7 +155,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
             <button
               type="button"
               onClick={() => setMenuOpen((m) => (m === "audio" ? "none" : "audio"))}
-              className={cn("h-8 px-2.5 text-xs font-medium text-white/90 hover:bg-white/15 inline-flex items-center rounded-lg", menuOpen === "audio" && "bg-white/20")}
+              className={cn("h-8 px-2.5 text-xs font-medium inline-flex items-center rounded-lg text-white/90 hover:bg-white/15", menuOpen === "audio" && "bg-white/20")}
             >
               Audio
             </button>
@@ -165,7 +165,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
             <button
               type="button"
               onClick={() => setMenuOpen((m) => (m === "subtitles" ? "none" : "subtitles"))}
-              className={cn("h-8 px-2.5 text-xs font-medium text-white/90 hover:bg-white/15 inline-flex items-center rounded-lg", (menuOpen === "subtitles" || activeSubtitleIndex !== null) && "bg-white/20 text-white")}
+              className={cn("h-8 px-2.5 text-xs font-medium inline-flex items-center rounded-lg text-white/90 hover:bg-white/15", (menuOpen === "subtitles" || activeSubtitleIndex !== null) && "bg-white/20 text-white")}
             >
               Subtitles
             </button>
@@ -177,7 +177,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
                 type="button"
                 onClick={() => setMenuOpen((m) => (m === "settings" ? "none" : "settings"))}
                 aria-label={t("media.settings")}
-                className={cn("size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg", menuOpen === "settings" && "bg-white/20")}
+                className={cn("size-8 inline-flex items-center justify-center rounded-lg text-white/90 hover:bg-white/15", menuOpen === "settings" && "bg-white/20")}
               >
                 <IconSettings className="size-4" />
               </button>
@@ -188,7 +188,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
           {onCastClick && (
             <Tooltip>
               <TooltipTrigger>
-                <button type="button" onClick={onCastClick} aria-label="Cast to Device" className="size-8 text-white/85 hover:bg-white/15 hover:text-white inline-flex items-center justify-center rounded-lg">
+                <button type="button" onClick={onCastClick} aria-label="Cast to Device" className="size-8 inline-flex items-center justify-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white">
                   <IconBroadcast className="size-4" />
                 </button>
               </TooltipTrigger>
@@ -199,12 +199,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
           {onEnterMiniPlayer && (
             <Tooltip>
               <TooltipTrigger>
-                <button
-                  type="button"
-                  onClick={onEnterMiniPlayer}
-                  aria-label="Minimize to Floating Mini-Player"
-                  className="size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg"
-                >
+                <button type="button" onClick={onEnterMiniPlayer} aria-label="Minimize to Floating Mini-Player" className="size-8 inline-flex items-center justify-center rounded-lg text-white/90 hover:bg-white/15">
                   <IconAppWindow className="size-4" />
                 </button>
               </TooltipTrigger>
@@ -214,12 +209,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
 
           <Tooltip>
             <TooltipTrigger>
-              <button
-                type="button"
-                onClick={() => void toggleBrowserPip()}
-                aria-label={t("media.pip")}
-                className="size-8 text-white/75 hover:bg-white/15 hover:text-white sm:inline-flex hidden items-center justify-center rounded-lg"
-              >
+              <button type="button" onClick={() => void toggleBrowserPip()} aria-label={t("media.pip")} className="size-8 sm:inline-flex hidden items-center justify-center rounded-lg text-white/75 hover:bg-white/15 hover:text-white">
                 <span className="font-bold tracking-tight text-[10px]">PiP</span>
               </button>
             </TooltipTrigger>
@@ -228,7 +218,12 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
 
           <Tooltip>
             <TooltipTrigger>
-              <button type="button" onClick={toggleFullscreen} aria-label={isFullscreen ? t("media.exitFullscreen") : t("media.fullscreen")} className="size-8 text-white/90 hover:bg-white/15 inline-flex items-center justify-center rounded-lg">
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                aria-label={isFullscreen ? t("media.exitFullscreen") : t("media.fullscreen")}
+                className="size-8 inline-flex items-center justify-center rounded-lg text-white/90 hover:bg-white/15"
+              >
                 {isFullscreen ? <IconMinimize className="size-4" /> : <IconMaximize className="size-4" />}
               </button>
             </TooltipTrigger>
@@ -238,13 +233,17 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
 
         {/* Settings Popover (Speed + Audio Normalization) */}
         {menuOpen === "settings" && (
-          <div role="menu" className="frost materialize-enter absolute end-0 bottom-11 z-30 w-52 rounded-(--radius-md) p-2">
-            <div className="px-2 py-1 font-semibold tracking-wider text-muted-foreground text-[11px] uppercase">Audio</div>
-            <button type="button" onClick={() => setAudioNormalization(!state.audioNormalization)} className="mb-1.5 flex w-full items-center justify-between rounded-(--radius-sm) px-2 py-1.5 text-start text-xs text-foreground hover:bg-accent">
+          <div role="menu" className="frost materialize-enter end-0 bottom-11 w-52 p-2 absolute z-30 rounded-(--radius-md)">
+            <div className="px-2 py-1 font-semibold tracking-wider text-[11px] text-muted-foreground uppercase">Audio</div>
+            <button
+              type="button"
+              onClick={() => setAudioNormalization(!state.audioNormalization)}
+              className="mb-1.5 px-2 py-1.5 text-xs flex w-full items-center justify-between rounded-(--radius-sm) text-start text-foreground hover:bg-accent"
+            >
               <span>Normalize Audio</span>
               {state.audioNormalization && <IconCheck className="size-3.5 text-primary" />}
             </button>
-            <div className="border-border-subtle text-muted-foreground border-t text-[11px] uppercase">Speed</div>
+            <div className="border-t border-border-subtle text-[11px] text-muted-foreground uppercase">Speed</div>
             {PLAYBACK_RATES.map((rate) => (
               <button
                 key={rate}
@@ -253,7 +252,7 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
                   setPlaybackRate(rate)
                   setMenuOpen("none")
                 }}
-                className="flex w-full items-center justify-between rounded-(--radius-sm) px-2 py-1.5 text-start text-xs text-foreground hover:bg-accent"
+                className="px-2 py-1.5 text-xs flex w-full items-center justify-between rounded-(--radius-sm) text-start text-foreground hover:bg-accent"
               >
                 <span>{rate === 1 ? "Normal (1x)" : `${rate}x`}</span>
                 {state.playbackRate === rate && <IconCheck className="size-3.5 text-primary" />}
@@ -264,8 +263,8 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
 
         {/* Audio Tracks Popover */}
         {menuOpen === "audio" && audioTracks.length > 0 && (
-          <div role="menu" className="frost materialize-enter absolute end-0 bottom-11 z-30 flex max-h-72 w-64 flex-col gap-1 overflow-y-auto rounded-(--radius-md) p-2.5">
-            <div className="px-2 py-1 font-semibold tracking-wider text-muted-foreground text-[11px] uppercase">Audio Tracks</div>
+          <div role="menu" className="frost materialize-enter end-0 bottom-11 max-h-72 w-64 gap-1 p-2.5 absolute z-30 flex flex-col overflow-y-auto rounded-(--radius-md)">
+            <div className="px-2 py-1 font-semibold tracking-wider text-[11px] text-muted-foreground uppercase">Audio Tracks</div>
             {audioTracks.map((track) => (
               <button
                 key={`aud-${track.index}`}
@@ -274,10 +273,10 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
                   selectAudioTrack(track.index)
                   setMenuOpen("none")
                 }}
-                className="flex w-full items-center justify-between rounded-(--radius-sm) px-2 py-1.5 text-start text-xs text-foreground hover:bg-accent"
+                className="px-2 py-1.5 text-xs flex w-full items-center justify-between rounded-(--radius-sm) text-start text-foreground hover:bg-accent"
               >
                 <span className="truncate">{track.label}</span>
-                {activeAudioIndex === track.index && <IconCheck className="size-3.5 text-primary shrink-0" />}
+                {activeAudioIndex === track.index && <IconCheck className="size-3.5 shrink-0 text-primary" />}
               </button>
             ))}
           </div>
@@ -285,18 +284,18 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
 
         {/* Subtitles Popover */}
         {menuOpen === "subtitles" && subtitleTracks.length > 0 && (
-          <div role="menu" className="frost materialize-enter absolute end-0 bottom-11 z-30 flex max-h-72 w-64 flex-col gap-1 overflow-y-auto rounded-(--radius-md) p-2.5">
-            <div className="px-2 py-1 font-semibold tracking-wider text-muted-foreground text-[11px] uppercase">Subtitles</div>
+          <div role="menu" className="frost materialize-enter end-0 bottom-11 max-h-72 w-64 gap-1 p-2.5 absolute z-30 flex flex-col overflow-y-auto rounded-(--radius-md)">
+            <div className="px-2 py-1 font-semibold tracking-wider text-[11px] text-muted-foreground uppercase">Subtitles</div>
             <button
               type="button"
               onClick={() => {
                 selectSubtitleTrack(null)
                 setMenuOpen("none")
               }}
-              className="flex w-full items-center justify-between rounded-(--radius-sm) px-2 py-1.5 text-start text-xs text-foreground hover:bg-accent"
+              className="px-2 py-1.5 text-xs flex w-full items-center justify-between rounded-(--radius-sm) text-start text-foreground hover:bg-accent"
             >
               <span>Off</span>
-              {activeSubtitleIndex === null && <IconCheck className="size-3.5 text-primary shrink-0" />}
+              {activeSubtitleIndex === null && <IconCheck className="size-3.5 shrink-0 text-primary" />}
             </button>
             {subtitleTracks.map((track) => (
               <button
@@ -306,10 +305,10 @@ export function MediaPlayerControls({ title, subtitle, onEnterMiniPlayer, onCast
                   selectSubtitleTrack(track.index)
                   setMenuOpen("none")
                 }}
-                className="flex w-full items-center justify-between rounded-(--radius-sm) px-2 py-1.5 text-start text-xs text-foreground hover:bg-accent"
+                className="px-2 py-1.5 text-xs flex w-full items-center justify-between rounded-(--radius-sm) text-start text-foreground hover:bg-accent"
               >
                 <span className="truncate">{track.label}</span>
-                {activeSubtitleIndex === track.index && <IconCheck className="size-3.5 text-primary shrink-0" />}
+                {activeSubtitleIndex === track.index && <IconCheck className="size-3.5 shrink-0 text-primary" />}
               </button>
             ))}
           </div>

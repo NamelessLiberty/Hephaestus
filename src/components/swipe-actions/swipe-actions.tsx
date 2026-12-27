@@ -78,7 +78,7 @@ function ActionTray({ side, actions, revealWidth, isDragging, isFullSwipe, onTri
       data-slot={`swipe-actions-${side === "start" ? "left" : "right"}`}
       aria-hidden={revealWidth <= 1}
       style={{ width: `${Math.max(0, revealWidth)}px`, transition }}
-      className={cn("absolute inset-y-0 flex overflow-hidden motion-reduce:transition-none", side === "start" ? "start-0 justify-start" : "end-0 justify-end")}
+      className={cn("inset-y-0 absolute flex overflow-hidden motion-reduce:transition-none", side === "start" ? "start-0 justify-start" : "end-0 justify-end")}
     >
       {actions.map((action, index) => {
         const isEdge = index === activeEdgeIndex
@@ -100,17 +100,13 @@ function ActionTray({ side, actions, revealWidth, isDragging, isFullSwipe, onTri
               transition: isDragging ? "flex-grow 180ms var(--ease-spring), opacity 140ms ease" : "flex-grow 240ms var(--ease-spring), opacity 180ms ease",
             }}
             className={cn(
-              "touch-target flex h-full min-w-0 cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden px-2 text-xs font-medium whitespace-nowrap select-none motion-reduce:transition-none",
+              "touch-target min-w-0 gap-1 px-2 text-xs font-medium flex h-full cursor-pointer flex-col items-center justify-center overflow-hidden whitespace-nowrap select-none motion-reduce:transition-none",
               TONE_CLASSES[action.tone ?? "default"],
-              collapsedByFullSwipe && "pointer-events-none px-0 opacity-0",
+              collapsedByFullSwipe && "px-0 pointer-events-none opacity-0",
               action.className
             )}
           >
-            {action.icon ? (
-              <span className={cn("flex shrink-0 items-center justify-center transition-transform duration-150", isFullSwipe && isEdge && "scale-110")}>
-                {action.icon}
-              </span>
-            ) : null}
+            {action.icon ? <span className={cn("flex shrink-0 items-center justify-center transition-transform duration-150", isFullSwipe && isEdge && "scale-110")}>{action.icon}</span> : null}
             <span className={cn("truncate leading-none transition-opacity duration-150", revealWidth < LABEL_HIDE_WIDTH && "opacity-0")}>{action.label}</span>
           </button>
         )

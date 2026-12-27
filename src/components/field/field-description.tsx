@@ -16,12 +16,7 @@ export function FieldDescription({ className, ...props }: FieldDescriptionProps)
   return (
     <p
       data-slot="field-description"
-      className={cn(
-        "text-xs leading-normal font-normal text-start text-grey",
-        "[[data-variant=legend]+&]:-mt-1.5 last:mt-0 nth-last-2:-mt-1",
-        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
-        className
-      )}
+      className={cn("text-xs leading-normal font-normal text-start text-grey", "[[data-variant=legend]+&]:-mt-1.5 last:mt-0 nth-last-2:-mt-1", "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary", className)}
       {...props}
     />
   )

@@ -354,7 +354,7 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
             onTouchMove={handleTouchMove}
             onTouchEnd={() => setIsDragging(false)}
             onWheel={handleWheel}
-            className="h-80 rounded-2xl bg-black/95 sm:h-96 md:h-105 relative isolate flex w-full cursor-grab items-center justify-center overflow-hidden border border-border select-none active:cursor-grabbing"
+            className="h-80 rounded-2xl sm:h-96 md:h-105 relative isolate flex w-full cursor-grab items-center justify-center overflow-hidden border border-border bg-black/95 select-none active:cursor-grabbing"
           >
             {imageSrc && (
               <NextImage
@@ -378,16 +378,16 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
             {cropBoxSize.width > 0 && (
               <div className="inset-0 pointer-events-none absolute z-20 flex items-center justify-center">
                 <div
-                  className={cn("border-white/95 shadow-black/65 relative border-2 shadow-[0_0_0_9999px] transition-all", aspectRatio === "square" ? "rounded-3xl" : "rounded-2xl")}
+                  className={cn("relative border-2 border-white/95 shadow-[0_0_0_9999px] shadow-black/65 transition-all", aspectRatio === "square" ? "rounded-3xl" : "rounded-2xl")}
                   style={{
                     width: `${cropBoxSize.width}px`,
                     height: `${cropBoxSize.height}px`,
                   }}
                 >
-                  <div className="-top-1.5 -left-1.5 size-4 border-white absolute border-t-2 border-l-2" />
-                  <div className="-top-1.5 -right-1.5 size-4 border-white absolute border-t-2 border-r-2" />
-                  <div className="-bottom-1.5 -left-1.5 size-4 border-white absolute border-b-2 border-l-2" />
-                  <div className="-right-1.5 -bottom-1.5 size-4 border-white absolute border-r-2 border-b-2" />
+                  <div className="-top-1.5 -left-1.5 size-4 absolute border-t-2 border-l-2 border-white" />
+                  <div className="-top-1.5 -right-1.5 size-4 absolute border-t-2 border-r-2 border-white" />
+                  <div className="-bottom-1.5 -left-1.5 size-4 absolute border-b-2 border-l-2 border-white" />
+                  <div className="-right-1.5 -bottom-1.5 size-4 absolute border-r-2 border-b-2 border-white" />
                 </div>
               </div>
             )}
@@ -403,25 +403,11 @@ export function ImageCropper({ open, onOpenChange, imageFile, aspectRatio = "squ
               Rotate Right
             </Button>
 
-            <Button
-              type="button"
-              variant={flipH ? "secondary" : "ghost"}
-              size="s"
-              startIcon={<IconFlipHorizontal className="size-4" />}
-              onClick={() => setFlipH((prev) => !prev)}
-              className={cn(!flipH && "text-grey hover:text-foreground")}
-            >
+            <Button type="button" variant={flipH ? "secondary" : "ghost"} size="s" startIcon={<IconFlipHorizontal className="size-4" />} onClick={() => setFlipH((prev) => !prev)} className={cn(!flipH && "text-grey hover:text-foreground")}>
               Flip H
             </Button>
 
-            <Button
-              type="button"
-              variant={flipV ? "secondary" : "ghost"}
-              size="s"
-              startIcon={<IconFlipVertical className="size-4" />}
-              onClick={() => setFlipV((prev) => !prev)}
-              className={cn(!flipV && "text-grey hover:text-foreground")}
-            >
+            <Button type="button" variant={flipV ? "secondary" : "ghost"} size="s" startIcon={<IconFlipVertical className="size-4" />} onClick={() => setFlipV((prev) => !prev)} className={cn(!flipV && "text-grey hover:text-foreground")}>
               Flip V
             </Button>
           </div>

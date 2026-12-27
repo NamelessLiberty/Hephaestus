@@ -106,14 +106,9 @@ export function createNamespaceI18n({ namespace, defaultMessages, loaders }: Cre
     const hephaestus = useHephaestusI18n()
     const ctxMessages = useSafeMessages()
     const locale = hephaestus.locale
-    const externalTree =
-      ctxMessages && typeof ctxMessages[namespace] === "object" && ctxMessages[namespace] !== null
-        ? (ctxMessages[namespace] as MessageTree)
-        : undefined
+    const externalTree = ctxMessages && typeof ctxMessages[namespace] === "object" && ctxMessages[namespace] !== null ? (ctxMessages[namespace] as MessageTree) : undefined
 
-    const [loadedTree, setLoadedTree] = React.useState<MessageTree>(
-      () => getLoadedMessages(locale) ?? defaultMessages
-    )
+    const [loadedTree, setLoadedTree] = React.useState<MessageTree>(() => getLoadedMessages(locale) ?? defaultMessages)
     const [isLoadingMessages, setIsLoadingMessages] = React.useState(false)
 
     React.useEffect(() => {

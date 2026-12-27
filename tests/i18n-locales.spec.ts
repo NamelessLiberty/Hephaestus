@@ -125,10 +125,7 @@ async function assertNoLayoutIssues(page: Page, viewportWidth: number) {
     const ariaRawLeaks: string[] = []
     for (const el of document.querySelectorAll("[aria-label]")) {
       const val = el.getAttribute("aria-label") ?? ""
-      if (
-        /\bhephaestus\.[a-zA-Z0-9_.]+|\bbreadcrumb\.label\b/.test(val) ||
-        /\{(count|column|width|row|item|position|label|page|current|total|index)\}/.test(val)
-      ) {
+      if (/\bhephaestus\.[a-zA-Z0-9_.]+|\bbreadcrumb\.label\b/.test(val) || /\{(count|column|width|row|item|position|label|page|current|total|index)\}/.test(val)) {
         ariaRawLeaks.push(val)
       }
     }

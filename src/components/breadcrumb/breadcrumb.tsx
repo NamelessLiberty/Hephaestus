@@ -16,13 +16,13 @@ export function Breadcrumb({ className, ...props }: BreadcrumbProps) {
 export type BreadcrumbListProps = React.ComponentPropsWithoutRef<"ol">
 
 export function BreadcrumbList({ className, ...props }: BreadcrumbListProps) {
-  return <ol data-slot="breadcrumb-list" className={cn("flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2", className)} {...props} />
+  return <ol data-slot="breadcrumb-list" className={cn("gap-1.5 text-sm sm:gap-2 flex flex-wrap items-center break-words text-muted-foreground", className)} {...props} />
 }
 
 export type BreadcrumbItemProps = React.ComponentPropsWithoutRef<"li">
 
 export function BreadcrumbItem({ className, ...props }: BreadcrumbItemProps) {
-  return <li data-slot="breadcrumb-item" className={cn("inline-flex items-center gap-1.5", className)} {...props} />
+  return <li data-slot="breadcrumb-item" className={cn("gap-1.5 inline-flex items-center", className)} {...props} />
 }
 
 export type BreadcrumbLinkProps = React.ComponentPropsWithoutRef<"a">
@@ -52,7 +52,7 @@ export type BreadcrumbEllipsisProps = React.ComponentPropsWithoutRef<"span">
 export function BreadcrumbEllipsis({ className, ...props }: BreadcrumbEllipsisProps) {
   const { t } = useHephaestusI18n()
   return (
-    <span data-slot="breadcrumb-ellipsis" role="presentation" className={cn("flex size-6 items-center justify-center [&>svg]:size-4", className)} {...props}>
+    <span data-slot="breadcrumb-ellipsis" role="presentation" className={cn("size-6 [&>svg]:size-4 flex items-center justify-center", className)} {...props}>
       <IconDots aria-hidden="true" />
       <span className="sr-only">{t("breadcrumb.morePages")}</span>
     </span>

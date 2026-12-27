@@ -41,10 +41,7 @@ export const InputGroupTextarea = React.forwardRef<HTMLTextAreaElement, InputGro
         keyboardFocusProps.onBlur(e)
         onBlur?.(e)
       }}
-      className={cn(
-        "min-h-20 px-3 py-2 text-sm w-full flex-1 resize-none border-0 bg-transparent text-foreground shadow-none outline-none placeholder:text-grey disabled:cursor-not-allowed disabled:opacity-50",
-        className
-      )}
+      className={cn("min-h-20 px-3 py-2 text-sm w-full flex-1 resize-none border-0 bg-transparent text-foreground shadow-none outline-none placeholder:text-grey disabled:cursor-not-allowed disabled:opacity-50", className)}
       {...props}
     />
   )

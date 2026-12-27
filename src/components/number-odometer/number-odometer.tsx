@@ -11,7 +11,7 @@ const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const
 
 export type NumberOdometerSize = "xs" | "s" | "m" | "l" | "xl" | "2xl" | "3xl"
 
-export const numberOdometerVariants = cva("inline-flex items-baseline tabular-nums leading-none select-none", {
+export const numberOdometerVariants = cva("inline-flex items-baseline leading-none tabular-nums select-none", {
   variants: {
     variant: {
       default: "text-foreground",
@@ -40,9 +40,7 @@ export const numberOdometerVariants = cva("inline-flex items-baseline tabular-nu
   },
 })
 
-export interface NumberOdometerProps
-  extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children" | "prefix">,
-    VariantProps<typeof numberOdometerVariants> {
+export interface NumberOdometerProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children" | "prefix">, VariantProps<typeof numberOdometerVariants> {
   /** Numeric value displayed and animated smoothly per digit. */
   value: number
   /** Locale passed to `Intl.NumberFormat`. */
@@ -84,10 +82,7 @@ function DigitColumn({ digit, placeFromRight, duration, stagger, animateEnter }:
   }, [digit])
 
   return (
-    <span
-      aria-hidden="true"
-      className="relative inline-block h-[1em] w-[1ch] overflow-hidden align-baseline"
-    >
+    <span aria-hidden="true" className="relative inline-block h-[1em] w-[1ch] overflow-hidden align-baseline">
       <span
         className="flex flex-col will-change-transform motion-reduce:transition-none"
         style={{
@@ -153,20 +148,7 @@ function tokenizeFormattedNumber(formatted: string): OdometerToken[] {
  * Mechanical odometer counter where each digit resides on a continuous vertical `0-9` wheel
  * and rolls smoothly into place without swapping DOM nodes.
  */
-export function NumberOdometer({
-  value,
-  locale,
-  formatOptions,
-  prefix,
-  suffix,
-  duration = 500,
-  stagger = 20,
-  animateOnMount = false,
-  variant = "default",
-  size = "m",
-  className,
-  ...props
-}: NumberOdometerProps) {
+export function NumberOdometer({ value, locale, formatOptions, prefix, suffix, duration = 500, stagger = 20, animateOnMount = false, variant = "default", size = "m", className, ...props }: NumberOdometerProps) {
   const hasMountedRef = React.useRef(false)
   React.useEffect(() => {
     hasMountedRef.current = true
@@ -181,26 +163,14 @@ export function NumberOdometer({
   const shouldAnimateNew = hasMountedRef.current || animateOnMount
 
   return (
-    <span
-      data-slot="number-odometer"
-      aria-label={`${typeof prefix === "string" ? prefix : ""}${formatted}${typeof suffix === "string" ? suffix : ""}`}
-      className={cn(numberOdometerVariants({ variant, size }), className)}
-      {...props}
-    >
+    <span data-slot="number-odometer" aria-label={`${typeof prefix === "string" ? prefix : ""}${formatted}${typeof suffix === "string" ? suffix : ""}`} className={cn(numberOdometerVariants({ variant, size }), className)} {...props}>
       {prefix ? <span className="inline-flex items-center">{prefix}</span> : null}
       <span className="inline-flex items-baseline" aria-hidden="true">
         {tokens.map((tok) =>
           tok.type === "digit" ? (
-            <DigitColumn
-              key={tok.key}
-              digit={tok.digit}
-              placeFromRight={tok.placeFromRight}
-              duration={duration}
-              stagger={stagger}
-              animateEnter={shouldAnimateNew}
-            />
+            <DigitColumn key={tok.key} digit={tok.digit} placeFromRight={tok.placeFromRight} duration={duration} stagger={stagger} animateEnter={shouldAnimateNew} />
           ) : (
-            <span key={tok.key} className="inline-block whitespace-pre leading-none">
+            <span key={tok.key} className="inline-block leading-none whitespace-pre">
               {tok.char}
             </span>
           )

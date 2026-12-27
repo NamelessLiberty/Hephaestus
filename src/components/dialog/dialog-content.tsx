@@ -15,28 +15,25 @@ import type { DialogEffect, DialogSize } from "./dialog-context"
  * Class-variance-authority definition for {@link DialogContent} surface styling.
  * Always uses the canonical `.frost-heavy` translucent glass material by default.
  */
-export const dialogContentVariants = cva(
-  "frost-heavy materialize-enter relative z-10 flex w-full flex-col gap-3.5 rounded-(--radius-md) p-6 text-foreground outline-none max-h-[90dvh] overflow-y-auto scrollbar scrollbar-thin",
-  {
-    variants: {
-      size: {
-        xs: "max-w-[16rem]",
-        s: "max-w-[20rem]",
-        m: "max-w-[26rem]",
-        l: "max-w-[32rem]",
-        xl: "max-w-[40rem]",
-      },
-      effect: {
-        frost: "frost-heavy",
-        none: "frost-heavy",
-      },
+export const dialogContentVariants = cva("frost-heavy materialize-enter gap-3.5 p-6 scrollbar relative z-10 flex max-h-[90dvh] w-full scrollbar-thin flex-col overflow-y-auto rounded-(--radius-md) text-foreground outline-none", {
+  variants: {
+    size: {
+      xs: "max-w-[16rem]",
+      s: "max-w-[20rem]",
+      m: "max-w-[26rem]",
+      l: "max-w-[32rem]",
+      xl: "max-w-[40rem]",
     },
-    defaultVariants: {
-      size: "m",
-      effect: "frost",
+    effect: {
+      frost: "frost-heavy",
+      none: "frost-heavy",
     },
-  }
-)
+  },
+  defaultVariants: {
+    size: "m",
+    effect: "frost",
+  },
+})
 
 export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof dialogContentVariants> {
   /** Maximum width preset of the dialog panel. Defaults to `"m"`. */
@@ -107,11 +104,11 @@ export function DialogContent({ className, overlayClassName, size = "m", effect 
       <span ref={anchorRef} hidden />
       {portalTarget && open
         ? createPortal(
-            <div data-slot="dialog-portal" data-theme={nearestTheme} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+            <div data-slot="dialog-portal" data-theme={nearestTheme} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} className="inset-0 p-4 fixed z-[100] flex items-center justify-center">
               <div
                 aria-hidden="true"
                 data-slot="dialog-overlay"
-                className={cn("fixed inset-0 bg-(--frost-scrim) transition-opacity duration-200 motion-reduce:transition-none", overlayClassName)}
+                className={cn("inset-0 fixed bg-(--frost-scrim) transition-opacity duration-200 motion-reduce:transition-none", overlayClassName)}
                 onClick={closeOnBackdropClick ? handleClose : undefined}
               />
 

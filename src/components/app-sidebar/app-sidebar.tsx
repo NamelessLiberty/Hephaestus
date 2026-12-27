@@ -64,12 +64,7 @@ function getAllConfigPaths(config: AppSidebarConfig): Set<string> {
   return paths
 }
 
-function isRouteActive(
-  pathname: string,
-  href?: string,
-  searchParams?: ReturnType<typeof useSearchParams>,
-  allPaths?: ReadonlySet<string>
-): boolean {
+function isRouteActive(pathname: string, href?: string, searchParams?: ReturnType<typeof useSearchParams>, allPaths?: ReadonlySet<string>): boolean {
   if (!href) return false
   const [rawTargetPath, targetQuery] = href.split("?")
   if (!rawTargetPath) return false
@@ -95,14 +90,7 @@ function isRouteActive(
   return true
 }
 
-function hasActiveDescendant(
-  item: SidebarItemChild,
-  pathname: string,
-  searchParams: ReturnType<typeof useSearchParams>,
-  allPaths: ReadonlySet<string>,
-  maxDepth = MAX_NAV_DEPTH,
-  depth = 1
-): boolean {
+function hasActiveDescendant(item: SidebarItemChild, pathname: string, searchParams: ReturnType<typeof useSearchParams>, allPaths: ReadonlySet<string>, maxDepth = MAX_NAV_DEPTH, depth = 1): boolean {
   if (depth > maxDepth || !item.children) return false
   for (const child of item.children) {
     if (child.isActive !== undefined ? child.isActive : isRouteActive(pathname, child.href, searchParams, allPaths)) return true
@@ -128,7 +116,7 @@ function renderHorizontalSubDropdowns(
       return (
         <DropdownSub key={idx}>
           <DropdownSubTrigger className={cn((isSubActive || isDescActive) && "font-semibold text-primary")}>
-            <span className="flex items-center gap-2">
+            <span className="gap-2 flex items-center">
               {child.icon}
               <span>{child.label}</span>
             </span>
@@ -136,7 +124,7 @@ function renderHorizontalSubDropdowns(
           <DropdownSubContent>
             {child.href ? (
               <DropdownItem onClick={() => onNavigate(child)}>
-                <span className="flex items-center gap-2">
+                <span className="gap-2 flex items-center">
                   {child.icon}
                   <span>{child.label}</span>
                 </span>
@@ -151,7 +139,7 @@ function renderHorizontalSubDropdowns(
     const badgeText = formatBadge(child.badge)
     return (
       <DropdownItem key={idx} className={cn(isSubActive && "font-semibold text-primary")} onClick={() => onNavigate(child)}>
-        <span className="flex items-center gap-2">
+        <span className="gap-2 flex items-center">
           {child.icon}
           <span>{child.label}</span>
         </span>
@@ -173,7 +161,7 @@ function renderVerticalSubMenu(
   depth = 2
 ): React.ReactNode {
   return (
-    <ul className="ms-3.5 mt-1 flex flex-col gap-0.5 border-s border-border/60 ps-2">
+    <ul className="ms-3.5 mt-1 gap-0.5 ps-2 flex flex-col border-s border-border/60">
       {children.map((child, idx) => {
         if (child.component) return <SidebarMenuItem key={idx}>{child.component}</SidebarMenuItem>
         const subKey = `${parentKey}:${child.dataKey ?? child.label}:${idx}`
@@ -185,9 +173,9 @@ function renderVerticalSubMenu(
 
         return (
           <SidebarMenuItem key={idx} className="relative">
-            {isActive ? <span aria-hidden className="pointer-events-none absolute -start-[9px] top-1.5 bottom-1.5 w-0.5 rounded-full bg-primary" /> : null}
+            {isActive ? <span aria-hidden className="top-1.5 bottom-1.5 w-0.5 pointer-events-none absolute -start-[9px] rounded-full bg-primary" /> : null}
             <SidebarMenuButton size="s" href={child.href} isActive={isActive} onClick={(e: React.MouseEvent) => (nested ? toggleItem(subKey) : onNavClick(e, child))}>
-              <span className="flex min-w-0 flex-1 items-center gap-2">
+              <span className="min-w-0 gap-2 flex flex-1 items-center">
                 {child.icon}
                 <span className="truncate">{child.label}</span>
               </span>
@@ -246,9 +234,9 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
     return (
       <Sidebar position={position} variant={variant} className={cn("select-none", className)}>
         {header ? <div className="w-[240px] shrink-0">{header}</div> : null}
-        <div className="relative flex min-w-0 flex-1 items-center overflow-hidden">
-          <nav className="no-scrollbar flex min-w-0 flex-1 items-center justify-start overflow-x-auto px-2 py-1 select-none">
-            <div className="mx-auto flex shrink-0 items-center gap-1 rounded-2xl border border-border/60 bg-accent/30 p-1 shadow-2xs backdrop-blur-md">
+        <div className="min-w-0 relative flex flex-1 items-center overflow-hidden">
+          <nav className="no-scrollbar min-w-0 px-2 py-1 flex flex-1 items-center justify-start overflow-x-auto select-none">
+            <div className="gap-1 rounded-2xl p-1 shadow-2xs backdrop-blur-md mx-auto flex shrink-0 items-center border border-border/60 bg-accent/30">
               {config.flatMap((section, sIdx) =>
                 section.items.map((item, iIdx) => {
                   if (item.component) {
@@ -269,10 +257,8 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
                           variant="ghost"
                           size="s"
                           className={cn(
-                            "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200",
-                            isPillActive
-                              ? "border border-primary/40 bg-primary/15 font-bold text-primary shadow-xs ring-1 ring-primary/20"
-                              : "border border-transparent text-grey hover:bg-accent/60 hover:text-foreground"
+                            "gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold flex shrink-0 cursor-pointer items-center whitespace-nowrap transition-all duration-200",
+                            isPillActive ? "font-bold shadow-xs border border-primary/40 bg-primary/15 text-primary ring-1 ring-primary/20" : "border border-transparent text-grey hover:bg-accent/60 hover:text-foreground"
                           )}
                         >
                           {item.icon}
@@ -297,10 +283,8 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
                       variant="ghost"
                       size="s"
                       className={cn(
-                        "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200",
-                        isPillActive
-                          ? "border border-primary/40 bg-primary/15 font-bold text-primary shadow-xs ring-1 ring-primary/20"
-                          : "border border-transparent text-grey hover:bg-accent/60 hover:text-foreground"
+                        "gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold flex shrink-0 cursor-pointer items-center whitespace-nowrap transition-all duration-200",
+                        isPillActive ? "font-bold shadow-xs border border-primary/40 bg-primary/15 text-primary ring-1 ring-primary/20" : "border border-transparent text-grey hover:bg-accent/60 hover:text-foreground"
                       )}
                       onClick={(e) => handleNavClick(e, item)}
                     >
@@ -325,7 +309,7 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
         {config.map((section, sIdx) => (
           <SidebarGroup key={`${section.dataKey ?? section.section}-${sIdx}`}>
             <SidebarGroupLabel className="gap-1.5">
-              <span className="flex min-w-0 items-center gap-1.5">
+              <span className="min-w-0 gap-1.5 flex items-center">
                 {renderSectionIcon(section.leftIcon ?? section.icon)}
                 <span className="truncate">{section.section}</span>
               </span>
@@ -358,16 +342,14 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
                         }
                       }}
                     >
-                      <span className="flex min-w-0 flex-1 items-center gap-2">
+                      <span className="min-w-0 gap-2 flex flex-1 items-center">
                         {item.icon}
                         <span className="truncate">{item.label}</span>
                       </span>
                       {badgeText ? <Badge variant="secondary">{badgeText}</Badge> : null}
                       {hasChildren ? <IconChevronDown className={cn("size-3.5 transition-transform", isOpen && "rotate-180")} /> : null}
                     </SidebarMenuButton>
-                    {hasChildren && item.children && isOpen
-                      ? renderVerticalSubMenu(item.children, key, pathname, searchParams, allPaths, openItems, toggleItem, handleNavClick)
-                      : null}
+                    {hasChildren && item.children && isOpen ? renderVerticalSubMenu(item.children, key, pathname, searchParams, allPaths, openItems, toggleItem, handleNavClick) : null}
                   </SidebarMenuItem>
                 )
               })}

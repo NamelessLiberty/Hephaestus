@@ -157,7 +157,7 @@ export function ContextMenuContent({ className, style, onKeyDown, ...props }: Co
         visibility: coords ? "visible" : "hidden",
         ...style,
       }}
-      className={cn("frost materialize-enter z-[120] min-w-44 rounded-(--radius-md) p-1 text-sm text-foreground outline-none", className)}
+      className={cn("frost materialize-enter min-w-44 p-1 text-sm z-[120] rounded-(--radius-md) text-foreground outline-none", className)}
       {...props}
     />,
     document.body
@@ -183,7 +183,7 @@ export function ContextMenuItem({ inset, variant = "default", className, onClick
         ctx?.close()
       }}
       className={cn(
-        "touch-target pressable flex w-full items-center gap-2 rounded-(--radius-sm) px-2.5 py-1.5 text-start text-sm text-foreground outline-none transition-colors hover:bg-accent focus-visible:bg-accent disabled:pointer-events-none disabled:opacity-50 data-[inset=true]:ps-7 data-[variant=destructive]:text-destructive",
+        "touch-target pressable gap-2 px-2.5 py-1.5 text-sm data-[inset=true]:ps-7 flex w-full items-center rounded-(--radius-sm) text-start text-foreground transition-colors outline-none hover:bg-accent focus-visible:bg-accent disabled:pointer-events-none disabled:opacity-50 data-[variant=destructive]:text-destructive",
         className
       )}
       {...props}
@@ -204,7 +204,7 @@ export function ContextMenuSeparator({ className, ...props }: React.HTMLAttribut
 }
 
 export function ContextMenuShortcut({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
-  return <span data-slot="context-menu-shortcut" className={cn("text-vibrant-muted ms-auto text-xs tracking-widest", className)} {...props} />
+  return <span data-slot="context-menu-shortcut" className={cn("text-vibrant-muted text-xs tracking-widest ms-auto", className)} {...props} />
 }
 
 export function ContextMenuSub({ children }: { children?: React.ReactNode }) {
@@ -228,11 +228,11 @@ export function ContextMenuSubTrigger({ inset, className, children, ...props }: 
       tabIndex={-1}
       data-slot="context-menu-sub-trigger"
       data-inset={inset}
-      className={cn("touch-target flex cursor-default items-center rounded-(--radius-sm) px-2.5 py-1.5 text-sm select-none hover:bg-accent focus-visible:bg-accent data-[inset=true]:ps-7", className)}
+      className={cn("touch-target px-2.5 py-1.5 text-sm data-[inset=true]:ps-7 flex cursor-default items-center rounded-(--radius-sm) select-none hover:bg-accent focus-visible:bg-accent", className)}
       {...props}
     >
       {children}
-      <IconChevronRight className="rtl-flip ms-auto size-4" aria-hidden="true" />
+      <IconChevronRight className="rtl-flip size-4 ms-auto" aria-hidden="true" />
     </div>
   )
 }
@@ -240,13 +240,13 @@ export function ContextMenuSubTrigger({ inset, className, children, ...props }: 
 export function ContextMenuSubContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   const sub = React.useContext(ContextMenuSubContext)
   if (!sub?.open) return null
-  return <div role="menu" data-slot="context-menu-sub-content" className={cn("frost materialize-enter absolute start-full top-0 z-[130] ms-1 min-w-40 rounded-(--radius-md) p-1 text-sm text-foreground", className)} {...props} />
+  return <div role="menu" data-slot="context-menu-sub-content" className={cn("frost materialize-enter top-0 ms-1 min-w-40 p-1 text-sm absolute start-full z-[130] rounded-(--radius-md) text-foreground", className)} {...props} />
 }
 
 export function ContextMenuCheckboxItem({ checked, className, children, ...props }: ContextMenuItemProps & { checked?: boolean }) {
   return (
     <ContextMenuItem role="menuitemcheckbox" aria-checked={Boolean(checked)} className={cn("pe-7", className)} {...props}>
-      <span className="flex size-4 items-center justify-center">{checked ? <IconCheck className="size-4 text-primary" aria-hidden="true" /> : null}</span>
+      <span className="size-4 flex items-center justify-center">{checked ? <IconCheck className="size-4 text-primary" aria-hidden="true" /> : null}</span>
       {children}
     </ContextMenuItem>
   )

@@ -97,7 +97,7 @@ export const sliderThumbVariants = cva(
       },
       orientation: {
         horizontal: "top-1/2 -translate-x-1/2 -translate-y-1/2",
-        vertical: "start-1/2 h-2.5 w-6 -translate-x-1/2 translate-y-1/2",
+        vertical: "h-2.5 w-6 start-1/2 -translate-x-1/2 translate-y-1/2",
       },
     },
     defaultVariants: {

@@ -22,9 +22,9 @@ const tabsTriggerVariants = cva(
   {
     variants: {
       variant: {
-        default: "z-10 rounded-t-(--radius-xs) pb-2.5 data-[state=active]:font-semibold data-[state=active]:text-foreground",
-        line: "z-10 rounded-t-(--radius-xs) pb-2.5 data-[state=active]:font-semibold data-[state=active]:text-foreground",
-        pill: "z-10 rounded-(--radius-sm) data-[state=active]:font-semibold data-[state=active]:text-foreground",
+        default: "pb-2.5 data-[state=active]:font-semibold z-10 rounded-t-(--radius-xs) data-[state=active]:text-foreground",
+        line: "pb-2.5 data-[state=active]:font-semibold z-10 rounded-t-(--radius-xs) data-[state=active]:text-foreground",
+        pill: "data-[state=active]:font-semibold z-10 rounded-(--radius-sm) data-[state=active]:text-foreground",
       },
       size: {
         s: "h-7 px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5",

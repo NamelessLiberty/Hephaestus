@@ -20,7 +20,7 @@ const CHARSET_PRESETS: Record<TextDecodeCharsetPreset, string> = {
   symbols: "!@#$%^&*()_+-=[]{}|;:<>?/",
 }
 
-export const textDecodeVariants = cva("inline-block leading-relaxed transition-colors", {
+export const textDecodeVariants = cva("leading-relaxed inline-block transition-colors", {
   variants: {
     variant: {
       default: "text-foreground",
@@ -60,9 +60,7 @@ export const textDecodeVariants = cva("inline-block leading-relaxed transition-c
   },
 })
 
-export interface TextDecodeProps
-  extends Omit<React.HTMLAttributes<HTMLElement>, "children">,
-    VariantProps<typeof textDecodeVariants> {
+export interface TextDecodeProps extends Omit<React.HTMLAttributes<HTMLElement>, "children">, VariantProps<typeof textDecodeVariants> {
   /** Target string to scramble and resolve into place. */
   text?: string
   /** Optional string child used when `text` is omitted. */
@@ -148,9 +146,7 @@ export function TextDecode({
 
   const targetChars = React.useMemo(() => Array.from(target), [target])
   const [runNonce, setRunNonce] = React.useState(0)
-  const [rendered, setRendered] = React.useState<Array<{ char: string; resolved: boolean }>>(() =>
-    targetChars.map((char) => ({ char, resolved: trigger === "hover" }))
-  )
+  const [rendered, setRendered] = React.useState<Array<{ char: string; resolved: boolean }>>(() => targetChars.map((char) => ({ char, resolved: trigger === "hover" })))
 
   const onCompleteRef = React.useRef(onComplete)
   onCompleteRef.current = onComplete
@@ -160,8 +156,7 @@ export function TextDecode({
   }, [])
 
   React.useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    const prefersReducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
 
     if (prefersReducedMotion || targetChars.length === 0 || (trigger === "manual" && !active)) {
       setRendered(targetChars.map((char) => ({ char, resolved: true })))
@@ -220,19 +215,10 @@ export function TextDecode({
   const Tag = as as React.ElementType
 
   return (
-    <Tag
-      data-slot="text-decode"
-      aria-label={target}
-      className={cn(textDecodeVariants({ variant, size, weight, align }), className)}
-      onMouseEnter={handleMouseEnter}
-      {...props}
-    >
+    <Tag data-slot="text-decode" aria-label={target} className={cn(textDecodeVariants({ variant, size, weight, align }), className)} onMouseEnter={handleMouseEnter} {...props}>
       <span aria-hidden="true">
         {rendered.map((item, index) => (
-          <span
-            key={index}
-            className={!item.resolved ? cn("opacity-75", scrambledClassName) : undefined}
-          >
+          <span key={index} className={!item.resolved ? cn("opacity-75", scrambledClassName) : undefined}>
             {item.char}
           </span>
         ))}

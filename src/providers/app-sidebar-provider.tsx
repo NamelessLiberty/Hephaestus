@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { readSharedPreference, writeSharedCookie } from "../lib/shared-cookie"
 import { SidebarProvider as BaseSidebarProvider } from "./sidebar-provider"
 import type { SidebarPosition } from "./sidebar-provider"
 
@@ -68,14 +69,7 @@ function matchesKey(target: { dataKey?: string; label?: string; section?: string
   return target.dataKey === name || target.label === name || target.section === name
 }
 
-export function AppSidebarProvider({
-  children,
-  initialConfig = [],
-  defaultPosition = "left",
-  storageKey = DEFAULT_STORAGE_KEY,
-  defaultOpen = true,
-  ...sidebarProps
-}: AppSidebarProviderProps) {
+export function AppSidebarProvider({ children, initialConfig = [], defaultPosition = "left", storageKey = DEFAULT_STORAGE_KEY, defaultOpen = true, ...sidebarProps }: AppSidebarProviderProps) {
   const [sidebarConfig, setSidebarConfig] = React.useState<AppSidebarConfig>(initialConfig)
   const [position, setPositionState] = React.useState<SidebarPosition>(defaultPosition)
 
@@ -84,24 +78,20 @@ export function AppSidebarProvider({
   }, [initialConfig])
 
   React.useEffect(() => {
-    try {
-      const stored = localStorage.getItem(storageKey) as SidebarPosition | null
-      if (stored && VALID_POSITIONS.includes(stored)) {
-        setPositionState(stored)
-      }
-    } catch {
-      // Ignore storage access errors
+    const stored = readSharedPreference(storageKey) as SidebarPosition | null
+    if (stored && VALID_POSITIONS.includes(stored)) {
+      setPositionState(stored)
     }
   }, [storageKey])
 
   const setPosition = React.useCallback(
     (newPos: SidebarPosition) => {
       setPositionState(newPos)
+      writeSharedCookie(storageKey, newPos)
       try {
-        localStorage.setItem(storageKey, newPos)
         window.dispatchEvent(new CustomEvent(POSITION_EVENT_NAME, { detail: { storageKey, pos: newPos } }))
       } catch {
-        // Ignore storage errors
+        // Ignore event dispatch errors
       }
     },
     [storageKey]
@@ -163,9 +153,7 @@ export function AppSidebarProvider({
   }, [])
 
   const removeItem = React.useCallback((sectionName: string, itemLabel: string) => {
-    setSidebarConfig((prev) =>
-      prev.map((sec) => (matchesKey(sec, sectionName) ? { ...sec, items: sec.items.filter((i) => !matchesKey(i, itemLabel)) } : sec))
-    )
+    setSidebarConfig((prev) => prev.map((sec) => (matchesKey(sec, sectionName) ? { ...sec, items: sec.items.filter((i) => !matchesKey(i, itemLabel)) } : sec)))
   }, [])
 
   const removeChild = React.useCallback((sectionName: string, parentLabel: string, childLabel: string) => {
@@ -174,20 +162,14 @@ export function AppSidebarProvider({
         if (!matchesKey(sec, sectionName)) return sec
         return {
           ...sec,
-          items: sec.items.map((item) =>
-            matchesKey(item, parentLabel) ? { ...item, children: item.children?.filter((c) => !matchesKey(c, childLabel)) } : item
-          ),
+          items: sec.items.map((item) => (matchesKey(item, parentLabel) ? { ...item, children: item.children?.filter((c) => !matchesKey(c, childLabel)) } : item)),
         }
       })
     )
   }, [])
 
   const updateBadge = React.useCallback((sectionName: string, itemLabel: string, badge: string | number) => {
-    setSidebarConfig((prev) =>
-      prev.map((sec) =>
-        matchesKey(sec, sectionName) ? { ...sec, items: sec.items.map((i) => (matchesKey(i, itemLabel) ? { ...i, badge } : i)) } : sec
-      )
-    )
+    setSidebarConfig((prev) => prev.map((sec) => (matchesKey(sec, sectionName) ? { ...sec, items: sec.items.map((i) => (matchesKey(i, itemLabel) ? { ...i, badge } : i)) } : sec)))
   }, [])
 
   const updateChildBadge = React.useCallback((sectionName: string, parentLabel: string, childLabel: string, badge: string | number) => {
@@ -196,9 +178,7 @@ export function AppSidebarProvider({
         if (!matchesKey(sec, sectionName)) return sec
         return {
           ...sec,
-          items: sec.items.map((item) =>
-            matchesKey(item, parentLabel) ? { ...item, children: item.children?.map((c) => (matchesKey(c, childLabel) ? { ...c, badge } : c)) } : item
-          ),
+          items: sec.items.map((item) => (matchesKey(item, parentLabel) ? { ...item, children: item.children?.map((c) => (matchesKey(c, childLabel) ? { ...c, badge } : c)) } : item)),
         }
       })
     )

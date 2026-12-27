@@ -21,27 +21,10 @@ const PIXEL_SHAPE_PATHS = [
  * Renders geometric redaction glyphs without ever placing sensitive text in the DOM
  * and without relying on CSS blur filters.
  */
-export function RedactionGlyphs({
-  maskStyle = "pixel",
-  length = DEFAULT_FIXED_MASK_LENGTH,
-  className,
-}: {
-  maskStyle?: PasswordMaskStyle
-  length?: number
-  className?: string
-}) {
+export function RedactionGlyphs({ maskStyle = "pixel", length = DEFAULT_FIXED_MASK_LENGTH, className }: { maskStyle?: PasswordMaskStyle; length?: number; className?: string }) {
   const count = Math.max(1, Math.min(64, length))
   return (
-    <span
-      aria-hidden="true"
-      data-slot="redaction-glyphs"
-      data-mask-style={maskStyle}
-      className={cn(
-        "inline-flex flex-wrap items-center select-none",
-        maskStyle === "bars" || maskStyle === "pixel" ? "gap-1.5" : "gap-2",
-        className
-      )}
-    >
+    <span aria-hidden="true" data-slot="redaction-glyphs" data-mask-style={maskStyle} className={cn("inline-flex flex-wrap items-center select-none", maskStyle === "bars" || maskStyle === "pixel" ? "gap-1.5" : "gap-2", className)}>
       {Array.from({ length: count }, (_, idx) => {
         if (maskStyle === "pixel") {
           const d = PIXEL_SHAPE_PATHS[idx % PIXEL_SHAPE_PATHS.length]!
@@ -52,7 +35,7 @@ export function RedactionGlyphs({
           )
         }
         if (maskStyle === "bars") {
-          return <span key={idx} className="h-[3px] w-2.5 shrink-0 rounded-full bg-foreground/85" />
+          return <span key={idx} className="w-2.5 h-[3px] shrink-0 rounded-full bg-foreground/85" />
         }
         if (maskStyle === "blocks") {
           return <span key={idx} className="size-[7px] shrink-0 rounded-[2px] bg-foreground/85" />
@@ -142,10 +125,7 @@ export function RedactedBlock({
       data-revealed={isRevealed ? "true" : "false"}
       tabIndex={rehideOnBlur ? -1 : undefined}
       onBlur={handleBlur}
-      className={cn(
-        "relative flex items-start justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm outline-none focus-within:border-primary/60",
-        className
-      )}
+      className={cn("gap-2 bg-card px-3 py-2 text-sm relative flex items-start justify-between rounded-lg border border-border outline-none focus-within:border-primary/60", className)}
       {...props}
     >
       <div className="min-w-0 flex-1">
@@ -156,7 +136,7 @@ export function RedactedBlock({
             type="button"
             onClick={() => setRevealed(true)}
             aria-label={`${revealLabel} ${label}`}
-            className="flex w-full cursor-pointer flex-col items-start gap-2 rounded text-start outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            className="gap-2 rounded flex w-full cursor-pointer flex-col items-start text-start outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
             <span className="sr-only">{label} (hidden)</span>
             {Array.from({ length: Math.max(1, rows) }, (_, rowIdx) => (
@@ -164,7 +144,7 @@ export function RedactedBlock({
             ))}
           </button>
         ) : (
-          <div className="flex flex-col items-start gap-2" aria-label={`${label} (hidden)`}>
+          <div className="gap-2 flex flex-col items-start" aria-label={`${label} (hidden)`}>
             {Array.from({ length: Math.max(1, rows) }, (_, rowIdx) => (
               <RedactionGlyphs key={rowIdx} maskStyle={maskStyle} length={fixedMaskLength} />
             ))}
@@ -173,16 +153,7 @@ export function RedactedBlock({
       </div>
 
       {showToggle && (
-        <Button
-          type="button"
-          variant="ghost"
-          size="s"
-          iconOnly
-          aria-label={isRevealed ? `${hideLabel} ${label}` : `${revealLabel} ${label}`}
-          aria-pressed={isRevealed}
-          onClick={() => setRevealed(!isRevealed)}
-          className="shrink-0"
-        >
+        <Button type="button" variant="ghost" size="s" iconOnly aria-label={isRevealed ? `${hideLabel} ${label}` : `${revealLabel} ${label}`} aria-pressed={isRevealed} onClick={() => setRevealed(!isRevealed)} className="shrink-0">
           {isRevealed ? <IconEyeOff className="size-4" aria-hidden="true" /> : <IconEye className="size-4" aria-hidden="true" />}
         </Button>
       )}

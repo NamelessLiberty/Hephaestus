@@ -15,9 +15,7 @@ const DEFAULT_OFFSET = 6
  * Class-variance-authority definition for {@link SelectContent}.
  * Always uses the canonical `.frost` translucent glass material.
  */
-export const selectContentVariants = cva(
-  "frost materialize-enter fixed z-[120] max-h-72 overflow-y-auto rounded-(--radius-md) p-1 text-foreground outline-none scrollbar scrollbar-thin scroll-edge-fade-y"
-)
+export const selectContentVariants = cva("frost materialize-enter max-h-72 p-1 scrollbar scroll-edge-fade-y fixed z-[120] scrollbar-thin overflow-y-auto rounded-(--radius-md) text-foreground outline-none")
 
 export interface SelectContentProps extends React.ComponentPropsWithoutRef<"div"> {
   offset?: number
@@ -41,9 +39,7 @@ export function SelectContent({ className, offset = DEFAULT_OFFSET, style, child
   React.useEffect(() => {
     if (!open) return
     const raf = requestAnimationFrame(() => {
-      const target =
-        contentRef.current?.querySelector<HTMLElement>('[role="option"][data-selected=true]:not([aria-disabled="true"])') ??
-        contentRef.current?.querySelector<HTMLElement>('[role="option"]:not([aria-disabled="true"])')
+      const target = contentRef.current?.querySelector<HTMLElement>('[role="option"][data-selected=true]:not([aria-disabled="true"])') ?? contentRef.current?.querySelector<HTMLElement>('[role="option"]:not([aria-disabled="true"])')
       target?.focus()
     })
     return () => cancelAnimationFrame(raf)

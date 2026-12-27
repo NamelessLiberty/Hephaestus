@@ -48,7 +48,7 @@ export type CalendarCaptionLayout = "label" | "dropdown"
  */
 export type CalendarEffect = "none" | "frost"
 
-const calendarVariants = cva("p-4.5 w-fit rounded-(--radius-md) bg-surface text-foreground shadow-(--shadow-surface) select-none tabular-nums", {
+const calendarVariants = cva("p-4.5 w-fit rounded-(--radius-md) bg-surface text-foreground tabular-nums shadow-(--shadow-surface) select-none", {
   variants: {
     effect: {
       none: "",
@@ -225,8 +225,8 @@ function CalendarDayCell({ day, monthDate, today, mode, selected, showOutsideDay
         "size-8.5 text-xs font-medium relative flex cursor-pointer items-center justify-center rounded-full transition-all outline-none",
         "hover:bg-(--surface-well-hover) hover:text-foreground focus-visible:shadow-(--focus-ring)",
         "disabled:pointer-events-none disabled:opacity-35",
-        isOutside && "text-muted-foreground font-normal",
-        isToday && !isSelected && "ring-1.5 ring-primary/70 font-semibold text-foreground",
+        isOutside && "font-normal text-muted-foreground",
+        isToday && !isSelected && "ring-1.5 font-semibold text-foreground ring-primary/70",
         isInRange && "rounded-none bg-[color-mix(in_srgb,var(--primary)_18%,transparent)]",
         isRangeStart && "rounded-s-full rounded-e-none",
         isRangeEnd && "rounded-s-none rounded-e-full",
@@ -355,7 +355,18 @@ function CalendarMonthPanel({
           </div>
         ))}
         {grid.map((day, idx) => (
-          <CalendarDayCell key={idx} day={day} monthDate={monthDate} today={today} mode={mode} selected={selected} showOutsideDays={showOutsideDays} isDisabled={isDateDisabled(day, minDate, maxDate, disabled)} dayFormatter={dayFormatter} onPick={onPick} />
+          <CalendarDayCell
+            key={idx}
+            day={day}
+            monthDate={monthDate}
+            today={today}
+            mode={mode}
+            selected={selected}
+            showOutsideDays={showOutsideDays}
+            isDisabled={isDateDisabled(day, minDate, maxDate, disabled)}
+            dayFormatter={dayFormatter}
+            onPick={onPick}
+          />
         ))}
       </div>
     </div>
@@ -392,10 +403,7 @@ export function Calendar({
   const activeLocale = locale ?? i18n.locale
   const activeCalendar = calendarSystem ?? i18n.calendarSystem
   const activeNumberingSystem = numberingSystem ?? i18n.numberingSystem
-  const intlLocale = React.useMemo(
-    () => buildIntlLocale(activeLocale, { calendar: activeCalendar, numberingSystem: activeNumberingSystem }),
-    [activeLocale, activeCalendar, activeNumberingSystem]
-  )
+  const intlLocale = React.useMemo(() => buildIntlLocale(activeLocale, { calendar: activeCalendar, numberingSystem: activeNumberingSystem }), [activeLocale, activeCalendar, activeNumberingSystem])
 
   const isSelControlled = selectedProp !== undefined
   const [internalSel, setInternalSel] = React.useState(defaultSelected)
@@ -427,10 +435,7 @@ export function Calendar({
   }
 
   const weekdays = React.useMemo(() => getWeekdayHeaders(intlLocale, weekStartsOn), [intlLocale, weekStartsOn])
-  const monthNames = React.useMemo(
-    () => getMonthNames(activeLocale, activeCalendar, activeNumberingSystem),
-    [activeLocale, activeCalendar, activeNumberingSystem]
-  )
+  const monthNames = React.useMemo(() => getMonthNames(activeLocale, activeCalendar, activeNumberingSystem), [activeLocale, activeCalendar, activeNumberingSystem])
   const monthFormatter = React.useMemo(() => {
     try {
       return new Intl.DateTimeFormat(intlLocale, {
@@ -468,13 +473,7 @@ export function Calendar({
   const monthsToRender = Array.from({ length: numberOfMonths }, (_, offset) => addMonths(activeMonth, offset))
 
   return (
-    <div
-      data-slot="calendar"
-      data-calendar={activeCalendar}
-      data-numbering-system={activeNumberingSystem}
-      className={cn(calendarVariants({ effect }), className)}
-      {...props}
-    >
+    <div data-slot="calendar" data-calendar={activeCalendar} data-numbering-system={activeNumberingSystem} className={cn(calendarVariants({ effect }), className)} {...props}>
       <div className="gap-6 flex flex-wrap">
         {monthsToRender.map((monthDate, monthIdx) => (
           <CalendarMonthPanel

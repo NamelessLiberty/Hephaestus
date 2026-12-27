@@ -23,13 +23,7 @@ export function resolvePhysicalSide(side: FloatingSide, isRtl: boolean): "top" |
   return side
 }
 
-export function computeFloatingCoords(
-  trigger: HTMLElement,
-  content: HTMLElement,
-  side: FloatingSide,
-  align: FloatingAlign,
-  offset: number
-): FloatingCoords {
+export function computeFloatingCoords(trigger: HTMLElement, content: HTMLElement, side: FloatingSide, align: FloatingAlign, offset: number): FloatingCoords {
   const tRect = trigger.getBoundingClientRect()
   const cWidth = content.offsetWidth || content.getBoundingClientRect().width
   const cHeight = content.offsetHeight || content.getBoundingClientRect().height
@@ -78,8 +72,7 @@ export function computeFloatingCoords(
   const clampedTop = Math.max(VIEWPORT_PADDING, Math.min(top, window.innerHeight - cHeight - VIEWPORT_PADDING))
   const clampedLeft = Math.max(VIEWPORT_PADDING, Math.min(left, window.innerWidth - cWidth - VIEWPORT_PADDING))
 
-  const originX =
-    resolvedSide === "right" ? "0%" : resolvedSide === "left" ? "100%" : align === "center" ? "50%" : (align === "end" && !isRtl) || (align === "start" && isRtl) ? "100%" : "0%"
+  const originX = resolvedSide === "right" ? "0%" : resolvedSide === "left" ? "100%" : align === "center" ? "50%" : (align === "end" && !isRtl) || (align === "start" && isRtl) ? "100%" : "0%"
   const originY = resolvedSide === "bottom" ? "0%" : resolvedSide === "top" ? "100%" : align === "center" ? "50%" : align === "end" ? "100%" : "0%"
 
   return {

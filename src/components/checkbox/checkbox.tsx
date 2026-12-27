@@ -35,8 +35,7 @@ export const checkboxVariants = cva(
   {
     variants: {
       variant: {
-        primary:
-          "data-checked:rounded-full data-checked:bg-primary data-checked:text-primary-foreground data-[state=indeterminate]:rounded-full data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
+        primary: "data-checked:rounded-full data-checked:bg-primary data-checked:text-primary-foreground data-[state=indeterminate]:rounded-full data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
         secondary:
           "data-checked:rounded-full data-checked:bg-secondary data-checked:text-secondary-foreground data-[state=indeterminate]:rounded-full data-[state=indeterminate]:bg-secondary data-[state=indeterminate]:text-secondary-foreground",
         dim: "data-checked:rounded-full data-checked:bg-foreground data-checked:text-background data-[state=indeterminate]:rounded-full data-[state=indeterminate]:bg-foreground data-[state=indeterminate]:text-background",

@@ -164,10 +164,7 @@ function VerticalSidebarExpandableItem({
             disabled={item.disabled}
             startIcon={item.icon}
             onClick={item.href !== undefined ? handleSelect : () => setOpen((prev) => !prev)}
-            className={cn(
-              "h-9 min-w-0 gap-2.5 px-2.5 text-sm flex-1 justify-start",
-              active ? "font-semibold text-primary hover:bg-transparent hover:text-primary" : "text-foreground/80 hover:text-foreground"
-            )}
+            className={cn("h-9 min-w-0 gap-2.5 px-2.5 text-sm flex-1 justify-start", active ? "font-semibold text-primary hover:bg-transparent hover:text-primary" : "text-foreground/80 hover:text-foreground")}
           >
             <span className="truncate">{item.label}</span>
             {badgeText !== null ? (

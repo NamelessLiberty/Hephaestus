@@ -258,7 +258,7 @@ export function RadialMenu({ open, onOpenChange, items, anchorRef, radius = DEFA
   const menuBody = (
     <>
       {/* Backdrop to dismiss on outside tap */}
-      <div aria-hidden="true" onClick={() => onOpenChange(false)} className="fixed inset-0 z-[55] bg-(--frost-scrim) transition-opacity duration-200 motion-reduce:transition-none" />
+      <div aria-hidden="true" onClick={() => onOpenChange(false)} className="inset-0 fixed z-[55] bg-(--frost-scrim) transition-opacity duration-200 motion-reduce:transition-none" />
 
       {/* Orbit container centered on the middle icon, spanning the top half */}
       <div
@@ -328,7 +328,7 @@ export function RadialMenu({ open, onOpenChange, items, anchorRef, radius = DEFA
           const nodeClasses = cn(
             radialMenuVariants({ effect }),
             "group size-11 absolute flex cursor-pointer items-center justify-center rounded-full hover:scale-110 active:scale-95",
-            item.isActive && "border-primary/80 ring-primary/45 ring-2"
+            item.isActive && "border-primary/80 ring-2 ring-primary/45"
           )
 
           const handleItemClick = (e: React.MouseEvent) => {

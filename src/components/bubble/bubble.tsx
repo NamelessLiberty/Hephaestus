@@ -8,7 +8,7 @@ export const bubbleVariants = cva("gap-1 px-3.5 py-2.5 text-sm leading-relaxed r
   variants: {
     variant: {
       default: "border border-border bg-surface text-foreground",
-      primary: "text-white bg-primary",
+      primary: "bg-primary text-white",
       muted: "bg-accent text-foreground",
     },
   },

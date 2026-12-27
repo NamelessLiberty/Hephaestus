@@ -68,14 +68,7 @@ export type HoverCardTriggerProps = React.HTMLAttributes<HTMLSpanElement>
 
 export function HoverCardTrigger({ className, ...props }: HoverCardTriggerProps) {
   const ctx = React.useContext(HoverCardContext)
-  return (
-    <span
-      data-slot="hover-card-trigger"
-      aria-describedby={ctx?.open ? ctx.contentId : undefined}
-      className={cn("inline-flex cursor-pointer", className)}
-      {...props}
-    />
-  )
+  return <span data-slot="hover-card-trigger" aria-describedby={ctx?.open ? ctx.contentId : undefined} className={cn("inline-flex cursor-pointer", className)} {...props} />
 }
 
 export type HoverCardContentProps = React.HTMLAttributes<HTMLDivElement>
@@ -84,13 +77,5 @@ export function HoverCardContent({ className, ...props }: HoverCardContentProps)
   const ctx = React.useContext(HoverCardContext)
   if (!ctx?.open) return null
 
-  return (
-    <div
-      id={ctx.contentId}
-      role="region"
-      data-slot="hover-card-content"
-      className={cn("frost materialize-enter absolute start-0 top-full z-50 mt-2 w-64 rounded-(--radius-md) p-3.5 text-sm text-foreground", className)}
-      {...props}
-    />
-  )
+  return <div id={ctx.contentId} role="region" data-slot="hover-card-content" className={cn("frost materialize-enter start-0 mt-2 w-64 p-3.5 text-sm absolute top-full z-50 rounded-(--radius-md) text-foreground", className)} {...props} />
 }

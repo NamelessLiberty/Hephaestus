@@ -13,9 +13,7 @@ test.describe("LanguageSelector cascading dropdowns", () => {
     await expect(variantSelect).toBeVisible()
     await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN")
 
-    const optionValues = await variantSelect.locator("option").evaluateAll((opts) =>
-      opts.map((opt) => (opt as HTMLOptionElement).value)
-    )
+    const optionValues = await variantSelect.locator("option").evaluateAll((opts) => opts.map((opt) => (opt as HTMLOptionElement).value))
     expect(optionValues).toEqual(["zh-CN", "zh-TW", "zh-HK", "yue", "wuu"])
 
     await variantSelect.selectOption("yue")
@@ -36,9 +34,7 @@ test.describe("LanguageSelector cascading dropdowns", () => {
     await expect(variantSelect).toBeVisible()
     await expect(page.locator("html")).toHaveAttribute("lang", "en-US")
 
-    const optionValues = await variantSelect.locator("option").evaluateAll((opts) =>
-      opts.map((opt) => (opt as HTMLOptionElement).value)
-    )
+    const optionValues = await variantSelect.locator("option").evaluateAll((opts) => opts.map((opt) => (opt as HTMLOptionElement).value))
     expect(optionValues).toEqual(["en-US", "en-GB", "en-AU"])
 
     await variantSelect.selectOption("en-GB")
@@ -58,9 +54,7 @@ test.describe("LanguageSelector cascading dropdowns", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "ar")
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
 
-    const optionValues = await variantSelect.locator("option").evaluateAll((opts) =>
-      opts.map((opt) => (opt as HTMLOptionElement).value)
-    )
+    const optionValues = await variantSelect.locator("option").evaluateAll((opts) => opts.map((opt) => (opt as HTMLOptionElement).value))
     expect(optionValues).toEqual(["ar", "ar-EG", "apc"])
 
     await variantSelect.selectOption("ar-EG")
@@ -88,17 +82,13 @@ test.describe("LanguageSelector cascading dropdowns", () => {
     await page.goto("/?theme=dark&locale=zh-HK")
     await expect(page.getByTestId("variant-select")).toBeVisible()
 
-    const desktopOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
-    )
+    const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)
     expect(desktopOverflow).toBe(false)
     await expectNoAxeViolations(page)
 
     await page.setViewportSize({ width: 320, height: 720 })
     await page.waitForTimeout(50)
-    const mobileOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
-    )
+    const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)
     expect(mobileOverflow).toBe(false)
     await expectNoAxeViolations(page)
   })

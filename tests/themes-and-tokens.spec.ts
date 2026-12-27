@@ -60,7 +60,10 @@ test.describe("Themes, tokens, and responsive viewports", () => {
     await page.emulateMedia({ reducedMotion: "reduce" })
     await page.goto("/?theme=dark")
     await page.addStyleTag({ content: ".frost, .frost-heavy { backdrop-filter: none !important; }" })
-    const bf = await page.locator('[data-slot="toast-stack-item"]').first().evaluate((el) => getComputedStyle(el).backdropFilter)
+    const bf = await page
+      .locator('[data-slot="toast-stack-item"]')
+      .first()
+      .evaluate((el) => getComputedStyle(el).backdropFilter)
     expect(bf).toBe("none")
 
     await page.getByTestId("open-dialog").click()

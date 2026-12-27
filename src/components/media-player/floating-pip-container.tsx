@@ -119,20 +119,20 @@ export function FloatingPipContainer({ title, subtitle, onExpand, onClose, child
         width: size.width,
         height: size.height,
       }}
-      className={cn("group rounded-xl border-white/20 bg-black shadow-2xl fixed z-50 flex flex-col overflow-hidden border", className)}
+      className={cn("group rounded-xl shadow-2xl fixed z-50 flex flex-col overflow-hidden border border-white/20 bg-black", className)}
     >
       {/* Draggable Title Bar */}
-      <div onPointerDown={startDrag} className="h-8 gap-2 border-white/10 bg-zinc-950/95 px-2.5 text-white flex shrink-0 cursor-grab items-center justify-between border-b active:cursor-grabbing">
+      <div onPointerDown={startDrag} className="h-8 gap-2 bg-zinc-950/95 px-2.5 flex shrink-0 cursor-grab items-center justify-between border-b border-white/10 text-white active:cursor-grabbing">
         <div className="min-w-0 gap-1.5 flex items-center">
-          <IconGripVertical className="size-3.5 text-white/40 shrink-0" />
+          <IconGripVertical className="size-3.5 shrink-0 text-white/40" />
           <span className="text-xs font-medium truncate">{title}</span>
-          {subtitle && <span className="text-white/55 sm:inline hidden truncate text-[11px]">· {subtitle}</span>}
+          {subtitle && <span className="sm:inline hidden truncate text-[11px] text-white/55">· {subtitle}</span>}
         </div>
 
         <div className="gap-1 flex shrink-0 items-center">
           <Tooltip>
             <TooltipTrigger>
-              <button type="button" onClick={onExpand} aria-label="Expand player" className="size-6 text-white/80 hover:bg-white/15 hover:text-white inline-flex items-center justify-center rounded-md">
+              <button type="button" onClick={onExpand} aria-label="Expand player" className="size-6 inline-flex items-center justify-center rounded-md text-white/80 hover:bg-white/15 hover:text-white">
                 <IconMaximize className="size-3.5" />
               </button>
             </TooltipTrigger>
@@ -140,7 +140,7 @@ export function FloatingPipContainer({ title, subtitle, onExpand, onClose, child
           </Tooltip>
           <Tooltip>
             <TooltipTrigger>
-              <button type="button" onClick={onClose} aria-label="Close Mini-Player" className="size-6 text-white/80 hover:bg-red-500/80 hover:text-white inline-flex items-center justify-center rounded-md">
+              <button type="button" onClick={onClose} aria-label="Close Mini-Player" className="size-6 hover:bg-red-500/80 inline-flex items-center justify-center rounded-md text-white/80 hover:text-white">
                 <IconX className="size-3.5" />
               </button>
             </TooltipTrigger>
@@ -150,14 +150,14 @@ export function FloatingPipContainer({ title, subtitle, onExpand, onClose, child
       </div>
 
       {/* Video + Full Controls Content */}
-      <div className="min-h-0 bg-black relative flex-1">
+      <div className="min-h-0 relative flex-1 bg-black">
         {children}
 
         {/* Bottom-Right Resize Handle */}
         <Tooltip>
           <TooltipTrigger className="end-0 bottom-0 absolute z-40">
             <div onPointerDown={startResize} aria-label={t("media.resizePip")} className="size-4 cursor-nwse-resize">
-              <svg viewBox="0 0 16 16" className="text-white/50 hover:text-white size-full">
+              <svg viewBox="0 0 16 16" className="size-full text-white/50 hover:text-white">
                 <path d="M14 6L6 14M14 10L10 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             </div>

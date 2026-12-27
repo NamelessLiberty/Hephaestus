@@ -19,14 +19,7 @@ export interface UseMultiSelectOptions<T extends string = string> {
  * - `Escape` to clear selection
  * - Roving focus tracking (`activeKey`)
  */
-export function useMultiSelect<T extends string = string>({
-  items,
-  selectedKeys: controlledKeys,
-  defaultSelectedKeys,
-  onSelectionChange,
-  multiple = true,
-  disabledKeys,
-}: UseMultiSelectOptions<T>) {
+export function useMultiSelect<T extends string = string>({ items, selectedKeys: controlledKeys, defaultSelectedKeys, onSelectionChange, multiple = true, disabledKeys }: UseMultiSelectOptions<T>) {
   const [internalKeys, setInternalKeys] = React.useState<Set<T>>(() => new Set(defaultSelectedKeys))
   const [activeKey, setActiveKey] = React.useState<T | null>(items[0] ?? null)
   const anchorRef = React.useRef<T | null>(null)

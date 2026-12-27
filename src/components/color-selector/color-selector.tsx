@@ -61,7 +61,13 @@ export function ColorSelector({ value, onValueChange, colors = COLOR_REGISTRY, a
         <Tooltip>
           <TooltipTrigger>
             <label className="size-5 relative flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-border bg-surface">
-              <input type="color" value={value?.startsWith("#") ? value : "#6366f1"} onChange={(e) => onValueChange?.(e.target.value)} className="inset-0 absolute size-full cursor-pointer opacity-0" aria-label={t("colorSelector.customColor")} />
+              <input
+                type="color"
+                value={value?.startsWith("#") ? value : "#6366f1"}
+                onChange={(e) => onValueChange?.(e.target.value)}
+                className="inset-0 absolute size-full cursor-pointer opacity-0"
+                aria-label={t("colorSelector.customColor")}
+              />
               <span className="size-2.5 from-red-500 via-green-500 to-blue-500 rounded-full bg-conic" />
             </label>
           </TooltipTrigger>

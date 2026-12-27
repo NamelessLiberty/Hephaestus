@@ -1,18 +1,7 @@
 import { expect, test } from "@playwright/test"
 import { CALENDAR_SYSTEMS, NUMBERING_SYSTEMS, NUMBER_FORMAT_STYLES } from "../src/lib/intl-format"
 
-const THEMES = [
-  "dark",
-  "light",
-  "amoled",
-  "catppuccin-mocha",
-  "catppuccin-latte",
-  "tokyo-night",
-  "nord",
-  "dracula",
-  "sepia",
-  "snow-storm",
-] as const
+const THEMES = ["dark", "light", "amoled", "catppuccin-mocha", "catppuccin-latte", "tokyo-night", "nord", "dracula", "sepia", "snow-storm"] as const
 
 test.describe("Intl Formatting — Numbers, Numbering Systems & 13 Calendars", () => {
   test("renders decimal, percent, currency, and unit formats", async ({ page }) => {

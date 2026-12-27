@@ -23,13 +23,7 @@ const SCROLL_LOCK_MS = 450
  * Tracks the currently visible section inside a scrollable container and
  * provides a smooth `scrollTo(sectionId)` helper (Discord-style settings navigation).
  */
-export function useScrollSpy({
-  containerRef,
-  sectionIds,
-  attribute = "data-section-id",
-  offset = DEFAULT_OFFSET_PX,
-  enabled = true,
-}: UseScrollSpyOptions) {
+export function useScrollSpy({ containerRef, sectionIds, attribute = "data-section-id", offset = DEFAULT_OFFSET_PX, enabled = true }: UseScrollSpyOptions) {
   const [activeId, setActiveId] = React.useState<string>(() => sectionIds[0] ?? "")
   const lockUntilRef = React.useRef(0)
 
@@ -38,7 +32,7 @@ export function useScrollSpy({
       setActiveId("")
       return
     }
-    setActiveId((prev) => (prev && sectionIds.includes(prev) ? prev : sectionIds[0] ?? ""))
+    setActiveId((prev) => (prev && sectionIds.includes(prev) ? prev : (sectionIds[0] ?? "")))
   }, [sectionIds])
 
   React.useEffect(() => {

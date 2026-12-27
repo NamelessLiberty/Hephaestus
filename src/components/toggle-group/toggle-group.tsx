@@ -69,17 +69,11 @@ export function ToggleGroup({ type = "single", value, defaultValue, onValueChang
 
   return (
     <ToggleGroupContext.Provider value={{ values, toggle, variant, size }}>
-      <div
-        ref={groupRef}
-        role="group"
-        data-slot="toggle-group"
-        className={cn("relative inline-flex items-center gap-0.5 rounded-(--radius-md) bg-(--surface-low) p-1", className)}
-        {...props}
-      >
+      <div ref={groupRef} role="group" data-slot="toggle-group" className={cn("gap-0.5 p-1 relative inline-flex items-center rounded-(--radius-md) bg-(--surface-low)", className)} {...props}>
         {type === "single" && indicator ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-1 left-0 rounded-(--radius-sm) bg-primary transition-[transform,width] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
+            className="inset-y-1 left-0 pointer-events-none absolute rounded-(--radius-sm) bg-primary transition-[transform,width] duration-250 ease-(--ease-expressive) motion-reduce:transition-none"
             style={{ width: `${indicator.width}px`, transform: `translate3d(${indicator.left}px, 0, 0)` }}
           />
         ) : null}

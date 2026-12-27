@@ -15,10 +15,10 @@ export const avatarVariants = cva("group/avatar relative inline-flex shrink-0 it
   variants: {
     size: {
       xs: "size-6 rounded-(--radius-xs) text-[10px]",
-      s: "size-8 rounded-(--radius-sm) text-xs",
-      m: "size-10 rounded-[10px] text-sm",
-      l: "size-12 rounded-(--radius-md) text-base",
-      xl: "size-16 rounded-(--radius-lg) text-lg",
+      s: "size-8 text-xs rounded-(--radius-sm)",
+      m: "size-10 text-sm rounded-[10px]",
+      l: "size-12 text-base rounded-(--radius-md)",
+      xl: "size-16 text-lg rounded-(--radius-lg)",
     },
   },
   defaultVariants: {
@@ -45,12 +45,7 @@ export function Avatar({ className, size = "m", children, ...props }: AvatarProp
 
   return (
     <AvatarContext.Provider value={contextValue}>
-      <div
-        data-slot="avatar"
-        data-size={size}
-        className={cn(avatarVariants({ size }), imageStatus === "loaded" && "bg-transparent", className)}
-        {...props}
-      >
+      <div data-slot="avatar" data-size={size} className={cn(avatarVariants({ size }), imageStatus === "loaded" && "bg-transparent", className)} {...props}>
         {children}
       </div>
     </AvatarContext.Provider>

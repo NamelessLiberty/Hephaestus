@@ -74,24 +74,24 @@ export function MediaPlayerScrubber({ className }: MediaPlayerScrubberProps) {
       className={cn("group h-5 relative flex w-full cursor-pointer items-center", className)}
     >
       {hoverPercent !== null && hoverTime !== null && (
-        <div className="frost pointer-events-none absolute -top-9 -translate-x-1/2 rounded-(--radius-sm) px-2 py-1 text-xs font-medium text-foreground" style={{ insetInlineStart: `${hoverPercent}%` }}>
+        <div className="frost -top-9 px-2 py-1 text-xs font-medium pointer-events-none absolute -translate-x-1/2 rounded-(--radius-sm) text-foreground" style={{ insetInlineStart: `${hoverPercent}%` }}>
           <span className="tabular-nums">{formatMediaTime(hoverTime)}</span>
           {hoverChapter ? <span className="ms-1.5 text-muted-foreground">· {hoverChapter.title}</span> : null}
         </div>
       )}
 
-      <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-white/20 transition-all group-hover:h-2">
-        <div className="absolute inset-y-0 start-0 bg-white/35 transition-all" style={{ width: `${bufferedPct}%` }} />
-        <div className="absolute inset-y-0 start-0 bg-primary transition-all" style={{ width: `${progressPct}%` }} />
+      <div className="h-1.5 group-hover:h-2 relative w-full overflow-hidden rounded-full bg-white/20 transition-all">
+        <div className="inset-y-0 start-0 absolute bg-white/35 transition-all" style={{ width: `${bufferedPct}%` }} />
+        <div className="inset-y-0 start-0 absolute bg-primary transition-all" style={{ width: `${progressPct}%` }} />
         {duration > 0 &&
           chapters.map((ch, idx) => {
             const leftPct = (ch.startSec / duration) * PERCENT_MAX
             if (leftPct <= 0 || leftPct >= PERCENT_MAX) return null
-            return <div key={`${ch.title}-${idx}`} className="absolute inset-y-0 w-0.5 bg-black/70" style={{ insetInlineStart: `${leftPct}%` }} />
+            return <div key={`${ch.title}-${idx}`} className="inset-y-0 w-0.5 absolute bg-black/70" style={{ insetInlineStart: `${leftPct}%` }} />
           })}
       </div>
 
-      <div className="pointer-events-none absolute size-3.5 -translate-x-1/2 rounded-full bg-white shadow transition-transform group-hover:scale-110" style={{ insetInlineStart: `${progressPct}%` }} />
+      <div className="size-3.5 shadow pointer-events-none absolute -translate-x-1/2 rounded-full bg-white transition-transform group-hover:scale-110" style={{ insetInlineStart: `${progressPct}%` }} />
     </div>
   )
 }

@@ -25,7 +25,9 @@ export type CardEffect = "none" | "frost"
  * Class-variance-authority definition for {@link Card}.
  */
 export const cardVariants = cva(
-  ["group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--radius-md) py-(--card-spacing)", "text-sm text-foreground transition-[background-color,box-shadow,transform] duration-200", "has-[>img:first-child]:pt-0"].join(" "),
+  ["group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--radius-md) py-(--card-spacing)", "text-sm text-foreground transition-[background-color,box-shadow,transform] duration-200", "has-[>img:first-child]:pt-0"].join(
+    " "
+  ),
   {
     variants: {
       variant: {
