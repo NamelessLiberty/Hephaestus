@@ -207,7 +207,7 @@ export function ComboboxContent({ className, children, ...props }: React.HTMLAtt
 
 export function ComboboxList({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   const ctx = React.useContext(ComboboxContext)
-  return <div id={ctx?.listboxId} role="listbox" data-slot="combobox-list" className={cn("scrollbar scroll-edge-fade-y max-h-60 p-1 scrollbar-thin overflow-y-auto", className)} {...props} />
+  return <div id={ctx?.listboxId} role="listbox" data-slot="combobox-list" className={cn("scrollbar max-h-60 p-1 scrollbar-thin overflow-y-auto", className)} {...props} />
 }
 
 export function ComboboxItem({ value, className, children, onClick, ...props }: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "value"> & { value?: string }) {

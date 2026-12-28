@@ -4,6 +4,25 @@ import * as React from "react"
 
 import { SelectContext } from "./select-context"
 
+function collectSelectLabels(children: React.ReactNode, map: Record<string, React.ReactNode>, inContent: boolean): void {
+  React.Children.forEach(children, (child) => {
+    if (!React.isValidElement(child)) return
+    const type = child.type as { displayName?: string; name?: string } | string
+    const typeName = typeof type === "function" || typeof type === "object" ? (type.displayName ?? type.name) : undefined
+    const props = child.props as { value?: unknown; textValue?: React.ReactNode; children?: React.ReactNode }
+
+    if (inContent && (typeName === "SelectItem" || (typeof props.value === "string" && props.children !== undefined))) {
+      map[props.value as string] = props.textValue ?? props.children
+      return
+    }
+
+    const entersContent = inContent || typeName === "SelectContent"
+    if (props.children !== undefined) {
+      collectSelectLabels(props.children, map, entersContent)
+    }
+  })
+}
+
 /**
  * Props accepted by {@link Select}.
  */
@@ -59,6 +78,14 @@ export function Select<TMultiple extends boolean = false>({
   const [labels, setLabels] = React.useState<Record<string, React.ReactNode>>({})
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const contentRef = React.useRef<HTMLDivElement>(null)
+
+  const derivedLabels = React.useMemo(() => {
+    const map: Record<string, React.ReactNode> = {}
+    collectSelectLabels(children, map, false)
+    return map
+  }, [children])
+
+  const mergedLabels = React.useMemo(() => ({ ...labels, ...derivedLabels }), [labels, derivedLabels])
 
   const setOpen = React.useCallback(
     (next: boolean) => {
@@ -116,7 +143,7 @@ export function Select<TMultiple extends boolean = false>({
       value,
       selectValue,
       registerLabel,
-      labels,
+      labels: mergedLabels,
       open,
       setOpen,
       disabled,
@@ -124,7 +151,7 @@ export function Select<TMultiple extends boolean = false>({
       triggerRef,
       contentRef,
     }),
-    [multiple, value, selectValue, registerLabel, labels, open, setOpen, disabled, invalid]
+    [multiple, value, selectValue, registerLabel, mergedLabels, open, setOpen, disabled, invalid]
   )
 
   return (

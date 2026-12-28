@@ -6,7 +6,7 @@ import { cn } from "../../lib/utils"
 import { Button } from "../button/button"
 import type { PasswordMaskStyle } from "../password-input/password-input"
 
-const DEFAULT_FIXED_MASK_LENGTH = 12
+const DEFAULT_REDACTION_GLYPH_COUNT = 12
 
 const PIXEL_SHAPE_PATHS = [
   "M8 2.2a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6Z",
@@ -21,7 +21,7 @@ const PIXEL_SHAPE_PATHS = [
  * Renders geometric redaction glyphs without ever placing sensitive text in the DOM
  * and without relying on CSS blur filters.
  */
-export function RedactionGlyphs({ maskStyle = "pixel", length = DEFAULT_FIXED_MASK_LENGTH, className }: { maskStyle?: PasswordMaskStyle; length?: number; className?: string }) {
+export function RedactionGlyphs({ maskStyle = "pixel", length = DEFAULT_REDACTION_GLYPH_COUNT, className }: { maskStyle?: PasswordMaskStyle; length?: number; className?: string }) {
   const count = Math.max(1, Math.min(64, length))
   return (
     <span aria-hidden="true" data-slot="redaction-glyphs" data-mask-style={maskStyle} className={cn("inline-flex flex-wrap items-center select-none", maskStyle === "bars" || maskStyle === "pixel" ? "gap-1.5" : "gap-2", className)}>
@@ -58,8 +58,6 @@ export interface RedactedBlockProps extends Omit<React.ComponentPropsWithoutRef<
   children: React.ReactNode
   /** Visual redaction glyph style. Defaults to `"pixel"`. */
   maskStyle?: PasswordMaskStyle
-  /** Fixed glyph count when redacted so secret length is not leaked. Defaults to `12`. */
-  fixedMaskLength?: number
   /** Number of visual rows of glyphs for multiline blocks. Defaults to `1`. */
   rows?: number
   /** Controlled visibility state. */
@@ -85,7 +83,6 @@ export interface RedactedBlockProps extends Omit<React.ComponentPropsWithoutRef<
 export function RedactedBlock({
   children,
   maskStyle = "pixel",
-  fixedMaskLength = DEFAULT_FIXED_MASK_LENGTH,
   rows = 1,
   revealed: revealedProp,
   defaultRevealed = false,
@@ -140,13 +137,13 @@ export function RedactedBlock({
           >
             <span className="sr-only">{label} (hidden)</span>
             {Array.from({ length: Math.max(1, rows) }, (_, rowIdx) => (
-              <RedactionGlyphs key={rowIdx} maskStyle={maskStyle} length={fixedMaskLength} />
+              <RedactionGlyphs key={rowIdx} maskStyle={maskStyle} length={DEFAULT_REDACTION_GLYPH_COUNT} />
             ))}
           </button>
         ) : (
           <div className="gap-2 flex flex-col items-start" aria-label={`${label} (hidden)`}>
             {Array.from({ length: Math.max(1, rows) }, (_, rowIdx) => (
-              <RedactionGlyphs key={rowIdx} maskStyle={maskStyle} length={fixedMaskLength} />
+              <RedactionGlyphs key={rowIdx} maskStyle={maskStyle} length={DEFAULT_REDACTION_GLYPH_COUNT} />
             ))}
           </div>
         )}

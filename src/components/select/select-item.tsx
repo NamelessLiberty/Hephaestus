@@ -60,3 +60,5 @@ export function SelectItem({ className, value, textValue, showCheck = true, chil
     </button>
   )
 }
+
+SelectItem.displayName = "SelectItem"

@@ -118,7 +118,7 @@ export function CommandInput({ className, value, onChange, onKeyDown, placeholde
 
 export function CommandList({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   const ctx = React.useContext(CommandContext)
-  return <div ref={ctx?.listRef} id={ctx?.listboxId} role="listbox" data-slot="command-list" className={cn("scrollbar scroll-edge-fade-y max-h-72 p-1 scrollbar-thin overflow-y-auto", className)} {...props} />
+  return <div ref={ctx?.listRef} id={ctx?.listboxId} role="listbox" data-slot="command-list" className={cn("scrollbar max-h-72 p-1 scrollbar-thin overflow-y-auto", className)} {...props} />
 }
 
 export function CommandEmpty({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
