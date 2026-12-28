@@ -264,6 +264,12 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     loader: () => import("./actions-ui/icon-key-off").then((m) => m.IconKeyOff),
   },
   {
+    name: "IconKeyRotate",
+    label: "Key Rotate",
+    category: "actions-ui",
+    loader: () => import("./actions-ui/icon-key-rotate").then((m) => m.IconKeyRotate),
+  },
+  {
     name: "IconLayoutCards",
     label: "Layout Cards",
     category: "actions-ui",
@@ -316,6 +322,12 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     label: "Minus",
     category: "actions-ui",
     loader: () => import("./actions-ui/icon-minus").then((m) => m.IconMinus),
+  },
+  {
+    name: "IconPasskey",
+    label: "Passkey",
+    category: "actions-ui",
+    loader: () => import("./actions-ui/icon-passkey").then((m) => m.IconPasskey),
   },
   {
     name: "IconPassword",
@@ -468,6 +480,12 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     loader: () => import("./actions-ui/icon-users-group").then((m) => m.IconUsersGroup),
   },
   {
+    name: "IconVault",
+    label: "Vault",
+    category: "actions-ui",
+    loader: () => import("./actions-ui/icon-vault").then((m) => m.IconVault),
+  },
+  {
     name: "IconWand",
     label: "Wand",
     category: "actions-ui",
@@ -558,10 +576,22 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     loader: () => import("./alerts-status/icon-loader").then((m) => m.IconLoader),
   },
   {
+    name: "IconRadar",
+    label: "Radar",
+    category: "alerts-status",
+    loader: () => import("./alerts-status/icon-radar").then((m) => m.IconRadar),
+  },
+  {
     name: "IconShieldCheck",
     label: "Shield Check",
     category: "alerts-status",
     loader: () => import("./alerts-status/icon-shield-check").then((m) => m.IconShieldCheck),
+  },
+  {
+    name: "IconShieldClock",
+    label: "Shield Clock",
+    category: "alerts-status",
+    loader: () => import("./alerts-status/icon-shield-clock").then((m) => m.IconShieldClock),
   },
   {
     name: "IconShieldLock",
@@ -964,6 +994,12 @@ export const ICON_REGISTRY: IconRegistryEntry[] = [
     label: "Writing",
     category: "editor-text",
     loader: () => import("./editor-text/icon-writing").then((m) => m.IconWriting),
+  },
+  {
+    name: "IconBinary",
+    label: "Binary",
+    category: "files-code",
+    loader: () => import("./files-code/icon-binary").then((m) => m.IconBinary),
   },
   {
     name: "IconBook",

@@ -1,3 +1,4 @@
+export { IconBinary } from "./icon-binary"
 export { IconBook } from "./icon-book"
 export { IconBooks } from "./icon-books"
 export { IconBug } from "./icon-bug"
