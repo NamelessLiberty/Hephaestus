@@ -50,6 +50,8 @@ export interface DualPaneLayoutProps extends React.ComponentPropsWithoutRef<"div
   masterClassName?: string
   /** Optional className for the detail pane container. */
   detailClassName?: string
+  /** Hide the default mobile back header so the detail view can render its own merged header. */
+  hideMobileHeader?: boolean
   /** Ref to the element that should receive focus when navigating Back from mobile detail view. */
   returnFocusRef?: React.RefObject<HTMLElement | null>
 }
@@ -105,6 +107,7 @@ export function DualPaneLayout({
   resizeLabel = "Resize panes",
   masterClassName,
   detailClassName,
+  hideMobileHeader = false,
   returnFocusRef,
   className,
   ...props
@@ -171,13 +174,15 @@ export function DualPaneLayout({
         <div className="min-h-0 flex w-full flex-1 flex-col overflow-hidden">
           {hasSelection ? (
             <div data-slot="dual-pane-detail" className={cn("min-h-0 flex w-full flex-1 flex-col overflow-hidden", detailClassName)}>
-              <div ref={detailHeadingRef} tabIndex={-1} className="gap-2 px-3 py-2 flex shrink-0 items-center border-b border-border outline-none">
-                <Button type="button" variant="ghost" size="s" onClick={handleBack} aria-label={backLabel}>
-                  <IconArrowLeft className="size-4" aria-hidden="true" />
-                  <span>{backLabel}</span>
-                </Button>
-                {mobileDetailTitle && <div className="min-w-0 text-sm font-medium flex-1 truncate">{mobileDetailTitle}</div>}
-              </div>
+              {!hideMobileHeader && (
+                <div ref={detailHeadingRef} tabIndex={-1} className="gap-2 px-3 py-2 flex shrink-0 items-center border-b border-border outline-none">
+                  <Button type="button" variant="ghost" size="s" onClick={handleBack} aria-label={backLabel}>
+                    <IconArrowLeft className="size-4" aria-hidden="true" />
+                    <span>{backLabel}</span>
+                  </Button>
+                  {mobileDetailTitle && <div className="min-w-0 text-sm font-medium flex-1 truncate">{mobileDetailTitle}</div>}
+                </div>
+              )}
               <div className="min-h-0 flex-1 overflow-y-auto">{activeDetail}</div>
             </div>
           ) : (
