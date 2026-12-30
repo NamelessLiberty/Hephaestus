@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { IconCheck } from "../../icons"
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { Button } from "../button/button"
 import type { ButtonElementProps } from "../button/button"
 import { Input } from "../input/input"
@@ -145,8 +146,9 @@ export function QuestionnaireActions({ className, ...props }: QuestionnaireActio
 
 export type QuestionnairePreviousProps = ButtonElementProps
 
-export function QuestionnairePrevious({ onClick, ...props }: QuestionnairePreviousProps) {
+export function QuestionnairePrevious({ onClick, children, ...props }: QuestionnairePreviousProps) {
   const ctx = React.useContext(QuestionnaireContext)
+  const { t } = useHephaestusI18n()
   return (
     <Button
       variant="ghost"
@@ -157,14 +159,17 @@ export function QuestionnairePrevious({ onClick, ...props }: QuestionnairePrevio
         onClick?.(e)
       }}
       {...props}
-    />
+    >
+      {children ?? t("questionnaire.previous")}
+    </Button>
   )
 }
 
 export type QuestionnaireNextProps = ButtonElementProps
 
-export function QuestionnaireNext({ onClick, ...props }: QuestionnaireNextProps) {
+export function QuestionnaireNext({ onClick, children, ...props }: QuestionnaireNextProps) {
   const ctx = React.useContext(QuestionnaireContext)
+  const { t } = useHephaestusI18n()
   return (
     <Button
       variant="primary"
@@ -175,18 +180,30 @@ export function QuestionnaireNext({ onClick, ...props }: QuestionnaireNextProps)
         onClick?.(e)
       }}
       {...props}
-    />
+    >
+      {children ?? t("questionnaire.next")}
+    </Button>
   )
 }
 
 export type QuestionnaireSkipProps = React.ComponentProps<typeof Button>
 
-export function QuestionnaireSkip(props: QuestionnaireSkipProps) {
-  return <Button variant="ghost" size="s" data-slot="questionnaire-skip" {...props} />
+export function QuestionnaireSkip({ children, ...props }: QuestionnaireSkipProps) {
+  const { t } = useHephaestusI18n()
+  return (
+    <Button variant="ghost" size="s" data-slot="questionnaire-skip" {...props}>
+      {children ?? t("questionnaire.skip")}
+    </Button>
+  )
 }
 
 export type QuestionnaireSubmitProps = React.ComponentProps<typeof Button>
 
-export function QuestionnaireSubmit(props: QuestionnaireSubmitProps) {
-  return <Button variant="primary" size="s" data-slot="questionnaire-submit" {...props} />
+export function QuestionnaireSubmit({ children, ...props }: QuestionnaireSubmitProps) {
+  const { t } = useHephaestusI18n()
+  return (
+    <Button variant="primary" size="s" data-slot="questionnaire-submit" {...props}>
+      {children ?? t("questionnaire.submit")}
+    </Button>
+  )
 }

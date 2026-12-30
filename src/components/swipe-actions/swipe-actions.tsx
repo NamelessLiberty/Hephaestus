@@ -135,7 +135,7 @@ export function SwipeActions({
   onClick,
   ...props
 }: SwipeActionsProps) {
-  const { isRtl } = useHephaestusI18n()
+  const { isRtl, t } = useHephaestusI18n()
   const containerRef = React.useRef<HTMLDivElement | null>(null)
   const dragRef = React.useRef<{
     pointerId: number
@@ -302,7 +302,7 @@ export function SwipeActions({
   const physicalTranslate = isRtl ? -offsetX : offsetX
 
   return (
-    <div ref={containerRef} data-slot="swipe-actions" data-open-side={openSideRef.current ?? "none"} className={cn("relative overflow-hidden rounded-(--radius-md)", className)} {...props}>
+    <div ref={containerRef} data-slot="swipe-actions" aria-label={t("swipe.actionsLabel")} data-open-side={openSideRef.current ?? "none"} className={cn("relative overflow-hidden rounded-(--radius-md)", className)} {...props}>
       <ActionTray side="start" actions={leftActions} revealWidth={offsetX > 0 ? activeAbs : 0} isDragging={isDragging} isFullSwipe={isStartFull} onTrigger={handleActionClick} />
       <ActionTray side="end" actions={rightActions} revealWidth={offsetX < 0 ? activeAbs : 0} isDragging={isDragging} isFullSwipe={isEndFull} onTrigger={handleActionClick} />
       <div

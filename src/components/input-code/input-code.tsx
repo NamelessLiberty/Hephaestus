@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { useKeyboardFocus } from "../../hooks/use-keyboard-focus"
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { InputCodeContext } from "./input-code-context"
 import type { InputCodeSize, InputCodeSlotState } from "./input-code-context"
 
@@ -121,6 +122,7 @@ export function InputCode({
 }: InputCodeProps) {
   const { currentValue, isFocused, setIsFocused, caretIndex, inputRef, syncCaret, handleChange } = useInputCodeState(maxLength, value, defaultValue, pattern, uppercase, onChange, onComplete)
   const { keyboardFocus, keyboardFocusProps } = useKeyboardFocus<HTMLInputElement>()
+  const { t } = useHephaestusI18n()
 
   const slots = React.useMemo(() => buildCodeSlots(maxLength, currentValue, isFocused, caretIndex), [maxLength, currentValue, isFocused, caretIndex])
 
@@ -149,6 +151,7 @@ export function InputCode({
           value={currentValue}
           disabled={disabled}
           aria-invalid={invalid || undefined}
+          aria-label={props["aria-label"] ?? t("code.groupLabel")}
           onChange={handleChange}
           onSelect={syncCaret}
           onKeyUp={syncCaret}

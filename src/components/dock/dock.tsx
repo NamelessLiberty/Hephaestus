@@ -7,6 +7,7 @@ import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { Badge } from "../badge/badge"
 import { Popover } from "../popover/popover"
 import { PopoverContent } from "../popover/popover-content"
@@ -129,6 +130,7 @@ function DockOverflowMenu({ items, pathname, onNavigate }: { items: DockItemData
  * Floating mobile/app navigation dock with glass effects, long-press sub-menus, overflow popover, and scroll visibility.
  */
 export function Dock({ items, pathname, maxVisible = DEFAULT_MAX_VISIBLE, effect = "frost", position = "bottom", hideOnScroll = false, isPreview = false, leading, trailing, onNavigate, className, ...props }: DockProps) {
+  const { t } = useHephaestusI18n()
   const visibleByScroll = useDockScrollVisibility(hideOnScroll && !isPreview, pathname)
 
   const primaryItems = items.slice(0, maxVisible)
@@ -136,7 +138,7 @@ export function Dock({ items, pathname, maxVisible = DEFAULT_MAX_VISIBLE, effect
 
   return (
     <nav
-      aria-label="Dock navigation"
+      aria-label={t("dock.label")}
       data-slot="dock"
       data-position={position}
       data-visible={visibleByScroll ? "true" : "false"}

@@ -6,6 +6,7 @@ import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 
 /**
  * Supported sizes for {@link Spinner}.
@@ -55,6 +56,7 @@ export interface SpinnerProps extends Omit<React.ComponentPropsWithoutRef<typeof
 /**
  * Accessible spinning loader indicator powered by `@tabler/icons-react`.
  */
-export function Spinner({ className, size = "m", variant = "current", "aria-label": ariaLabel = "Loading", ...props }: SpinnerProps) {
-  return <IconLoader2 data-slot="spinner" role="status" aria-label={ariaLabel} className={cn(spinnerVariants({ size, variant }), className)} {...props} />
+export function Spinner({ className, size = "m", variant = "current", "aria-label": ariaLabel, ...props }: SpinnerProps) {
+  const { t } = useHephaestusI18n()
+  return <IconLoader2 data-slot="spinner" role="status" aria-label={ariaLabel ?? t("common.loading")} className={cn(spinnerVariants({ size, variant }), className)} {...props} />
 }

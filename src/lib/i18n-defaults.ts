@@ -313,8 +313,8 @@ export async function loadLocaleMessages(locale: string): Promise<Record<string,
   const existingPromise = inflightLoads.get(code)
   if (existingPromise) return existingPromise
 
-  const loader = LOCALE_LOADERS[code as SupportedLocale]
-  if (!loader) {
+  const loader = Object.hasOwn(LOCALE_LOADERS, code) ? LOCALE_LOADERS[code as SupportedLocale] : undefined
+  if (typeof loader !== "function") {
     return enLocale as Record<string, unknown>
   }
 

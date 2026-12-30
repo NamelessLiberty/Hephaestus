@@ -5,6 +5,7 @@ import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { useSidebar } from "../../providers/sidebar-provider"
 import type { SidebarCollapsible, SidebarPosition, SidebarVariant } from "../../providers/sidebar-provider"
 import { Sheet } from "../sheet/sheet"
@@ -58,6 +59,7 @@ export function Sidebar({ className, position: propPosition, variant = "sidebar"
   const { state, isMobile, openMobile, setOpenMobile, position: ctxPosition } = useSidebar()
 
   const activePosition = propPosition ?? ctxPosition
+  const { t } = useHephaestusI18n()
   const isHorizontal = activePosition === "top" || activePosition === "bottom"
   const isRight = activePosition === "right"
   const isCollapsed = collapsible !== "none" && state === "collapsed"
@@ -66,7 +68,7 @@ export function Sidebar({ className, position: propPosition, variant = "sidebar"
     return (
       <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetContent side={isRight ? "right" : "left"} size="s" effect={effect} showCloseButton={false} className={cn("p-0", className)}>
-          <aside data-slot="sidebar" data-mobile="true" className="flex h-full w-full flex-col" {...props}>
+          <aside data-slot="sidebar" data-mobile="true" aria-label={t("sidebar.label")} className="flex h-full w-full flex-col" {...props}>
             {children}
           </aside>
         </SheetContent>
@@ -102,6 +104,7 @@ export function Sidebar({ className, position: propPosition, variant = "sidebar"
   return (
     <aside
       data-slot="sidebar"
+      aria-label={t("sidebar.label")}
       data-state={state}
       data-position={activePosition}
       data-collapsible={isCollapsed ? collapsible : ""}

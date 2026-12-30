@@ -33,11 +33,15 @@ function buildSilhouetteLayer(inner: string): string {
 }
 
 function parseSvg(raw: string): { viewBox: string; body: string } {
-  const cleaned = raw
+  let cleaned = raw
     .replace(/<\?xml[^>]*\?>/gi, "")
     .replace(/<!DOCTYPE[^>]*>/gi, "")
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .trim()
+  let prev: string
+  do {
+    prev = cleaned
+    cleaned = cleaned.replace(/<!--[\s\S]*?-->/g, "")
+  } while (cleaned !== prev)
+  cleaned = cleaned.trim()
 
   const svgMatch = cleaned.match(/<svg\b([^>]*)>([\s\S]*)<\/svg>/i)
   if (!svgMatch) {

@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { Button } from "../button/button"
 import type { ButtonElementProps } from "../button/button"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { useDialog } from "./dialog-context"
 
 /**
@@ -28,8 +29,9 @@ export interface DialogActionProps extends ButtonElementProps {
  * </DialogAction>
  * ```
  */
-export function DialogAction({ variant = "primary", closeOnClick = true, onClick, ...props }: DialogActionProps) {
+export function DialogAction({ variant = "primary", closeOnClick = true, onClick, children, ...props }: DialogActionProps) {
   const { setOpen } = useDialog()
+  const { t } = useHephaestusI18n()
 
   return (
     <Button
@@ -42,6 +44,8 @@ export function DialogAction({ variant = "primary", closeOnClick = true, onClick
         }
       }}
       {...props}
-    />
+    >
+      {children ?? t("common.confirm")}
+    </Button>
   )
 }

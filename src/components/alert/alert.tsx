@@ -6,6 +6,7 @@ import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import type { PriorityColor } from "../../types"
 import { AlertContext } from "./alert-context"
 import type { AlertContextValue } from "./alert-context"
@@ -122,7 +123,7 @@ export function Alert({
   duration,
   onClose,
   closable,
-  closeLabel = "Close alert",
+  closeLabel,
   open,
   defaultOpen = true,
   pauseOnHover = true,
@@ -135,6 +136,7 @@ export function Alert({
   ref,
   ...props
 }: AlertProps) {
+  const { t } = useHephaestusI18n()
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
   const [isPaused, setIsPaused] = React.useState(false)
   const [hasControls, setHasControls] = React.useState(false)
@@ -204,7 +206,7 @@ export function Alert({
       >
         {children}
 
-        {showCloseButton ? <AlertCloseButton closeLabel={closeLabel} onDismiss={dismiss} /> : null}
+        {showCloseButton ? <AlertCloseButton closeLabel={closeLabel ?? t("alert.dismiss")} onDismiss={dismiss} /> : null}
 
         {showProgress && effectiveDuration && effectiveDuration > 0 ? (
           <div key={effectiveDuration} aria-hidden="true" data-slot="alert-progress" className="inset-x-0 bottom-0 pointer-events-none absolute h-[3px] bg-foreground/10">

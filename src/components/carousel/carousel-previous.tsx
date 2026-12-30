@@ -4,6 +4,7 @@ import * as React from "react"
 import { IconChevronLeft } from "../../icons"
 
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { Button } from "../button/button"
 import type { ButtonElementProps } from "../button/button"
 import { useCarousel } from "./carousel-context"
@@ -25,6 +26,7 @@ export type CarouselPreviousProps = Omit<ButtonElementProps, "href" | "onClick">
  */
 export function CarouselPrevious({ className, variant = "outline", size = "s", iconOnly = true, placement = "outside", disabled, onClick, children, ...props }: CarouselPreviousProps) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
+  const { t } = useHephaestusI18n()
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(event)
@@ -53,7 +55,7 @@ export function CarouselPrevious({ className, variant = "outline", size = "s", i
       {children ?? (
         <>
           <IconChevronLeft className="rtl:rotate-180" aria-hidden="true" />
-          <span className="sr-only">Previous slide</span>
+          <span className="sr-only">{t("carousel.previousSlide")}</span>
         </>
       )}
     </Button>

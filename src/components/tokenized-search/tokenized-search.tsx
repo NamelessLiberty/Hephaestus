@@ -3,6 +3,7 @@
 import * as React from "react"
 import { IconSearch, IconX } from "../../icons"
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 
 export interface SearchTokenDefinition {
   /** Token key prefix typed before `:` (e.g. `"url"`, `"name"`, `"email"`). */
@@ -54,7 +55,10 @@ function createPillId(key: string): string {
  * Each parameter renders as a two-segment joined pill: darker left key segment + lighter editable value segment,
  * highlighted with a crisp blue focus border when active.
  */
-export function TokenizedSearch({ tokens, pills, onPillsChange, text, onTextChange, placeholder = "Search...", ariaLabel = "Search", className, id }: TokenizedSearchProps) {
+export function TokenizedSearch({ tokens, pills, onPillsChange, text, onTextChange, placeholder, ariaLabel, className, id }: TokenizedSearchProps) {
+  const { t } = useHephaestusI18n()
+  const resolvedPlaceholder = placeholder ?? `${t("common.search")}...`
+  const resolvedAriaLabel = ariaLabel ?? t("common.search")
   const inputRef = React.useRef<HTMLInputElement>(null)
   const pillRefs = React.useRef<Map<string, HTMLInputElement>>(new Map())
   const containerRef = React.useRef<HTMLDivElement>(null)
@@ -278,9 +282,9 @@ export function TokenizedSearch({ tokens, pills, onPillsChange, text, onTextChan
           aria-expanded={menuOpen && matchingTokens.length > 0}
           aria-controls={listboxId}
           aria-autocomplete="list"
-          aria-label={ariaLabel}
+          aria-label={resolvedAriaLabel}
           value={text}
-          placeholder={pills.length === 0 ? placeholder : "Add filter or search..."}
+          placeholder={pills.length === 0 ? resolvedPlaceholder : resolvedPlaceholder}
           className="min-w-28 py-0.5 text-sm flex-1 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none"
           onFocus={() => {
             setFocusedPillId(null)
@@ -298,7 +302,7 @@ export function TokenizedSearch({ tokens, pills, onPillsChange, text, onTextChan
               onTextChange("")
               inputRef.current?.focus()
             }}
-            aria-label="Clear search"
+            aria-label={t("common.clear")}
             className="rounded p-0.5 shrink-0 text-muted-foreground hover:text-foreground focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
           >
             <IconX className="size-3.5" aria-hidden="true" />

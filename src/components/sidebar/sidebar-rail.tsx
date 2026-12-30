@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { useSidebar } from "../../providers/sidebar-provider"
 
 /**
@@ -15,13 +16,14 @@ export type SidebarRailProps = React.ComponentPropsWithoutRef<"button">
  */
 export function SidebarRail({ className, onClick, ...props }: SidebarRailProps) {
   const { toggleSidebar, position } = useSidebar()
+  const { t } = useHephaestusI18n()
   const isRight = position === "right"
 
   return (
     <button
       type="button"
       data-slot="sidebar-rail"
-      aria-label="Toggle sidebar"
+      aria-label={t("sidebar.toggle")}
       tabIndex={-1}
       onClick={(event) => {
         onClick?.(event)

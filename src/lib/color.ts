@@ -14,7 +14,7 @@ const LUMINANCE_BLUE_WEIGHT = 0.114
 const LUMINANCE_THRESHOLD = 0.5
 
 const HEX_PATTERN = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i
-const RGB_PATTERN = /^rgba?\(\s*([^)]+)\s*\)$/i
+const RGB_PATTERN = /^rgba?\(([^)]+)\)$/i
 
 const RGB_CHANNEL_INDEX = 0
 const GREEN_CHANNEL_INDEX = 1
@@ -68,6 +68,7 @@ export class Color {
     const rgbMatch = RGB_PATTERN.exec(trimmed)
     if (rgbMatch?.[1]) {
       const parts = rgbMatch[1]
+        .trim()
         .replace("/", " ")
         .split(/[\s,]+/)
         .filter(Boolean)

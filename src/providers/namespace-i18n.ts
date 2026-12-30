@@ -66,9 +66,13 @@ export function createNamespaceI18n({ namespace, defaultMessages, loaders }: Cre
 
   function resolveLoader(rawLocale: string): { key: string; loader?: LocaleLoader } {
     const normalized = normalizeLocaleCode(rawLocale)
-    if (loaders[normalized]) return { key: normalized, loader: loaders[normalized] }
+    if (Object.hasOwn(loaders, normalized) && typeof loaders[normalized] === "function") {
+      return { key: normalized, loader: loaders[normalized] }
+    }
     const base = normalized.split("-")[0]
-    if (base && loaders[base]) return { key: base, loader: loaders[base] }
+    if (base && Object.hasOwn(loaders, base) && typeof loaders[base] === "function") {
+      return { key: base, loader: loaders[base] }
+    }
     return { key: normalized, loader: undefined }
   }
 

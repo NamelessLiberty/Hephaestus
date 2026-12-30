@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { CarouselContext } from "./carousel-context"
 import type { CarouselAlign, CarouselApi, CarouselOptions, CarouselOrientation } from "./carousel-context"
 
@@ -202,6 +203,7 @@ export type CarouselProps = React.ComponentPropsWithoutRef<"div"> & {
  * Accessible slide carousel built on native smooth scroll-snap with keyboard, touch, and API controls.
  */
 export function Carousel({ orientation = "horizontal", opts, setApi, className, children, onKeyDownCapture, ...props }: CarouselProps) {
+  const { t } = useHephaestusI18n()
   const align = opts?.align ?? "start"
   const loop = opts?.loop ?? false
   const step = opts?.slidesToScroll ?? DEFAULT_SLIDES_TO_SCROLL
@@ -244,7 +246,7 @@ export function Carousel({ orientation = "horizontal", opts, setApi, className, 
 
   return (
     <CarouselContext.Provider value={ctxValue}>
-      <div role="region" aria-roledescription="carousel" data-slot="carousel" data-orientation={orientation} onKeyDownCapture={handleKeyDown} className={cn("relative", className)} {...props}>
+      <div role="region" aria-roledescription="carousel" aria-label={t("carousel.label")} data-slot="carousel" data-orientation={orientation} onKeyDownCapture={handleKeyDown} className={cn("relative", className)} {...props}>
         {children}
       </div>
     </CarouselContext.Provider>

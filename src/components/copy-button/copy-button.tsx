@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { IconCheck, IconCopy } from "../../icons"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { Button } from "../button/button"
 import type { ButtonElementProps } from "../button/button"
 
@@ -28,6 +29,7 @@ export interface CopyButtonProps extends Omit<ButtonElementProps, "children" | "
  * a check indicator after copying `value` to the clipboard.
  */
 export function CopyButton({ value, onCopy, timeout = DEFAULT_RESET_MS, label, copiedLabel, variant = "ghost", size = "s", iconOnly, onClick, ...props }: CopyButtonProps) {
+  const { t } = useHephaestusI18n()
   const [copied, setCopied] = React.useState(false)
   const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -55,7 +57,7 @@ export function CopyButton({ value, onCopy, timeout = DEFAULT_RESET_MS, label, c
   const isIconOnly = iconOnly ?? !label
 
   return (
-    <Button type="button" variant={variant} size={size} iconOnly={isIconOnly} aria-label={props["aria-label"] ?? (copied ? "Copied" : "Copy")} onClick={handleClick} {...props}>
+    <Button type="button" variant={variant} size={size} iconOnly={isIconOnly} aria-label={props["aria-label"] ?? (copied ? t("common.copied") : t("common.copy"))} onClick={handleClick} {...props}>
       {copied ? <IconCheck className="text-positive" aria-hidden="true" /> : <IconCopy aria-hidden="true" />}
       {!isIconOnly && (copied ? (copiedLabel ?? label) : label)}
     </Button>

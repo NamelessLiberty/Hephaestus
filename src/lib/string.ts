@@ -43,9 +43,14 @@ export class String {
     if (parameters.length === 0) return message
 
     const first = parameters[0]
-    if (/\$\{[^}]+\}/.test(message) && typeof first === "object" && first !== null && !Array.isArray(first)) {
+    if (typeof first === "object" && first !== null && !Array.isArray(first)) {
       const record = first as Record<string, unknown>
-      return message.replace(/\$\{([^}]+)\}/g, (match, key: string) => (key in record ? globalThis.String(record[key]) : match))
+      let hasPlaceholder = false
+      const formatted = message.replace(/\$\{([^{}]+)\}/g, (match, key: string) => {
+        hasPlaceholder = true
+        return Object.hasOwn(record, key) ? globalThis.String(record[key]) : match
+      })
+      if (hasPlaceholder) return formatted
     }
 
     if (/\{\d+\}/.test(message)) {

@@ -4,6 +4,7 @@ import * as React from "react"
 import { IconLayoutSidebar } from "../../icons"
 
 import { cn } from "../../lib/utils"
+import { useHephaestusI18n } from "../../providers/language-provider"
 import { useSidebar } from "../../providers/sidebar-provider"
 import { Button } from "../button/button"
 import type { ButtonElementProps } from "../button/button"
@@ -18,6 +19,7 @@ export type SidebarTriggerProps = Omit<ButtonElementProps, "href">
  */
 export function SidebarTrigger({ variant = "ghost", size = "s", iconOnly = true, className, onClick, children, ...props }: SidebarTriggerProps) {
   const { toggleSidebar, open, isMobile, openMobile } = useSidebar()
+  const { t } = useHephaestusI18n()
   const expanded = isMobile ? openMobile : open
 
   return (
@@ -26,7 +28,7 @@ export function SidebarTrigger({ variant = "ghost", size = "s", iconOnly = true,
       variant={variant}
       size={size}
       iconOnly={iconOnly}
-      aria-label="Toggle sidebar"
+      aria-label={t("sidebar.toggle")}
       aria-expanded={expanded}
       className={cn(className)}
       onClick={(event) => {

@@ -43,12 +43,18 @@ function formatBadge(badge: string | number | undefined): string | null {
   return String(badge)
 }
 
+function stripTrailingSlashes(path: string): string {
+  let end = path.length
+  while (end > 1 && path.charCodeAt(end - 1) === 47) end--
+  return end === path.length ? path : path.slice(0, end)
+}
+
 function collectSidebarPaths(items: SidebarItemChild[], out: Set<string>, depth = 0): void {
   if (depth > MAX_NAV_DEPTH) return
   for (const item of items) {
     if (item.href) {
       const base = item.href.split("?")[0]
-      if (base && base !== "/") out.add(base.replace(/\/+$/, ""))
+      if (base && base !== "/") out.add(stripTrailingSlashes(base))
     }
     if (item.children?.length) {
       collectSidebarPaths(item.children, out, depth + 1)
@@ -68,7 +74,7 @@ function isRouteActive(pathname: string, href?: string, searchParams?: ReturnTyp
   if (!href) return false
   const [rawTargetPath, targetQuery] = href.split("?")
   if (!rawTargetPath) return false
-  const targetPath = rawTargetPath === "/" ? "/" : rawTargetPath.replace(/\/+$/, "")
+  const targetPath = rawTargetPath === "/" ? "/" : stripTrailingSlashes(rawTargetPath)
   const exactMatch = pathname === targetPath
   const prefixMatch = targetPath !== "/" && pathname.startsWith(`${targetPath}/`)
   if (!exactMatch && !prefixMatch) return false
