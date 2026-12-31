@@ -43,8 +43,8 @@ export interface ProfileBannerProps {
   bannerOverlayUrl?: string | null
   /** Avatar image URL. */
   avatarUrl?: string | null
-  /** Avatar shape: `"circle"` (default) or `"poster"` (2:3 cover). */
-  avatarShape?: "circle" | "poster"
+  /** Avatar shape: `"squircle"` (default), `"poster"` (2:3 cover), or `"circle"`. */
+  avatarShape?: "squircle" | "poster" | "circle"
   /** Optional avatar decoration frame URL. */
   avatarFrame?: string | null
   /** Primary display name (falls back to `username` or `"User"`). */
@@ -81,7 +81,7 @@ export function ProfileBanner({
   bannerUrl,
   bannerOverlayUrl,
   avatarUrl,
-  avatarShape = "circle",
+  avatarShape = "squircle",
   avatarFrame,
   displayName,
   username,
@@ -135,7 +135,7 @@ export function ProfileBanner({
           <div className="-mt-10 gap-3 sm:-mt-12 lg:flex-row lg:items-end lg:justify-between flex flex-col">
             <div className="min-w-0 gap-3 sm:gap-4 flex flex-1 items-end">
               <div className={cn("relative shrink-0", avatarShape === "poster" ? "w-24 sm:w-28 aspect-[2/3]" : "size-20 sm:size-24")}>
-                <div className={cn("shadow-2xl relative size-full overflow-hidden border-3 border-background bg-surface ring-1 ring-border/50", avatarShape === "poster" ? "rounded-(--radius-md)" : "rounded-full")}>
+                <div className={cn("shadow-2xl relative size-full overflow-hidden border-3 border-background bg-surface ring-1 ring-border/50", avatarShape === "circle" ? "rounded-full" : avatarShape === "poster" ? "rounded-(--radius-md)" : "rounded-(--radius-lg)")}>
                   {hasValidAvatar ? (
                     <Image src={avatarUrl!} alt={nameToShow} fill sizes="(max-width: 640px) 80px, 96px" priority unoptimized className="size-full object-cover" />
                   ) : (

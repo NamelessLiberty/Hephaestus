@@ -208,12 +208,16 @@ export interface AppSidebarProps {
 
 export function AppSidebar({ config: configProp, header, footer, position: positionProp, variant = "inset", hiddenRoutes, className }: AppSidebarProps) {
   const ctx = React.useContext(AppSidebarNavigationContext)
-  const config = configProp ?? ctx?.sidebarConfig ?? []
+  const rawConfig = configProp ?? ctx?.sidebarConfig ?? []
   const position = positionProp ?? ctx?.position ?? "left"
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const router = useRouter()
   const { isMobile } = useSidebar()
+  const config = React.useMemo(
+    () => (isMobile ? rawConfig : rawConfig.filter((section) => section.section.trim().toLowerCase() !== "#$phone")),
+    [rawConfig, isMobile]
+  )
   const [openItems, setOpenItems] = React.useState<Record<string, boolean>>({})
   const allPaths = React.useMemo(() => getAllConfigPaths(config), [config])
 
@@ -312,15 +316,20 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
     <Sidebar position={position} variant={variant} className={className}>
       {header ? <SidebarHeader>{header}</SidebarHeader> : null}
       <SidebarContent>
-        {config.map((section, sIdx) => (
+        {config.map((section, sIdx) => {
+          const isPhoneSection = section.section.trim().toLowerCase() === "#$phone"
+          const showLabel = Boolean(section.section.trim()) && !isPhoneSection
+          return (
           <SidebarGroup key={`${section.dataKey ?? section.section}-${sIdx}`}>
-            <SidebarGroupLabel className="gap-1.5">
-              <span className="min-w-0 gap-1.5 flex items-center">
-                {renderSectionIcon(section.leftIcon ?? section.icon)}
-                <span className="truncate">{section.section}</span>
-              </span>
-              {section.rightIcon ? <span className="ms-auto flex shrink-0 items-center">{renderSectionIcon(section.rightIcon)}</span> : null}
-            </SidebarGroupLabel>
+            {showLabel || section.leftIcon || section.icon || section.rightIcon ? (
+              <SidebarGroupLabel className="gap-1.5">
+                <span className="min-w-0 gap-1.5 flex items-center">
+                  {renderSectionIcon(section.leftIcon ?? section.icon)}
+                  {showLabel ? <span className="truncate">{section.section}</span> : null}
+                </span>
+                {section.rightIcon ? <span className="ms-auto flex shrink-0 items-center">{renderSectionIcon(section.rightIcon)}</span> : null}
+              </SidebarGroupLabel>
+            ) : null}
             <SidebarMenu>
               {section.items.map((item, iIdx) => {
                 if (item.component) return <SidebarMenuItem key={iIdx}>{item.component}</SidebarMenuItem>
@@ -361,7 +370,8 @@ export function AppSidebar({ config: configProp, header, footer, position: posit
               })}
             </SidebarMenu>
           </SidebarGroup>
-        ))}
+          )
+        })}
       </SidebarContent>
       {footer ? <SidebarFooter>{footer}</SidebarFooter> : null}
     </Sidebar>
