@@ -34,7 +34,7 @@ export const buttonVariants = cva(
         secondary:
           "bg-(--btn-bg) bg-(image:--btn-sheen) text-secondary-foreground shadow-(--shadow-sm) [--btn-bg:var(--secondary)] hover:bg-[color-mix(in_srgb,var(--secondary)_90%,var(--foreground)_10%)] data-[active=true]:bg-[color-mix(in_srgb,var(--secondary)_82%,var(--foreground)_18%)]",
         outline:
-          "border-border-strong bg-(--btn-bg) text-foreground [--btn-bg:color-mix(in_srgb,var(--foreground)_3.5%,transparent)] hover:border-primary/50 hover:bg-primary-container hover:text-foreground data-[active=true]:bg-primary-container",
+          "border-border bg-(--btn-bg) text-foreground [--btn-bg:color-mix(in_srgb,var(--foreground)_3.5%,transparent)] hover:border-primary/40 hover:bg-primary-container hover:text-foreground data-[active=true]:bg-primary-container",
         dim: "bg-(--btn-bg) text-primary-container-foreground [--btn-bg:var(--primary-container)] hover:bg-[color-mix(in_srgb,var(--primary)_24%,var(--surface))] data-[active=true]:bg-[color-mix(in_srgb,var(--primary)_28%,var(--surface))]",
         ghost: "bg-(--btn-bg) text-foreground [--btn-bg:transparent] hover:bg-(--surface-well-hover) data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
         link: "rounded-(--radius-xs) bg-(--btn-bg) text-primary underline decoration-primary/40 underline-offset-4 [--btn-bg:transparent] hover:decoration-primary",
