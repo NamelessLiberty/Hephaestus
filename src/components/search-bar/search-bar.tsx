@@ -4,15 +4,22 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { cva } from "class-variance-authority"
 import type { VariantProps } from "class-variance-authority"
-import { IconSearch, IconX } from "../../icons"
+import { IconCalendar, IconSearch, IconX } from "../../icons"
 import { cn } from "../../lib/utils"
 import { useHephaestusI18n } from "../../providers/language-provider"
+import { Calendar } from "../calendar/calendar"
+import { Tooltip } from "../tooltip/tooltip"
+import { TooltipContent } from "../tooltip/tooltip-content"
+import { TooltipTrigger } from "../tooltip/tooltip-trigger"
 import {
   createSearchBarTokenId,
-  parseSearchBarQuery,
-  serializeSearchBarQuery,
+  formatIsoDate,
+  normalizeSearchBarSegments,
+  parseIsoDate,
+  parseSearchBarSegments,
+  serializeSearchBarSegments,
   type SearchBarParam,
-  type SearchBarToken,
+  type SearchBarSegment,
 } from "./search-bar-utils"
 
 export const searchBarVariants = cva(
@@ -25,7 +32,7 @@ export const searchBarVariants = cva(
     variants: {
       size: {
         m: "min-h-10 rounded-xl px-2.5 py-1.5 text-sm",
-        l: "min-h-13 rounded-2xl px-3.5 py-2 text-sm sm:min-h-14 sm:text-base",
+        l: "min-h-12 rounded-2xl px-3.5 py-2 text-sm sm:min-h-14 sm:text-base",
       },
     },
     defaultVariants: {
@@ -35,29 +42,29 @@ export const searchBarVariants = cva(
 )
 
 export interface SearchBarProps extends VariantProps<typeof searchBarVariants> {
-  /** Controlled serialized query string (e.g. `"anime site:myanimelist.net"`). */
+  /** Controlled serialized query string (e.g. `"toronto before:2022-02-22 downtown"`). */
   value: string
-  /** Called whenever the serialized query changes (including param edits). */
+  /** Called whenever the serialized query changes (preserving exact inline order). */
   onChange?: (nextQuery: string) => void
   /** Called when the user submits the query (Enter or submit button). */
   onSubmit: (query: string) => void
-  /** Configurable structured parameters rendered as Discord slash-command boxes. */
+  /** Configurable structured parameters rendered inline as Discord slash-command boxes. */
   params?: readonly SearchBarParam[]
   /** Optional live search suggestions rendered in the frosted portal dropdown. */
   suggestions?: readonly string[]
-  /** Called when a live suggestion is picked. Defaults to submitting the suggestion (keeping active params). */
+  /** Called when a live suggestion is picked. Defaults to submitting the suggestion. */
   onSelectSuggestion?: (suggestion: string) => void
-  /** Optional callback receiving only the free-text portion (useful for autocomplete API calls). */
+  /** Optional callback receiving the combined free-text portion (for autocomplete API calls). */
   onTextChange?: (freeText: string) => void
   /** Placeholder text when empty. */
   placeholder?: string
   /** Accessible label for the search input. */
   ariaLabel?: string
-  /** Accessible label for the clear button. */
+  /** Accessible label and tooltip for the clear button. */
   clearLabel?: string
-  /** Accessible label for the submit button. */
+  /** Accessible label and tooltip for the submit button. */
   submitLabel?: string
-  /** Auto-focus the free-text input on mount. */
+  /** Auto-focus the trailing text input on mount. */
   autoFocus?: boolean
   /** Render the leading search icon. Defaults to `true`. */
   showLeadingIcon?: boolean
@@ -65,7 +72,7 @@ export interface SearchBarProps extends VariantProps<typeof searchBarVariants> {
   showSubmitButton?: boolean
   /** Optional extra class name for the outer wrapper. */
   className?: string
-  /** Optional id for the main input. */
+  /** Optional id for the last text input. */
   id?: string
 }
 
@@ -73,11 +80,20 @@ type DropdownItemEntry =
   | { kind: "suggestion"; value: string }
   | { kind: "param"; param: SearchBarParam }
 
+function getFreeText(segments: readonly SearchBarSegment[]): string {
+  return segments
+    .filter((s): s is Extract<SearchBarSegment, { kind: "text" }> => s.kind === "text")
+    .map((s) => s.value)
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
 /**
  * Reusable Discord slash-command style search bar.
- * Structured parameters (`site:`, `filetype:`, `after:`, etc.) render inline as
- * two-segment joined boxes with editable values and an active blue focus border.
- * Suggestions and parameter completions render in a portaled `.frost-heavy` dropdown.
+ * Parameters (`site:`, `filetype:`, `before:`, `after:`, etc.) stay EXACTLY where inputted
+ * inline alongside text segments, clear cleanly via Backspace (no cramped `×` buttons),
+ * and open a custom frosted Hephaestus Calendar popover for `inputType="date"` parameters.
  */
 export function SearchBar({
   value,
@@ -108,41 +124,44 @@ export function SearchBar({
   const containerRef = React.useRef<HTMLDivElement>(null)
   const barRef = React.useRef<HTMLDivElement>(null)
   const dropdownRef = React.useRef<HTMLDivElement>(null)
-  const inputRef = React.useRef<HTMLInputElement>(null)
-  const tokenRefs = React.useRef<Map<string, HTMLInputElement>>(new Map())
+  const calendarRef = React.useRef<HTMLDivElement>(null)
+  const segmentRefs = React.useRef<Map<string, HTMLElement>>(new Map())
   const lastEmittedRef = React.useRef<string>(value)
 
-  const [tokens, setTokens] = React.useState<SearchBarToken[]>(() => parseSearchBarQuery(value, params).tokens)
-  const [text, setText] = React.useState<string>(() => parseSearchBarQuery(value, params).text)
-  const [focusedTokenId, setFocusedTokenId] = React.useState<string | null>(null)
+  const [segments, setSegments] = React.useState<SearchBarSegment[]>(() => parseSearchBarSegments(value, params))
+  const [focusedSegmentId, setFocusedSegmentId] = React.useState<string | null>(null)
   const [isBarFocused, setIsBarFocused] = React.useState(false)
   const [menuOpen, setMenuOpen] = React.useState(false)
   const [activeIndex, setActiveIndex] = React.useState(-1)
+  const [activeDateParamId, setActiveDateParamId] = React.useState<string | null>(null)
   const [dropdownRect, setDropdownRect] = React.useState<{ top: number; left: number; width: number } | null>(null)
+  const [calendarRect, setCalendarRect] = React.useState<{ top: number; left: number } | null>(null)
 
-  // Sync external `value` changes (URL navigation, Advanced Search apply, etc.)
   React.useEffect(() => {
     if (value === lastEmittedRef.current) return
     lastEmittedRef.current = value
-    const parsed = parseSearchBarQuery(value, params)
-    setTokens(parsed.tokens)
-    setText(parsed.text)
+    setSegments(parseSearchBarSegments(value, params))
     setMenuOpen(false)
+    setActiveDateParamId(null)
     setActiveIndex(-1)
   }, [value, params])
 
-  const emitState = React.useCallback(
-    (nextText: string, nextTokens: SearchBarToken[]) => {
-      const serialized = serializeSearchBarQuery(nextText, nextTokens)
+  const emitSegments = React.useCallback(
+    (nextSegments: SearchBarSegment[], notifyText = true) => {
+      const normalized = normalizeSearchBarSegments(nextSegments)
+      const serialized = serializeSearchBarSegments(normalized)
       lastEmittedRef.current = serialized
+      setSegments(normalized)
       onChange?.(serialized)
-      onTextChange?.(nextText)
-      return serialized
+      if (notifyText) {
+        onTextChange?.(getFreeText(normalized))
+      }
+      return { normalized, serialized }
     },
     [onChange, onTextChange],
   )
 
-  const updateRect = React.useCallback(() => {
+  const updateDropdownRect = React.useCallback(() => {
     const el = barRef.current
     if (!el) return
     const rect = el.getBoundingClientRect()
@@ -153,12 +172,30 @@ export function SearchBar({
     })
   }, [size])
 
+  const openCalendarFor = React.useCallback((segId: string) => {
+    const el = segmentRefs.current.get(segId)
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const calWidth = 300
+    const left = Math.max(8, Math.min(rect.left, window.innerWidth - calWidth - 8))
+    const top = Math.min(rect.bottom + 8, window.innerHeight - 360)
+    setCalendarRect({ top: Math.max(8, top), left })
+    setActiveDateParamId(segId)
+    setMenuOpen(false)
+  }, [])
+
+  const focusedTextSegment = React.useMemo(() => {
+    if (!focusedSegmentId) return null
+    const found = segments.find((s) => s.id === focusedSegmentId)
+    return found?.kind === "text" ? found : null
+  }, [segments, focusedSegmentId])
+
   const paramMatches = React.useMemo(() => {
-    if (params.length === 0) return []
-    const lastWord = text.split(/\s+/).pop()?.toLowerCase() ?? ""
+    if (params.length === 0 || !focusedTextSegment) return []
+    const lastWord = focusedTextSegment.value.split(/\s+/).pop()?.toLowerCase() ?? ""
     if (!lastWord) return []
     return params.filter((p) => p.key.toLowerCase().startsWith(lastWord))
-  }, [params, text])
+  }, [params, focusedTextSegment])
 
   const dropdownItems = React.useMemo<DropdownItemEntry[]>(() => {
     const items: DropdownItemEntry[] = []
@@ -173,127 +210,140 @@ export function SearchBar({
 
   React.useEffect(() => {
     if (!menuOpen || dropdownItems.length === 0) return
-    updateRect()
-    window.addEventListener("resize", updateRect)
-    window.addEventListener("scroll", updateRect, true)
+    updateDropdownRect()
+    window.addEventListener("resize", updateDropdownRect)
+    window.addEventListener("scroll", updateDropdownRect, true)
     return () => {
-      window.removeEventListener("resize", updateRect)
-      window.removeEventListener("scroll", updateRect, true)
+      window.removeEventListener("resize", updateDropdownRect)
+      window.removeEventListener("scroll", updateDropdownRect, true)
     }
-  }, [menuOpen, dropdownItems.length, updateRect])
+  }, [menuOpen, dropdownItems.length, updateDropdownRect])
+
+  React.useEffect(() => {
+    if (!activeDateParamId) return
+    const handleReposition = () => {
+      const el = segmentRefs.current.get(activeDateParamId)
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const calWidth = 300
+      const left = Math.max(8, Math.min(rect.left, window.innerWidth - calWidth - 8))
+      const top = Math.min(rect.bottom + 8, window.innerHeight - 360)
+      setCalendarRect({ top: Math.max(8, top), left })
+    }
+    window.addEventListener("resize", handleReposition)
+    window.addEventListener("scroll", handleReposition, true)
+    return () => {
+      window.removeEventListener("resize", handleReposition)
+      window.removeEventListener("scroll", handleReposition, true)
+    }
+  }, [activeDateParamId])
 
   React.useEffect(() => {
     function handleOutside(event: MouseEvent) {
       const target = event.target as Node
-      if (containerRef.current?.contains(target) || dropdownRef.current?.contains(target)) {
+      if (
+        containerRef.current?.contains(target) ||
+        dropdownRef.current?.contains(target) ||
+        calendarRef.current?.contains(target) ||
+        (target instanceof Element && target.closest('[data-slot="select-content"]'))
+      ) {
         return
       }
       setMenuOpen(false)
+      setActiveDateParamId(null)
       setIsBarFocused(false)
-      setFocusedTokenId(null)
+      setFocusedSegmentId(null)
     }
     document.addEventListener("mousedown", handleOutside)
     return () => document.removeEventListener("mousedown", handleOutside)
   }, [])
 
-  const focusToken = React.useCallback((tokenId: string) => {
+  const focusSegment = React.useCallback((segId: string, caret: "start" | "end" = "end") => {
     requestAnimationFrame(() => {
-      const el = tokenRefs.current.get(tokenId)
+      const el = segmentRefs.current.get(segId)
       if (!el) return
       el.focus()
-      if (el.type === "text") {
-        const len = el.value.length
-        el.setSelectionRange(len, len)
+      if (el instanceof HTMLInputElement && el.type === "text") {
+        const pos = caret === "start" ? 0 : el.value.length
+        el.setSelectionRange(pos, pos)
       }
     })
   }, [])
 
-  const addToken = React.useCallback(
-    (param: SearchBarParam, initialValue = "", stripLastWord = false) => {
-      const newToken: SearchBarToken = {
+  const removeParamAt = React.useCallback(
+    (index: number) => {
+      const prevSeg = segments[index - 1]
+      const nextSegments = segments.filter((_, i) => i !== index)
+      const { normalized } = emitSegments(nextSegments)
+      setActiveDateParamId(null)
+      const target = prevSeg ? normalized.find((s) => s.id === prevSeg.id) : normalized[0]
+      if (target) focusSegment(target.id, "end")
+    },
+    [segments, emitSegments, focusSegment],
+  )
+
+  const insertParamInText = React.useCallback(
+    (segIndex: number, param: SearchBarParam, initialValue: string, beforeText: string, afterText = "") => {
+      const newParam: SearchBarSegment = {
+        kind: "param",
         id: createSearchBarTokenId(param.key),
         key: param.key,
         value: initialValue,
       }
-      const nextTokens = [...tokens, newToken]
-      let nextText = text
-      if (stripLastWord) {
-        const parts = text.trimEnd().split(/\s+/)
-        parts.pop()
-        nextText = parts.join(" ")
-      }
-      setTokens(nextTokens)
-      setText(nextText)
+      const next = [...segments]
+      next.splice(
+        segIndex,
+        1,
+        { kind: "text", id: createSearchBarTokenId("txt"), value: beforeText },
+        newParam,
+        { kind: "text", id: createSearchBarTokenId("txt"), value: afterText },
+      )
+      emitSegments(next)
       setMenuOpen(false)
       setActiveIndex(-1)
-      emitState(nextText, nextTokens)
-      focusToken(newToken.id)
-    },
-    [tokens, text, emitState, focusToken],
-  )
-
-  const updateTokenValue = React.useCallback(
-    (tokenId: string, nextVal: string) => {
-      const nextTokens = tokens.map((tok) => (tok.id === tokenId ? { ...tok, value: nextVal } : tok))
-      setTokens(nextTokens)
-      emitState(text, nextTokens)
-    },
-    [tokens, text, emitState],
-  )
-
-  const removeToken = React.useCallback(
-    (tokenId: string, focusTarget: "prev" | "input" = "input") => {
-      const idx = tokens.findIndex((tok) => tok.id === tokenId)
-      const nextTokens = tokens.filter((tok) => tok.id !== tokenId)
-      setTokens(nextTokens)
-      emitState(text, nextTokens)
-      if (focusTarget === "prev" && idx > 0) {
-        const prev = nextTokens[idx - 1]
-        if (prev) {
-          focusToken(prev.id)
-          return
-        }
+      if (param.inputType === "date") {
+        requestAnimationFrame(() => {
+          focusSegment(newParam.id, "end")
+          if (!initialValue) openCalendarFor(newParam.id)
+        })
+      } else {
+        focusSegment(newParam.id, "end")
       }
-      requestAnimationFrame(() => inputRef.current?.focus())
     },
-    [tokens, text, emitState, focusToken],
+    [segments, emitSegments, focusSegment, openCalendarFor],
   )
 
   const handleSubmit = React.useCallback(
-    (overrideText?: string, overrideTokens?: SearchBarToken[]) => {
-      const serialized = serializeSearchBarQuery(overrideText ?? text, overrideTokens ?? tokens)
+    (overrideSegments?: SearchBarSegment[]) => {
+      const serialized = serializeSearchBarSegments(overrideSegments ?? segments)
       if (!serialized) return
       lastEmittedRef.current = serialized
       setMenuOpen(false)
+      setActiveDateParamId(null)
       setActiveIndex(-1)
       onSubmit(serialized)
     },
-    [text, tokens, onSubmit],
+    [segments, onSubmit],
   )
 
   const handlePickSuggestion = React.useCallback(
     (sug: string) => {
-      const parsed = parseSearchBarQuery(sug, params)
-      const nextText = parsed.text
-      const nextTokens = parsed.tokens.length > 0 ? parsed.tokens : tokens
-      setText(nextText)
-      setTokens(nextTokens)
+      const parsed = parseSearchBarSegments(sug, params)
+      const { serialized } = emitSegments(parsed, false)
       setMenuOpen(false)
       setActiveIndex(-1)
       setIsBarFocused(false)
-      const serialized = emitState(nextText, nextTokens)
       if (onSelectSuggestion) {
         onSelectSuggestion(serialized)
       } else {
         onSubmit(serialized)
       }
     },
-    [params, tokens, emitState, onSelectSuggestion, onSubmit],
+    [params, emitSegments, onSelectSuggestion, onSubmit],
   )
 
-  const handleMainChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value
-    // Detect `param:value` typed directly into the input and promote it to a slash-command box
+  const handleTextSegmentChange = (segIndex: number, val: string) => {
+    // Promote `param:value` typed anywhere inline right at that exact position
     if (params.length > 0) {
       const colonMatch = val.match(/(?:^|\s)([a-zA-Z0-9_-]+):(?:"([^"]*)"|(\S*))$/u)
       if (colonMatch) {
@@ -302,41 +352,45 @@ export function SearchBar({
         if (param) {
           const before = val.slice(0, colonMatch.index ?? 0).trimEnd()
           const initialVal = colonMatch[2] ?? colonMatch[3] ?? ""
-          const newToken: SearchBarToken = {
-            id: createSearchBarTokenId(param.key),
-            key: param.key,
-            value: initialVal,
-          }
-          const nextTokens = [...tokens, newToken]
-          setText(before)
-          setTokens(nextTokens)
-          setMenuOpen(false)
-          setActiveIndex(-1)
-          emitState(before, nextTokens)
-          focusToken(newToken.id)
+          insertParamInText(segIndex, param, initialVal, before, "")
           return
         }
       }
     }
-    setText(val)
+    const next = segments.map((s, i) => (i === segIndex && s.kind === "text" ? { ...s, value: val } : s))
+    emitSegments(next)
     setMenuOpen(true)
     setActiveIndex(-1)
-    emitState(val, tokens)
-    updateRect()
+    updateDropdownRect()
   }
 
-  const handleMainKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Backspace" && text === "" && tokens.length > 0) {
-      e.preventDefault()
-      const last = tokens[tokens.length - 1]
-      if (last) focusToken(last.id)
-      return
+  const handleTextSegmentKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, segIndex: number, seg: Extract<SearchBarSegment, { kind: "text" }>) => {
+    const start = e.currentTarget.selectionStart ?? 0
+    const end = e.currentTarget.selectionEnd ?? 0
+
+    if (e.key === "Backspace" && start === 0 && end === 0 && segIndex > 0) {
+      const prev = segments[segIndex - 1]
+      if (prev?.kind === "param") {
+        e.preventDefault()
+        focusSegment(prev.id, "end")
+        return
+      }
     }
-    if (e.key === "ArrowLeft" && (e.currentTarget.selectionStart ?? 0) === 0 && tokens.length > 0) {
-      e.preventDefault()
-      const last = tokens[tokens.length - 1]
-      if (last) focusToken(last.id)
-      return
+    if (e.key === "ArrowLeft" && start === 0 && end === 0 && segIndex > 0) {
+      const prev = segments[segIndex - 1]
+      if (prev) {
+        e.preventDefault()
+        focusSegment(prev.id, "end")
+        return
+      }
+    }
+    if (e.key === "ArrowRight" && start === seg.value.length && end === seg.value.length && segIndex < segments.length - 1) {
+      const next = segments[segIndex + 1]
+      if (next) {
+        e.preventDefault()
+        focusSegment(next.id, "start")
+        return
+      }
     }
     if (menuOpen && dropdownItems.length > 0) {
       if (e.key === "ArrowDown") {
@@ -354,7 +408,9 @@ export function SearchBar({
         const picked = dropdownItems[activeIndex]
         if (!picked) return
         if (picked.kind === "param") {
-          addToken(picked.param, "", true)
+          const parts = seg.value.trimEnd().split(/\s+/)
+          parts.pop()
+          insertParamInText(segIndex, picked.param, "", parts.join(" "), "")
         } else {
           handlePickSuggestion(picked.value)
         }
@@ -372,48 +428,74 @@ export function SearchBar({
     }
   }
 
-  const handleTokenKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, token: SearchBarToken, idx: number) => {
-    const start = e.currentTarget.selectionStart ?? 0
-    const end = e.currentTarget.selectionEnd ?? 0
-    if (e.key === "Backspace" && token.value === "") {
+  const handleParamKeyDown = (e: React.KeyboardEvent<HTMLElement>, segIndex: number, seg: Extract<SearchBarSegment, { kind: "param" }>, isDate: boolean) => {
+    if (e.key === "Backspace") {
+      if (isDate || seg.value === "") {
+        e.preventDefault()
+        removeParamAt(segIndex)
+        return
+      }
+      const input = e.currentTarget as HTMLInputElement
+      if ((input.selectionStart ?? 0) === 0 && (input.selectionEnd ?? 0) === 0) {
+        e.preventDefault()
+        removeParamAt(segIndex)
+        return
+      }
+    }
+    if (e.key === "Delete" && isDate) {
       e.preventDefault()
-      removeToken(token.id, "prev")
+      removeParamAt(segIndex)
       return
     }
     if (e.key === "Enter") {
       e.preventDefault()
-      handleSubmit()
+      if (isDate && !seg.value) {
+        openCalendarFor(seg.id)
+      } else {
+        handleSubmit()
+      }
       return
     }
-    if (e.key === "ArrowLeft" && start === 0 && end === 0 && idx > 0) {
-      e.preventDefault()
-      const prev = tokens[idx - 1]
-      if (prev) focusToken(prev.id)
+    if (e.key === "ArrowLeft") {
+      const atStart = isDate || ((e.currentTarget as HTMLInputElement).selectionStart ?? 0) === 0
+      if (atStart && segIndex > 0) {
+        e.preventDefault()
+        focusSegment(segments[segIndex - 1]!.id, "end")
+      }
       return
     }
-    if (e.key === "ArrowRight" && start === token.value.length && end === token.value.length) {
-      e.preventDefault()
-      const next = tokens[idx + 1]
-      if (next) focusToken(next.id)
-      else inputRef.current?.focus()
+    if (e.key === "ArrowRight") {
+      const atEnd = isDate || ((e.currentTarget as HTMLInputElement).selectionStart ?? 0) === seg.value.length
+      if (atEnd && segIndex < segments.length - 1) {
+        e.preventDefault()
+        focusSegment(segments[segIndex + 1]!.id, "start")
+      }
       return
     }
     if (e.key === "Escape") {
-      inputRef.current?.focus()
+      setActiveDateParamId(null)
+      const lastSeg = segments[segments.length - 1]
+      if (lastSeg) focusSegment(lastSeg.id, "end")
     }
   }
 
   const handleClear = () => {
-    setText("")
-    setTokens([])
+    const empty: SearchBarSegment[] = [{ kind: "text", id: createSearchBarTokenId("txt"), value: "" }]
+    lastEmittedRef.current = ""
+    setSegments(empty)
     setMenuOpen(false)
+    setActiveDateParamId(null)
     setActiveIndex(-1)
-    emitState("", [])
-    inputRef.current?.focus()
+    onChange?.("")
+    onTextChange?.("")
+    focusSegment(empty[0]!.id, "start")
   }
 
-  const hasContent = text.length > 0 || tokens.length > 0
-  const showDropdown = isBarFocused && menuOpen && dropdownItems.length > 0 && dropdownRect !== null && typeof document !== "undefined"
+  const hasContent = segments.some((s) => s.value.trim().length > 0)
+  const showDropdown = isBarFocused && menuOpen && !activeDateParamId && dropdownItems.length > 0 && dropdownRect !== null && typeof document !== "undefined"
+  const activeDateSegment = activeDateParamId ? segments.find((s) => s.id === activeDateParamId && s.kind === "param") : undefined
+  const activeDateValue = activeDateSegment && activeDateSegment.kind === "param" ? parseIsoDate(activeDateSegment.value) : undefined
+  const hasAnyParam = segments.some((s) => s.kind === "param")
 
   return (
     <div ref={containerRef} data-slot="search-bar" className={cn("relative w-full", className)}>
@@ -426,7 +508,10 @@ export function SearchBar({
         <div
           ref={barRef}
           onClick={(e) => {
-            if (e.target === e.currentTarget) inputRef.current?.focus()
+            if (e.target === e.currentTarget) {
+              const last = segments[segments.length - 1]
+              if (last) focusSegment(last.id, "end")
+            }
           }}
           className={searchBarVariants({ size })}
         >
@@ -437,111 +522,160 @@ export function SearchBar({
             />
           )}
 
-          {tokens.map((token, idx) => {
-            const def = params.find((p) => p.key.toLowerCase() === token.key.toLowerCase())
-            const isFocused = focusedTokenId === token.id
-            const label = def?.label ?? token.key
-            const inputType = def?.inputType ?? "text"
-            const dynamicCh = Math.max(4, (token.value.length || (def?.placeholder?.length ?? 3)) + 1)
+          {segments.map((seg, idx) => {
+            if (seg.kind === "param") {
+              const def = params.find((p) => p.key.toLowerCase() === seg.key.toLowerCase())
+              const isFocused = focusedSegmentId === seg.id || activeDateParamId === seg.id
+              const label = def?.label ?? seg.key
+              const isDate = def?.inputType === "date"
+              const dynamicCh = Math.max(4, (seg.value.length || (def?.placeholder?.length ?? 3)) + 1)
 
+              return (
+                <span
+                  key={seg.id}
+                  data-slot="search-bar-param"
+                  data-focused={isFocused ? "true" : undefined}
+                  className={cn(
+                    "inline-flex max-w-full shrink-0 items-stretch overflow-hidden rounded-(--radius-xs) border text-xs transition-colors",
+                    isFocused
+                      ? "border-info ring-1 ring-info/45"
+                      : "border-(--border) hover:border-(--border-strong)",
+                  )}
+                >
+                  <span className="flex shrink-0 items-center bg-(--surface-highest) px-2 py-1 font-mono text-[11px] font-semibold text-foreground select-none">
+                    {label}
+                  </span>
+
+                  {isDate ? (
+                    <Tooltip delayDuration={250}>
+                      <TooltipTrigger>
+                        <button
+                          ref={(node) => {
+                            if (node) segmentRefs.current.set(seg.id, node)
+                            else segmentRefs.current.delete(seg.id)
+                          }}
+                          type="button"
+                          aria-label={`${label} date`}
+                          onFocus={() => {
+                            setFocusedSegmentId(seg.id)
+                            setIsBarFocused(true)
+                            setMenuOpen(false)
+                          }}
+                          onBlur={() => setFocusedSegmentId((curr) => (curr === seg.id ? null : curr))}
+                          onClick={() => openCalendarFor(seg.id)}
+                          onKeyDown={(e) => handleParamKeyDown(e, idx, seg, true)}
+                          className="inline-flex cursor-pointer items-center gap-1.5 bg-(--surface-well) px-2 py-0.5 font-mono text-xs text-foreground transition-colors hover:bg-(--surface-well-hover) focus:outline-none"
+                        >
+                          <span className={cn(!seg.value && "text-muted-foreground")}>{seg.value || (def?.placeholder ?? "YYYY-MM-DD")}</span>
+                          <IconCalendar className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent side="bottom">{def?.description ?? label}</TooltipContent>
+                    </Tooltip>
+                  ) : (
+                    <span className="flex min-w-0 items-center bg-(--surface-well) px-2 py-0.5">
+                      <input
+                        ref={(node) => {
+                          if (node) segmentRefs.current.set(seg.id, node)
+                          else segmentRefs.current.delete(seg.id)
+                        }}
+                        type="text"
+                        value={seg.value}
+                        placeholder={def?.placeholder ?? "..."}
+                        aria-label={`${label} parameter`}
+                        style={{ width: `${dynamicCh}ch` }}
+                        className="max-w-48 bg-transparent font-mono text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
+                        onFocus={() => {
+                          setFocusedSegmentId(seg.id)
+                          setIsBarFocused(true)
+                          setMenuOpen(false)
+                          setActiveDateParamId(null)
+                        }}
+                        onBlur={() => setFocusedSegmentId((curr) => (curr === seg.id ? null : curr))}
+                        onChange={(e) => {
+                          const next = segments.map((s, i) => (i === idx && s.kind === "param" ? { ...s, value: e.target.value } : s))
+                          emitSegments(next, false)
+                        }}
+                        onKeyDown={(e) => handleParamKeyDown(e, idx, seg, false)}
+                      />
+                    </span>
+                  )}
+                </span>
+              )
+            }
+
+            const isLast = idx === segments.length - 1
+            const dynamicTextWidth = Math.max(2, seg.value.length + 1)
             return (
-              <span
-                key={token.id}
-                data-slot="search-bar-param"
-                data-focused={isFocused ? "true" : undefined}
+              <input
+                key={seg.id}
+                ref={(node) => {
+                  if (node) segmentRefs.current.set(seg.id, node)
+                  else segmentRefs.current.delete(seg.id)
+                }}
+                id={isLast ? id : undefined}
+                type="text"
+                role="combobox"
+                aria-expanded={showDropdown && focusedSegmentId === seg.id}
+                aria-controls={listboxId}
+                aria-autocomplete="list"
+                aria-label={resolvedAriaLabel}
+                autoFocus={autoFocus && isLast}
+                value={seg.value}
+                placeholder={!hasAnyParam && isLast ? resolvedPlaceholder : ""}
+                style={!isLast ? { width: `${dynamicTextWidth}ch` } : undefined}
                 className={cn(
-                  "inline-flex max-w-full items-stretch overflow-hidden rounded-(--radius-xs) border text-xs transition-colors",
-                  isFocused
-                    ? "border-info ring-1 ring-info/45"
-                    : "border-(--border) hover:border-(--border-strong)",
+                  "bg-transparent py-0.5 text-foreground placeholder:text-muted-foreground focus:outline-none",
+                  isLast ? "min-w-20 flex-1" : "min-w-4 shrink-0",
                 )}
-              >
-                <span className="flex shrink-0 items-center bg-(--surface-highest) px-2 py-1 font-mono text-[11px] font-semibold text-foreground select-none">
-                  {label}
-                </span>
-                <span className="flex min-w-0 items-center bg-(--surface-well) px-1.5 py-0.5">
-                  <input
-                    ref={(node) => {
-                      if (node) tokenRefs.current.set(token.id, node)
-                      else tokenRefs.current.delete(token.id)
-                    }}
-                    type={inputType}
-                    value={token.value}
-                    placeholder={def?.placeholder ?? "..."}
-                    aria-label={`${label} parameter`}
-                    style={inputType === "text" ? { width: `${dynamicCh}ch` } : undefined}
-                    className="max-w-48 bg-transparent font-mono text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
-                    onFocus={() => {
-                      setFocusedTokenId(token.id)
-                      setIsBarFocused(true)
-                      setMenuOpen(false)
-                    }}
-                    onBlur={() => setFocusedTokenId((curr) => (curr === token.id ? null : curr))}
-                    onChange={(e) => updateTokenValue(token.id, e.target.value)}
-                    onKeyDown={(e) => handleTokenKeyDown(e, token, idx)}
-                  />
-                  <button
-                    type="button"
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => removeToken(token.id, "input")}
-                    aria-label={`Remove ${label} parameter`}
-                    className="ms-1 cursor-pointer rounded-xs p-0.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
-                  >
-                    <IconX className="size-3" aria-hidden="true" />
-                  </button>
-                </span>
-              </span>
+                onFocus={() => {
+                  setFocusedSegmentId(seg.id)
+                  setIsBarFocused(true)
+                  setActiveDateParamId(null)
+                  if (dropdownItems.length > 0) {
+                    setMenuOpen(true)
+                    updateDropdownRect()
+                  }
+                }}
+                onChange={(e) => handleTextSegmentChange(idx, e.target.value)}
+                onKeyDown={(e) => handleTextSegmentKeyDown(e, idx, seg)}
+              />
             )
           })}
 
-          <input
-            ref={inputRef}
-            id={id}
-            type="text"
-            role="combobox"
-            aria-expanded={showDropdown}
-            aria-controls={listboxId}
-            aria-autocomplete="list"
-            aria-label={resolvedAriaLabel}
-            autoFocus={autoFocus}
-            value={text}
-            placeholder={tokens.length === 0 ? resolvedPlaceholder : ""}
-            className="min-w-28 flex-1 bg-transparent py-0.5 text-foreground placeholder:text-muted-foreground focus:outline-none"
-            onFocus={() => {
-              setIsBarFocused(true)
-              setFocusedTokenId(null)
-              if (dropdownItems.length > 0) {
-                setMenuOpen(true)
-                updateRect()
-              }
-            }}
-            onChange={handleMainChange}
-            onKeyDown={handleMainKeyDown}
-          />
-
           {hasContent && (
-            <button
-              type="button"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={handleClear}
-              aria-label={resolvedClearLabel}
-              className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-(--surface-well-hover) hover:text-foreground focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
-            >
-              <IconX className={cn(size === "l" ? "size-4" : "size-3.5")} aria-hidden="true" />
-            </button>
+            <Tooltip delayDuration={200}>
+              <TooltipTrigger>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={handleClear}
+                  aria-label={resolvedClearLabel}
+                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-muted-foreground transition-colors hover:bg-(--surface-well-hover) hover:text-foreground focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  <IconX className={cn(size === "l" ? "size-4" : "size-3.5")} aria-hidden="true" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">{resolvedClearLabel}</TooltipContent>
+            </Tooltip>
           )}
 
           {showSubmitButton && (
-            <button
-              type="submit"
-              aria-label={resolvedSubmitLabel}
-              className={cn(
-                "flex shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-(--surface-well-hover) hover:text-foreground focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none",
-                size === "l" ? "size-9" : "size-7",
-              )}
-            >
-              <IconSearch className="size-4" aria-hidden="true" />
-            </button>
+            <Tooltip delayDuration={200}>
+              <TooltipTrigger>
+                <button
+                  type="submit"
+                  aria-label={resolvedSubmitLabel}
+                  className={cn(
+                    "flex shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-muted-foreground transition-colors hover:bg-(--surface-well-hover) hover:text-foreground focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none",
+                    size === "l" ? "size-9" : "size-7",
+                  )}
+                >
+                  <IconSearch className="size-4" aria-hidden="true" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">{resolvedSubmitLabel}</TooltipContent>
+            </Tooltip>
           )}
         </div>
       </form>
@@ -571,7 +705,18 @@ export function SearchBar({
                       role="option"
                       aria-selected={isActive}
                       onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => addToken(entry.param, "", true)}
+                      onClick={() => {
+                        const targetIdx = Math.max(
+                          0,
+                          segments.findIndex((s) => s.id === focusedSegmentId && s.kind === "text"),
+                        )
+                        const seg = segments[targetIdx]
+                        if (seg?.kind === "text") {
+                          const parts = seg.value.trimEnd().split(/\s+/)
+                          parts.pop()
+                          insertParamInText(targetIdx, entry.param, "", parts.join(" "), "")
+                        }
+                      }}
                       onMouseEnter={() => setActiveIndex(idx)}
                       className={cn(
                         "flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-xs transition-colors",
@@ -610,6 +755,42 @@ export function SearchBar({
                   </button>
                 )
               })}
+            </div>,
+            document.body,
+          )
+        : null}
+
+      {activeDateParamId && calendarRect && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              ref={calendarRef}
+              data-slot="search-bar-calendar"
+              style={{
+                position: "fixed",
+                top: calendarRect.top,
+                left: calendarRect.left,
+              }}
+              className="z-[150]"
+            >
+              <Calendar
+                mode="single"
+                effect="frost"
+                captionLayout="dropdown"
+                selected={activeDateValue}
+                defaultMonth={activeDateValue ?? new Date()}
+                onSelect={(selected) => {
+                  if (selected instanceof Date && activeDateParamId) {
+                    const formatted = formatIsoDate(selected)
+                    const next = segments.map((s) =>
+                      s.id === activeDateParamId && s.kind === "param" ? { ...s, value: formatted } : s,
+                    )
+                    emitSegments(next, false)
+                    setActiveDateParamId(null)
+                    const last = next[next.length - 1]
+                    if (last) focusSegment(last.id, "end")
+                  }
+                }}
+              />
             </div>,
             document.body,
           )

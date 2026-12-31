@@ -15,7 +15,7 @@ const DEFAULT_OFFSET = 6
  * Class-variance-authority definition for {@link SelectContent}.
  * Always uses the canonical `.frost` translucent glass material.
  */
-export const selectContentVariants = cva("frost materialize-enter max-h-72 p-1 scrollbar fixed z-[120] scrollbar-thin overflow-y-auto rounded-(--radius-md) text-foreground outline-none")
+export const selectContentVariants = cva("frost materialize-enter max-h-72 p-1 scrollbar fixed z-[160] scrollbar-thin overflow-y-auto rounded-(--radius-md) text-foreground outline-none")
 
 export interface SelectContentProps extends React.ComponentPropsWithoutRef<"div"> {
   offset?: number

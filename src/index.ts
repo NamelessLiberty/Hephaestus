@@ -613,8 +613,17 @@ export type { SearchTokenDefinition, SearchTokenPill, TokenizedSearchProps } fro
 
 export { SearchBar, searchBarVariants } from "./components/search-bar/search-bar"
 export type { SearchBarProps } from "./components/search-bar/search-bar"
-export { createSearchBarTokenId, parseSearchBarQuery, serializeSearchBarQuery } from "./components/search-bar/search-bar-utils"
-export type { SearchBarParam, SearchBarToken } from "./components/search-bar/search-bar-utils"
+export {
+  createSearchBarTokenId,
+  formatIsoDate,
+  normalizeSearchBarSegments,
+  parseIsoDate,
+  parseSearchBarQuery,
+  parseSearchBarSegments,
+  serializeSearchBarQuery,
+  serializeSearchBarSegments,
+} from "./components/search-bar/search-bar-utils"
+export type { SearchBarParam, SearchBarSegment, SearchBarToken } from "./components/search-bar/search-bar-utils"
 
 export { ToggleGroup, ToggleGroupItem } from "./components/toggle-group/toggle-group"
 export type { ToggleGroupProps, ToggleGroupItemProps } from "./components/toggle-group/toggle-group"
