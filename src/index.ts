@@ -611,6 +611,11 @@ export type { RedactedBlockProps } from "./components/redacted-block/redacted-bl
 export { TokenizedSearch } from "./components/tokenized-search/tokenized-search"
 export type { SearchTokenDefinition, SearchTokenPill, TokenizedSearchProps } from "./components/tokenized-search/tokenized-search"
 
+export { SearchBar, searchBarVariants } from "./components/search-bar/search-bar"
+export type { SearchBarProps } from "./components/search-bar/search-bar"
+export { createSearchBarTokenId, parseSearchBarQuery, serializeSearchBarQuery } from "./components/search-bar/search-bar-utils"
+export type { SearchBarParam, SearchBarToken } from "./components/search-bar/search-bar-utils"
+
 export { ToggleGroup, ToggleGroupItem } from "./components/toggle-group/toggle-group"
 export type { ToggleGroupProps, ToggleGroupItemProps } from "./components/toggle-group/toggle-group"
 
