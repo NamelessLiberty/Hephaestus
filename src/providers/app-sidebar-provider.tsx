@@ -34,8 +34,12 @@ export interface AppSidebarSection {
 export type AppSidebarConfig = AppSidebarSection[]
 
 export interface AppSidebarContextValue {
+  /** Currently visible config (active override if any, otherwise base app config). */
   sidebarConfig: AppSidebarConfig
+  /** Updates the base app sidebar config (safe while overrides like SettingsSheet are open). */
   setSidebarConfig: (config: AppSidebarConfig | ((prev: AppSidebarConfig) => AppSidebarConfig)) => void
+  /** Sets or clears a named temporary sidebar override without discarding base updates. */
+  setSidebarOverride: (id: string, config: AppSidebarConfig | null) => void
   position: SidebarPosition
   setPosition: (pos: SidebarPosition) => void
   getSection: (sectionName: string) => AppSidebarSection | undefined
@@ -70,11 +74,33 @@ function matchesKey(target: { dataKey?: string; label?: string; section?: string
 }
 
 export function AppSidebarProvider({ children, initialConfig = [], defaultPosition = "left", storageKey = DEFAULT_STORAGE_KEY, defaultOpen = true, ...sidebarProps }: AppSidebarProviderProps) {
-  const [sidebarConfig, setSidebarConfig] = React.useState<AppSidebarConfig>(initialConfig)
+  const [baseConfig, setBaseConfig] = React.useState<AppSidebarConfig>(initialConfig)
+  const [overrides, setOverrides] = React.useState<Array<{ id: string; config: AppSidebarConfig }>>([])
   const [position, setPositionState] = React.useState<SidebarPosition>(defaultPosition)
 
+  const setSidebarConfig = React.useCallback((config: AppSidebarConfig | ((prev: AppSidebarConfig) => AppSidebarConfig)) => {
+    setBaseConfig(config)
+  }, [])
+
+  const setSidebarOverride = React.useCallback((id: string, config: AppSidebarConfig | null) => {
+    setOverrides((prev) => {
+      if (config === null) {
+        return prev.some((entry) => entry.id === id) ? prev.filter((entry) => entry.id !== id) : prev
+      }
+      const existingIdx = prev.findIndex((entry) => entry.id === id)
+      if (existingIdx >= 0) {
+        const next = [...prev]
+        next[existingIdx] = { id, config }
+        return next
+      }
+      return [...prev, { id, config }]
+    })
+  }, [])
+
+  const sidebarConfig = overrides.length > 0 ? overrides[overrides.length - 1]!.config : baseConfig
+
   React.useEffect(() => {
-    setSidebarConfig(initialConfig)
+    setBaseConfig(initialConfig)
   }, [initialConfig])
 
   React.useEffect(() => {
@@ -108,7 +134,7 @@ export function AppSidebarProvider({ children, initialConfig = [], defaultPositi
     return () => window.removeEventListener(POSITION_EVENT_NAME, handlePosEvent)
   }, [storageKey])
 
-  const getSection = React.useCallback((sectionName: string) => sidebarConfig.find((s) => matchesKey(s, sectionName)), [sidebarConfig])
+  const getSection = React.useCallback((sectionName: string) => baseConfig.find((s) => matchesKey(s, sectionName)), [baseConfig])
   const getItem = React.useCallback((sectionName: string, itemLabel: string) => getSection(sectionName)?.items.find((i) => matchesKey(i, itemLabel)), [getSection])
   const getChild = React.useCallback((sectionName: string, parentLabel: string, childLabel: string) => getItem(sectionName, parentLabel)?.children?.find((c) => matchesKey(c, childLabel)), [getItem])
 
@@ -188,6 +214,7 @@ export function AppSidebarProvider({ children, initialConfig = [], defaultPositi
     () => ({
       sidebarConfig,
       setSidebarConfig,
+      setSidebarOverride,
       position,
       setPosition,
       getSection,
@@ -202,7 +229,7 @@ export function AppSidebarProvider({ children, initialConfig = [], defaultPositi
       updateBadge,
       updateChildBadge,
     }),
-    [sidebarConfig, position, setPosition, getSection, getItem, getChild, insertSection, insertItem, insertChild, removeSection, removeItem, removeChild, updateBadge, updateChildBadge]
+    [sidebarConfig, setSidebarConfig, setSidebarOverride, position, setPosition, getSection, getItem, getChild, insertSection, insertItem, insertChild, removeSection, removeItem, removeChild, updateBadge, updateChildBadge]
   )
 
   return (
